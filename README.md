@@ -1,0 +1,822 @@
+# connect2KNX – Symcon spielt KNX-Geräte
+
+Aktuelle Version: 1.5 (Build 90)
+
+Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
+
+Symcon spielt KNX-Geräte. Die Bibliothek enthält:
+
+- **[connect2KNX Switch Dim Actuator](#connect2knx-switch-dim-actuator)** – Schalt-/Dimmaktor: ein Kanal eines Schalt- oder Dimmaktors
+- **[connect2KNX RGBW Actuator](#connect2knx-rgbw-actuator)** – RGB(W)-Aktor: der RGB/RGBW-Kanal eines KNX-LED-Controllers
+- **[connect2KNX Tunable White Actuator](#connect2knx-tunable-white-actuator)** – ein Tunable-White-Kanal eines KNX-LED-Controllers
+- **[connect2KNX Clock](#connect2knx-clock)** – Uhrzeitgeber: Uhrzeit und Datum auf den Bus
+- **[connect2KNX Weather Station](#connect2knx-weather-station)** – Wetterstation: Messwerte aus beliebigen Quellen, Dämmerung und Schwellwerte
+- **[connect2KNX Variable](#connect2knx-variable)** – eine beliebige Variable mit einer Gruppenadresse verbinden
+- **[connect2KNX Device](#connect2knx-device)** – ein ganzes Gerät in Symcon (Player, Wallbox, Zähler …) mit dem Bus verbinden
+- **[connect2KNX Scene und Scene Actuator](#szenen)** – Szenen vom Bus in Symcon ausführen und aus Symcon auf den Bus senden
+- **[connect2KNX Address Book](#connect2knx-address-book)** – Adressbuch: Namen und Datentypen aus der ETS für Auswahl und Vorschläge
+
+Alle stehen in „Instanz hinzufügen“ unter dem Hersteller **KNX** und beginnen mit **connect2KNX** – einfach „connect2KNX“ ins Suchfeld tippen. Der Name steht genauso in der Spalte „Typ“ im Objektbaum.
+
+**Mittesten?** Alles Nötige steht in [TESTEN.md](TESTEN.md).
+
+connect2KNX ist ein privates Projekt für Symcon. Es ist kein KNX-Gateway zum Kaufen und hat nichts mit Produkten ähnlichen Namens zu tun; die Verbindung zum Bus stellt die KNX-Anbindung von Symcon her (IP-Schnittstelle oder IP-Router).
+
+## connect2KNX Switch Dim Actuator
+
+Symcon spielt einen KNX-Schalt- oder Dimmaktor. Ein KNX-Taster sendet wie gewohnt *Schalten*, *Dimmen relativ* und *Dimmen absolut* – das Modul rechnet daraus Ein/Aus und eine Helligkeit von 0–100 %, meldet *Status Ein/Aus* und *Status Dimmwert* an den Bus zurück und steuert auf Wunsch eine beliebige Lampe in Symcon (Hue, Shelly, DALI, …).
+
+Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dimmkanal bedienen – inklusive Start-Stopp-Dimmen per langem Tastendruck.
+
+## Inhalt
+
+- [Funktionen](#funktionen)
+- [Voraussetzungen](#voraussetzungen)
+- [Einrichtung](#einrichtung)
+- [Einstellungen](#einstellungen)
+- [Variablen](#variablen)
+- [Funktionen für Skripte](#funktionen-für-skripte)
+- [Direkt am KNX-Gateway](#direkt-am-knx-gateway)
+- [Gut zu wissen](#gut-zu-wissen)
+- [Fehlersuche](#fehlersuche)
+- [connect2KNX RGBW Actuator](#connect2knx-rgbw-actuator)
+- [connect2KNX Tunable White Actuator](#connect2knx-tunable-white-actuator)
+- [Zustand ganz oben im Formular](#zustand-ganz-oben-im-formular-alle-module)
+- [Treppenlicht und Verzögerung (alle Geräte)](#treppenlicht-und-verzögerung-alle-geräte)
+- [Sendeversatz bei zyklischem Senden](#sendeversatz-bei-zyklischem-senden-alle-geräte)
+- [Wenn das Gateway nicht antwortet](#wenn-das-gateway-nicht-antwortet-alle-geräte-direkt-am-gateway)
+- [connect2KNX Clock](#connect2knx-clock)
+- [connect2KNX Weather Station](#connect2knx-weather-station)
+- [connect2KNX Variable](#connect2knx-variable)
+- [connect2KNX Device](#connect2knx-device)
+- [Szenen](#szenen)
+- [connect2KNX Address Book](#connect2knx-address-book)
+
+## Funktionen
+
+Die Kommunikationsobjekte entsprechen denen eines Dimmkanals eines KNX-Dimmaktors:
+
+| Objekt | DPT | Richtung |
+|---|---|---|
+| Schalten | 1.001 | Bus → Modul |
+| Dimmen relativ | 3.007 | Bus → Modul |
+| Dimmen absolut | 5.001 | Bus → Modul |
+| Status Ein/Aus | 1.001 | Modul → Bus |
+| Status Dimmwert | 5.001 | Modul → Bus |
+
+- **Start-Stopp-Dimmen**: Langer Druck dimmt zeitbasiert (einstellbare Dimmzeit 0 → 100 %), Loslassen stoppt.
+- **Stufendimmen / Telegrammwiederholung**: Schrittweiten 50 % … 1,6 % werden wie beim echten Aktor umgesetzt.
+- **Einschaltverhalten**: letzter Helligkeitswert oder fester Wert.
+- **Mindesthelligkeit**, optional **Ausschalten beim Dunklerdimmen**.
+- **Übergangszeit** für Ein/Aus und absolute Werte (Soft-Ein/Aus).
+- **Lampe verknüpfen**: Ein/Aus-Variable und/oder Helligkeits-Variable, Wertebereich frei (100, 254, 255, 1 …).
+- **Rückmeldung der Lampe**: Wird die Lampe außerhalb geändert (z. B. Hue-App), übernimmt das Modul den Wert und meldet ihn an den Bus.
+- **Weitere Eingänge**: beliebig viele zusätzliche Gruppenadressen wie Zentral-Aus, Raum-Aus oder eine zweite Taste – wie mehrere Gruppenadressen am Schaltobjekt eines echten Aktors.
+- **Schaltaktor-Modus**: nur Ein/Aus.
+
+## Voraussetzungen
+
+- Symcon 9.1 oder neuer (die Assistenten nutzen Fenster mit mehreren Seiten)
+- KNX-Gateway in Symcon
+- Anbindung **über KNX-Instanzen**: je Gruppenadresse eine KNX-Instanz (z. B. per Import aus der ETS)
+- Anbindung **direkt am KNX-Gateway** (alle drei Geräte, siehe unten): keine KNX-Instanzen nötig
+
+## Einrichtung
+
+### 1. ETS
+
+Der Taster braucht keinen echten Aktor. Lege für den „virtuellen Kanal“ Gruppenadressen an, z. B.:
+
+| Gruppenadresse | Taster-Objekt |
+|---|---|
+| 1/1/x Schalten | Schalten |
+| 1/2/x Dimmen relativ | Dimmen relativ |
+| 1/3/x Dimmen absolut | (optional, z. B. für Szenen/Visu) |
+| 1/4/x Status | Status-Objekt der Taste |
+| 1/5/x Status Helligkeit | Wert-Status der Taste (falls vorhanden) |
+
+Wichtig sind die Status-Adressen: Ohne sie weiß der Taster nicht, ob das Licht an ist, und braucht manchmal zwei Drücke.
+
+### 2. Symcon
+
+Alle Formulare sind gleich aufgebaut: ganz oben der Zustand und der Bereich *… und Anbindung* (Anbindung an den Bus, Gerät bzw. Variable bzw. Lampe, Name der Instanz); dann **nummerierte Abschnitte je Funktion** – die Überschrift sagt, was eingetragen ist, Unbenutztes steht als „nicht benutzt“ da und ist zugeklappt; zuletzt **Erweitert: …** (Zeiten, Sendeverhalten und alles Weitere, zugeklappt) und unten der *Überblick*.
+
+1. Für jede Gruppenadresse eine KNX-Instanz anlegen (oder importieren). Die Status-Instanzen müssen senden dürfen.
+2. **Instanz hinzufügen** → im Suchfeld „connect2KNX“ eingeben → **connect2KNX Switch Dim Actuator**.
+3. Unter *Anbindung an den KNX-Bus* wählen: **Direkt am KNX-Gateway** (Standard – dann die Gruppenadressen eintragen, siehe [Direkt am KNX-Gateway](#direkt-am-knx-gateway)) oder **Über KNX-Instanzen** (dann in den Abschnitten *1 · Schalten*, *2 · Dimmen* usw. die KNX-Instanzen auswählen).
+4. Oben im Bereich *Lampe und Anbindung* die echte Lampe auswählen: beim Dimmaktor *Lampe Helligkeit* (dazu *Lampe Ein/Aus* nur, wenn die Lampe dafür eine eigene Variable hat), beim Schaltaktor *Lampe Ein/Aus*; den Höchstwert ihrer Helligkeit unter *Erweitert* eintragen. Ohne Lampe arbeitet der Kanal nur mit seinen eigenen Variablen. Zum Testen reicht als „Lampe“ auch eine einfache Integer-Variable (0–100) – der Aktor schreibt seinen Wert hinein.
+
+Das Formular ist nach Funktionen gegliedert wie die Objekte eines Kanals in der ETS: *1 · Schalten*, *2 · Dimmen* (nur Dimmaktor), *3 · Treppenlicht*, *4 · Hört auch auf*, *5 · Sperre*, *6 · Nachtbetrieb*, *7 · Störmeldung*, *8 · Zähler* – je Abschnitt Eingang und Status zusammen. Was nicht benutzt wird, bleibt zugeklappt, die Überschrift sagt „nicht benutzt“. Zeiten, Sendeverhalten und Lampen-Feinheiten stehen zugeklappt unter *Erweitert: Verhalten und Senden*.
+5. **Änderungen übernehmen**, Formular schließen und neu öffnen. Unter *Überblick* steht, was gefunden wurde.
+
+Das Modul sucht in den KNX-Instanzen selbst die passende Variable. Bei *Dimmen relativ* nimmt es die Boolean-Variable (Richtung) und die Integer-Variable (Schrittweite); gibt es nur eine Integer-Variable, wird sie als 4-Bit-Wert gelesen.
+
+## Weitere Eingänge („Hört auch auf“)
+
+Bei einem echten Aktor hängen am Objekt „Schalten“ oft mehrere Gruppenadressen (Taster, Raum-Aus, Zentral-Aus). Dafür gibt es den Abschnitt **4 · Hört auch auf** mit einer Liste. Je Zeile eine Gruppenadresse (bzw. KNX-Instanz) und ihre Funktion:
+
+| Funktion | Wirkung | Beispiel |
+|---|---|---|
+| Schalten (Ein/Aus) | 1 = ein, 0 = aus | zweite Taste, Präsenzmelder |
+| Nur Ausschalten (bei 0) | 0 = aus, 1 wird ignoriert | Zentral-Aus, Raum-Aus |
+| Nur Einschalten (bei 1) | 1 = ein, 0 wird ignoriert | Panik/Alarm-Ein |
+| Ausschalten bei jedem Telegramm | jeder Wert schaltet aus | Raum-Aus-Taste, die 0 und 1 im Wechsel sendet |
+| Umschalten bei jedem Telegramm | jeder Wert wechselt Ein ↔ Aus | einfacher Taster ohne Statusobjekt |
+| Dimmen absolut | Wert 0–100 % | Szene, Zentral-Wert |
+| Dimmen relativ | wie die Hauptadresse | zweite Dimmtaste |
+
+Dieselbe Zentral-Instanz darf in beliebig vielen virtuellen Aktoren stehen. Der Status wird bei jeder Änderung an den Bus gemeldet – egal, über welchen Eingang sie kam.
+
+**Achtung bei „… bei jedem Telegramm“**: Auch Leseantworten zählen als Telegramm. Bei diesen Instanzen in Symcon die Abfrage beim Start bzw. zyklische Abfrage ausschalten, sonst schaltet z. B. ein Neustart das Licht aus oder um.
+
+## Einstellungen
+
+| Einstellung | Bedeutung |
+|---|---|
+| Art des Aktors | Dimmaktor oder Schaltaktor |
+| Anbindung an den KNX-Bus | über KNX-Instanzen oder direkt am KNX-Gateway |
+| Leseanfragen auf die Status-Adressen beantworten | nur direkt am Gateway: Antwort auf Leseanfragen wie ein echter Aktor |
+| Dimmwert melden | erst nach dem Dimmen oder schon beim Dimmen alle 1 / 5 / 10 / 20 % |
+| Status regelmäßig wiederholen | nein oder alle 1 min bis stündlich: Status Ein/Aus und Dimmwert erneut senden, auch wenn sich nichts geändert hat |
+| Höchstwert Lampe | 100 bei Prozent, 254 bei Hue/DALI, 255 bei 0–255, 1 bei 0–1 |
+| Beim Einschalten / Einschaltwert (%) | letzter Helligkeitswert oder fester Wert |
+| Mindesthelligkeit (%) | tiefster Wert beim Dunklerdimmen |
+| Dimmzeit 0–100 % (Sek.) | Geschwindigkeit beim relativen Dimmen |
+| Beim Dunklerdimmen am Minimum ausschalten | Licht geht am Minimum aus |
+| Übergangszeit (Sek.) | sanftes Ein/Aus und sanfte absolute Werte, 0 = sofort |
+| Erweitert: Aktualisieren alle (ms) | wie oft Anzeige und Lampe beim Dimmen nachgeführt werden |
+
+Änderungen an der Lampe (z. B. aus der Hue-App) übernimmt der Aktor immer und meldet sie an den Bus – dafür die Variablen verknüpfen, die den echten Zustand der Lampe zeigen (Ein/Aus und Helligkeit), keine Szenen- oder Effektvariablen. (Bis Build 80 ließ sich das abschalten; der Schalter ist weg.)
+
+## Sperre, Nachtbetrieb, Störmeldung, Zähler
+
+Jede dieser Funktionen hat oben in ihrem Abschnitt einen eigenen Schalter („… benutzen“ bzw. „Zähler führen“). Ist er aus, ist nur der Schalter zu sehen und der Abschnitt bleibt beim nächsten Öffnen zu.
+
+**Sperre und Tag/Nacht auch aus Symcon:** Statt einer Gruppenadresse (bzw. KNX-Instanz) kann der Eingang eine Boolean-Variable aus Symcon sein – Knopf **„Symcon-Variable …“** neben „Auswählen“. Es gilt entweder – oder: Mit der Variable wird die Adresse geleert, mit **„Gruppenadresse statt Variable“** die Variable. Die Variable wirkt wie ein Telegramm bei jeder Änderung; beim Übernehmen und nach dem Start gilt sofort ihr Stand. Beispiel: „Ist es Tag?“ aus dem Standort-Modul mit „Nacht ist: 0 (Aus)“.
+
+**Sperre** (Eingang „Sperren“ 1.001, optional „Status Sperre“ 1.001)
+- *Gesperrt bei* 1 oder 0. Gesperrt werden Taster, Zentral und die weiteren Eingänge nicht ausgeführt; mit **„Sperrt auch Visu und Skripte“** (Standard) auch die Variablen in Symcon, die Knöpfe im Formular und `C2KSD_SetState`/`C2KSD_SetBrightness`. Die Lampe selbst bleibt in Symcon bedienbar – der Status folgt ihr.
+- Beim Sperren halten Treppenlicht, Verzögerungen, Dimmen und „Nachts aus nach“ an.
+- *Beim Sperren*: nichts ändern, Ein, Aus oder eine Helligkeit (z. B. 100 % als Putzlicht).
+- *Beim Entsperren*: nichts ändern, Ein, Aus, Helligkeit, **Zustand von vorher** (wie vor dem Sperren) oder **Zustand, der zuletzt kam** (der letzte Befehl während der Sperre; kam keiner, bleibt es, wie es ist).
+- „Helligkeit“ gibt es nur beim Dimmaktor. Die Sperre bleibt über einen Neustart von Symcon erhalten.
+
+**Nachtbetrieb** (Eingang „Tag/Nacht“ 1.001, z. B. von der Wetterstation)
+- *Nacht ist* 1 oder 0.
+- Nachts schaltet „Ein“ (auch Umschalten, Treppenlicht und Visu) mit **„Nachts einschalten mit“** ein (nur Dimmaktor). Ein fester Wert oder Dimmen gilt wie gewohnt. Der Nachtwert wird nicht als „letzter Helligkeitswert“ gemerkt.
+- **„Nachts aus nach“**: Nachts geht das Licht nach so vielen Minuten von selbst aus; jedes neue Ein startet die Zeit neu. 0 = nie. Wird es Tag, endet die Zeit.
+
+**Störmeldung** (Rückmeldung „Störung“ 1.005, nur mit Lampe)
+- Störung, wenn die Instanz der Lampe nicht aktiv ist, die optionale Variable **„Lampe erreichbar“** auf Aus steht oder das Schalten der Lampe fehlschlägt. Viele Lampen-Instanzen bleiben aktiv, auch wenn die Lampe selbst nicht erreichbar ist – dann hilft „Lampe erreichbar“.
+- Gemeldet wird jede Änderung, auch als Variable *Störung*.
+
+**Zähler** (optional „Betriebsstunden“ 7.007 und „Schaltungen“ 12.001)
+- Mit „Zähler führen“ entstehen die Variablen *Betriebsstunden* (zählt, solange die Lampe an ist) und *Schaltungen* (jedes Einschalten). Die Zeit, in der Symcon aus war, zählt nicht.
+- Auf den Bus: Betriebsstunden zu jeder vollen Stunde, Schaltungen bei jeder Änderung – und mit **„Zählerstand jetzt senden“** sofort. **„Zähler zurücksetzen …“** setzt beide auf 0 (mit Rückfrage).
+- Schaltet man „Zähler führen“ wieder aus, bleiben die Variablen mit ihrem Stand stehen.
+
+Oben in der Zustandszeile steht „gesperrt“, „Nacht“ oder „Störung“, sobald es zutrifft. Leseanfragen auf die Status-Adressen der Zusatzfunktionen beantwortet der Aktor wie die anderen.
+
+## Variablen
+
+| Name | Typ | Bedeutung |
+|---|---|---|
+| Status | Boolean | Ein/Aus, schaltbar |
+| Helligkeit | Integer 0–100 % | nur beim Dimmaktor, Schieberegler |
+| Störung | Boolean | nur mit „Störmeldung benutzen“ |
+| Betriebsstunden | Float (h) | nur mit „Zähler führen“ |
+| Schaltungen | Integer | nur mit „Zähler führen“ |
+
+## Funktionen für Skripte
+
+```php
+C2KSD_SetState(int $InstanzID, bool $State);           // wie Schalt-Telegramm
+C2KSD_SetBrightness(int $InstanzID, int $Brightness);  // wie Dimmen absolut (0 = aus)
+```
+
+## Direkt am KNX-Gateway
+
+Statt für jede Gruppenadresse eine KNX-Instanz anzulegen und zu verknüpfen, hängt sich der Aktor selbst an die Instanz **KNX Gateway** von Symcon und tauscht die Telegramme direkt aus – genau wie die KNX-Instanzen von Symcon. Das geht bei allen drei Geräten. Beim RGB(W)-Aktor wird RGBW 6 Byte (DPT 251.600) dabei als ein Telegramm empfangen und gesendet; beim Empfang zählen nur die Kanäle, deren Gültig-Bit gesetzt ist. Die Farbtemperatur in Kelvin (DPT 7.600) und der Farbton (DPT 5.003) werden ebenfalls direkt umgerechnet.
+
+**Einrichten:**
+1. *Anbindung an den KNX-Bus* steht bei neuen Instanzen schon auf **Direkt am KNX-Gateway**. Das Modul verbindet sich mit dem vorhandenen KNX-Gateway; bei mehreren Gateways oben über **Gateway ändern** das richtige wählen.
+
+   *Anbindung an den KNX-Bus* steht in allen Modulen **ganz oben** im Bereich *Anbindung …* (zusammen mit Gerät bzw. Variable bzw. Art und Lampe und dem Namen der Instanz) – sie ist die erste Entscheidung. Neu angelegt ist der Bereich offen, eingerichtet beim Öffnen zu; seine Überschrift zeigt dann, was verbunden ist und womit. Sobald Adressen verknüpft sind (direkt: Gruppenadressen, über Instanzen: KNX-Instanzen), ist sie **gesperrt** („Anbindung steht fest, weil schon Adressen verknüpft sind – zum Wechseln erst die Adressen löschen.“). Sonst wären die eingetragenen Adressen nach dem Umstellen gespeichert, aber ungenutzt. Beim connect2KNX Device gilt die Sperre zusammen mit dem Gerät; „Alle Gruppenadressen löschen …“ gibt beides frei. Der Satz daneben zeigt den Stand: mit welchem KNX-Gateway (Name und Nummer) die Instanz verbunden ist – in Rot, wenn es nicht aktiv ist – bzw. über wie viele KNX-Instanzen.
+2. Die Gruppenadressen eintragen – wie in der ETS als `12/5/3` oder mit Leerzeichen `12 5 3` (wird sofort zu `12/5/3`). Erlaubt sind nur Ziffern, `/` und Leerzeichen, Hauptgruppe 0–31, Mittelgruppe 0–7, Untergruppe 0–255; ungültige Felder werden rot markiert.
+3. In der Liste *Weitere Eingänge* steht die Gruppenadresse in der Spalte **Gruppenadresse**. Dort bleibt „12 5 3“ so stehen, wie es eingegeben wurde, wird aber richtig gelesen.
+4. Unter *Überblick* stehen alle Adressen mit ihrem Datenpunkttyp.
+
+**Wie ein echter Aktor:**
+- Ausgewertet werden nur **Schreib-Telegramme**. Antworten auf Leseanfragen (z. B. beim Symcon-Start) schalten nichts – auch nicht bei „… bei jedem Telegramm“.
+- **Leseanfragen** auf die Status-Adressen werden beantwortet (abschaltbar).
+- Der Status wird bei Änderung gesendet: Ein/Aus sofort, der Dimmwert je nach Einstellung nach dem Dimmen oder schon unterwegs.
+- Eigene Telegramme kommen über das Gateway zurück und werden erkannt; KNX-Instanzen von Symcon auf denselben Adressen bekommen den Status trotzdem mit.
+- Jeder Aktor lässt nur seine eigenen Gruppenadressen durch (Empfangsfilter) – auch bei viel Verkehr auf dem Bus.
+
+**Datenpunkttypen:** Schalten, Treppenlicht und Status Ein/Aus 1.001 · Dimmen relativ 3.007 · Dimmen absolut und Status Dimmwert 5.001.
+
+**Hinweis:** Das Format zwischen Gateway und Geräten ist von Symcon nicht offiziell dokumentiert. Es wurde am echten Gateway nachvollzogen; ändert Symcon es in einem Update, muss das Modul angepasst werden. Die Anbindung über KNX-Instanzen bleibt deshalb weiter möglich.
+
+## Lampe mit Ein/Aus und Helligkeit
+
+Sind beide Variablen verknüpft, gilt:
+
+**Aktor → Lampe**
+- Einschalten/Dimmen: zuerst *Ein/Aus* auf Ein, dann die *Helligkeit*.
+- Ausschalten: nur *Ein/Aus* auf Aus. Die Helligkeit der Lampe bleibt stehen.
+- Geschrieben wird nur, was sich ändert.
+
+**Lampe → Aktor** (Rückmeldung)
+- *Ein/Aus* hat Vorrang: Steht es auf Aus, ist der Aktor aus – egal, welche Helligkeit die Lampe zeigt.
+- Steht es auf Ein, gilt die *Helligkeit* der Lampe (mindestens 1 %).
+- Kurz nach eigenem Schreiben (3 s) und während des Dimmens wartet der Aktor und prüft die Lampe direkt danach.
+- Beim Übernehmen der Einstellungen und nach einem Symcon-Start gleichen die Aktoren einmal mit der Lampe ab. Beim RGB(W)- und TW-Aktor nur, wenn sich ablesen lässt, ob die Lampe an ist (über *Ein/Aus* oder eine Helligkeit).
+- Von Hand geht das mit dem Knopf **„Mit Lampe abgleichen“** unten im Formular (alle drei Aktoren). Er zeigt auch an, welche Werte er an der Lampe gelesen hat – praktisch, wenn Aktor und Lampe nicht zusammenpassen.
+
+**Aktor → Bus**: Der Status folgt immer dem Stand des Aktors, also *Status Ein/Aus* = Helligkeit über 0 und *Status Dimmwert* = Helligkeit. Woher die Änderung kam (Bus, Visu oder Lampe), spielt keine Rolle.
+
+## Gut zu wissen
+
+- Der Status wird an den Bus gesendet, wenn sich der Wert ändert. Status Ein/Aus sofort, sobald der Aktor ein- oder ausschaltet (auch beim Dimmen aus dem Aus), den Dimmwert je nach Einstellung nach dem Dimmen oder schon unterwegs.
+- Über KNX-Instanzen geht der Status per `RequestAction` an die KNX-Instanz. Hat deren Variable keine Aktion, steht eine Warnung in den Meldungen.
+- Statusadresse und Schaltadresse dürfen dieselbe Instanz sein; das Modul erkennt sein eigenes Echo.
+- Die Status-Gruppenadressen in der ETS mit den Status-Objekten von Taster bzw. Visu verbinden (z. B. LED-Rückmeldung, Wert-Status). Nur dann weiß der Taster, ob das Licht an ist, und schaltet bzw. dimmt beim nächsten Druck in die richtige Richtung – das gilt für alle drei Geräte.
+
+## connect2KNX RGBW Actuator
+
+Bildet den RGB/RGBW-Kanal eines KNX-LED-Controllers nach – mit den üblichen Objekten und ETS-Parametern. Alle Objekte sind optional: einfach die KNX-Instanzen eintragen, die es gibt.
+
+**RGB oder RGBW – ohne Auswahl:** Eingetragen wird nur, was gebraucht wird. Der Weißkanal wird automatisch aktiv, sobald ein Weiß-Objekt eingetragen ist: Einzelkanal Weiß, RGBW 6 Byte (Eingang oder Status, auch in den weiteren Eingängen) oder Lampe Weiß. Erst dann gibt es die Variable *Weiß*. Ohne Weiß-Objekt arbeitet das Gerät als reiner RGB-Aktor.
+
+**Tipp:** Hat der echte Aufbau Weiß als eigenen Dimmkanal (z. B. „RGB + W getrennt“), trage hier nur die RGB-Objekte ein und nimm für Weiß den normalen Schalt-/Dimmaktor.
+
+**Aufbau des Formulars** (wie beim Schalt-/Dimmaktor): oben im Bereich *Lampe und Anbindung* die Lampe (Ein/Aus, Farbe, Helligkeit, Weiß); dann *1 · Schalten*, *2 · Farbe* (RGB, HSV, RGBW 6 Byte), *3 · Farbton, Sättigung, Helligkeit einzeln*, *4 · Einzelkanäle Rot, Grün, Blau, Weiß*, *5 · Treppenlicht*, *6 · Hört auch auf*, *7 · Sperre*, *8 · Nachtbetrieb*, *9 · Störmeldung*, *10 · Zähler* – je Abschnitt Eingang und Status zusammen, unbenutzt zugeklappt. Sperre, Nachtbetrieb, Störmeldung und Zähler arbeiten wie beim Schalt-/Dimmaktor (siehe [dort](#sperre-nachtbetrieb-störmeldung-zähler)); „Helligkeit“ meint hier die Helligkeit V, „Zustand von vorher“ und „Zustand, der zuletzt kam“ betreffen Ein/Aus und Helligkeit, nicht die Farbe. Nachts schaltet „Ein“ mit dem Nachtwert als Helligkeit ein, die Farbe bleibt. Änderungen an der Lampe übernimmt der Aktor immer.
+
+### Objekte
+
+| Objekt | DPT | Richtung |
+|---|---|---|
+| Schalten | 1.001 | Bus → Modul |
+| RGB-Farbe 3 Byte | 232.600 | Bus → Modul |
+| HSV-Farbe 3 Byte (Byte 1 = H, 2 = S, 3 = V) | 232.600 | Bus → Modul |
+| RGBW-Farbe 6 Byte | 251.600 | Bus → Modul |
+| Farbton H absolut / relativ | 5.003 / 3.007 | Bus → Modul |
+| Sättigung S absolut / relativ | 5.001 / 3.007 | Bus → Modul |
+| Helligkeit V absolut / relativ | 5.001 / 3.007 | Bus → Modul |
+| Einzelkanal R/G/B/W: Schalten, Dimmen relativ, Dimmen absolut | 1.001 / 3.007 / 5.001 | Bus → Modul |
+| Status Ein/Aus | 1.001 | Modul → Bus |
+| Status RGB 3 Byte, Status HSV 3 Byte | 232.600 | Modul → Bus |
+| Status RGBW 6 Byte | 251.600 | Modul → Bus |
+| Status H / S / V | 5.003 / 5.001 / 5.001 | Modul → Bus |
+| Einzelkanal R/G/B/W: Status Ein/Aus, Status Wert | 1.001 / 5.001 | Modul → Bus |
+
+Dazu die Liste **Hört auch auf** (weitere Eingänge) wie beim Dimmaktor (Zentral-Aus usw., zusätzlich „RGB 3 Byte“, „HSV 3 Byte“ und „RGBW 6 Byte“).
+
+**3 Byte oder 6 Byte?** Viele KNX-LED-Controller nehmen die Farbe auch bei RGBW als 3 Byte RGB an, Weiß kommt dann über den Einzelkanal W. Viele Visus und DALI-Gateways senden dagegen RGBW als ein 6-Byte-Telegramm (DPT 251.600) – dafür gibt es die Felder „RGBW 6 Byte“. Eine 3-Byte-Gruppenadresse lässt sich in der ETS nicht mit einem 6-Byte-Objekt verbinden, deshalb gibt es beide. Symcons KNX-Instanz mit DPT 251.600 hat die Variablen *Farbe* (RGB) und *Weiß*; der Wertebereich von Weiß (0–100 oder 0–255) wird aus der Variable gelesen und unter *Überblick* angezeigt. Der Status RGBW wird über `EIB_SetRGBW` gesendet. Die „… ist gültig“-Schalter der Instanz werden beim Empfang nicht ausgewertet.
+
+### Verhalten
+
+- Farbe wird intern als Farbton H, Sättigung S, Helligkeit V (und Weiß W) geführt. Dimmen ändert nur die Helligkeit, die Farbe bleibt erhalten – auch über Aus/Ein.
+- **Beim Einschalten**: letzter Wert oder feste Farbe/Helligkeit/Weiß.
+- **Ein-/Ausschaltzeit** (sanftes Ein/Aus), **Übergang absolut** (Zeit für 100 % Änderung bei absoluten Werten), **Dimmzeiten** getrennt für Farbton (0–360°), Sättigung und Helligkeit.
+- Wie bei KNX-LED-Controllern einstellbar: *Ausschalten mit relativem Dimmen der Helligkeit*, *Einschalten mit relativem Dimmen von Farbton/Sättigung*, *Einschalten mit absolutem Farbton/Sättigung* (sonst wird der Wert für das nächste Einschalten gemerkt).
+- Status geht nach Abschluss eines Übergangs bzw. nach dem Loslassen an den Bus.
+
+### Lampe
+
+| Feld | Bedeutung |
+|---|---|
+| Lampe Ein/Aus | Boolean der Lampe |
+| Lampe Farbe | Integer-Farbe (RGB-Hex) der Lampe |
+| Farbe an die Lampe | *Volle Farbe, Helligkeit getrennt* (z. B. Hue) oder *Helligkeit in die Farbe eingerechnet* (RGB-Controller ohne eigene Helligkeit) |
+| Lampe Helligkeit / Höchstwert | Helligkeit der Lampe (z. B. 0–254) |
+| Lampe Weiß / Höchstwert | Weißkanal (aktiviert Weiß) |
+
+### Variablen
+
+| Name | Typ | Bedeutung |
+|---|---|---|
+| Status | Boolean | Ein/Aus |
+| Helligkeit | Integer 0–100 % | Helligkeit V |
+| Farbe | Integer (Farbauswahl) | Farbe bei voller Helligkeit |
+| Weiß | Integer 0–100 % | nur wenn ein Weiß-Objekt eingetragen ist |
+
+### Funktionen für Skripte
+
+```php
+C2KRGB_SetState(int $InstanzID, bool $State);
+C2KRGB_SetBrightness(int $InstanzID, int $Brightness);  // V in %
+C2KRGB_SetColor(int $InstanzID, int $Color);            // z. B. 0xFF0000
+C2KRGB_SetWhite(int $InstanzID, int $White);            // nur mit Weiß-Objekt
+```
+
+## connect2KNX Tunable White Actuator
+
+Bildet einen Tunable-White-Kanal eines KNX-LED-Controllers nach – mit den üblichen Objekten und ETS-Parametern. Alle Objekte sind optional.
+
+**Aufbau des Formulars** (wie beim Schalt-/Dimmaktor): oben im Bereich *Lampe und Anbindung* die Lampe (Ein/Aus, Helligkeit, Farbtemperatur oder Kaltweiß/Warmweiß); dann *1 · Schalten*, *2 · Helligkeit*, *3 · Farbtemperatur*, *4 · Einzelkanäle Kaltweiß, Warmweiß*, *5 · Treppenlicht*, *6 · Hört auch auf*, *7 · Sperre*, *8 · Nachtbetrieb*, *9 · Störmeldung*, *10 · Zähler* – je Abschnitt Eingang und Status zusammen, unbenutzt zugeklappt. Dim2Warm und die übrigen Einstellungen stehen unter *Erweitert: Verhalten und Senden*. Sperre, Nachtbetrieb, Störmeldung und Zähler arbeiten wie beim Schalt-/Dimmaktor (siehe [dort](#sperre-nachtbetrieb-störmeldung-zähler)); „Zustand von vorher“ und „Zustand, der zuletzt kam“ betreffen Ein/Aus und Helligkeit, nicht die Farbtemperatur. Nachts schaltet „Ein“ mit dem Nachtwert als Helligkeit ein. Änderungen an der Lampe übernimmt der Aktor immer.
+
+### Objekte
+
+| Objekt | DPT | Richtung |
+|---|---|---|
+| Schalten | 1.001 | Bus → Modul |
+| Helligkeit absolut / relativ | 5.001 / 3.007 | Bus → Modul |
+| Farbtemperatur absolut (Anteil Kaltweiß in %) | 5.001 | Bus → Modul |
+| Farbtemperatur absolut (Kelvin) | 7.600 | Bus → Modul |
+| Farbtemperatur relativ (wärmer/kälter) | 3.007 | Bus → Modul |
+| Einzelkanal Kaltweiß/Warmweiß: Schalten, Dimmen relativ, Dimmen absolut | 1.001 / 3.007 / 5.001 | Bus → Modul |
+| Status Ein/Aus | 1.001 | Modul → Bus |
+| Status Helligkeit | 5.001 | Modul → Bus |
+| Status Farbtemperatur (% Kaltweiß / Kelvin) | 5.001 / 7.600 | Modul → Bus |
+| Einzelkanal Kaltweiß/Warmweiß: Status Ein/Aus, Status Wert | 1.001 / 5.001 | Modul → Bus |
+
+Dazu die Liste **Weitere Eingänge** (Zentral-Aus usw., zusätzlich Farbtemperatur absolut).
+
+### Einstellungen
+
+- **Warmweiß / Kaltweiß (Kelvin)**: Bereich der Farbtemperatur (Standard 2700 K / 6000 K).
+- **Helligkeit über die Farbtemperatur**: *Konstant* (KW + WW = Helligkeit) oder *Maximal* (in der Mitte beide Kanäle voll).
+- **Beim Einschalten**: letzter Wert oder feste Helligkeit + Farbtemperatur.
+- Mindesthelligkeit, Ein-/Ausschaltzeit, Übergang absolut, Dimmzeiten für Helligkeit und Farbtemperatur.
+- *Ausschalten mit relativem Dimmen der Helligkeit*, *Einschalten mit relativem Dimmen der Farbtemperatur*, *Einschalten mit absoluter Farbtemperatur vom Bus* (sonst wird sie für das nächste Einschalten gemerkt).
+- **Dim2Warm**: Die Farbtemperatur folgt der Helligkeit – unter der Schwelle „dunkel“ warm, über „hell“ kalt, dazwischen gleitend. Vorgaben für die Farbtemperatur werden dann ignoriert.
+
+### Lampe
+
+Entweder **Helligkeit + Farbtemperatur** (Farbtemperatur der Lampe in Kelvin, Mired, % Kaltweiß oder % Warmweiß) oder die beiden **Kanäle Kaltweiß/Warmweiß** – oder beides. Dazu Ein/Aus und die Rückmeldung wie bei den anderen Geräten.
+
+### Variablen
+
+| Name | Typ | Bedeutung |
+|---|---|---|
+| Status | Boolean | Ein/Aus |
+| Helligkeit | Integer 0–100 % | Helligkeit |
+| Farbtemperatur | Integer (Kelvin) | Schieberegler zwischen Warm- und Kaltweiß, bei Dim2Warm nur Anzeige |
+
+### Funktionen für Skripte
+
+```php
+C2KTW_SetState(int $InstanzID, bool $State);
+C2KTW_SetBrightness(int $InstanzID, int $Brightness);
+C2KTW_SetTemperature(int $InstanzID, int $Kelvin);
+```
+
+## In welche Variablen connect2KNX schreibt (alle Module)
+
+Lampen der Aktoren, die Variable von connect2KNX Variable und die Schritte „Variable ändern“ der KNX-Szene werden **über ihre Aktion** geschaltet (wie in der Visualisierung) – dann schaltet das Gerät wirklich. Hat eine Variable keine Aktion, schreibt connect2KNX den Wert nur hinein, wenn sie dem Nutzer gehört: frei im Objektbaum (z. B. in einer Kategorie) oder unter einem Dummy-Modul. In die Variable einer anderen Instanz (z. B. eines Geräts) ohne Aktion schreibt connect2KNX nie – das verbieten die Regeln des Module Stores, und das Gerät bekäme davon ohnehin nichts mit. Der *Überblick* sagt dann, welche Variable betroffen ist.
+
+Zum Ausprobieren ohne echte Lampe reicht eine eigene Integer-Variable (0–100) in einer Kategorie als *Lampe Helligkeit*.
+
+## Zustand ganz oben im Formular (alle Module)
+
+Ganz oben in jedem Formular stehen kurz die wichtigsten Angaben zur Instanz – sie laufen mit, solange das Formular offen ist:
+
+- **Zustand:** „● Bereit“ und das Wichtigste der Instanz, z. B. Variable und Wert, Lampe mit Zustand, Gerät mit Anzahl der verbundenen Variablen, zuletzt aufgerufene Szene, nächster Abgleich der Uhrzeit. Fehlt noch etwas, steht dort „○“ und der nächste Schritt. Hat der *Überblick* Hinweise, steht darüber in Rot „⚠ n Hinweise – Details unten im Überblick“.
+- **Bus** (Module mit Bus-Anbindung): wann zuletzt ein Telegramm vom Bus kam und wann zuletzt eines auf den Bus ging, mit Gruppenadresse bzw. KNX-Instanz und Wert. Die Zeiten gelten seit dem letzten Start von Symcon; eigene Telegramme, die über das Gateway zurückkommen, zählen nicht als „vom Bus“.
+
+Der Satz darunter, der erklärt, wofür das Gerät da ist, steht nur beim ersten Öffnen einer Instanz; danach beginnt das Formular gleich mit dem Zustand. Nachlesen lässt er sich hier in der Anleitung (Knopf „Dokumentation“ oben rechts im Formular).
+
+Ausblenden lässt sich das je Instanz mit dem Haken **„Zustand oben im Formular anzeigen“** unten im *Überblick* (beim KNX-Adressbuch am Ende des Formulars) – wirkt sofort, ohne „Übernehmen“.
+
+## Treppenlicht und Verzögerung (alle Geräte)
+
+Alle drei Geräte haben ein zusätzliches Objekt **Treppenlicht (DPT 1.001)** und die Einstellungen unter *Verhalten → Treppenlicht und Verzögerung* – wie bei KNX-Aktoren üblich. Treppenlicht gibt es außerdem als Funktion in den *Weiteren Eingängen*, z. B. für Bewegungsmelder.
+
+| Einstellung | Wirkung |
+|---|---|
+| Leuchtdauer (Sek.) | so lange bleibt das Licht nach einem Ein-Telegramm an (Standard 90 s) |
+| Ein während der Leuchtdauer | *ändert nichts*, *startet die Dauer von vorn* oder *hängt die Dauer hinten an* (jedes weitere Ein verlängert um eine volle Dauer) |
+| Aus-Telegramm auf „Treppenlicht“ beendet es sofort | sonst wird ein Aus auf diesem Objekt ignoriert |
+| Vor dem Ausschalten warnen | Dimmer/RGB(W)/TW: Ist die Leuchtdauer um, geht das Licht auf die **Warnhelligkeit** (sofort oder weich in 1 s) und nach der **Warnzeit** aus. Schaltaktor: blinkt einmal kurz, nach der Warnzeit aus |
+| Ein verzögern um / Aus verzögern um (Sek.) | Schalt-Telegramme vom Bus werden verzögert ausgeführt; ein gegenteiliges Telegramm bricht die wartende Aktion ab |
+
+**Zusammenspiel:**
+- Ein-Telegramm auf **Treppenlicht** startet die Zeit – auch wenn das Licht schon an ist.
+- Ein neues Ein-Telegramm während der **Vorwarnung** holt die Helligkeit zurück und startet die Zeit neu.
+- **Schalten Ein** (normales Schaltobjekt, Visu) beendet das Treppenlicht: Das Licht bleibt dauerhaft an, bei laufender Vorwarnung mit der Helligkeit von vorher.
+- **Aus** von irgendwoher (Schalten, Zentral-Aus, Visu, Lampe) beendet das Treppenlicht.
+- **Dimmen** während des Treppenlichts ändert nur die Helligkeit, die Zeit läuft weiter.
+- Die Vorwarn-Helligkeit wird nicht als „letzter Wert“ gemerkt.
+- Läuft das Treppenlicht, wird Aus nicht verzögert (wie bei KNX-Aktoren üblich). Verzögerungen gelten nur für Telegramme vom Bus, nicht für Visu und Skripte.
+- Die Variable **Treppenlicht** zeigt „läuft bis 08:31:20“, „Vorwarnung, aus um …“ oder „aus“. Sie wird nur angelegt, wenn ein Treppenlicht-Objekt eingetragen ist, und nur bei Start, Verlängerung und Ende geschrieben.
+- Nach einem Symcon-Neustart läuft ein Treppenlicht weiter; war die Zeit schon abgelaufen, geht das Licht aus.
+
+## Sendeversatz bei zyklischem Senden (alle Geräte)
+
+Wer viele Instanzen hat, die regelmäßig senden („Status regelmäßig wiederholen“ bei den Aktoren, „Zyklisch senden“ bei connect2KNX Variable), würde ohne Gegenmaßnahme ein Problem bekommen: Nach einem Neustart von Symcon oder einem Modul-Update starten alle Instanzen im selben Augenblick. Mit gleichem Abstand liefen ihre Timer danach dauerhaft im Gleichtakt – alle würden in derselben Sekunde senden. Der KNX-Bus überträgt aber nur rund 20 Telegramme je Sekunde; bei 200 Instanzen gäbe es alle paar Minuten einen Stau von etwa zehn Sekunden, in dem auch ein Tastendruck warten müsste.
+
+Deshalb hat jede Instanz einen **eigenen, festen Versatz**:
+
+- **Zyklisches Senden:** Das erste Telegramm kommt nicht nach dem vollen Abstand, sondern nach dem Versatz der Instanz – irgendwo zwischen 0 und dem eingestellten Abstand. Danach läuft der Abstand normal weiter. Bei 300 Sekunden sendet die eine Instanz also immer zur Sekunde 12, die andere zur Sekunde 187 und so weiter.
+- **Nach dem Start von Symcon** (connect2KNX Variable, „Wert des Geräts senden“ bzw. „vom Bus abfragen“): 20 Sekunden Wartezeit, bis das Gateway sicher verbunden ist, plus 0 bis 19 Sekunden Versatz.
+
+Der Versatz wird aus der Instanz-ID berechnet, ist also bei jedem Neustart derselbe – die Verteilung bleibt dauerhaft erhalten, ohne dass man etwas einstellen muss. Echte KNX-Geräte machen es genauso: Dort heißt die Einstellung meist „Sendeverzögerung nach Reset“ oder „… nach Busspannungswiederkehr“.
+
+Nicht betroffen ist alles, was ein Ereignis auslöst: Ein Tastendruck, eine Änderung am Gerät oder eine Leseanfrage werden sofort verarbeitet.
+
+## Wenn das Gateway nicht antwortet (alle Geräte, direkt am Gateway)
+
+Gelegentlich nimmt das KNX-Gateway von Symcon ein Telegramm nicht rechtzeitig an; im Meldungsfenster stand dann „Zeitüberschreitung beim Warten auf Antwort“, und das Telegramm war verloren. Die Geräte dieser Bibliothek fangen das ab:
+
+- Das Telegramm bleibt in der Warteschlange und wird nach etwa **30 Sekunden** erneut gesendet (plus bis zu 9 Sekunden Versatz je Instanz, damit nicht alle zugleich nachsenden) – insgesamt bis zu **dreimal**.
+- Steht für dieselbe Gruppenadresse inzwischen ein **neuerer Wert** an, entfällt der erneute Versuch – es kommt nie ein alter Wert nach einem neuen auf den Bus.
+- **Antworten auf Leseanfragen** werden nicht wiederholt; nach einer halben Minute wartet der Fragende nicht mehr darauf.
+- Im Meldungsfenster steht erst dann etwas, wenn auch der letzte Versuch scheitert. Die einzelnen Versuche sieht man im Debug der Instanz („Gateway antwortet nicht – erneuter Versuch in … s“).
+
+**Diagnose (vorübergehend):** Zu jedem solchen Vorfall stehen im Meldungsfenster Zeilen mit „[Sendeversuch]“ – nach diesem Wort filtern. Sie zeigen, ob das Telegramm trotz der Zeitüberschreitung auf dem Bus war und ob der erneute Versuch den Wert doppelt gesendet hat („DOPPELT“). Diese Zeilen fallen später wieder weg.
+
+Unklar ist bei einer Zeitüberschreitung, ob das Gateway das Telegramm nicht doch noch gesendet hat. Dann kommt derselbe Wert zweimal – für Status- und Messwerte ohne Bedeutung. Bei Auslösern und Szenen kann der erneute Versuch die Aktion ein zweites Mal auslösen.
+
+## connect2KNX Clock
+
+Die Instanz **connect2KNX Clock** (Uhrzeitgeber) gibt Uhrzeit und Datum von Symcon auf den Bus, damit Taster mit Anzeige, Panels und Zeitschaltuhren ihre Uhr danach stellen. Symcon holt seine Zeit vom Betriebssystem (in der Regel per Internet-Zeitdienst) – genauer als die meisten Uhren in KNX-Geräten.
+
+In einer Anlage sollte **nur ein Gerät** die Zeit vorgeben. Gibt es schon eines (z. B. eine IP-Schnittstelle oder Wetterstation mit Zeitfunktion), dort das Senden abschalten oder andere Gruppenadressen verwenden. Schreibt ein anderes Gerät auf eine der eingetragenen Adressen, steht das unter *Überblick*.
+
+### Objekte
+
+| Objekt | Datentyp | Richtung |
+|---|---|---|
+| Uhrzeit (mit Wochentag) | 10.001 | Symcon → Bus |
+| Datum | 11.001 | Symcon → Bus |
+| Datum und Uhrzeit (mit Kennung Sommerzeit) | 19.001 | Symcon → Bus |
+| Zeit anfordern | 1.017 | Bus → Symcon |
+
+Eingetragen wird nur, was gebraucht wird – manche Geräte erwarten Uhrzeit und Datum getrennt, andere beides in einem Telegramm. Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Auswahl und Vorschlägen aus dem [KNX-Adressbuch](#connect2knx-address-book)) oder *Über KNX-Instanzen*.
+
+**Aufbau des Formulars:** *1 · Senden* (Uhrzeit, Datum, Datum und Uhrzeit, Leseanfragen beantworten), *2 · Zeit anfordern* (unbenutzt zugeklappt), *3 · Abgleich* (zugeklappt) – jede Überschrift zeigt den Stand, z. B. „3 · Abgleich – täglich um 04:00, nach dem Start, bei Zeitumstellung“.
+
+### Wann gesendet wird
+
+- **Abgleich** täglich, wöchentlich (Wochentag wählbar) oder alle X Tage – jeweils zu einer festen Uhrzeit (Standard: täglich 04:00). Die Zeit dient nur zum Stellen der Uhren; öfter ist nicht nötig.
+- **Nach dem Start von Symcon** (abschaltbar), etwa 30 Sekunden nachdem alles läuft.
+- **Nach der Umstellung auf Sommer- bzw. Winterzeit** (abschaltbar), wenige Sekunden danach.
+- **Auf Anforderung:** Kommt auf *Zeit anfordern* eine 1, wird sofort gesendet. Direkt am Gateway werden außerdem Leseanfragen auf die drei Adressen beantwortet (abschaltbar) – so holen sich viele Geräte nach einem Neustart die Zeit.
+- **Von Hand** mit dem Knopf *Jetzt senden*; darunter steht, was wohin gesendet wurde.
+
+Unter *Überblick* steht der nächste Abgleich, die Variable *Zuletzt gesendet* zeigt den letzten.
+
+### Über KNX-Instanzen
+
+Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzeitgeber schreibt in eine Zahl-Variable den Zeitstempel und in eine Text-Variable die Zeit lesbar (`14:35:20`, `07.12.2026`). Kommt auf dem Bus nicht das Richtige an, die Anbindung *Direkt am KNX-Gateway* nehmen – dort baut der Uhrzeitgeber die Telegramme selbst.
+
+## connect2KNX Weather Station
+
+Die Instanz **connect2KNX Weather Station** gibt Wetterdaten aus Symcon als KNX-Wetterstation auf den Bus. Woher die Werte kommen, ist egal – eine Wetterstation im Netzwerk, eigene Fühler, ein Wetterdienst: Man wählt je Messwert die Variable in Symcon (Quelle) und das Ziel auf dem Bus. Ausgefüllt wird nur, was vorhanden ist.
+
+Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Auswahl und Vorschlägen aus dem [KNX-Adressbuch](#connect2knx-address-book)) oder *Über KNX-Instanzen*.
+
+**Aufbau des Formulars:** *1 · Messwerte*, *2 · Helligkeit*, *3 · Dämmerung und Tag/Nacht*, *4 · Eigene Messwerte*, *5 · Schwellwerte* und *Erweitert: Senden und Überwachung*. Jede Überschrift zählt auf, was benutzt wird („1 · Messwerte – 6 von 10: …“, „5 · Schwellwerte – 2: Windalarm, Frost“, „nicht benutzt“). Ist schon ein Messwert eingerichtet, ist beim Öffnen alles zugeklappt; neu ist *1 · Messwerte* offen.
+
+### Messwerte
+
+| Messwert | Datentyp | Hinweis |
+|---|---|---|
+| Außentemperatur | 9.001 | °C |
+| Luftfeuchte | 9.007 | % |
+| Luftdruck | 9.006 | Quelle in hPa oder Pa – auf den Bus geht Pa |
+| Windgeschwindigkeit, Windböen | 9.005 | Quelle in km/h oder m/s – auf den Bus geht m/s |
+| Windrichtung | 5.003 | Grad |
+| Regen | 1.005 | ja/nein (bei einer Zahl als Quelle: größer 0 = Regen) |
+| Regenmenge | 9.026 | l/m² |
+| UV-Index | 5.010 | |
+| Sonnenstrahlung | 9.022 | W/m² |
+| Helligkeit (bis zu vier Fühler) | 9.004 | Lux |
+| Dämmerung | 9.004 | Mittelwert aller Fühler oder ein bestimmter |
+| Tag/Nacht | 1.024 | aus der Dämmerung |
+| In Betrieb | 1.011 | Lebenszeichen in festem Abstand |
+
+**Helligkeit:** Fühler 1 ist immer da; mit dem Haken *Weiteren Fühler hinzufügen* kommen bis zu drei dazu. Jeder bekommt einen eigenen Namen (*Terrasse*, *Süd* …), der im Überblick und bei den Schwellwerten erscheint.
+
+**Tag/Nacht:** Sinkt der Dämmerungswert auf *Nacht bei höchstens* (Standard 10 Lux), wird Nacht gemeldet, ab *Tag bei mindestens* (30 Lux) wieder Tag – jeweils erst, wenn der Wert so lange ansteht wie eingestellt (60 s). Gesendet wird Nacht = 1, auf Wunsch umgekehrt.
+
+**Eigene Messwerte:** Für alles Weitere (CO₂, Taupunkt, Bodenfeuchte …) gibt es eine Liste mit Name, Quelle, Datentyp und Ziel. Zur Wahl stehen 1 Bit, Prozent, Zähler, Ganzzahlen mit 2 und 4 Byte sowie Gleitkomma mit 2 und 4 Byte; der Wert wird unverändert gesendet.
+
+Eine Quelle ohne Ziel auf dem Bus ist erlaubt – der Wert dient dann nur den Schwellwerten.
+
+### Schwellwerte
+
+Jede Zeile der Liste macht aus einem Messwert eine 1-Bit-Meldung, etwa *Windalarm*, *Frost* oder *Regenmeldung*. Es gibt beliebig viele, auch mehrere zum selben Messwert.
+
+- **An ab / Aus bis:** Ab der oberen Grenze geht die Meldung an, erst bei der unteren wieder aus. Dazwischen bleibt sie, wie sie ist. Die Grenzen gelten in der Einheit der Quell-Variable (Wind in km/h, wenn die Quelle km/h liefert). Bei Regen ja/nein: oben 1, unten 0.
+- **An nach / Aus nach:** So viele Sekunden muss der Wert ununterbrochen über bzw. unter der Grenze liegen. Für eine Windböe, die keinen Alarm auslösen soll, oder damit eine Markise nach dem Wind nicht sofort wieder ausfährt.
+- **Bei „an“ senden:** 1 oder 0 – je nachdem, was der Empfänger erwartet.
+- **Sperren:** optionaler 1-Bit-Eingang. Solange dort eine 1 anliegt, sendet der Schwellwert nichts; nach der Freigabe kommt der aktuelle Zustand.
+
+In den Listen wird die Gruppenadresse eingetippt; die Auswahl aus dem Adressbuch gibt es dort (noch) nicht.
+
+### Sendeverhalten
+
+- **Messwerte bei Änderung:** schon bei kleinen, bei mittleren oder nur bei großen Änderungen – gemessen am zuletzt gesendeten Wert. Das bedeutet z. B. bei der Temperatur 0,2 / 0,5 / 1 °C, bei der Feuchte 1 / 2 / 5 %, beim Luftdruck 0,5 / 1 / 2 hPa, beim Wind 0,5 / 1 / 2 m/s, bei der Windrichtung 10 / 20 / 45°, bei Helligkeit, Strahlung und eigenen Messwerten 5 / 10 / 20 %.
+- **Messwerte regelmäßig:** alle 1 bis 60 Minuten, unabhängig von Änderungen. Steht beides auf *nein*, gibt es die Werte nur auf Abfrage.
+- **Schwellwerte und Tag/Nacht wiederholen:** Viele Jalousieaktoren überwachen einen Windalarm und erwarten ihn regelmäßig.
+- **Leseanfragen** werden direkt am Gateway mit dem aktuellen Wert beantwortet (abschaltbar).
+- Nach *Änderungen übernehmen* und nach dem Start von Symcon wird alles einmal gesendet; der Knopf **Alles jetzt senden** tut das von Hand.
+
+### Wenn eine Quelle ausfällt
+
+Liefert eine Quelle nichts mehr (Batterie leer, Internet-Dienst gestört), bleibt ihr letzter Wert stehen – auf dem Bus sieht das aus wie gleichbleibendes Wetter. Die Wetterstation meldet das unter *Überblick* und im Meldungsfenster, sobald eine Quelle länger als eingestellt (Standard 1 Stunde) keinen neuen Wert geschrieben hat. **Gesendet wird unverändert weiter.** Wer mit einem Schwellwert etwas schützt (Markise, Dachfenster), sollte das bei der Wahl der Quelle bedenken.
+
+In einer Anlage mit echter Wetterstation eigene Gruppenadressen verwenden – zwei Geräte, die auf dieselbe Adresse senden, überschreiben sich gegenseitig.
+
+## connect2KNX Variable
+
+Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit dem KNX-Bus – in eine oder in beide Richtungen. Damit wird jeder Wert eines beliebigen Geräts zu einem KNX-Wert, ohne Skript und ohne Ereignisse: der Sollwert eines Thermostats, der Zustand einer Funksteckdose, ein Zählerstand, ein Titeltext. Eine Instanz koppelt einen Wert.
+
+**Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
+
+- **1 · … als Wert (Datentyp)** – Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
+- **2 · Hört auch auf** – weitere Adressen, nur hören (zugeklappt, Anzahl in der Überschrift).
+- **Erweitert: Datentyp, Umrechnung und Senden** (zugeklappt) – Datentyp und Einheit zum Ändern, Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
+
+Stehen schon Adressen da, wenn die Variable gewechselt wird, ändert sich der Datentyp nicht von selbst – es erscheint nur „Vorschlag aus der Variable: …“ mit **Übernehmen** (ein anderer Datentyp kann die Adressen leeren). **Experte** zeigt das ganze Formular leer, z. B. um zuerst die Gruppenadresse aus dem Adressbuch zu holen; gemerkt wird das nicht.
+
+**Einrichten mit dem Adressbuch – zwei Wege:**
+
+- **Weg 1, alles aus dem Adressbuch:** Instanz anlegen (Variable wählen oder *Experte*), neben *Name der Instanz* auf **Aus Adressbuch wählen** klicken, die Gruppenadresse suchen und übernehmen. Damit sind in einem Schritt der Name der Instanz (er heißt dann wie die Gruppenadresse in der ETS), die Gruppenadresse sowie Datentyp und Einheit gesetzt. **Was dort schon eingetragen war, wird überschrieben.** Kennt die ETS zu der Adresse keinen Datentyp (oder einen, den der Connector nicht anbietet), bleibt der Datentyp stehen und ein Hinweis bittet darum, ihn zu wählen.
+- **Weg 2, eigener Name:** Soll die Instanz anders heißen als die Gruppenadresse, gibt man ihr beim Anlegen (oder oben im Formular) ihren Namen, wählt Datentyp und Einheit und übernimmt den Vorschlag neben der Gruppenadresse – siehe [KNX-Adressbuch](#connect2knx-address-book).
+
+Bei beiden Wegen gilt: Der Name wird sofort geändert, alles andere erst mit *Änderungen übernehmen* gespeichert.
+
+### Datentyp
+
+Gewählt wird in zwei Stufen: erst der Haupttyp, dann die Einheit – mit den Bezeichnungen aus dem KNX-Standard, z. B. „9.007 - Luftfeuchte (%)“. Zur Wahl stehen rund 180 Datentypen. Gibt es keinen passenden, nimmt man den allgemeinen Eintrag ganz oben (z. B. „9.* - 2-Byte Gleitkommawert“); er wird genauso übertragen.
+
+| Haupttyp | Beispiele | Passende Variable |
+|---|---|---|
+| 1 – Schalten, Melden | 1.001 Schalten, 1.008 Auf/Ab, 1.017 Auslöser | Boolean |
+| 5 – Prozent, Zähler | 5.001 Prozent, 5.003 Winkel, 5.010 Zähler | Zahl |
+| 7, 8, 12, 13 – Ganzzahlen | Zähler, Zeiten, Energie | Zahl |
+| 9, 14 – Gleitkomma | Temperatur, Lux, Leistung, Spannung | Zahl |
+| 16 – Text | höchstens 14 Zeichen | Text |
+| 17 – Szene | 17.001 Szenennummer, 18.001 Szene abrufen | Zahl 1–64 |
+| 232 – Farbe | 232.600 RGB | Zahl (Farbwert) |
+
+Passt der Typ der Variable nicht zum Datentyp, steht das unter *Überblick*.
+
+### Abgleich
+
+- **In beide Richtungen:** Ändert sich die Variable, geht der Wert auf den Bus; kommt ein Wert vom Bus, wird er in die Variable geschrieben. Ein Schleifenschutz verhindert, dass ein Wert vom Bus gleich wieder zurückgesendet wird.
+- **Nur Gerät → KNX:** Die Variable wird gesendet, Telegramme vom Bus bleiben ohne Wirkung.
+- **Nur KNX → Gerät:** Die Variable folgt dem Bus, gesendet wird nichts.
+
+Geschrieben wird in die Variable über ihre Aktion (so, als würde man sie in der Visualisierung bedienen); hat sie keine, wird der Wert direkt gesetzt.
+
+**Status-Adresse (optional):** Leer heißt: alles läuft über eine Gruppenadresse (einen eigenen Schalter dafür gibt es nicht mehr). Mit Status-Adresse verhält sich die Instanz wie ein Aktor: Was auf der ersten Adresse ankommt, geht an die Variable – und der Wert der Variable wird auf der Status-Adresse gemeldet. Das ist die übliche Aufteilung, wenn ein Taster schaltet und eine Anzeige den Zustand zeigt.
+
+### Weitere Adressen (nur hören)
+
+Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der Liste *Weitere Adressen (nur hören)* stehen Adressen, die das Gerät zusätzlich schalten dürfen – Zentral-Aus, Gruppenadressen, Szenen. Auf diesen Adressen wird **nur gehört**, nie gesendet und nie auf Leseanfragen geantwortet.
+
+| Spalte | Bedeutung |
+|---|---|
+| Gruppenadresse | eintippen oder über *Aus Adressbuch hinzufügen* (der Datentyp kommt dann gleich mit) |
+| Datentyp | *wie Hauptadresse* oder ein anderer – eine Szenen-Adresse kann eine Leuchte schalten |
+| Hört auf Wert | nur dieser Wert löst etwas aus; leer = jeder Wert. Bei 1 Bit **EIN** oder **AUS** (auch 1/0), sonst eine Zahl |
+| Gerät bekommt | was dann gesetzt wird, als käme es auf der Hauptadresse an; leer bzw. *empfangenen Wert* = der Wert vom Bus |
+
+Beispiele für eine Leuchte (Hauptadresse 1 Bit):
+
+| Adresse | Datentyp | Hört auf Wert | Gerät bekommt | Wirkung |
+|---|---|---|---|---|
+| 0/0/1 Zentral-Aus | wie Hauptadresse | AUS | empfangenen Wert | schaltet nur aus – eine 1 auf der Adresse bleibt ohne Wirkung |
+| 1/1/20 Gruppe | wie Hauptadresse | | empfangenen Wert | schaltet mit der Gruppe ein und aus |
+| 0/0/8 Szenen | Szenennummer | 3 | AUS | bei Szene 3 geht die Leuchte aus |
+| 0/0/8 Szenen | Szenennummer | 1 | EIN | bei Szene 1 geht sie an |
+
+- Dieselbe Adresse darf mehrfach vorkommen, mit verschiedenen Werten; die erste passende Zeile gilt.
+- Hat die Adresse einen anderen Datentyp als die Hauptadresse, muss unter *Gerät bekommt* etwas stehen – der Überblick weist darauf hin.
+- Ist die Hauptadresse 1 Bit, ist *Gerät bekommt* eine Auswahl (EIN/AUS), sonst ein Feld für die Zahl. Nach einem Wechsel des Datentyps der Hauptadresse einmal übernehmen und das Formular neu öffnen.
+- Die Liste wirkt bei *in beide Richtungen* und *nur KNX → Gerät*.
+- **Rückmeldung:** Mit separater Status-Adresse meldet die Instanz den neuen Zustand dort, sobald das Gerät geschaltet hat. Ohne Status-Adresse wird – wie bei einem Aktor ohne Statusobjekt – nichts gesendet; auf die Hauptadresse zu senden würde andere Geräte an dieser Adresse mitschalten. Wer Zentral- oder Szenenadressen nutzt, sollte deshalb eine Status-Adresse eintragen.
+
+### Umrechnung und Senden
+
+- **Faktor und Versatz** (nur für Zahlen): Wert auf dem Bus = Wert der Variable × Faktor + Versatz, in der Gegenrichtung umgekehrt. Beispiel: Variable 0–255, Bus 0–100 % → Faktor 0,392.
+- **Nachkommastellen der Variable** (nur bei Datentypen, die ganze Zahlen übertragen): *automatisch* (Standard), *runden* oder *abschneiden*. Automatisch schneidet bei Zählern ab (alle 12.x und 13.x) und rundet sonst – so wird aus 99,96 % wie erwartet 100 %, ein Zählerstand aber sinkt nie. Abschneiden heißt: aus 59506,97 kWh wird 59506, und erst beim Sprung auf 59507,00 geht 59507 auf den Bus. Verglichen und gesendet wird immer die ganze Zahl; jede Zahl geht nur einmal raus.
+- **Bei Änderung senden:** an (Standard) oder aus. Aus bedeutet: nur zyklisch. Ist auch das zyklische Senden aus, geht der Wert nur noch auf Leseanfrage auf den Bus.
+- **Senden ab einer Änderung von:** Mindestabstand zum zuletzt gesendeten Wert, in der Einheit auf dem Bus; 0 = jede Änderung. Auslöser (1.017) und Szenen werden bei jeder Aktualisierung gesendet, auch mit demselben Wert.
+- **Zyklisch senden:** Abstand in Sekunden, bis 3600; 0 = aus.
+- **Nach „Änderungen übernehmen“** gleicht die Instanz einmal von selbst ab, damit Bus und die Variable „Wert“ sofort stimmen – beim ersten Mal und immer dann, wenn sich Datentyp, Adresse, Variable oder Richtung geändert haben (nicht bei Änderungen am Verhalten): Geht der Wert des Geräts auf den Bus, wird er gesendet; wird nur vom Bus zum Gerät abgeglichen, wird er dort abgefragt. Auslöser und Szenen werden dabei nicht gesendet.
+- **Nach dem Start von Symcon:** nichts tun, den Wert der Variable senden oder den Wert vom Bus abfragen.
+- **Leseanfragen** werden direkt am Gateway mit dem Wert der Variable beantwortet (abschaltbar) – mit separater Status-Adresse dort, sonst auf der einen Adresse. Bei „nur KNX → Gerät“ wird nicht geantwortet.
+- Die Knöpfe **Wert jetzt senden** und **Wert vom Bus abfragen** tun dasselbe von Hand. Abfragen gibt es nur, solange „Leseanfragen beantworten“ ausgeschaltet ist – sonst würde die Instanz sich selbst antworten.
+
+### Variablen
+
+Unter der Instanz steht **Wert** – das, was zuletzt auf der Gruppenadresse gesendet oder empfangen wurde, mit der Einheit des Datentyps. Mit separater Status-Adresse kommt **Status** dazu. Bei Kommazahlen legt *Nachkommastellen der Anzeige* (0 bis 3) fest, wie genau sie dargestellt werden – auf den Bus geht immer der genaue Wert. Wann sich etwas getan hat, zeigt der Zeitstempel. Im Objektbaum steht bei der Instanz die Gruppenadresse.
+
+**„Wert“ schalten wie am Gerät:** Bei Schalten (1 Bit) und 1-Byte-Werten (Dimmwert, Position …) lässt sich *Wert* bedienen – als Schalter bzw. Schieberegler. Das wirkt wie eine Handbetätigung am Gerät: Geschaltet wird die gekoppelte Variable, der Connector meldet danach wie gewohnt auf den Bus, und *Wert* zeigt den neuen Stand. Voraussetzung: Die gekoppelte Variable hat eine Aktion, und ihr Wert geht auf den Bus (nicht „nur KNX → Gerät“). Ist *Bei Änderung senden* aus, geht der Wert erst mit dem nächsten zyklischen Senden raus. Zähler, Leistung, Text, Auslöser usw. bleiben reine Anzeige, *Status* immer.
+
+**Datentyp ändern** leert Gruppenadresse und Status-Adresse (bzw. die gewählten KNX-Instanzen), wenn der Wert dadurch anders auf dem Bus ankommt – in der Zeile unter dem geleerten Feld steht rot „Geleert – Datentyp geändert (war …)“, unter der Auswahl ein Hinweis. Bei gleicher Kodierung (z. B. 9.001 → 9.004) bleiben sie stehen.
+
+Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Auswahl und Vorschlägen aus dem [KNX-Adressbuch](#connect2knx-address-book)) oder *Über KNX-Instanzen* – dann wird die Variable mit der Variable einer vorhandenen KNX-Instanz gekoppelt.
+
+## connect2KNX Device
+
+**connect2KNX Variable** verbindet **eine** Variable mit einer Gruppenadresse. **connect2KNX Device** macht dasselbe für ein **ganzes Gerät**: Player, Wallbox, Zähler, Steckdose – alles, was in Symcon als Instanz mit Variablen steckt. So wird aus einem Gerät, für das es kein KNX-Gateway zu kaufen gibt, ein Teilnehmer am Bus.
+
+### Einrichten
+
+1. Ein neuer Device zeigt zuerst nur **Gerät (Instanz)** (und **Experte**). Instanz wählen – beim ersten Mal (Liste noch leer) werden ihre Variablen **gleich eingelesen**, je Zeile mit passendem Datentyp und Richtung. *Experte* zeigt das ganze Formular leer, z. B. um Zeilen von Hand anzulegen.
+2. In der Liste steht **eine Zeile je Variable**. Beim **Zahnrad** der Variable die Gruppenadressen eintragen – **eine leere Adresse heißt: wird nicht benutzt**.
+3. *Änderungen übernehmen*.
+
+Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist, z. B. „Wert 31/4/1 · Dimmen 31/4/3 · Pause 31/4/11“. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren.
+
+**Gerät wechseln:** Solange keine Gruppenadresse eingetragen ist, einfach ein anderes Gerät wählen – die Liste baut sich neu auf. Mit Adressen ist das Feld gesperrt; für ein anderes Gerät einen neuen connect2KNX Device anlegen oder mit **„Alle Gruppenadressen löschen …“** die Adressen entfernen (im Adressbuch bleiben sie).
+
+Kommen später Variablen dazu oder fallen weg: **„Variablen neu einlesen“** (zugeklappt unter *Gerät: neu einlesen, übernehmen*) – nur auf Knopfdruck, auch nach dem Wechsel auf eine andere Instanz: Vorhandene Zeilen bleiben, neue werden angehängt, Zeilen fehlender Variablen verlieren ihren Haken und sind markiert („#12345 fehlt“).
+
+### Der Dialog beim Zahnrad
+
+Er zeigt alles, was zur Variable passt – in drei Abschnitten, jeweils mit dem KNX-Datentyp in der Überschrift, damit klar ist, welches Objekt am Taster dazugehört:
+
+| Abschnitt | Was passiert | Am Taster | Gibt es bei |
+|---|---|---|---|
+| **1 · Wert** | KNX setzt die Variable auf einen Wert, und der aktuelle Wert geht auf den Bus (Display, Visualisierung). Optional mit eigener Status-Adresse; Richtung KNX ↔ Symcon, nur Symcon → KNX oder nur KNX → Symcon | Wert-Objekt (z. B. 5.001) | jeder Variable; nur lesbare Variablen senden nur |
+| **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. Schrittweite, Ober- und Untergrenze einstellbar | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
+| **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion |
+
+Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp wählt der Dialog selbst (aus Typ und Darstellung der Variable: Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …).
+
+**„Erweitert“** ist nach den drei Abschnitten gegliedert (*Zu 1 · Wert*, *Zu 2 · Dimmen*, *Zu 3 · Feste Werte*). Unter jeder Einstellung steht ein Satz, was sie bewirkt – nachschlagen muss man nichts. Dort: Datentyp des Werts, „Bei Änderung senden“, „Zyklisch senden“, „Nach einem Neustart von Symcon“ (nichts tun / aktuellen Wert auf den Bus senden / Wert vom Bus abfragen, Gerät darauf setzen), „Leseanfragen beantworten“; Datentyp fürs Dimmen (3.007 solange gedrückt, 1.007/1.008 je Druck ein Schritt) und Wiederholzeit; Datentyp der festen Werte (1.001 nur „Ein“ oder 1.017 jedes Telegramm).
+
+**Jedes Adressfeld** hat dieselbe Reihe: Feld · **✕** (leert das Feld) · **Auswählen** · Name aus dem Adressbuch. *Auswählen* öffnet das Auswahlfenster für genau dieses Feld – nur passende Datentypen, schon mit dem Namen der Variable gesucht; *Übernehmen* schreibt die Adresse ins Feld im Dialog. Adressen dürfen mit Leerzeichen eingetippt werden („31 4 1“ wird sofort „31/4/1“).
+
+**Falscher Datentyp:** Ist die Adresse in der ETS mit einem Datentyp angelegt, der nicht zum Feld passt (z. B. 3.007 in einem Feld für 13.001), steht in der Zeile unter dem Feld rot und fett „Falscher Datentyp: in der ETS … – dieses Feld braucht …“. Der Überblick meldet es, und die Adresse wird nicht benutzt – so würde es nicht funktionieren. Verglichen wird die Kodierung auf dem Bus: 5.001 (Prozent) gegen 5.010 (Zahl 0–255) gilt deshalb auch als falsch, obwohl beide 1 Byte sind.
+
+**Datentyp ändern leert die Adressen** – wie in der ETS: Wird im Dialog ein Datentyp geändert und kommt der Wert dadurch anders auf dem Bus an, werden die Adressen des zugehörigen Abschnitts geleert – unter jedem geleerten Feld steht dann rot „Geleert – Datentyp geändert (war 31/4/1)“, und die Überschrift des Abschnitts zeigt gleich den neuen Datentyp, unter dem Datentyp „Abschnitt 1 geleert – Datentyp geändert.“ Bei gleicher Kodierung (z. B. 9.001 → 9.004) bleiben sie stehen; dann nur in der ETS den Datentyp nachziehen, damit der Gruppenmonitor richtig anzeigt. *Abbrechen* im Dialog nimmt alles zurück.
+
+### Gruppenadresse zuordnen
+
+Alternativ zum Dialog: Variable in der Liste markieren und **„Gruppenadresse zuordnen …“** drücken. Im Fenster zuerst wählen, **wofür die Adresse ist** – die Auswahl heißt wie die Abschnitte im Dialog, mit der jetzigen Adresse („1 · Lautstärke als Wert – Gruppenadresse Wert (jetzt 31/4/1)“, „2 · Lautstärke dimmen per Taster (leer)“ …). Erst danach erscheint die Liste, gefiltert nach dem passenden Datentyp und mit dem Variablennamen vorgesucht. Eine Adresse, die nicht im Adressbuch steht, einfach ins Suchfeld tippen und „Übernehmen“.
+
+### Von anderem connect2KNX Device übernehmen
+
+Für ein zweites gleichartiges Gerät (zweiter Player, zweite Wallbox): **„Von anderem connect2KNX Device übernehmen“** übernimmt je Variable Richtung, Datentypen, Dimm- und Senden-Einstellungen. Zugeordnet wird über den Ident der Variablen; Gruppenadressen werden **nicht** übernommen.
+
+### Über KNX-Instanzen
+
+Statt Gruppenadressen wird je Abschnitt die KNX-Instanz gewählt. Fürs Dimmen mit 3.007 die KNX-Instanz „Dimmen relativ“ (Richtung und Schrittweite).
+
+### Funktionen für Skripte
+
+Keine – connect2KNX Device arbeitet nur über seine Liste.
+
+## Szenen
+
+Zwei Geräte arbeiten zusammen:
+
+- **connect2KNX Scene** (KNX-Szene) – eine Instanz pro Szene. Sie enthält nur den Ablauf: Schritte, die nacheinander ausgeführt werden. Mit KNX hat sie selbst nichts zu tun; man kann sie auch aus Skripten, der Visualisierung oder per Sprachsteuerung auslösen.
+- **connect2KNX Scene Actuator** (Szenen-Aktor) – eine Instanz pro Szenen-Adresse. In seiner Liste wird jeder Szenennummer eine KNX-Szene zugeordnet, so wie eine Fernbedienung ein Makro auswählt.
+
+Damit lässt sich eine Szene, die ein KNX-Taster aufruft, mit beliebigen Geräten in Symcon ausführen – und umgekehrt eine Szene aus Symcon heraus auf dem Bus auslösen.
+
+### connect2KNX Scene
+
+Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4 s“ (zieht beim Bearbeiten sofort mit) und „Erweitert: Verhalten – erneutes Auslösen: ignorieren“.
+
+| Bereich | Inhalt |
+|---|---|
+| 1 · Ablauf | *Pause zwischen Schritten* (Vorgabe für neue Schritte, Standard 0,5 s), die Liste der Schritte und **Schritt hinzufügen** |
+| Erweitert: Verhalten (zugeklappt) | *Erneutes Auslösen während des Ablaufs*: **Ignorieren** (der Ablauf läuft zu Ende), **Von vorn beginnen** oder **Abbrechen** (nochmal auslösen hält an – auch mit derselben Szenennummer vom Taster). **„Ausführen“ ausschalten** hält eine laufende Szene immer an. Angehalten wird nach dem aktuellen Schritt; schon Ausgeführtes bleibt, *Status* zeigt „Abgebrochen nach Schritt n von m“. Darunter steht, in welchem Szenen-Aktor und unter welcher Nummer die Szene verwendet wird. |
+
+**Schritt hinzufügen** öffnet einen Assistenten. Er fragt, was passieren soll und an welcher Stelle der Schritt eingefügt wird:
+
+- **Variable ändern** – Boolean: umschalten, einschalten, ausschalten. Zahl: Wert setzen oder um eine Schrittweite erhöhen/verringern, mit Unter- und Obergrenze. Text: Text setzen. Hat die Variable eine Aktion (z. B. ein Licht), schaltet das Gerät wirklich.
+- **Skript starten** – das Skript bekommt in `$_IPS` den Namen der Szene (`SCENE`) und ihre ID (`INSTANCE`).
+- **Andere KNX-Szene starten** – Szenen, die diese Szene selbst wieder starten würden, stehen nicht zur Auswahl.
+- **KNX-Wert auf eine Gruppenadresse senden** – zwei Seiten: oben das Suchfeld fürs Adressbuch (oder die Adresse direkt, z. B. `1/1/33`), darunter erscheinen beim Tippen sofort die Treffer zur Auswahl. Kennt das Adressbuch den Datentyp der Adresse, steht er fest („Datentyp aus dem Adressbuch: …“) und lässt sich nicht ändern; sonst wird er gewählt; auf der zweiten Seite der Wert – passend zum Datentyp: Aus/Ein bzw. Auf/Ab, Prozent, Zahl, Szenennummer oder Text. Gesendet wird über den Szenen-Aktor, zu dem die Szene gehört; er muss *Direkt am KNX-Gateway* angebunden sein. Gehört die Szene zu keinem Aktor, meldet der Überblick das, und der Schritt wird beim Ablauf mit einer Warnung übersprungen. Sendbar sind 1.x, 5.x, 7.x, 8.x, 9.x, 12.x, 13.x, 14.x, 16.x und 17.x. Eine ungültige Adresse (Hauptgruppe über 31, Mittelgruppe über 7, Untergruppe über 255) wird gleich als solche gemeldet. Steht eine eingetippte Adresse nicht im Adressbuch (in der Liste: „nicht im Adressbuch“), ist kein Datentyp vorbelegt („– Datentyp wählen –“), und darunter lässt sie sich gleich **ins Adressbuch übernehmen**: Name eintragen (Pflicht, ohne Vorbelegung, rot markiert solange leer), bei einer neuen Haupt- oder Mittelgruppe auch deren Namen. Die Zeile darunter zeigt, wo die Adresse landet, z. B. „Hauptgruppe 31: „Test-Bereich“ · Mittelgruppe 31/4 ist neu“. Angelegt wird der Eintrag mit „Weiter“.
+
+Die Überschrift jeder Seite zeigt, wo man steht („2 von 4 · Variable“ – Variable und KNX-Wert haben 4 Seiten, Skript und Szene 3); das Fenster bleibt dabei gleich breit. Die letzte Seite **„✓ Schritt hinzugefügt“** sagt ganz oben, dass die Szene erst mit *Änderungen übernehmen* gespeichert ist, und zeigt darunter alle Schritte als Tabelle mit Pause – der neue Schritt grün hinterlegt. **Weiter** fügt noch einen Schritt hinzu – er beginnt leer –, **Fertig** schließt das Fenster. Auf den Seiten davor heißt der Knopf **Abbrechen**: Bis dahin ist noch nichts angelegt. „Zurück“ ist dort ausgegraut: Der Schritt ist schon angelegt; ändern lässt er sich in der Liste mit dem Stift.
+
+In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Stift bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
+
+Die Schritte laufen im Hintergrund ab, Symcon wartet nicht darauf. Schlägt ein Schritt fehl (z. B. Ziel gelöscht), steht eine Warnung im Meldungsfenster, und der nächste Schritt läuft trotzdem. Eine Szene ohne Schritte ist ein reiner Auslöser: Sie läuft nicht ab, lässt aber verknüpfte Szenen-Aktoren ihre Nummer senden.
+
+**Schleifenschutz:** Eine Szene startet sich nie selbst – weder über einen Schritt „andere KNX-Szene starten“ (auch nicht über Umwege wie A → B → A) noch über einen Schritt, der ihre eigene Variable *Ausführen* schaltet. Ein solcher Start wird mit einer Warnung im Meldungsfenster abgebrochen; der Überblick im Formular weist schon vorher darauf hin.
+
+Variablen:
+
+| Variable | Bedeutung |
+|---|---|
+| Ausführen | Schalter – einschalten startet die Szene. Er bleibt an, solange die Szene läuft, und geht danach von selbst aus. So eignet er sich auch als Schalter für eine Sprachsteuerung. |
+| Status | laufender Schritt bzw. wann die Szene zuletzt lief |
+
+Funktionen für Skripte: `C2KSZ_Run(int $SzenenID): bool` – startet die Szene wie die Variable *Ausführen* (false, wenn sie schon läuft und *Ignorieren* oder *Abbrechen* eingestellt ist). `C2KSZ_Stop(int $SzenenID): bool` – hält einen laufenden Ablauf an (false, wenn nichts lief).
+
+### connect2KNX Scene Actuator
+
+Die Überschriften zeigen den Stand, z. B. „1 · Szenen-Adresse – 1/5/0 · Wohnzimmer Szenen“ und „2 · Szenen – 4 zugeordnet (1, 2, 5, 12)“; die Liste ist beim Öffnen zugeklappt, solange schon Szenen darin stehen.
+
+| Bereich | Inhalt |
+|---|---|
+| 1 · Szenen-Adresse | *Szenen-Adresse* (DPT 17.001 Szenennummer oder 18.001 Szenensteuerung) und der Schalter **In Symcon ausgelöste Szenen auf den Bus senden** (Standard an) |
+| 2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen** und **Im Objektbaum nach Nummer ordnen**. |
+
+So verhält er sich:
+
+- **Szenennummer vom Bus:** Die zugeordnete KNX-Szene läuft ab. Gesendet wird dabei nichts – auch nicht von anderen Szenen-Aktoren und nicht für Szenen, die sie als Schritt startet. Was vom Bus kommt, geht nie zurück auf den Bus.
+- **KNX-Szene in Symcon ausgelöst** (Variable *Ausführen*, `C2KSZ_Run`, Visualisierung, Sprachsteuerung, Schritt einer anderen Szene): Jeder Szenen-Aktor, der sie in seiner Liste hat, sendet ihre Nummer. Steht sie in einem Aktor unter mehreren Nummern, geht die kleinste raus. Das eigene Telegramm, das vom Gateway zurückkommt, startet die Szene nicht noch einmal.
+- **Szene speichern** (DPT 18.001 mit gesetztem obersten Bit) wird nicht unterstützt und nur im Debug vermerkt. Leseanfragen auf die Szenen-Adresse werden nicht beantwortet – Szenen haben keinen Zustand.
+- Nummern, die in der Liste nicht belegt sind, werden ignoriert.
+
+**Eine Szene gehört zu genau einem Szenen-Aktor.** Auch beim echten KNX hat eine Zentral-Szene ihre eigene Nummer auf ihrer eigenen Adresse – dafür legt man einen eigenen Szenen-Aktor mit eigenen Szenen an, statt eine Raum-Szene doppelt zu verknüpfen. Die Auswahl bietet deshalb nur Szenen an, die keinem anderen Aktor gehören; steht eine Szene trotzdem in zwei Aktoren, meldet die Prüfung das.
+
+**Der übliche Weg ist „Neue KNX-Szene“** – dann liegt jede Szene sauber unter ihrem Aktor. Eine KNX-Szene lässt sich zwar auch über *Instanz hinzufügen* anlegen (Symcon kann das nicht verhindern); sie zeigt dann in ihrem Formular, dass sie noch zu keinem Aktor gehört, und lässt sich dort mit *Vorhandene KNX-Szene hinzufügen* zuordnen.
+
+**Neue KNX-Szene:** Der Knopf fragt nach Namen und Szenennummer (vorgeschlagen ist die nächste freie) und legt die KNX-Szene **unter dem Szenen-Aktor** im Objektbaum an – nur auf diesen Klick hin, an der Position ihrer Nummer (Szene 3 auf Position 3). Das Fenster bleibt danach offen und bietet **Szene öffnen** an – damit geht es direkt in der neuen Szene mit *Schritt hinzufügen* weiter; auch der Knopf unter der Liste zeigt dann auf die neue Szene.
+
+**Vorhandene KNX-Szene hinzufügen:** Fenster mit den freien KNX-Szenen und der nächsten freien Nummer. Ersetzt das „Hinzufügen“ der Liste, bei dem nicht klar war, was hinzukommt.
+
+**KNX-Szene öffnen:** Eine Zeile der Liste markieren – der Knopf unter der Liste heißt dann z. B. *Szene „Heim“ öffnen* und öffnet ihr Formular. Die Zeile steht sofort in der Liste und wird mit *Änderungen übernehmen* gespeichert; die Szene selbst bleibt auch bei *Verwerfen* bestehen und kann später ausgewählt oder gelöscht werden. Verschieben kann man die Szene jederzeit, die Zuordnung bleibt.
+
+**Im Objektbaum nach Nummer ordnen:** Setzt die Szenen, die unter diesem Aktor liegen, auf die Position ihrer Nummer (nach der gespeicherten Liste) und *Letzte Szene* ganz nach oben. Die Positionen im Objektbaum gehören dir – der Aktor gibt sie nur beim Anlegen vor und ordnet sonst nur auf diesen Knopf hin um. Szenen an anderer Stelle im Objektbaum bleiben, wo sie sind.
+
+Unter *Überblick* steht die Szenen-Adresse; geöffnet werden die Szenen über die Tabelle. Zum Ausprobieren: **Ausführen und auf den Bus senden** (wie die Variable *Ausführen* der Szene – sie läuft, und ihre Nummer geht auf den Bus) und **Nur in Symcon ausführen** (wie vom Taster – die Szene läuft, gesendet wird nichts).
+
+**Aus Adressbuch wählen** neben dem Namen (wie bei connect2KNX Variable): holt Name und Szenen-Adresse in einem Schritt – der Name gilt sofort, die Adresse mit *Änderungen übernehmen*.
+
+Variable *Letzte Szene* (ganz oben unter dem Aktor): die Nummer, die zuletzt vom Bus kam oder gesendet wurde.
+
+Anbindung wie bei den anderen Geräten: *Direkt am KNX-Gateway* (Gruppenadresse, mit Auswahl und Vorschlag aus dem Adressbuch – Adressen mit 17.x und 18.x zählen gleichermaßen als Szenen-Adresse) oder *Über KNX-Instanzen* (die KNX-Instanz der Szenen-Adresse; in ihrer Variable steht die Szenennummer 1–64).
+
+**Beispiel – Szene per Sprachbefehl auf den Bus:** KNX-Szene „Lichtszene Kochen“ ohne Schritte anlegen, im Szenen-Aktor der Szenen-Adresse unter der gewünschten Nummer eintragen und die Variable *Ausführen* für die Sprachsteuerung freigeben. Ein Sprachbefehl sendet dann die Nummer auf den Bus – ohne Hilfsvariable, Ereignis und Skript. Achtung beim Umstieg: Auf dem Bus wird die Szene 1 als 0 übertragen. Wer bisher Rohwerte (0–63) in eine KNX-Instanz geschrieben hat, trägt hier die Szenennummer eins höher ein.
+
+## connect2KNX Address Book
+
+Eine eigene Instanz **connect2KNX Address Book** (KNX-Adressbuch) hält die Gruppenadressen aus der ETS mit Namen und Datentyp bereit. Eine Instanz reicht – alle Aktoren der Bibliothek finden sie von selbst. Sie steht im Objektbaum unter *Konfigurator Instanzen*. Legt man versehentlich eine zweite an, meldet diese einen Fehler; die Aktoren verwenden immer nur die erste und zeigen unter *Überblick*, welche das ist.
+
+**Einlesen:**
+1. In der ETS: Rechtsklick auf *Gruppenadressen* → *Gruppenadressen exportieren* → Format **XML**. Das ist dieselbe Datei, die auch der KNX-Konfigurator von Symcon nimmt.
+2. Instanz *KNX-Adressbuch* anlegen, unter *Aus der ETS einlesen* die Datei auswählen und **Einlesen** klicken.
+3. Unter Feld und Knöpfen steht der Stand: „Im Adressbuch: 3327 Gruppenadressen, davon 2344 mit Datentyp · eingelesen am … aus einem XML-Export (299,98 kB)“. Die Liste lässt sich durchsuchen (Adresse wie `10/4/8` oder `10 4 8`, Name, Gruppe) und auf Adressen mit Datentyp einschränken.
+
+Ist schon etwas eingelesen, ist der Bereich *Aus der ETS einlesen* beim Öffnen **zugeklappt** – seine Überschrift zeigt den Stand („… – 3327 Adressen, eingelesen am 06.12.2026“) und, falls der letzte Import Probleme gebracht hat, „⚠ 2 Änderungen prüfen“. Aufgeklappt heißen Feld und Knopf dann **„Neuen XML-Export auswählen“** und **„Neu einlesen“**. Das Feld selbst zeigt nach dem Öffnen „0 B“ – die Datei wird nicht gespeichert, nur die Liste; ihre Größe steht deshalb in der Zeile darunter.
+
+Projektdateien (.knxproj) werden nicht eingelesen – sie sind oft zig MB groß und überfordern Symcon beim Hochladen. Der XML-Export enthält alles Nötige.
+
+Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben erhalten** (siehe unten). Gespeichert wird nur die Liste, nicht die Datei.
+
+**Neuer Import – was hat sich geändert?** Ab dem zweiten Import vergleicht das Adressbuch mit dem Stand davor. Unter der Meldung steht z. B. „5 Namen geändert · 2 Datentypen geändert · 3 nicht mehr in der ETS, davon 1 noch verwendet · 4 neu“, darunter die Liste **Adresse | Änderung | Vorher | Jetzt | Verwendet**. **Rot** sind die Zeilen, um die man sich kümmern muss: eine Adresse fehlt in der ETS, wird aber noch in einem Gerät verwendet, oder ihr neuer Datentyp kommt anders auf dem Bus an als das Gerät erwartet. Rote Zeilen stehen oben. Zeile markieren, **Wo verwendet? …** zeigt die Geräte dazu. „Verwendet“ und Rot richten sich immer nach dem aktuellen Stand der Geräte – wer ein Gerät anpasst, sieht es beim nächsten Öffnen. Der Bericht bleibt bis zum nächsten Import stehen. Namen und Datentypen zeigen die Geräte ohnehin sofort neu, dafür muss nichts getan werden.
+
+**Instanznamen angleichen …** erscheint, wenn Instanzen noch genau so heißen wie ihre Gruppenadresse vor dem Import (z. B. weil der Name über „Aus Adressbuch wählen“ kam). Das Fenster listet sie mit **aktuellem und neuem Namen**; nichts ist vorab angehakt. Haken setzen (oder **Alle anhaken**), **Ausgewählte umbenennen** – Symcon fragt noch einmal nach. Instanzen mit eigenem Namen stehen gar nicht erst in der Liste; Instanznamen gehören dem Nutzer und ändern sich nur so.
+
+**Adressen in Symcon anlegen:** Unter der Liste **Neue Gruppenadresse erstellen …** öffnet ein Fenster mit Gruppenadresse, Name, Datentyp, Haupt- und Mittelgruppe und Beschreibung. **Pflicht** ist der Name, dazu die Namen von Haupt- und Mittelgruppe, wenn die Gruppe neu ist (die ETS braucht sie später beim Export) – ein leeres Pflichtfeld ist rot markiert, ohne wird nicht gespeichert. Ist die Adresse schon in einem Gerät eingetragen, steht der **Datentyp fest** (der des Felds, mit Hinweis „Festgelegt: …“), und der Name ist mit ID, Gerät und Feld vorbelegt, z. B. „[12345] Deckenlautsprecher Steuerung Play“. Verwenden Geräte die Adresse mit verschiedenen Datentypen, steht dort eine rote Warnung. Neben dem Adressfeld steht sofort, ob die Adresse frei ist, schon im Adressbuch steht oder in einem Gerät verwendet wird. **Nächste freie** schlägt zur eingetippten Haupt- und Mittelgruppe (z. B. `31/4`) die kleinste freie Unteradresse vor – frei heißt: weder im Adressbuch noch in einem Gerät eingetragen. Die Namen von Haupt- und Mittelgruppe werden aus vorhandenen Einträgen derselben Gruppe ergänzt. Solche Einträge sind als **Quelle „Symcon“** markiert:
+- Nur sie lassen sich **bearbeiten** und **löschen** (Zeile markieren, Knöpfe unter der Liste); Einträge aus der ETS ändert man in der ETS.
+- **Löschen** fragt in einem eigenen Fenster nach. Wird die Adresse noch verwendet, steht dort rot „⚠ Wird an n Stellen verwendet:“ mit den Stellen darunter – gelöscht wird nur der Eintrag im Adressbuch, die Geräte benutzen die Adresse weiter und zeigen danach „nicht im Adressbuch“. Der Knopf heißt dann „Trotzdem löschen“.
+- Ein neuer Import aus der ETS lässt sie stehen. Kommt dieselbe Adresse aus der ETS, gilt ab dann der ETS-Eintrag.
+
+**Ins Adressbuch übernehmen:** Überall, wo eine Adresse „nicht im Adressbuch“ ist, lässt sie sich übernehmen:
+- im Adressbuch unter *Anzeigen* → **verwendet, aber nicht im Adressbuch** (listet alle Adressen aus den Geräten, die noch fehlen) – Zeile markieren, **Ins Adressbuch übernehmen …**; das Fenster ist mit Gerät und Feld vorbelegt;
+- im Fenster *Wo verwendet?* über den Knopf **Ins Adressbuch übernehmen …**;
+- in den Geräten im Auswahlfenster: Adresse ins Suchfeld tippen, **Ins Adressbuch übernehmen** – Name aus Gerät und Feld, Datentyp des Felds; nach einer Rückfrage gespeichert.
+
+**Liste:** Die Spalte **Quelle** zeigt ETS oder Symcon, **Verwendet** wie oft die Adresse in den Geräten der Bibliothek eingetragen ist. Unter **Anzeigen**: alle Adressen, nur verwendete, nur in Symcon angelegte oder die verwendeten, die noch nicht im Adressbuch stehen. **Sortieren nach** (Adresse, Name, Gruppe, Datentyp, Quelle, Verwendet) ordnet **alle** Treffer, gezeigt werden dann die ersten 300. Die Pfeile in den Spaltenköpfen sortieren nur die angezeigten Zeilen. Die Knöpfe unter der Liste – **Neue Gruppenadresse erstellen …**, **Wo verwendet? …**, **Bearbeiten …** bzw. **Ins Adressbuch übernehmen …** und mit etwas Abstand **Löschen** – gelten für die markierte Zeile und sind ohne Markierung grau. Nach Speichern oder Löschen bleibt die gewählte Ansicht stehen.
+
+Bei **connect2KNX Variable** geht es noch kürzer: Der Knopf *Aus Adressbuch wählen* neben dem Namen holt Name, Gruppenadresse und Datentyp in einem Schritt (siehe [connect2KNX Variable](#connect2knx-variable)). Für alle anderen Geräte – und wenn die Instanz anders heißen soll als in der ETS – gilt der folgende Weg.
+
+**So nutzt man das Adressbuch am besten – die Reihenfolge macht den Unterschied:**
+1. **Instanz gleich beim Anlegen richtig benennen** – so, wie die Lampe, der Zähler oder der Messwert in der ETS heißt. Wer das vergessen hat oder den Namen ändern will, trägt ihn oben im Formular im Feld **Name der Instanz** ein: Die Instanz wird sofort umbenannt (ohne *Änderungen übernehmen*), und die Vorschläge suchen gleich nach dem neuen Namen.
+2. **Anbindung *Direkt am KNX-Gateway*** – das ist bei neuen Instanzen schon eingestellt.
+3. **connect2KNX Variable: Datentyp und Einheit wählen.** Übernehmen muss man dafür nicht – Vorschlag, *Auswählen* und die Beschriftung der Adressfelder richten sich sofort nach dem gewählten Datentyp.
+4. **Vorschlag neben dem ersten Adressfeld übernehmen** (oder über *Auswählen* gehen, wenn mehrere passen).
+5. Die **übrigen Felder** bekommen ihre Vorschläge jetzt aus dem Namen der ersten Adresse – Status, Dimmen, Helligkeit und so weiter. Jeweils *Übernehmen*.
+6. Erst zum Schluss **Änderungen übernehmen**.
+
+Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Solange sie noch „connect2KNX …“ heißt, gibt es im Adressbuch nichts, das dazu passt. Dann den Namen oben im Formular eintragen oder die erste Adresse über *Auswählen* suchen – ab da funktionieren die Vorschläge für die übrigen Felder wie oben.
+
+**Adresse auswählen statt eintippen:** In den Aktoren (Anbindung *Direkt am KNX-Gateway*) steht neben jedem Adressfeld der Knopf **Auswählen**. Er öffnet die Liste des Adressbuchs – schon eingeschränkt auf Adressen, deren Datentyp zum Feld passt (bei *Dimmen relativ* z. B. nur 3.x), dazu die Adressen ohne Datentyp. Mit dem Suchfeld (Adresse wie `10 4 8`, Name, Gruppe) und dem Haken *Nur Adressen mit Datentyp anzeigen* eingrenzen, Zeile anklicken, **Übernehmen** – die Adresse steht im Feld. Danach wie gewohnt *Änderungen übernehmen*. In der Liste *Weitere Eingänge* wird die Adresse weiterhin eingetippt.
+
+**Name neben dem Feld:** Rechts neben jedem gefüllten Adressfeld steht der Name (und die Beschreibung) aus dem Adressbuch – gleich nach dem Eintippen, Übernehmen oder Auswählen. Passt der Datentyp in der ETS nicht zum Feld (anderer Haupttyp), steht in der Zeile darunter rot und fett **„Falscher Datentyp“** – die Adresse wird dann nicht benutzt; kennt das Adressbuch die Adresse nicht, steht dort *nicht im Adressbuch*. Ohne Adressbuch bleibt die Stelle leer.
+
+**Wo wird eine Adresse verwendet?** Zeile markieren, **Wo verwendet? …** – es öffnet sich ein breites Fenster: oben die Adresse (eintippbar, aus `1 1 8` wird `1/1/8`) mit Name, Datentyp und Quelle, darunter die Tabelle **ID | Instanz | Feld | Datentyp** mit jeder Stelle, an der die Adresse eingetragen ist (bei KNX-Szenen der Schritt). Verwenden Geräte sie mit verschiedenen Datentypen, steht eine rote Warnung darüber und ⚠ in der Zeile. Zeile markieren, dann **Instanz öffnen** (grau, solange keine Zeile markiert ist; bei nur einer Stelle gleich aktiv, z. B. „„Fort“ öffnen“); fehlt die Adresse im Adressbuch, **Ins Adressbuch übernehmen …**. Durchsucht werden die gespeicherten Einstellungen aller Geräte dieser Bibliothek – gepflegt werden muss dafür nichts. Mit dem Haken *Auch KNX-Instanzen von Symcon durchsuchen* kommen die normalen KNX-Instanzen dazu.
+
+**Vorschläge:** Rechts neben einem leeren Adressfeld erscheint, wenn das Adressbuch etwas Passendes kennt, ein Vorschlag mit Adresse, Name und Beschreibung und dem Knopf **Übernehmen**. Von selbst wird nichts eingetragen.
+- Steht schon eine Adresse im Formular, zählt deren Name: Vorgeschlagen wird die Adresse mit den meisten gemeinsamen Wörtern (aus *X30 Wohnb. Ph. 2 schalten* wird für *Dimmen relativ* *X30 Wohnb. Ph. 2 Dim-Relativ*). Wie die Gruppenadressen aufgebaut sind, spielt dabei keine Rolle.
+- Steht noch nichts drin, wird nach dem **Namen der Instanz** gesucht – in Name und Beschreibung der Adressen. Es lohnt sich also, den Aktor so zu nennen wie die Lampe in der ETS.
+- Es zählt immer der Datentyp des Felds; Status-Felder bekommen nur Adressen mit „Status“, „Rückmeldung“ o. Ä. im Namen. Bei mehreren gleich guten Treffern steht dort nur die Anzahl – dann über **Auswählen** gehen; das Fenster öffnet schon passend vorgefiltert.
+- Haben mehrere Felder denselben Datentyp (im RGB(W)- und TW-Aktor z. B. Helligkeit, Sättigung und die Kanäle – alles Prozentwerte), entscheidet ein **Stichwort im Namen** der Gruppenadresse: *… Farbe Rot setzen* passt zum Kanal Rot, *… Sättigung* zur Sättigung, *… Kaltweiß* zum Kanal Kaltweiß usw. Heißt eine Adresse anders, gibt es für diese Felder keinen Vorschlag – dann **Auswählen**.
+- Für *Treppenlicht* gibt es einen Vorschlag, wenn eine passende Adresse „Treppenlicht“ im Namen trägt.
+
+**Weitere Eingänge:** Unter der Liste fügt **Aus Adressbuch hinzufügen** eine Adresse als neue Zeile an (Funktion danach in der Zeile einstellen).
+
+**Namen im Überblick:** Unter *Überblick* steht außerdem der Name zur Adresse, z. B. `Schalten: 10/1/8 – Lampe 8 schalten (1.001)`. Ist die Adresse in der ETS mit einem Datentyp angelegt, der nicht zum Feld passt, meldet der Überblick einen Hinweis, und die Adresse wird nicht benutzt. Die Aktoren speichern weiterhin die Adresse selbst und laufen auch ohne Adressbuch.
+
+## Fehlersuche
+
+- Ganz unten in jedem Instanz-Formular steht die **installierte Version** (z. B. „connect2KNX 1.5 (Build 65) vom 16.12.2026“). So sieht man sofort, ob ein Update angekommen ist.
+- **Überblick** im Formular (unten): Ist alles in Ordnung, ist er zugeklappt und heißt „Überblick – alles in Ordnung“. Passt etwas nicht, ist er offen, heißt „Überblick – ⚠ n Hinweise“ und zeigt die Hinweise rot ganz oben; fehlt noch etwas, heißt er „… – noch nicht fertig eingerichtet“. Darunter die kurzen Zeilen zum Stand (Adressen, Datentypen, Adressbuch).
+- **Debug-Fenster** der Instanz: Bei der Direktanbindung steht jedes empfangene und gesendete Telegramm mit Gruppenadresse und Rohdaten darin (`KNX ← 1/1/22` / `KNX → 1/4/22`).
+  - `KNX ✓ 1/4/22 … ist auf dem Bus`: Das Gateway hat den gesendeten Status bestätigt.
+  - `Status … kam von einem anderen Gerät`: Ein anderes Gerät (z. B. ein Panel) schreibt auf eine Status-Adresse – das bringt Taster und Aktor auseinander.
+  - `Lampe … wurde außerhalb geändert`: Die Lampe hat einen anderen Wert gemeldet, der Aktor übernimmt ihn und sendet den Status.
+- **Taster schaltet „verkehrt herum“** (Licht ist an, Taster sendet Ein): Der Taster wechselt immer zum Gegenteil des Werts, den er zuletzt gesehen hat. Sein Schaltobjekt muss deshalb auch die Adresse *Status Ein/Aus* hören (in der ETS als zweite Adresse verknüpfen). Im Debug steht dann, welcher der drei Fälle oben zuletzt vorkam.
+
+## Lizenz und Markenhinweis
+
+[CC BY-NC-SA 4.0](LICENSE) – Peter Chrisben
+
+KNX, Hue und weitere genannte Namen sind Marken ihres jeweiligen Inhabers. connect2KNX ist ein privates Projekt und steht in keiner Verbindung zu den Herstellern – auch nicht zu Produkten mit ähnlichem Namen.

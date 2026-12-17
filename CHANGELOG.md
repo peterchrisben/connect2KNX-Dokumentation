@@ -1,0 +1,825 @@
+# Changelog
+
+## Version 1.5
+
+### Build 90 (17.12.2026)
+
+#### Geändert
+- **Dokumentation öffentlich in eigenem Repository** `connect2KNX-Dokumentation` (README, TESTEN, CHANGELOG, Lizenz – ohne Code): Der Code bleibt privat und kommt über den Testkanal des Module Store, die Anleitung können alle lesen. Der Knopf „Dokumentation“ in jedem Formular und der Doku-Link im Store führen dorthin, jeweils zum Abschnitt des Geräts.
+- LICENSE: alter Name „KNXconnect“ durch „connect2KNX“ ersetzt.
+
+### Build 89 (17.12.2026)
+
+#### Geändert
+- **Nie mehr per SetValue in Variablen anderer Instanzen schreiben** (Regel des Module Stores, gefunden bei der Prüfung 17.12.2026): Lampen der Aktoren, connect2KNX Variable (Wert vom Bus) und der Schritt „Variable ändern“ der KNX-Szene schalten wie bisher über die Aktion der Variable. Ohne Aktion schreiben sie nur noch in Variablen, die dem Nutzer gehören – frei im Objektbaum oder unter einem Dummy-Modul. Gehört die Variable zu einer anderen Instanz (z. B. einem Gerät) und hat keine Aktion, bleibt sie unberührt; der *Überblick* nennt die Variable und das Gerät, im Meldungsfenster steht einmal eine Warnung. Neuer README-Abschnitt „In welche Variablen connect2KNX schreibt“.
+
+### Build 88 (17.12.2026)
+
+#### Geändert
+- **Szenenaktor, KNX-Szene, Uhrzeit und Wetterstation aufgebaut wie Device und Aktoren** (Bild „Restliche_Module_angleichen“, abgestimmt 17.12.2026): Abschnitte nummeriert, jede Überschrift zeigt den Stand, Unbenutztes heißt „nicht benutzt“ bzw. „keine“, „Verhalten“ steht zugeklappt unter *Erweitert: …*. Der Inhalt der Abschnitte bleibt, wie er war.
+  - Szenenaktor: *1 · Szenen-Adresse – 1/5/0 · Name aus dem Adressbuch*, *2 · Szenen – 4 zugeordnet (1, 2, 5, 12)* (mit Szenen beim Öffnen zu).
+  - KNX-Szene: *1 · Ablauf – 5 Schritte, etwa 4 s* (zieht beim Bearbeiten mit), *Erweitert: Verhalten – erneutes Auslösen: ignorieren*.
+  - Uhrzeit: „KNX“ aufgeteilt in *1 · Senden* (mit „Leseanfragen beantworten“) und *2 · Zeit anfordern*; „Verhalten“ heißt *3 · Abgleich – täglich um 04:00, nach dem Start, bei Zeitumstellung*.
+  - Wetterstation: *1 · Messwerte – 6 von 10: …*, *2 · Helligkeit – 2 Fühler: …*, *3 · Dämmerung und Tag/Nacht*, *4 · Eigene Messwerte*, *5 · Schwellwerte – 2: Windalarm, Frost*, *Erweitert: Senden und Überwachung – Messwerte bei mittleren Änderungen, alle 30 min*; eingerichtet ist beim Öffnen alles zu.
+
+#### Intern
+- libs/C2KForm.php: `Panels()` (Bereiche nach Namen beschriften und auf-/zuklappen) und `OptionCaption()`; libs/C2KKnx.php: `KnxFieldText()` – was in einem Bus-Feld steht, kurz für Überschriften (Adresse und Name aus dem Adressbuch bzw. Name der KNX-Instanz).
+
+### Build 87 (17.12.2026)
+
+#### Geändert
+- **Überschrift des oberen Bereichs beginnt mit dem Gerät** (Entscheidung 17.12.2026): „Gerät und Anbindung – Deckenlautsprecher · direkt am KNX-Gateway …“, ebenso „Variable und Anbindung“ und „Lampe und Anbindung“ – Titel und Inhalt stehen jetzt in derselben Reihenfolge.
+- **Einleitungstext nur beim ersten Öffnen – in allen Modulen** (Rückmeldung „Textsuppe“ 17.12.2026): Der Satz ganz oben, der erklärt, wofür das Gerät da ist, steht beim ersten Öffnen einer Instanz; danach fällt er weg und das Formular beginnt mit dem Zustand. Bestehende Instanzen zeigen ihn nach dem Update noch ein letztes Mal.
+
+### Build 86 (17.12.2026)
+
+#### Geändert
+- **Lampen-Felder untereinander und breiter (600 px)** – Schalt-/Dimm-, RGBW- und Tunable-White-Aktor (Rückmeldung 17.12.2026, Bild „Lampe_untereinander“): Der ganze Pfad der Variable ist lesbar, die Felder kleben nicht mehr aneinander.
+
+#### connect2KNX Switch Dim Actuator
+- **Dimmaktor: „Lampe Helligkeit“ steht zuerst und ohne „(optional)“** – sie ist das eigentliche Feld; *Lampe Ein/Aus* darunter bleibt optional (nur, wenn die Lampe dafür eine eigene Variable hat). Der Hinweis darunter sagt das und dass es ganz ohne Lampe auch geht.
+- **Schaltaktor: nur „Lampe Ein/Aus“.** Das Feld *Lampe Helligkeit* ist ausgeblendet – ist dort schon etwas eingetragen, bleibt es stehen und wirkt weiter.
+- Beim Umschalten der Art im offenen Formular ziehen Felder, Beschriftungen und Hinweis sofort nach.
+- **Neu im Überblick:** Dimmaktor mit *Lampe Ein/Aus*, aber ohne *Lampe Helligkeit* („wird nur geschaltet, nicht gedimmt“); Schaltaktor mit *Lampe Helligkeit* („besser Lampe Ein/Aus“ bzw. „wird nicht gebraucht“).
+
+### Build 85 (17.12.2026)
+
+#### connect2KNX Tunable White Actuator
+- **Formular neu gegliedert wie Schalt-/Dimm- und RGBW-Aktor:** Lampe oben im Bereich „Anbindung und Lampe“ (zusammen mit dem Namen der Instanz); Abschnitte *1 · Schalten*, *2 · Helligkeit*, *3 · Farbtemperatur*, *4 · Einzelkanäle Kaltweiß, Warmweiß*, *5 · Treppenlicht*, *6 · Hört auch auf* – je Abschnitt Eingang und Status zusammen, jedes Adressfeld mit ✕ · Auswählen · Name, unbenutzt zugeklappt. Verhalten, Farbtemperatur-Grenzen und Dim2Warm gegliedert und zugeklappt unter *Erweitert: Verhalten und Senden*.
+- **Neu: Sperre, Nachtbetrieb, Störmeldung, Zähler** (*7*–*10*), wie bei den anderen Aktoren – Sperre und Tag/Nacht auch aus einer Symcon-Variable. Gesperrt wirkt auch die Farbtemperatur nicht; nachts schaltet „Ein“ mit dem Nachtwert als Helligkeit ein.
+- **Schalter „Änderungen an der Lampe übernehmen“ entfernt – das passiert jetzt immer.** Instanzen, bei denen er aus war, übernehmen nach dem Update die Änderungen der Lampe und melden sie an den Bus.
+
+### Build 84 (17.12.2026)
+
+#### connect2KNX RGBW Actuator
+- **Formular neu gegliedert wie beim Schalt-/Dimmaktor** (Bild „RGBW_Aktor_vorher_nachher“): Lampe oben im Bereich „Anbindung und Lampe“; Abschnitte *1 · Schalten*, *2 · Farbe* (RGB, HSV, RGBW 6 Byte), *3 · Farbton, Sättigung, Helligkeit einzeln*, *4 · Einzelkanäle Rot, Grün, Blau, Weiß*, *5 · Treppenlicht*, *6 · Hört auch auf* – je Abschnitt Eingang und Status zusammen, jedes Adressfeld mit ✕ · Auswählen · Name, unbenutzt zugeklappt, die Überschrift nennt, was benutzt wird. Verhalten gegliedert und zugeklappt unter *Erweitert: Verhalten und Senden*.
+- **Neu: Sperre, Nachtbetrieb, Störmeldung, Zähler** (*7*–*10*), wie beim Schalt-/Dimmaktor – Sperre und Tag/Nacht auch aus einer Symcon-Variable. Gesperrt wirken auch Farbe und Weiß nicht; nachts schaltet „Ein“ mit dem Nachtwert als Helligkeit ein.
+- **Schalter „Änderungen an der Lampe übernehmen“ entfernt – das passiert jetzt immer.** Instanzen, bei denen er aus war, übernehmen nach dem Update die Änderungen der Lampe und melden sie an den Bus.
+
+#### Geändert
+- **Szenenaktor: „Name der Instanz“ steht jetzt mit im Bereich „Anbindung“** wie bei Variable, Device und den anderen Modulen (Rückmeldung 17.12.2026 16:37). Die Zeile mit „Aus Adressbuch wählen“ zieht als Ganzes mit; geprüft für alle Module mit Bus-Anbindung.
+
+#### Intern
+- Sperre, Nachtbetrieb, Störmeldung und Zähler stecken jetzt in einem gemeinsamen Teil (libs/C2KExtras.php) für alle Aktoren; der Schalt-/Dimmaktor nutzt ihn ebenfalls (Verhalten unverändert).
+
+### Build 83 (17.12.2026)
+
+#### Geändert
+- **„Anbindung …“ als Bereich zum Einklappen – in allen Modulen mit Bus-Anbindung** (Wunsch 17.12.2026, Bild „Anbindung_als_Bereich“): Anbindung, Gerät bzw. Variable bzw. Art und Lampe, Name der Instanz und die Sperr-Zeile stehen jetzt in einem Bereich. Neu angelegt ist er offen, eingerichtet beim Öffnen zu; stimmt etwas nicht (Gateway nicht aktiv, keins gewählt), ist er offen. Die Überschrift sagt das Wichtige, z. B. „Anbindung und Gerät – Deckenlautsprecher · direkt am KNX-Gateway »EIB Gateway« (25395)“, „Anbindung und Variable – Wohnzimmer › Temperatur · …“, „Anbindung und Lampe – Dimmaktor · Lampe »Küche Hue« · …“, über KNX-Instanzen mit deren Anzahl. Wird im Formular ein Gerät, eine Variable oder die Art des Aktors gewählt, zieht die Überschrift sofort nach.
+
+### Build 82 (17.12.2026)
+
+#### connect2KNX Switch Dim Actuator
+- **Sperre und Tag/Nacht wahlweise aus einer Symcon-Variable** (Idee 17.12.2026, Bild „Eingang_Gruppenadresse_oder_Variable“): neben „Auswählen“ (bzw. neben der KNX-Instanz) der Knopf **„Symcon-Variable …“**. Danach steht an derselben Stelle die Variablen-Auswahl (Boolean) mit ✕ und **„Gruppenadresse statt Variable“** – entweder – oder: Wer zur Variable wechselt, leert die Adresse, wer zurückwechselt, leert die Variable. Beispiele: „Ist es Tag?“ aus dem Standort-Modul, Putzmodus, Alarmanlage scharf.
+- Die Variable wirkt wie ein Telegramm (bei jeder Änderung); „Gesperrt bei“ und „Nacht ist“ gelten genauso. Beim Übernehmen und nach dem Start von Symcon gilt sofort ihr aktueller Stand.
+
+### Build 81 (17.12.2026)
+
+#### connect2KNX Switch Dim Actuator
+- **Formular neu gegliedert – nach Funktionen wie die Objekte eines Kanals in der ETS** (Bild „Schalt_Dimmaktor_vorher_nachher“): oben Anbindung, Name, Art des Aktors und die Lampe; dann die Abschnitte *1 · Schalten*, *2 · Dimmen* (nur Dimmaktor), *3 · Treppenlicht*, *4 · Hört auch auf* (bisher „Weitere Eingänge“), *5 · Sperre*, *6 · Nachtbetrieb*, *7 · Störmeldung*, *8 · Zähler* – je Abschnitt Eingang und Status zusammen, jedes Adressfeld mit ✕ · Auswählen · Name. Was nicht benutzt wird, ist zugeklappt, die Überschrift sagt „nicht benutzt“ oder zeigt, wie es gerade steht. Zeiten, Sendeverhalten und Lampen-Feinheiten gegliedert und zugeklappt unter *Erweitert: Verhalten und Senden*.
+- **Neu: Sperre** – Eingang „Sperren“ (gesperrt bei 1 oder 0), optional Status Sperre; was beim Sperren und Entsperren passiert (nichts, Ein, Aus, Helligkeit, Zustand von vorher, Zustand, der zuletzt kam); „Sperrt auch Visu und Skripte“. Treppenlicht, Verzögerungen und Dimmen halten an.
+- **Neu: Nachtbetrieb** – Eingang „Tag/Nacht“; nachts mit eigenem Wert einschalten (Dimmaktor) und optional nach x Minuten von selbst aus.
+- **Neu: Störmeldung** (1.005) – Störung, wenn die Instanz der Lampe nicht aktiv ist, „Lampe erreichbar“ aus steht oder das Schalten der Lampe fehlschlägt; auch als Variable *Störung*.
+- **Neu: Zähler** – Betriebsstunden und Schaltungen als Variablen (erst mit „Zähler führen“), optional auf den Bus (7.007 / 12.001), Knöpfe „Zählerstand jetzt senden“ und „Zähler zurücksetzen …“.
+- Jede Zusatzfunktion hat ihren eigenen Schalter; aus = nur der Schalter zu sehen, Abschnitt beim nächsten Öffnen zu. Die Zustandszeile oben nennt „gesperrt“, „Nacht“ und „Störung“.
+- **Schalter „Änderungen an der Lampe übernehmen“ entfernt – das passiert jetzt immer.** Instanzen, bei denen er aus war, übernehmen nach dem Update die Änderungen der Lampe und melden sie an den Bus.
+
+### Build 80 (17.12.2026)
+
+#### Neu
+- **Zustand ganz oben im Formular – in allen Modulen** (Wunsch 17.12.2026, wie bei anderen Modulen von uns):
+  - Erste Zeile: „● Bereit“ und das Wichtigste der Instanz – Variable mit Wert, Adresse und Richtung (Variable), Gerät mit Anzahl der verbundenen Variablen (Device), Lampe mit Zustand, Helligkeit, Farbe bzw. Farbtemperatur (Aktoren), Anzahl Szenen und zuletzt aufgerufene (Szenenaktor), Anzahl Gruppenadressen (Wetterstation), nächster Abgleich (Uhrzeit), Anzahl Schritte und Stand (Scene), Anzahl Adressen, Einlesedatum und wie viele in Verwendung sind (Adressbuch).
+  - Fehlt noch etwas: „○“ und der nächste Schritt (aus dem Überblick). Hat der Überblick Hinweise: darüber rot „⚠ n Hinweise – Details unten im Überblick“.
+  - Zweite Zeile (Module mit Bus-Anbindung): „Vom Bus zuletzt … · auf den Bus zuletzt …“ mit Uhrzeit, Gruppenadresse bzw. KNX-Instanz und lesbarem Wert (z. B. „21,5 °C“, „an“, „Szene 3“, „Leseanfrage“). Seit dem Start von Symcon; eigene Telegramme, die über das Gateway zurückkommen, zählen nicht.
+  - Beide Zeilen laufen live mit, solange das Formular offen ist.
+- **Haken „Zustand oben im Formular anzeigen“** im Überblick (beim Adressbuch am Ende): Standard an, wirkt sofort und gilt je Instanz.
+- TESTEN.md: Frage an die Tester, ob die Zeilen oben helfen oder stören.
+
+### Build 79 (17.12.2026)
+
+#### Geändert
+- **Eine Regel für die Ausrichtung – in allen Formularen** (Rückmeldung 17.12.2026: „mal oben, mal unten“): Steht in einer Zeile ein Eingabefeld, sitzen Text und Knöpfe unten, der Text auf der Höhe des Feldinhalts. Zeilen nur aus Text und Knöpfen bleiben mittig. Gilt auch in den Bearbeiten-Dialogen (Zeile beim connect2KNX Device, Schritt bei connect2KNX Scene). Die unsichtbaren Abstandszeilen, mit denen einzelne Texte bisher nach unten geschoben wurden, sind weg.
+- **Satz neben „Anbindung an den KNX-Bus“ zeigt den Stand:** „Mit KNX-Gateway »Name« (Nummer) verbunden.“, in Rot „… ist nicht aktiv.“, ohne Gateway ein Hinweis auf „Gateway ändern“; über KNX-Instanzen „Über n KNX-Instanzen verbunden.“ Nach dem Umstellen der Auswahl (noch nicht übernommen) steht der allgemeine Satz zur gewählten Art.
+
+### Build 78 (17.12.2026)
+
+#### Geändert
+- **„Anbindung an den KNX-Bus“ ganz oben – in allen Modulen mit Bus-Anbindung** (Wunsch 17.12.2026): Sie ist die erste Entscheidung beim Einrichten und steht direkt unter dem einleitenden Text, mit einem kurzen Satz daneben statt des langen Erklärtexts. Bei connect2KNX Variable und Device ist sie schon in Schritt 1 (vor der Auswahl) zu sehen.
+- **Anbindung gesperrt, sobald Adressen verknüpft sind:** direkt am Gateway, sobald eine Gruppenadresse eingetragen ist; über KNX-Instanzen, sobald eine KNX-Instanz gewählt ist. Darunter: „Anbindung steht fest, weil schon Adressen verknüpft sind – zum Wechseln erst die Adressen löschen.“ Bisher blieben eingetragene Adressen nach dem Umstellen gespeichert, aber ungenutzt. Beim connect2KNX Device gilt die Sperre zusammen mit dem Gerät („Gerät und Anbindung stehen fest …“), „Alle Gruppenadressen löschen …“ gibt beides sofort frei. In den anderen Modulen wird die Anbindung frei, wenn die Adressen geleert und gespeichert sind.
+
+### Build 77 (17.12.2026)
+
+#### Geändert
+- **„Prüfung“ heißt jetzt „Überblick“ – in allen Modulen gleich** (Entwurf vom 17.12.2026):
+  - Alles in Ordnung: zugeklappt, Überschrift „Überblick – alles in Ordnung“. Aufgeklappt stehen die kurzen Zeilen zum Stand.
+  - Passt etwas nicht: aufgeklappt, „Überblick – ⚠ n Hinweise“; die Hinweise stehen rot und fett ganz oben (ohne „Achtung:“ davor).
+  - Fehlt noch etwas („Noch keine …“): aufgeklappt, „Überblick – noch nicht fertig eingerichtet“.
+  - Die Listen mit „Öffnen“-Knöpfen (KNX-Szenen, Quellen in Symcon, KNX-Instanzen, Lampe) fallen weg – geöffnet wird über die Tabelle bzw. das Auswahlfeld.
+  - Statusmeldungen „Details unter „Prüfung““ heißen jetzt „Details unter „Überblick““.
+- TESTEN.md: Frage an die Tester, ob der Überblick hilft.
+
+#### Behoben
+- connect2KNX Variable: Der Hinweis bei gleicher Status- und Hauptadresse nannte noch den Status-Schalter (gibt es seit Build 75 nicht mehr) – jetzt „… oder das Status-Feld leeren“.
+
+### Build 76 (16.12.2026)
+
+#### Geändert
+- **connect2KNX Device – Gerät steht fest, sobald Adressen eingetragen sind** (Rückmeldung 16.12.2026: Gerätewechsel ergab einen Mix aus alten und neuen Zeilen):
+  - Solange noch keine Gruppenadresse eingetragen ist, lässt sich das Gerät ändern – die Liste baut sich dann ganz für das neue Gerät auf, ohne Reste des alten.
+  - Mit Adressen ist das Feld „Gerät (Instanz)“ gesperrt. Darunter: „Gerät steht fest, weil schon Gruppenadressen eingetragen sind. Für ein anderes Gerät einen neuen connect2KNX Device anlegen – oder die Gruppenadressen löschen.“ und der Knopf **„Alle Gruppenadressen löschen …“** (mit Rückfrage; im Adressbuch bleiben sie). Danach ist das Feld sofort wieder frei.
+  - „Variablen neu einlesen“ bleibt für dasselbe Gerät (z. B. neue Variablen nach einem Modul-Update).
+
+### Build 75 (16.12.2026)
+
+#### Geändert
+- **connect2KNX Variable – zuerst die Variable, aufgebaut wie der Zahnrad-Dialog im Device** (Entwürfe vom 16.12.2026):
+  - Neue Instanz: zuerst nur **Variable des Geräts** und der Knopf **Experte**. Ist die Variable gewählt, sind Datentyp und Richtung schon gesetzt (aus Typ und Darstellung der Variable), ein Satz darunter sagt, was gewählt wurde. Stehen schon Adressen da, gibt es nur einen Vorschlag mit „Übernehmen“.
+  - Abschnitte: **1 · … als Wert (Datentyp)** mit Gruppenadresse Wert, Status (optional) und Richtung · **2 · Hört auch auf** (zugeklappt, Anzahl in der Überschrift) · **Erweitert: Datentyp, Umrechnung und Senden** (zugeklappt, jede Einstellung mit kurzem Satz). Adressfelder mit ✕ wie im Device.
+  - Der Schalter „Separate Adresse für den Status“ entfällt: leeres Status-Feld = keine Status-Adresse. Bestehende Instanzen verhalten sich gleich – war der Schalter aus, zeigt das Formular das Status-Feld leer.
+  - „Experte“ zeigt das ganze Formular leer, z. B. um zuerst die Gruppenadresse zu wählen; gemerkt wird das nicht.
+- **connect2KNX Device – zuerst die Instanz:** Ein neuer Device zeigt zuerst nur **Gerät (Instanz)** und **Experte**. Beim ersten Auswählen (Liste leer) werden die Variablen gleich eingelesen; danach nur per **„Variablen neu einlesen“**, das mit „Von anderem connect2KNX Device übernehmen“ in einen zugeklappten Bereich wandert. Die Liste steht oben, ihre Überschrift zeigt „Variablen – n, davon m mit KNX verbunden“.
+- **Datentyp aus der Variable** (gemeinsam für Device und Variable): Prozent als nur lesbare Kommazahl (z. B. Luftfeuchte) wird jetzt 9.007, mit Aktion (Helligkeit, Lautstärke) bleibt es 5.001.
+
+### Build 74 (16.12.2026)
+
+#### Behoben
+- connect2KNX Device, Zahnrad-Dialog: Der Name aus dem Adressbuch neben dem Adressfeld („nicht im Adressbuch“, Name …) stand etwas tiefer als Knöpfe und Adresse. Jetzt steht er direkt in der Zeile und damit mittig zu den Knöpfen – wie bei den anderen Geräten.
+
+### Build 73 (16.12.2026)
+
+#### Geändert
+- **Rote Meldungen unter dem Adressfeld statt daneben** (Wunsch 16.12.2026): „Geleert – Datentyp geändert (war …)“ und „Falscher Datentyp …“ stehen jetzt in einer eigenen Zeile direkt unter dem Feld, links bündig – nicht mehr hinter den Knöpfen. Der Name aus dem Adressbuch steht wie gewohnt daneben. Gilt für alle Geräte mit Adressfeldern (eine größere Schrift kennt Symcon für Beschriftungen nicht – rot und fett ist das Auffälligste).
+
+#### Behoben
+- connect2KNX Device, Zahnrad-Dialog: Die Überschriften der Abschnitte („1 · … als Wert (13.001 …)“) zeigten nach dem Ändern des Datentyps noch den alten – jetzt ziehen sie sofort mit.
+
+### Build 72 (16.12.2026)
+
+#### Geändert
+- **Datentyp ändern leert Adressen – jetzt mit Hinweis an der richtigen Stelle** (Rückmeldung 16.12.2026: „ist einfach weg“): Neben jedem geleerten Adressfeld steht rot und fett „Geleert – Datentyp geändert (war 31/4/1)“ – dort, wo sonst der Name aus dem Adressbuch steht. Der Hinweis unter dem Datentyp ist dann ebenfalls rot. Gilt für connect2KNX Device (Zahnrad-Dialog) und connect2KNX Variable.
+
+### Build 71 (16.12.2026)
+
+#### Geändert
+- connect2KNX Address Book, neue Gruppenadresse anlegen: Ist die Adresse noch nicht im Adressbuch, wird aber schon verwendet, heißt der Hinweis jetzt „Noch nicht im Adressbuch – wird verwendet in: …“ (vorher „Frei im Adressbuch, …“ – „frei“ klang, als wäre die Adresse unbenutzt).
+
+### Build 70 (16.12.2026)
+
+#### Geändert
+- **connect2KNX Address Book, „Aus der ETS einlesen“:** Der Stand („Im Adressbuch: … Gruppenadressen, davon … mit Datentyp · eingelesen am … aus einem XML-Export (… kB)“) steht jetzt unter Dateifeld und Knöpfen, normal geschrieben – oben bleibt nur der kurze Satz, was das Adressbuch ist. Neu dabei: die Größe der zuletzt eingelesenen Datei.
+- Ist schon etwas eingelesen, heißen Feld und Knopf „Neuen XML-Export auswählen“ und „Neu einlesen“ (vorher „XML-Export auswählen“ / „Einlesen“).
+- Die Meldung nach dem Einlesen ist kurz („Eingelesen.“ bzw. mit „… in Symcon angelegte behalten“) – die Zahlen stehen im Stand darüber.
+- **„Aus der ETS einlesen“ ist zugeklappt**, sobald einmal eingelesen ist (neu eingelesen wird selten – bei Bedarf aufklappen). Die Überschrift zeigt den Stand, z. B. „Aus der ETS einlesen – 3327 Adressen, eingelesen am 06.12.2026“, und bei Problemen aus dem letzten Import „· ⚠ 2 Änderungen prüfen“. Solange das Adressbuch leer ist, ist der Bereich offen.
+
+### Build 69 (16.12.2026)
+
+#### Geändert
+- **connect2KNX Address Book, Löschen:** Statt der festen Rückfrage ein eigenes Fenster „Gruppenadresse löschen?“ mit Adresse und Name. Wird die Adresse noch verwendet, steht dort rot „⚠ Wird an n Stellen verwendet:“ mit den Stellen (ID, Instanz, Feld) und dem Satz, dass nur der Eintrag im Adressbuch gelöscht wird – die Geräte benutzen die Adresse weiter. Knopf „Trotzdem löschen“, sonst „Löschen“; „Abbrechen“ unten.
+- **Fenster „Wo verwendet?“:** Abstand zwischen den Knöpfen; bei nur einer Stelle ist „Instanz öffnen“ gleich aktiv und trägt den Namen der Instanz; die Liste ist nur so hoch wie nötig (bis 5 Zeilen).
+
+#### Behoben
+- Adressbuch, „Bearbeiten“: Über dem Adressfeld stand „Frei im Adressbuch …“, obwohl der Eintrag im Adressbuch steht. Jetzt „In Symcon angelegt – wird verwendet in: …“ bzw. „In Symcon angelegt.“
+
+### Build 68 (16.12.2026)
+
+#### Neu
+- **connect2KNX Address Book: Bericht nach dem Import.** Ab dem zweiten Import aus der ETS zeigt das Adressbuch, was sich gegenüber dem Stand davor geändert hat: Namen, Datentypen, Adressen nicht mehr in der ETS und neue Adressen – als Zeile mit den Zahlen und als Liste „Adresse | Änderung | Vorher | Jetzt | Verwendet“. Rot (und oben) stehen Adressen, die fehlen, aber noch verwendet werden, und neue Datentypen, die anders auf dem Bus ankommen, als ein Gerät es erwartet. „Wo verwendet? …“ für die markierte Zeile. Der Bericht bleibt bis zum nächsten Import; „Liste leeren“ nimmt ihn mit.
+- **„Instanznamen angleichen …“:** Instanzen, die noch genau den alten Adressnamen tragen, lassen sich auf den neuen umbenennen – Liste mit aktuellem und neuem Namen, nichts vorab angehakt, „Alle anhaken“ / „Keinen anhaken“, Umbenennen erst nach Rückfrage. Der Knopf erscheint nur, wenn es etwas anzugleichen gibt.
+
+### Build 67 (16.12.2026)
+
+#### Geändert
+- **Datentyp ändern leert die Adressen, wenn sich das Format auf dem Bus ändert** (wie in der ETS):
+  - **connect2KNX Device**, Zahnrad-Dialog: „Datentyp Wert“, „Datentyp Dimmen“ und „Datentyp feste Werte“ leeren beim Ändern die Adressen ihres Abschnitts. Unter jeder Auswahl steht, welcher Abschnitt betroffen ist; danach „Abschnitt n geleert – Datentyp geändert.“ „Abbrechen“ im Dialog nimmt alles zurück.
+  - **connect2KNX Variable:** „Datentyp“ und „Einheit“ leeren Gruppenadresse und Status-Adresse (bzw. die gewählten KNX-Instanzen), mit Hinweis darunter. Wird eine Adresse über „Aus Adressbuch wählen“ samt Datentyp übernommen, bleibt sie natürlich stehen – geleert wird dann nur eine alte Status-Adresse.
+  - **Gleiche Kodierung behält die Adressen** (z. B. 9.001 ↔ 9.004, 1.001 ↔ 1.002, 13.010 ↔ 13.013) – Hinweis „Gleiche Kodierung – Adressen bleiben. Datentyp in der ETS ggf. anpassen.“
+  - In Listen mit einer Datentyp-Spalte (connect2KNX Variable „Weitere Adressen“, eigene Messwerte der connect2KNX Weather Station) meldet Symcon keine Änderung einer Zelle – dort fällt ein unpassender Typ weiterhin in der Prüfung als „Falscher Datentyp“ auf.
+- **Prüfung „Falscher Datentyp“ genauer bei 1-Byte-Werten:** 5.001 (Prozent) und 5.003 (Winkel) werden umgerechnet, 5.004/5.010 nicht – das fällt jetzt auf, auch wenn der Haupttyp gleich ist.
+- **connect2KNX Variable: „Wert“ schaltbar wie eine Handbetätigung am Gerät.** Geschaltet wird die gekoppelte Variable (über ihre Aktion), der Connector meldet danach wie gewohnt auf den Bus – kein eigener Sendeweg. Gilt für Schalten (1 Bit, als Schalter) und 1-Byte-Werte wie Dimmwert oder Position (als Schieberegler), nur wenn die gekoppelte Variable eine Aktion hat und ihr Wert auf den Bus geht. Zähler, Leistung, Text, Auslöser usw. bleiben Anzeige, „Status“ immer.
+- **connect2KNX Scene, Assistent, Seite „KNX-Wert“:**
+  - Eine eingetippte Adresse, die nicht im Adressbuch steht, heißt in der Liste „nicht im Adressbuch“ (vorher „ohne Namen“).
+  - Ungültige Adresse (z. B. 34/2/15): klare Meldung mit den erlaubten Bereichen (Hauptgruppe 0–31, Mittelgruppe 0–7, Untergruppe 0–255) statt „keine Treffer“.
+  - Das Pflichtfeld „Name im Adressbuch“ ist rot markiert, solange es leer ist.
+
+#### Behoben
+- connect2KNX Scene, „KNX-Wert“: Nach dem Wechsel auf eine Adresse ohne Adressbuch-Eintrag stand unter „Datentyp“ noch der Typ der vorherigen Adresse.
+- connect2KNX Variable: Die Darstellung von „Wert“/„Status“ bei 1 Bit enthielt Angaben, die neuere Symcon-Versionen ablehnen können („unbekannte Unterparameter“).
+
+### Build 66 (16.12.2026)
+
+#### Geändert
+- **Voraussetzung jetzt Symcon 9.1** – die Assistenten (z. B. „Schritt hinzufügen“ der KNX-Szene) nutzen Fenster mit mehreren Seiten, die es erst ab 9.1 gibt.
+- **connect2KNX Scene, Szene anhalten:**
+  - „Erneutes Auslösen während des Ablaufs“ hat die dritte Möglichkeit **„Abbrechen“**: Nochmal auslösen hält den Ablauf an, auch mit derselben Szenennummer vom Taster.
+  - **„Ausführen“ ausschalten** hält eine laufende Szene immer an.
+  - Neue Funktion **`C2KSZ_Stop`**.
+  - Angehalten wird nach dem aktuellen Schritt; schon Ausgeführtes bleibt. *Status* zeigt „Abgebrochen nach Schritt n von m“.
+- **connect2KNX Scene, Assistent, Seite „KNX-Wert“:**
+  - **Datentyp fest, wenn das Adressbuch ihn kennt** – die Auswahl verschwindet, stattdessen „Datentyp aus dem Adressbuch: …“. „Weiter“ nimmt immer diesen Typ.
+  - **Name für den Adressbuch-Eintrag ohne Vorbelegung** – nur die Beschriftung „Name im Adressbuch (Pflicht)“ im Feld.
+  - Die Zeile darunter zeigt, **wo die Adresse landet**: „Landet in: Licht / Schalten“, oder der Name der bekannten Hauptgruppe und welche Gruppe neu ist.
+- **connect2KNX Address Book:**
+  - Neue Auswahl **„Sortieren nach“** (Adresse, Name, Gruppe, Datentyp, Quelle, Verwendet): sortiert **alle** Treffer, gezeigt werden danach die ersten 300. Die Pfeile in den Spaltenköpfen sortieren nur die angezeigten Zeilen – das sagt jetzt auch die Zeile über der Liste.
+  - Fenster **„Wo verwendet?“** breiter, die Spalten werden nicht mehr abgeschnitten, weniger leere Zeilen; der Knopf heißt „Instanz öffnen“ und ist grau, bis eine Zeile markiert ist.
+- **TESTEN.md:** Anleitung für Tester – Einstieg, Sicherheitshinweise, wie man Fehler meldet (im Forum-Thread). Im README verlinkt.
+
+#### Behoben
+- Adressbuch: Sortieren über den Spaltenkopf „Verwendet“ zeigte bei „alle Adressen“ nur die wenigen verwendeten unter den ersten 300.
+
+### Build 65 (16.12.2026)
+
+#### Geändert
+- **Die Bibliothek heißt jetzt connect2KNX** (vorher KNXconnect), das Repository ebenso.
+- **Englische Gerätenamen, überall gleich** – in der Spalte „Typ“ im Objektbaum, in „Instanz hinzufügen“ und als Überschrift im README:
+
+| vorher | jetzt |
+|---|---|
+| KNX-Adressbuch | connect2KNX Address Book |
+| Schalt-/Dimmaktor | connect2KNX Switch Dim Actuator |
+| RGB(W)-Aktor | connect2KNX RGBW Actuator |
+| Tunable-White-Aktor | connect2KNX Tunable White Actuator |
+| KNX-Szene | connect2KNX Scene |
+| Szenen-Aktor | connect2KNX Scene Actuator |
+| Variablen-Connector | connect2KNX Variable |
+| Geräte-Connector | connect2KNX Device |
+| Wetterstation | connect2KNX Weather Station |
+| Uhrzeitgeber | connect2KNX Clock |
+
+- Formulare, Hinweise und README bleiben deutsch.
+- Der Knopf **„Dokumentation“** springt je Gerät zu seinem Abschnitt im README.
+
+#### Wichtig beim Update
+- **Bestehende Instanzen laufen weiter** – Kennungen (GUIDs), Einstellungen, Variablen, Archive und die Namen der Instanzen bleiben.
+- **Funktionen für Skripte haben neue Präfixe:** `C2KAB_`, `C2KSD_`, `C2KRGB_`, `C2KTW_`, `C2KSA_`, `C2KSZ_` (z. B. `C2KSZ_Run`), `C2KV_`, `C2KG_`, `C2KW_`, `C2KZ_` (vorher `KC…_`).
+
+## Version 1.4
+
+### Build 64 (15.12.2026)
+
+#### Geändert
+- **KNX-Szene, Assistent, Seite „KNX-Wert“:**
+  - **Neue Adresse gleich ins Adressbuch:** Steht die eingetippte Adresse nicht im Adressbuch, erscheinen darunter ein Haken „Ins Adressbuch übernehmen (mit „Weiter“)“ und das Feld **Name** (vorbelegt „[ID] Szene KNX-Wert senden“), bei einer neuen Haupt- oder Mittelgruppe auch deren Namen. „Weiter“ legt den Eintrag an (Quelle Symcon, Datentyp aus der Auswahl). Ohne Haken wird nur der Schritt angelegt.
+  - **Datentyp ohne Vorbelegung,** wenn das Adressbuch ihn nicht kennt: „– Datentyp wählen –“, „Weiter“ erst nach der Wahl. „Den Datentyp schlägt das Adressbuch vor“ steht nur noch, wenn das auch stimmt.
+  - **Jeder neue Schritt beginnt leer** – Suchfeld und Auswahl merken sich nicht mehr die letzte Adresse.
+- **Knopf links: „Abbrechen“ bis zur letzten Seite, dort „Fertig“.**
+
+### Build 63 (15.12.2026)
+
+#### Geändert
+- **KNX-Szene, Assistent „Schritt hinzufügen“:**
+  - Jede Seite zeigt in der Überschrift, wo man steht: „1 · Was soll passieren?“, dann „2 von 4 · Variable“, „3 von 4 · Aktion“ usw. (Variable und KNX-Wert 4 Seiten, Skript und Szene 3).
+  - Das Fenster ist auf allen Seiten gleich breit und springt nicht mehr zwischen groß und klein.
+  - Letzte Seite „✓ Schritt hinzugefügt“ neu: ganz oben orange „Noch nicht gespeichert – erst mit „Änderungen übernehmen““, darunter alle Schritte als Tabelle mit Pause, der neue Schritt grün hinterlegt. Der Schritt steht nicht mehr doppelt da.
+  - „Zurück“ ist auf der letzten Seite ausgegraut – der Schritt ist dann schon angelegt. Vorher konnte man zurückgehen und ihn mit „Weiter“ ein zweites Mal anlegen.
+
+### Build 62 (15.12.2026)
+
+#### Geändert
+- **Die Bibliothek heißt jetzt KNXconnect** (vorher SYMAKTOR), das Repository ebenso. Die Geräte heißen in „Instanz hinzufügen“ „Gerät (KNXconnect)“, ohne „(virtuell)“ – zum Finden „KNXconnect“ ins Suchfeld tippen.
+- **KNX-Kopplung heißt jetzt Variablen-Connector, Geräte-Kopplung heißt Geräte-Connector.**
+- Neue Modul- und Ordnernamen mit KC davor (z. B. KCSchaltDimmAktor, KCVariablenConnector), gemeinsame Dateien unter `libs/KC….php`.
+- Der Knopf **„Dokumentation“** springt je Gerät direkt zu seinem Abschnitt im README.
+- Im README ein Satz zur Abgrenzung: KNXconnect ist kein KNX-Gateway zum Kaufen und hat nichts mit Produkten ähnlichen Namens zu tun.
+
+#### Wichtig beim Update
+- **Bestehende Instanzen laufen weiter** – die Kennungen (GUIDs) sind unverändert, Einstellungen, Variablen, Archive und die Namen der Instanzen bleiben.
+- **Funktionen für Skripte haben neue Präfixe.** Skripte, die eine dieser Funktionen aufrufen, einmal anpassen:
+
+| Gerät | alt | neu |
+|---|---|---|
+| KNX-Adressbuch | `KAB_` | `KCAB_` |
+| Schalt-/Dimmaktor | `VKA_` | `KCSD_` |
+| RGB(W)-Aktor | `VKRGB_` | `KCRGB_` |
+| Tunable-White-Aktor | `VKTW_` | `KCTW_` |
+| Szenen-Aktor | `VKSA_` | `KCSA_` |
+| KNX-Szene | `KSZ_` | `KCSZ_` (z. B. `KCSZ_Run`) |
+| Variablen-Connector | `VKK_` | `KCV_` |
+| Geräte-Connector | `VKG_` | `KCG_` |
+| Wetterstation | `VKW_` | `KCW_` |
+| Uhrzeitgeber | `VKZ_` | `KCZ_` |
+
+## Version 1.3
+
+### Build 61 (15.12.2026)
+
+#### Geändert
+- **Geräte-Kopplung, Dialog beim Zahnrad:** jedes Adressfeld hat jetzt die Reihe Feld · **✕** (Feld leeren) · **Auswählen** · Name. „Auswählen“ öffnet das Auswahlfenster für genau dieses Feld (passender Datentyp, mit dem Variablennamen vorgesucht), „Übernehmen“ schreibt direkt ins Feld im Dialog. Der Name sitzt auf Höhe der Adresse.
+- Geräte-Kopplung, **„Erweitert“** nach Abschnitten gegliedert (Zu 1 · Wert / Zu 2 · Dimmen / Zu 3 · Feste Werte), unter jeder Einstellung ein Satz, was sie bewirkt. „Nach dem Start“ heißt jetzt „Nach einem Neustart von Symcon“ mit den Möglichkeiten „nichts tun“, „aktuellen Wert auf den Bus senden“, „Wert vom Bus abfragen, Gerät darauf setzen“.
+- Geräte-Kopplung, Knopf unter der Liste heißt **„Gruppenadresse zuordnen …“**. Im Fenster zuerst „Wofür ist die Adresse?“ – ohne Vorauswahl, benannt wie die Abschnitte im Dialog mit der jetzigen Adresse („1 · Lautstärke als Wert – Gruppenadresse Wert (jetzt 31/4/1)“). Die Liste erscheint erst danach, gefiltert nach Datentyp und mit dem Variablennamen vorgesucht.
+- **Falscher Datentyp (alle Geräte):** passt der Datentyp aus der ETS nicht zum Feld (anderer Haupttyp), steht neben dem Feld rot und fett „Falscher Datentyp: in der ETS … – dieses Feld braucht …“. Die Prüfung meldet einen Fehler, und die Adresse wird nicht benutzt.
+- **KNX-Adressbuch:**
+  - Spalte „Verwendet“ nur noch als Zahl, „Beschreibung“ aus der Liste genommen.
+  - Neuer Knopf **„Wo verwendet? …“** öffnet ein eigenes Fenster mit Adresse, Name · Datentyp · Quelle, der Tabelle ID | Instanz | Feld | Datentyp, „Instanz öffnen“ und „Ins Adressbuch übernehmen …“. Werden verschiedene Datentypen verwendet: rote Warnung und ⚠ in der Zeile. Der Bereich „Wo wird eine Adresse verwendet?“ unten entfällt.
+  - Knopf „Adresse hinzufügen …“ heißt **„Neue Gruppenadresse erstellen …“**; „Löschen“ mit Abstand zu den anderen Knöpfen. Ohne markierte Zeile sind die Knöpfe grau (sonst Hinweis „Bitte eine Gruppenadresse in der Liste markieren.“).
+  - **Ins Adressbuch übernehmen:** Ist die Adresse in einem Gerät eingetragen, steht ihr Datentyp fest („Festgelegt: …“). Der Name ist vorbelegt mit ID der Instanz, Gerät und Feld, z. B. „[12345] Deckenlautsprecher Steuerung Play“. Dafür meldet jedes Gerät seine Adressen samt Datentyp und Feld selbst.
+  - **Pflichtfelder:** Name und – bei neuer Gruppe – die Namen von Haupt- und Mittelgruppe; leer rot markiert, ohne wird nicht gespeichert.
+- **KNX-Szene, Assistent:** letzte Seite heißt „Schritt hinzugefügt“ und zeigt oben grün den neuen Schritt, darunter alle Schritte der Szene (der neue fett) und deutlich „Weiter: noch einen Schritt hinzufügen · Fertig: Fenster schließen“. Im Schritt-Dialog ein ✕ zum Leeren der Adresse.
+- **Adressen in Suchfeldern:** „1 2 3“ wird auch in Suchfeldern sofort zu „1/2/3“ (Auswahlfenster, Assistent der KNX-Szene, Adressbuch).
+
+#### Behoben
+- Geräte-Kopplung, „Gruppenadresse zuordnen“: das Fenster zeigte „Wert“, eingetragen wurde aber als Status-Adresse.
+- KNX-Adressbuch: nach dem Speichern sprang die Liste auf „alle Adressen“ zurück, obwohl oben eine andere Ansicht gewählt war.
+
+### Build 60 (15.12.2026)
+
+#### Neu
+- **KNX-Adressbuch: Adressen in Symcon anlegen.** „Adresse hinzufügen …“ mit Gruppenadresse, Name, Datentyp, Haupt-/Mittelgruppe und Beschreibung; neben dem Adressfeld sofort „frei“, „schon im Adressbuch“ oder „wird verwendet in …“; **„Nächste freie“** schlägt zur Haupt-/Mittelgruppe die kleinste freie Unteradresse vor (weder im Adressbuch noch in einem Gerät). Gruppennamen werden aus vorhandenen Einträgen ergänzt.
+- Solche Einträge haben die **Quelle „Symcon“**: nur sie lassen sich bearbeiten und löschen; ein neuer ETS-Import lässt sie stehen, kommt dieselbe Adresse aus der ETS, gilt der ETS-Eintrag. Haupt- und Mittelgruppe werden getrennt gespeichert (Vorbereitung für den Export).
+- **„Ins Adressbuch übernehmen“:** in der Liste (Anzeigen → „verwendet, aber nicht im Adressbuch“), bei „Wo wird eine Adresse verwendet?“ und in allen Geräten im Auswahlfenster für eine getippte Adresse (Name aus Gerät und Feld, Datentyp des Felds, mit Rückfrage).
+- Liste: Spalten **Quelle** und **Verwendet** („2× Wandlampe, Player Wohnzimmer“), Auswahl **Anzeigen**: alle / verwendet / in Symcon angelegt / verwendet, aber nicht im Adressbuch.
+
+### Build 59 (15.12.2026)
+
+#### Behoben
+- Geräte-Kopplung, **Feste Werte per Taster:** Bei Zeilen aus Build 56 bzw. nach dem Dialog fehlte der zu setzende Wert – jedes Telegramm setzte die Variable auf 0 (z. B. „Zurück“ statt „Pause“). Der Wert kommt jetzt aus der Variable selbst (der n-te Wert ihrer Auswahl); im Debug steht „Fester Wert: Steuerung ← 2 (Pause 31/6/2)“. Ohne bekannten Wert wird nichts gesetzt.
+
+#### Geändert
+- Geräte-Kopplung, Prüfung: **dieselbe Gruppenadresse mehrfach eingetragen** wird gemeldet (z. B. „Wiedergabe · Wert“ und „Lautstärke · Dimmen“ auf 31/5/1) – sonst kämen Telegramme der einen Funktion bei der anderen an.
+- Geräte-Kopplung, „Erweitert“: kürzere Texte in den Auswahlen „Datentyp Dimmen“ und „Datentyp feste Werte“ (wurden abgeschnitten).
+
+### Build 58 (15.12.2026)
+
+#### Behoben
+- Geräte-Kopplung ließ sich nach dem Update auf Build 57 nicht laden („Access level to …::Migrate() must be public“): Eine interne Funktion hieß wie eine Funktion von Symcon selbst – umbenannt.
+
+### Build 57 (15.12.2026)
+
+#### Geändert
+- **Geräte-Kopplung: eine Zeile je Variable statt einer Zeile je Art.** Der Dialog beim Zahnrad zeigt von Anfang an alles, was zur Variable passt, in drei nummerierten Abschnitten mit Erklärung und KNX-Datentyp in der Überschrift: **1 · Wert** (mit optionaler Status-Adresse und Richtung), **2 · Dimmen per Taster** (3.007 – lang drücken, loslassen = Stopp; Schrittweite, Ober- und Untergrenze), **3 · Feste Werte per Taster** (je Wert eine Adresse). Eine leere Adresse heißt „wird nicht benutzt“. Nicht Passendes steht grau mit Begründung; Datentypen, Wiederholzeit und Senden-Verhalten unter „Erweitert“. Kein Umstellen einer „Art“ mehr.
+- Liste: **Haken „Aktiv“ ganz vorne**, direkt umschaltbar; Spalte **„Mit KNX verbunden“** in Worten („Wert 31/4/1 · Dimmen 31/4/3 · Pause 31/4/11“).
+- Knöpfe unter der Liste: „Gruppenadresse aus dem Adressbuch …“ (mit Wahl, wofür die Adresse eingetragen wird), „Variable hinzufügen“, „Variable öffnen“ – mit gleichmäßigen Abständen. „Auslöser-Zeilen anlegen“ entfällt (steckt im Dialog).
+- Einstellungen aus Build 56 werden beim Öffnen automatisch in die neue Form übernommen.
+- **Auswahlfenster „Gruppenadresse wählen“ (alle Geräte):** eine vollständige Adresse im Suchfeld ist immer wählbar – steht sie nicht im Adressbuch, mit dem Vermerk „nicht im Adressbuch“; „Übernehmen“ ohne markierte Zeile nimmt die getippte Adresse.
+- Adressfelder in den Dialogen der Geräte-Kopplung und beim Schritt „KNX-Wert senden“ der KNX-Szene: „31 4 1“ → „31/4/1“, daneben der Name aus dem Adressbuch (spätestens beim Speichern umgestellt).
+
+### Build 56 (15.12.2026)
+
+#### Neu
+- **Geräte-Kopplung (Arbeitstitel):** verbindet ein ganzes Gerät in Symcon (Player, Wallbox, Zähler …) mit dem KNX-Bus – je Variable eine oder mehrere Zeilen in einer Tabelle mit Bearbeiten-Dialog. Arten je Zeile:
+  - **Wert koppeln** – in eine oder beide Richtungen, wahlweise mit eigener Status-Adresse; je Zeile „Bei Änderung senden“, „Zyklisch senden“, „Nach dem Start“ (nichts / Gerätewert senden / Wert vom Bus abfragen) und „Leseanfragen beantworten“
+  - **Auslöser** – ein Telegramm setzt die Variable auf einen festen Wert (z. B. Taster „Weiter“ → Steuerung = Weiter)
+  - **Schritt** – lauter/leiser per Taster: 3.007 solange gedrückt (Stopp beim Loslassen), 1.007/1.008 je Druck ein Schritt; Schrittweite, Wiederholung und Grenzen einstellbar
+- **„Variablen einlesen“** nur auf Knopfdruck: vorhandene Zeilen bleiben, neue Variablen bekommen eine Zeile mit Vorschlag (Datentyp aus Typ und Darstellung: Auswahl → 5.010, % → 5.001, W → 14.056, kWh → 13.013, Text → 16.000 …; Variable ohne Aktion → nur Gerät → KNX). Fehlende Variablen werden markiert und deaktiviert. Gruppenadressen bleiben leer.
+- **„Auslöser-Zeilen anlegen“** für die markierte Variable: je fester Wert eine Zeile (1.017).
+- **„Von anderer Geräte-Kopplung übernehmen“:** Zeilen eines gleichartigen Geräts, zugeordnet über den Ident der Variablen, ohne Gruppenadressen.
+- „Gruppenadresse wählen“ / „Status-Adresse wählen“ für die markierte Zeile aus dem Adressbuch; Knopf zum Öffnen der Variable.
+- Beide Anbindungen: direkt am KNX-Gateway (Standard) oder über KNX-Instanzen (Dimmen relativ über die Instanz mit Richtung und Schrittweite).
+- Funktions-Präfix `VKG` (Arbeitsstand, Namensrunde folgt).
+
+### Build 55 (15.12.2026)
+
+#### Geändert
+- KNX-Szene, Schritt „KNX-Wert senden“: Suche und Auswahl auf **einer** Seite – oben das Suchfeld, darunter erscheinen beim Tippen sofort die Treffer und der Datentyp. Der Datentyp folgt der gewählten Adresse. Bisher waren das zwei Seiten.
+
+#### Neu
+- Szenen-Aktor: Knopf **„Aus Adressbuch wählen“** neben dem Namen – holt Name und Szenen-Adresse in einem Schritt, wie bei der KNX-Kopplung.
+
+### Build 54 (14.12.2026)
+
+#### Geändert
+- Adressbuch, „Wo wird eine Adresse verwendet?“: Eine eingetippte Adresse wie „1 1 8“ wird wie in den Geräten sofort als „1/1/8“ geschrieben.
+
+### Build 53 (14.12.2026)
+
+#### Geändert
+- Adressbuch, „Wo wird eine Adresse verwendet?“: Der Knopf „Suchen“ entfällt – gesucht wird sofort beim Eintippen einer vollständigen Adresse, beim Markieren einer Zeile und beim Umschalten des Hakens. Neben der Adresse steht ihr Name aus dem Adressbuch bzw. „nicht im Adressbuch“; eine unvollständige Adresse leert die Liste.
+
+#### Am echten System bestätigt
+- „Wo wird eine Adresse verwendet?“ findet die KNX-Instanzen von Symcon (Haken an).
+
+### Build 52 (14.12.2026)
+
+#### Neu
+- KNX-Szene: neue Schrittart **„KNX-Wert auf eine Gruppenadresse senden“** – Adresse aus dem Adressbuch suchen (oder direkt eintragen), Datentyp wird vorgeschlagen, Wert passend zum Datentyp. Gesendet wird über den Szenen-Aktor, zu dem die Szene gehört (nur direkt am KNX-Gateway). Ohne Aktor meldet die Prüfung den Schritt.
+- Szenen-Aktor: Funktion `VKSA_SendValue` für diese Schritte.
+- KNX-Adressbuch: **„Wo wird eine Adresse verwendet?“** – zeigt jede Stelle, an der eine Gruppenadresse eingetragen ist (Instanz und Feld, Listenzeile, Szenenschritt), mit Knopf zum Öffnen. Eine Zeile im Adressbuch markieren genügt. Wahlweise auch die KNX-Instanzen von Symcon durchsuchen. Funktion `KAB_Usage`.
+
+### Build 51 (14.12.2026)
+
+#### Geändert
+- Szenen-Aktor: Die Test-Knöpfe heißen jetzt nach dem, was im Alltag passiert: **„Ausführen und auf den Bus senden“** (wie die Variable „Ausführen“ – die Szene läuft, ihre Nummer geht raus) und **„Nur in Symcon ausführen“** (wie vom Taster – die Szene läuft, nichts wird gesendet). Der bisherige Knopf „Auf den Bus senden“ schickte nur die Nummer, ohne die Szene auszuführen – das war missverständlich und entfällt.
+
+#### Am echten Bus bestätigt
+- Szenen-Aktor und KNX-Szene: Szenennummer vom Bus startet die Szene, nichts geht zurück; in Symcon ausgelöst geht die Nummer genau einmal raus, das eigene Echo startet die Szene nicht erneut. „KNX-Szene öffnen“ für die markierte Zeile funktioniert.
+
+### Build 50 (14.12.2026)
+
+#### Neu
+- Szenen-Aktor: Knopf **„KNX-Szene öffnen“** unter der Liste – Zeile markieren, der Knopf zeigt dann auf diese Szene („Szene ‚Heim‘ öffnen“). Nach „Neue KNX-Szene“ zeigt er auf die neue Szene; der zweite Knopf „Szene öffnen“ unter der Liste aus Build 49 entfällt.
+- Szenen-Aktor: Knopf **„Vorhandene KNX-Szene hinzufügen“** neben „Neue KNX-Szene“ – Fenster mit den freien KNX-Szenen und der nächsten freien Nummer. Das „Hinzufügen“ der Liste ist dafür abgeschaltet, weil dort nicht klar war, was hinzukommt.
+
+#### Geändert
+- **Eine KNX-Szene gehört zu genau einem Szenen-Aktor.** Die Auswahl bietet nur Szenen an, die keinem anderen Aktor gehören; steht eine Szene in zwei Aktoren, meldet die Prüfung das (Status Fehler), und die Szene selbst zeigt eine Warnung.
+- KNX-Szene: Gehört sie noch zu keinem Aktor, empfiehlt ihr Formular „Neue KNX-Szene“ im Szenen-Aktor als üblichen Weg.
+
+### Build 49 (14.12.2026)
+
+#### Neu
+- Szenen-Aktor: Nach „Neue KNX-Szene“ → „Anlegen“ bleibt das Fenster offen und bietet **„Szene öffnen“** an – damit geht es direkt in der neuen Szene mit den Schritten weiter. Derselbe Knopf steht auch unter der Liste.
+- Szenen-Aktor: Knopf **„Im Objektbaum nach Nummer ordnen“** – setzt die Szenen unter dem Aktor auf die Position ihrer Nummer und „Letzte Szene“ ganz nach oben. Nur auf Klick; von allein ordnet der Aktor nie um.
+
+#### Geändert
+- Szenen-Aktor: Die Spalte **„KNX-Szene“** ist jetzt eine eigene Auswahl, die nur KNX-Szenen anbietet, kurz mit ID („Heim (56896)“). Bisher bot sie alle Instanzen an und zeigte den ganzen Pfad – die Einschränkung auf KNX-Szenen wirkte in Symcon nicht.
+- Szenen-Aktor: „Letzte Szene“ wird ganz oben angelegt (Position 0), neue KNX-Szenen an der Position ihrer Nummer. Gilt für neu angelegte Objekte; vorhandene ordnet der neue Knopf.
+
+### Build 48 (14.12.2026)
+
+#### Neu
+- **KNX-Szene:** eine Instanz pro Szene mit einem Ablauf aus Schritten – Variable ändern (umschalten, ein/aus, Wert setzen, erhöhen/verringern, Text), Skript starten oder eine andere KNX-Szene starten. Nach jedem Schritt eine einstellbare Pause; Reihenfolge per Drag-and-drop, Bearbeiten mit dem Stift, Hinzufügen über einen Assistenten. Einstellbar, ob ein erneutes Auslösen während des Ablaufs ignoriert wird oder die Szene von vorn beginnt. Schleifenschutz: Eine Szene startet sich nie selbst, auch nicht über Umwege. Variable „Ausführen“ als Schalter (auch für eine Sprachsteuerung geeignet) und „Status“, Funktion `KSZ_Run`. Das Formular zeigt, in welchem Szenen-Aktor die Szene verwendet wird.
+- **Szenen-Aktor (virtuell):** hängt an einer Szenen-Adresse (DPT 17.001/18.001) und ordnet jeder Szenennummer 1–64 eine KNX-Szene zu. Kommt die Nummer vom Bus, läuft die Szene ab; wird die Szene in Symcon ausgelöst, sendet der Aktor ihre Nummer auf den Bus (abschaltbar). Was vom Bus kommt, wird nie zurückgesendet, das eigene Echo wird erkannt. Knopf „Neue KNX-Szene“ legt eine Szene unter dem Aktor an und trägt sie gleich in die Liste ein. Test-Knöpfe „Vom Bus simulieren“ und „Auf den Bus senden“. Beide Anbindungen (direkt am Gateway oder über eine KNX-Instanz), Auswahl und Vorschlag aus dem Adressbuch.
+
+#### Geändert
+- Adressbuch, Vorschläge und Prüfung aller Geräte: **Szenennummer (17.x) und Szenensteuerung (18.x) gehören zusammen.** „Auswählen“ für ein Szenen-Feld zeigt beide, und eine Adresse mit dem jeweils anderen Szenen-Datentyp gilt nicht mehr als „in der ETS mit anderem Datentyp angelegt“.
+
+### Build 47 (14.12.2026)
+
+#### Neu
+- KNX-Kopplung: Liste **„Weitere Adressen (nur hören)“** – wie in der ETS mehrere Gruppenadressen an einem Objekt, für Zentral-Aus, Gruppen und Szenen. Je Zeile: Gruppenadresse, Datentyp (auch ein anderer als der der Hauptadresse), „Hört auf Wert“ (z. B. nur AUS, oder Szene 3) und „Gerät bekommt“ (z. B. AUS). Auf diesen Adressen wird nie gesendet. Mit „Aus Adressbuch hinzufügen“; über KNX-Instanzen stattdessen mit einer KNX-Instanz je Zeile.
+
+### Build 46 (10.12.2026)
+
+#### Neu (vorübergehend)
+- **Diagnose der Sendeversuche.** Solange unklar ist, was bei einer Zeitüberschreitung am Gateway wirklich passiert, schreibt jedes Gerät dazu Zeilen mit „[Sendeversuch]“ ins Meldungsfenster: wann das Gateway nicht geantwortet hat, ob das Telegramm trotzdem auf dem Bus war, wann der erneute Versuch angenommen wurde und ob der Wert dadurch doppelt gesendet wurde. Ohne Störung schreibt die Diagnose nichts. Sie wird wieder ausgebaut, sobald das Verhalten geklärt ist.
+
+### Build 45 (10.12.2026)
+
+#### Neu
+- **Erneuter Sendeversuch, wenn das Gateway nicht antwortet** (alle Geräte, direkt am Gateway). Bei „Zeitüberschreitung beim Warten auf Antwort“ ging das Telegramm bisher verloren, mit einer Warnung im Meldungsfenster. Jetzt wird es nach etwa 30 Sekunden erneut gesendet, bis zu dreimal. Ein neuerer Wert für dieselbe Adresse ersetzt den wartenden Versuch; Antworten auf Leseanfragen werden nicht wiederholt. Eine Meldung gibt es erst, wenn auch der letzte Versuch scheitert – die Versuche stehen im Debug.
+
+### Build 44 (10.12.2026)
+
+#### Neu
+- KNX-Kopplung: Knopf **„Aus Adressbuch wählen“** neben dem Namen der Instanz. Eine Gruppenadresse auswählen, und Name der Instanz, Gruppenadresse sowie Datentyp und Einheit sind in einem Schritt gesetzt (vorhandene Einträge werden überschrieben; das Auswahl-Fenster weist darauf hin). Ohne Datentyp in der ETS bleibt der Datentyp stehen, mit Hinweis.
+
+#### Geändert
+- KNX-Kopplung: „Nachkommastellen der Variable“ hat die neue Standard-Wahl **„automatisch“**: Zähler (alle 12.x und 13.x – Zählimpulse, Energie, Volumen, Zeit) werden abgeschnitten, alles andere gerundet. Ein neuer Zähler ist damit von Anfang an richtig eingestellt; wer später von „runden“ auf „abschneiden“ umstellt, sieht den Wert sonst einmalig um 1 sinken. „runden“ und „abschneiden“ gibt es weiter als feste Wahl. Hinweis: Bestehende Kopplungen mit 12.x/13.x, die auf dem bisherigen Standard „runden“ standen, laufen jetzt auf „automatisch“ und können dabei einmalig um 1 sinken.
+
+### Build 43 (10.12.2026)
+
+#### Neu
+- **Feld „Name der Instanz“ oben in allen Formularen.** Ändern benennt die Instanz sofort um (ohne „Änderungen übernehmen“); die Vorschläge aus dem Adressbuch suchen danach gleich nach dem neuen Namen.
+
+#### Geändert
+- **„Direkt am KNX-Gateway“ ist der Standard** bei neu angelegten Instanzen aller Geräte und steht in der Auswahl an erster Stelle. Bestehende Instanzen behalten ihre Einstellung.
+
+#### Behoben
+- **„Auswählen“ bei allen Geräten:** Beim Öffnen des Auswahl-Fensters erschien die Meldung „Warning: Array to string conversion“. Die Inhalte der Adressfelder wurden falsch verschachtelt übergeben; dadurch startete das Fenster auch nicht mit der passenden Vorauswahl (z. B. den Adressen zur schon eingetragenen Lampe) und zeigte stattdessen alle Adressen. Betroffen waren alle Felder mit Vorschlägen.
+- KNX-Kopplung: „Auswählen“ richtet sich jetzt nach dem Datentyp, der gerade im Formular gewählt ist – auch wenn er noch nicht übernommen wurde. Vorher zeigte das Fenster nach einem Wechsel des Datentyps weiter die Adressen zum alten Typ. Auch die Beschriftung der Adressfelder („Gruppenadresse (DPT …)“), der Vorschlag daneben und „Übernehmen“ wechseln sofort mit.
+- Wetterstation: Messwerte mit ganzzahligem Datentyp (UV-Index, Windrichtung, eigene Ganzzahl-Messwerte) werden wie bei der KNX-Kopplung erst gerundet und dann verglichen – dieselbe Zahl geht nicht mehr mehrfach auf den Bus.
+
+#### Dokumentation
+- README: Abschnitt „So nutzt man das Adressbuch am besten“ – die Reihenfolge beim Einrichten (Instanz benennen, Datentyp wählen, Vorschlag übernehmen, erst zum Schluss „Änderungen übernehmen“).
+
+### Build 42 (10.12.2026)
+
+#### Neu
+- KNX-Kopplung: Schalter **„Bei Änderung senden“**. Aus = nur zyklisch senden; ist auch das zyklische Senden aus, geht der Wert nur auf Leseanfrage auf den Bus.
+- KNX-Kopplung: Auswahl **„Nachkommastellen der Variable“** (runden / abschneiden) bei Datentypen, die nur ganze Zahlen übertragen. „Abschneiden“ passt zu Zählern: Der Wert springt genau dann um, wenn die nächste volle Einheit erreicht ist.
+
+#### Behoben
+- KNX-Kopplung: Bei Ganzzahl-Datentypen (z. B. 13.013 kWh) wurde der ungerundete Wert mit dem zuletzt gesendeten verglichen. Dadurch ging ein Telegramm an beliebiger Stelle „mittendrin“ raus und wurde erst dann gerundet, und ohne Mindeständerung wurde dieselbe Zahl bei jeder kleinen Änderung erneut gesendet. Jetzt wird zuerst die ganze Zahl gebildet und dann verglichen – jede Zahl geht nur einmal auf den Bus.
+
+### Build 41 (09.12.2026)
+
+#### Neu
+- **Sendeversatz bei zyklischem Senden.** Jede Instanz hat einen eigenen, festen Versatz (aus der Instanz-ID berechnet). Das erste zyklische Telegramm nach Neustart, Modul-Update oder „Änderungen übernehmen“ kommt um diesen Versatz verschoben, danach läuft der eingestellte Abstand normal weiter. Ohne das hätten alle Instanzen mit gleichem Abstand dauerhaft in derselben Sekunde gesendet – bei vielen Instanzen zu viel für den Bus. Gilt für „Status regelmäßig wiederholen“ (Schalt-/Dimmaktor, RGB(W)-Aktor, TW-Aktor) und „Zyklisch senden“ (KNX-Kopplung).
+- KNX-Kopplung: Auch das Senden bzw. Abfragen nach dem Start von Symcon ist verteilt (20 Sekunden plus 0 bis 19 Sekunden Versatz).
+
+### Build 40 (09.12.2026)
+
+#### Geändert
+- KNX-Kopplung: Der Abgleich nach „Änderungen übernehmen“ läuft nur noch beim ersten Mal und wenn sich Datentyp, Gruppenadresse, Status-Adresse, Variable des Geräts, Richtung oder Anbindung geändert haben. Änderungen am Verhalten (Zyklus, Mindeständerung, Nachkommastellen …) senden nichts mehr.
+
+### Build 39 (09.12.2026)
+
+#### Neu
+- KNX-Kopplung: **Abgleich nach „Änderungen übernehmen“.** Eine Sekunde danach wird einmal abgeglichen, damit Bus und die Variable „Wert“ sofort stimmen – der Wert des Geräts wird gesendet bzw. bei „nur KNX → Gerät“ vom Bus abgefragt. Auslöser (1.017) und Szenen werden dabei nicht gesendet.
+
+### Build 38 (09.12.2026)
+
+#### Geändert
+- **Alle Formulare einheitlich aufgebaut** nach dem Vorbild der KNX-Kopplung: zuerst „KNX“, dann „Gerät in Symcon“, dann „Verhalten“. Es ändert sich nur die Anordnung – Einstellungen und gespeicherte Werte bleiben.
+  - Schalt-/Dimmaktor, RGB(W)- und TW-Aktor: Bereiche „KNX – Eingänge“, „KNX – Rückmeldungen“, „Gerät in Symcon (die Lampe, optional)“ und „Verhalten“, alle aufgeklappt. „Werte melden“ und „Status regelmäßig wiederholen“ stehen jetzt oben in „Verhalten“. In „Gerät“ und „Verhalten“ höchstens zwei gleich breite Felder je Zeile.
+  - TW-Aktor: Warmweiß/Kaltweiß und „Helligkeit über die Farbtemperatur“ stehen jetzt in „Verhalten“ (vorher „Grundeinstellungen“).
+  - Uhrzeitgeber: Bereiche „KNX“ (Adressen, „Zeit anfordern“, Leseanfragen) und „Verhalten“ (wann gesendet wird).
+  - Wetterstation: Die Zeilen „Quelle – Ziel“ bleiben; die Bereiche sagen im Namen, was sie enthalten, „In Betrieb“ und „Leseanfragen beantworten“ stehen bei den Messwerten, das Sendeverhalten heißt „Verhalten“.
+
+### Build 37 (09.12.2026)
+
+#### Geändert
+- KNX-Kopplung: Bereich „Verhalten“ aufgeräumt – alle Felder gleich breit und sauber untereinander, „Nachkommastellen der Anzeige“ in eigener Zeile. Die Einheit des Datentyps steht jetzt direkt im Feld „Senden ab einer Änderung von“ statt als Text daneben.
+
+### Build 36 (09.12.2026)
+
+#### Neu
+- KNX-Kopplung: Feld **„Nachkommastellen der Anzeige“** (0 bis 3) für die Variablen „Wert“ und „Status“ bei Kommazahlen. Betrifft nur die Darstellung, nicht den gesendeten Wert.
+
+### Build 35 (09.12.2026)
+
+#### Neu
+- KNX-Kopplung: Variable **„Wert“** unter der Instanz (zuletzt gesendeter oder empfangener Wert, mit Einheit), mit separater Status-Adresse zusätzlich **„Status“**. Im Objektbaum steht bei der Instanz die Gruppenadresse.
+- KNX-Kopplung: neben „Senden ab einer Änderung von“ steht die Einheit des gewählten Datentyps.
+
+#### Geändert
+- KNX-Kopplung: beim Abgleich heißt es „Gerät“ statt „Symcon“ („nur Gerät → KNX“, „nur KNX → Gerät“).
+- KNX-Kopplung: „Zyklisch senden in Sekunden (0 = aus)“ – die Einheit steht jetzt in der Beschriftung.
+- KNX-Kopplung: „Senden ab einer Änderung von“ wird nur bei Zahlen angezeigt.
+
+#### Behoben
+- KNX-Kopplung: Mit „Leseanfragen beantworten“ konnte die Kopplung ihre eigene Abfrage („Wert vom Bus abfragen“) selbst beantworten. Der Knopf wird jetzt ausgeblendet, solange Leseanfragen beantwortet werden; die Kombination mit „Nach dem Start: Wert vom Bus abfragen“ meldet die Prüfung; eine eigene Leseanfrage wird nie selbst beantwortet.
+
+### Build 34 (09.12.2026)
+
+#### Geändert
+- KNX-Kopplung: Der Schalter heißt jetzt „Separate Adresse für den Status (Rückmeldung) verwenden“.
+- KNX-Kopplung: „Leseanfragen beantworten“ steht direkt unter den Adressen; mit separater Status-Adresse lautet die Beschriftung „Leseanfragen beantworten (von Status-Adresse)“. Der Erklärtext steht darunter.
+
+### Build 33 (09.12.2026)
+
+#### Geändert
+- **KNX-Kopplung: Formular neu aufgebaut** in drei Bereiche – „KNX“ (Datentyp, Gruppenadresse, Status-Adresse, Leseanfragen), „Gerät in Symcon“ (Variable, Umrechnung) und „Verhalten“ (Abgleich, Start, Senden).
+- **Zyklisch senden jetzt in Sekunden** (0 = nicht zyklisch, bis 3600) statt einer Auswahl in Minuten. Wer in Build 31/32 „regelmäßig senden“ eingestellt hatte, trägt den Wert einmal neu ein.
+- „Leseanfragen beantworten“ wird ausgeblendet, wenn nur vom Bus zum Gerät abgeglichen wird.
+
+### Build 32 (09.12.2026)
+
+#### Geändert
+- **KNX-Kopplung: Datentypen mit Bezeichnung und Einheit** in der gewohnten Schreibweise, z. B. „9.007 - Luftfeuchte (%)“. Die zweite Auswahl heißt jetzt „Einheit“.
+- Deutlich mehr Datentypen zur Wahl (rund 180 statt 50), darunter alle 4-Byte-Gleitkommatypen.
+- Neuer allgemeiner Eintrag je Haupttyp (z. B. „9.* - 2-Byte Gleitkommawert“) für Werte ohne passenden Untertyp.
+
+### Build 31 (09.12.2026)
+
+#### Neu
+- **Neues Gerät: KNX-Kopplung (virtuell).** Verbindet eine beliebige Variable in Symcon mit dem KNX-Bus.
+  - Datentyp in zwei Stufen wählbar (Haupttyp, dann genauer): 1 Bit, Prozent/Zähler, Ganzzahlen, Gleitkomma, Text, Szene, Farbe
+  - Abgleich in beide Richtungen, nur Symcon → KNX oder nur KNX → Symcon, mit Schleifenschutz
+  - wahlweise eigene Adresse für den Status (Verhalten wie ein Aktor)
+  - Umrechnung mit Faktor und Versatz, Mindeständerung, regelmäßiges Senden, Verhalten nach dem Start, Antwort auf Leseanfragen
+  - Knöpfe „Wert jetzt senden“ und „Wert vom Bus abfragen“
+  - Anbindung direkt am KNX-Gateway oder über KNX-Instanzen; direkt mit Auswahl, Namen und Vorschlägen aus dem KNX-Adressbuch
+
+### Build 30 (07.12.2026)
+
+#### Neu
+- **Neues Gerät: Wetterstation (virtuell).** Gibt Wetterdaten aus beliebigen Symcon-Variablen als KNX-Wetterstation auf den Bus.
+  - Messwerte: Außentemperatur, Luftfeuchte, Luftdruck, Windgeschwindigkeit, Windböen, Windrichtung, Regen, Regenmenge, UV-Index, Sonnenstrahlung; Wind und Luftdruck werden bei Bedarf umgerechnet (km/h → m/s, hPa → Pa)
+  - bis zu vier Helligkeitsfühler mit eigenem Namen, daraus Dämmerungswert (Mittelwert oder ein bestimmter Fühler) und Tag/Nacht
+  - eigene Messwerte mit frei gewähltem Namen und Datentyp
+  - Schwellwerte als Liste: beliebig viele 1-Bit-Meldungen mit oberer/unterer Grenze, Wartezeiten, wählbarem Sendewert und Sperre
+  - Senden bei Änderung (klein/mittel/groß) und/oder regelmäßig, Wiederholung der Meldungen, „In Betrieb“, Antwort auf Leseanfragen, Knopf „Alles jetzt senden“
+  - Hinweis, wenn eine Quelle längere Zeit keinen neuen Wert geliefert hat
+  - Anbindung direkt am KNX-Gateway oder über KNX-Instanzen; direkt mit Auswahl, Namen und Vorschlägen aus dem KNX-Adressbuch
+- Prüfung: eigener Block „Quellen in Symcon“ mit Knopf „Öffnen“ je Quelle
+
+### Build 29 (07.12.2026)
+
+#### Neu
+- **Neues Gerät: Uhrzeitgeber (virtuell).** Sendet Uhrzeit (DPT 10.001), Datum (DPT 11.001) und Datum + Uhrzeit (DPT 19.001) von Symcon auf den Bus.
+  - Abgleich täglich, wöchentlich oder alle X Tage zu einer festen Uhrzeit
+  - zusätzlich nach dem Start von Symcon und nach der Umstellung Sommer-/Winterzeit (beides abschaltbar)
+  - auf Anforderung über einen 1-Bit-Eingang, bei Leseanfragen (direkt am Gateway) und von Hand über „Jetzt senden“
+  - Anbindung direkt am KNX-Gateway oder über KNX-Instanzen; direkt mit Auswahl, Namen und Vorschlägen aus dem KNX-Adressbuch
+  - Hinweis unter „Prüfung“, wenn ein anderes Gerät auf eine der Adressen schreibt (zweiter Zeitgeber in der Anlage)
+  - Variable „Zuletzt gesendet“, Anzeige des nächsten Abgleichs
+
+### Build 28 (06.12.2026)
+
+#### Neu
+- **Vorschläge aus dem Adressbuch auch im RGB(W)- und im Tunable-White-Aktor.** Weil dort viele Felder denselben Datentyp haben, entscheidet zusätzlich ein Stichwort im Namen der Gruppenadresse, zu welchem Feld sie passt (Rot, Grün, Blau, Weiß, Sättigung, Helligkeit, Farbton, HSV, Farbtemperatur, Kaltweiß, Warmweiß – jeweils auch in gängigen anderen Schreibweisen). Ohne passendes Stichwort gibt es für solche Felder keinen Vorschlag.
+- Feld „Treppenlicht“ (alle Aktoren): Vorschlag, wenn eine passende Adresse „Treppenlicht“ o. Ä. im Namen trägt
+- **Weitere Eingänge:** Knopf „Aus Adressbuch hinzufügen“ unter der Liste – wählt eine Adresse im Fenster und hängt sie als neue Zeile an; die Funktion stellt man danach in der Zeile ein
+- **RGB(W)- und Tunable-White-Aktor auf dem Stand des Schalt-/Dimmaktors:**
+  - Knopf „Mit Lampe abgleichen“ mit Ergebniszeile; Abgleich auch beim Übernehmen der Einstellungen und nach dem Start. Lässt sich aus den verknüpften Variablen nicht ablesen, ob die Lampe an ist, bleibt der Aktor unverändert.
+  - Status Ein/Aus sofort, wenn der Aktor beim Dimmen ein- oder ausschaltet
+  - Einstellungen „Werte melden“ (erst nach dem Dimmen / beim Dimmen alle 1, 5, 10, 20 %) und „Status regelmäßig wiederholen“
+
+### Build 27 (06.12.2026)
+
+#### Neu
+- Rechts neben jedem gefüllten Adressfeld steht der Name mit Beschreibung aus dem KNX-Adressbuch (alle drei Aktoren) – sofort nach dem Eintippen, nach „Übernehmen“ und nach der Auswahl im Fenster. Mit Hinweis, wenn der Datentyp in der ETS nicht zum Feld passt, und „nicht im Adressbuch“, wenn die Adresse dort fehlt. Vorschläge bleiben kursiv und beginnen mit „Vorschlag:“.
+
+#### Geändert
+- Das Adressbuch heißt in „Instanz hinzufügen“ jetzt „KNX-Adressbuch (SYMAKTOR)“
+
+### Build 26 (06.12.2026)
+
+#### Neu
+- Schalt-/Dimmaktor: **Vorschläge aus dem KNX-Adressbuch** rechts neben den Adressfeldern, jeweils mit eigenem Knopf „Übernehmen“. Eingetragen wird nie von selbst.
+  - Ist schon eine Adresse eingetragen, wird für die leeren Felder die Adresse vorgeschlagen, deren Name die meisten Wörter mit ihr teilt (z. B. aus „X30 Wohnb. Ph. 2 schalten“ → „X30 Wohnb. Ph. 2 Dim-Relativ“) – unabhängig davon, wie die Gruppenadressen aufgebaut sind
+  - Ist noch nichts eingetragen, wird nach dem Namen der Instanz in Name und Beschreibung der Adressen gesucht
+  - Immer passend zum Datentyp des Felds; Status-Felder bekommen nur Adressen, die nach Rückmeldung klingen. Gibt es mehrere gleich gute Treffer, steht dort nur die Anzahl
+  - Nach jedem Eintragen oder Übernehmen werden die Vorschläge der anderen Felder sofort neu berechnet
+- „Auswählen“ öffnet das Fenster beim Schalt-/Dimmaktor vorgefiltert (Namensstamm einer eingetragenen Adresse, sonst Name der Instanz); findet das nichts, öffnet es ungefiltert
+
+#### Geändert
+- KNX-Adressbuch: Eingelesen wird nur noch der XML-Export der Gruppenadressen. Der Import von Projektdateien (.knxproj) ist entfernt – eine große Projektdatei brachte Symcon beim Hochladen zum Absturz („JSON parsing failed“). Die Dateiauswahl bietet nur noch .xml an.
+
+### Build 25 (06.12.2026)
+
+#### Geändert
+- Prüfung in Blöcken: oben die Gruppenadressen als Text, darunter ein eigener Block „Lampe“ (und bei der Anbindung über KNX-Instanzen ein Block „KNX-Instanzen“), in dem jede Zeile den Knopf „Öffnen“ hat – die Knöpfe stehen so sauber untereinander
+
+### Build 24 (06.12.2026)
+
+#### Geändert
+- Prüfung: Der Knopf „Öffnen“ steht jetzt vor dem Text, damit die Knöpfe untereinander ausgerichtet sind
+
+### Build 23 (06.12.2026)
+
+#### Neu
+- Prüfung: Bei den Lampenvariablen steht der ganze Pfad im Objektbaum statt nur des Namens, und neben jeder Zeile mit einem Objekt (Lampe, KNX-Instanz) gibt es den Knopf „Öffnen“, der direkt dorthin springt (alle drei Aktoren)
+
+### Build 22 (06.12.2026)
+
+#### Behoben
+- Fehlermeldung beim Modul-Update („InstanceInterface is not available … KNXAdressbuch::GetBook()“): Ein Aktor fragte das Adressbuch ab, während Symcon es gerade neu lud. Ist das Adressbuch nicht erreichbar, arbeitet der Aktor jetzt ohne Namen weiter, statt mit einem Fehler abzubrechen.
+
+### Build 21 (06.12.2026)
+
+#### Neu
+- Gruppenadressen aus dem KNX-Adressbuch auswählen: Bei der Direktanbindung steht neben jedem Adressfeld der Knopf „Auswählen“ (alle drei Aktoren). Das Fenster zeigt nur Adressen, deren Datentyp zum Feld passt, lässt sich durchsuchen (Adresse wie „10 4 8“, Name, Gruppe) und mit „Nur Adressen mit Datentyp anzeigen“ einschränken. „Übernehmen“ trägt die Adresse ins Feld ein.
+- Eintippen bleibt wie bisher möglich
+
+### Build 20 (06.12.2026)
+
+#### Geändert
+- Das KNX-Adressbuch ist jetzt ein Konfigurator und steht im Objektbaum unter „Konfigurator Instanzen“. Eine in Build 18/19 angelegte Instanz bitte löschen und neu anlegen (danach die Datei noch einmal einlesen).
+- Ein zweites KNX-Adressbuch meldet einen Fehlerstatus und nennt im Formular das Adressbuch, das die Aktoren verwenden (immer das mit der kleinsten ID)
+- Die Aktoren zeigen bei der Direktanbindung unter „Prüfung“, aus welchem Adressbuch die Namen kommen – oder dass es noch keines gibt bzw. dass es leer ist
+
+### Build 19 (06.12.2026)
+
+#### Geändert
+- Alle Geräte heißen in der Liste „Instanz hinzufügen“ jetzt „SYMAKTOR …“ (z. B. „SYMAKTOR KNX-Adressbuch“, „SYMAKTOR Schalt-/Dimmaktor (virtuell)“). Die Suche nach „SYMAKTOR“ zeigt damit genau die Geräte dieser Bibliothek; unter „KNX“ stehen sie weiter. Bestehende Instanzen behalten ihren Namen.
+
+### Build 18 (06.12.2026)
+
+#### Neu
+- Neues Gerät **KNX-Adressbuch**: liest die Gruppenadressen aus der ETS ein (XML-Export der Gruppenadressen oder Projektdatei ohne Passwort; die Art der Datei wird erkannt) und zeigt sie in einer durchsuchbaren Liste mit Name, Datentyp, Gruppe und Beschreibung
+- Alle drei Aktoren zeigen bei der Direktanbindung unter „Prüfung“ den Namen aus dem Adressbuch zur Gruppenadresse und weisen darauf hin, wenn der Datentyp in der ETS nicht zum Feld passt
+
+### Build 17 (06.12.2026)
+
+#### Neu
+- RGB(W)-Aktor und Tunable-White-Aktor: Anbindung **direkt am KNX-Gateway**. Für jedes Objekt (auch Einzelkanäle, HSV einzeln und weitere Eingänge) lässt sich statt einer KNX-Instanz die Gruppenadresse eintragen, z. B. „12/5/3“ oder „12 5 3“.
+- RGBW 6 Byte (DPT 251.600) direkt als ein Telegramm, beim Empfang mit Auswertung der Gültig-Bits; Kelvin (DPT 7.600), Farbton (DPT 5.003), RGB/HSV 3 Byte (DPT 232.600)
+- Leseanfragen auf die Status-Adressen werden beantwortet (abschaltbar), Status nur bei Änderung, Debug mit `KNX ←` / `KNX →` / `KNX ✓` wie beim Schalt-/Dimmaktor
+
+#### Geändert
+- Die Anbindung über KNX-Instanzen bleibt unverändert und ist weiter die Voreinstellung; bestehende Instanzen müssen nicht angepasst werden
+
+### Build 16 (06.12.2026)
+
+#### Neu
+- Schalt-/Dimmaktor: Knopf „Mit Lampe abgleichen“ im Formular. Liest die verknüpften Lampenvariablen, stellt den Aktor auf deren Stand, meldet den Status an den Bus und zeigt an, was gelesen wurde (z. B. „Lampe Ein/Aus = Aus, Lampe Helligkeit = 70 (70 %), Ein/Aus hat Vorrang“). Die Lampe selbst wird nicht geschaltet.
+
+### Build 15 (06.12.2026)
+
+#### Behoben
+- Rückmeldung der Lampe ging verloren, wenn die Lampe innerhalb von 3 Sekunden nach einem Schreiben des Aktors oder während eines Dimmvorgangs geändert wurde – Aktor und Lampe blieben dann auseinander (z. B. Lampe an, Aktor aus). Solche Änderungen werden jetzt direkt danach nachgeprüft und übernommen (alle drei Geräte).
+- Schalt-/Dimmaktor: Beim Übernehmen der Einstellungen und nach einem Symcon-Start gleicht der Aktor seinen Stand einmal mit der Lampe ab und meldet ihn an den Bus. Vorher blieb der alte Stand, bis sich die Lampe das nächste Mal änderte.
+
+#### Dokumentation
+- README: Zusammenspiel von „Lampe Ein/Aus“ und „Lampe Helligkeit“ (Reihenfolge beim Schalten, was bei der Rückmeldung Vorrang hat)
+
+### Build 14 (05.12.2026)
+
+#### Geändert
+- Formulare: Texte bei Treppenlicht, Verzögerung und Status eigenständig formuliert (z. B. „Leuchtdauer“, „Warnzeit“, „Helligkeit beim Warnen“, „Dimmwert melden“, „Status regelmäßig wiederholen“). Einstellungen und Verhalten bleiben gleich, nichts muss neu eingestellt werden.
+
+### Build 13 (05.12.2026)
+
+#### Neu
+- Status Ein/Aus wird sofort gesendet, sobald der Aktor ein- oder ausschaltet – auch beim Dimmen aus dem Aus (vorher erst beim Loslassen)
+- Einstellung für den Dimmwert-Status: nach dem Dimmen (wie bisher) oder schon beim Dimmen in Schritten von 1 / 5 / 10 / 20 %
+- Einstellung, den Status regelmäßig zu wiederholen (1 min bis stündlich) – Status Ein/Aus und Dimmwert, auch unverändert
+
+#### Dokumentation
+- README: Status-Einstellungen; Hinweis, welche Lampenvariablen für die Rückmeldung verknüpft werden müssen
+
+### Build 12 (05.12.2026)
+
+#### Behoben
+- Direkt am KNX-Gateway: Telegramme werden im Empfang nur noch entgegengenommen und in einem eigenen Ablauf ausgewertet. Vorher lief das Schalten der Lampe (z. B. eines Netzwerkgeräts) noch im Empfang des Gateways – eine träge Lampe hielt den KNX-Empfang auf, und ein Telegramm, das in dieser Zeit kam, konnte verworfen werden („Sperre belegt“). Der Taster schaltete dann aus Sicht des Aktors nichts, kannte aber einen anderen Zustand – der nächste Tastendruck kam „verkehrt herum“.
+- Ist der Aktor beschäftigt, wartet ein Telegramm jetzt, statt verworfen zu werden; die Reihenfolge bleibt erhalten
+- Gesendet wird nie aus zwei Abläufen gleichzeitig (Reihenfolge Status Ein/Aus → Dimmwert bleibt)
+- Keine Fehlermeldung mehr, wenn Symcon während eines Updates keine Daten der Instanz liefert
+
+#### Neu
+- Debug: `KNX ✓ 10/4/8 … ist auf dem Bus`, sobald das Gateway den eigenen Status bestätigt; schreibt ein anderes Gerät auf eine Status-Adresse, steht das ebenfalls im Debug
+
+### Build 11 (05.12.2026)
+
+#### Behoben
+- Direkt am KNX-Gateway: Status und Antworten wurden direkt aus dem Empfang eines Telegramms gesendet. Das Gateway wartete dabei auf die Bestätigung der KNX-Schnittstelle, die es in diesem Moment nicht lesen konnte – der gesamte KNX-Empfang von Symcon hing jeweils rund 5 Sekunden, Telegramme gingen verloren, der Aktor reagierte kaum. Gesendet wird jetzt über eine Warteschlange und einen eigenen Timer, außerhalb des Empfangs und ohne die Sperre des Aktors.
+
+#### Geändert
+- Hinweis bei „Weitere Eingänge“ nennt KNX-Instanz bzw. Gruppenadresse
+
+### Build 10 (05.12.2026)
+
+#### Neu
+- Schalt-/Dimmaktor: Anbindung **direkt am KNX-Gateway** – Gruppenadressen werden direkt eingetragen, KNX-Instanzen sind nicht mehr nötig (wahlweise weiter „Über KNX-Instanzen“)
+- Eingabe der Gruppenadressen wie in der ETS: `12/5/3` oder `12 5 3` (wird zu `12/5/3`), Prüfung auf gültige Adressen beim Tippen
+- Leseanfragen auf die Status-Adressen werden beantwortet (abschaltbar); Antwort-Telegramme schalten nichts
+- Empfangsfilter: jeder Aktor bekommt nur Telegramme seiner eigenen Gruppenadressen; eigenes Echo wird erkannt
+- Gemeinsame KNX-Bibliothek `libs/SymaktorKnx.php` (Kodierung für DPT 1.001, 3.007, 5.001, 5.003, 7.600, 232.600, 251.600) – Grundlage für RGB(W)- und TW-Aktor
+- Installierte Version als letzte Zeile in jedem Formular
+
+#### Geändert
+- Eingabefeld-Beschriftungen höchstens 38 Zeichen (Symcon 9.1 legt längere über das Feld), betrifft drei Felder des RGB(W)-Aktors
+- „Prüfung: gefundene Variablen“ heißt jetzt „Prüfung“
+
+#### Dokumentation
+- README: Abschnitte „Direkt am KNX-Gateway“ und „Fehlersuche“
+
+## Version 1.2
+
+### Build 9 (27.10.2026)
+
+#### Neu
+- Treppenlicht wie bei KNX-Aktoren für alle drei Geräte: eigenes Objekt „Treppenlicht“, Dauer, Verlängern (nichts / von vorn / anhängen), vorzeitiges Aus, Warnen vor dem Ausschalten (Warnhelligkeit, Vorwarndauer, hart/sanft; Schaltaktor: kurz aus/ein)
+- Ein- und Ausschaltverzögerung für Schalt-Telegramme vom Bus
+- Variable „Treppenlicht“ mit Ablaufzeit; Treppenlicht als Funktion in den weiteren Eingängen
+- Laufendes Treppenlicht übersteht einen Symcon-Neustart
+
+#### Geändert
+- Gemeinsame Zeitsteuerung in `libs/SymaktorTimer.php`
+- Texte in Formularen und Code ohne Herstellernamen, allgemein „KNX-Aktor“ bzw. „KNX-LED-Controller“
+
+#### Dokumentation
+- Treppenlicht und Verzögerung im README beschrieben
+- README, CHANGELOG und Test-Liste ohne Herstellernamen
+
+## Version 1.1
+
+### Build 8 (23.10.2026)
+
+#### Geändert
+- RGB(W)-Aktor: Auswahl „Art des Aktors“ (RGB/RGBW) entfällt. Alle Felder sind immer sichtbar, der Weißkanal wird automatisch aktiv, sobald ein Weiß-Objekt eingetragen ist (Einzelkanal Weiß, RGBW 6 Byte, Lampe Weiß)
+
+#### Dokumentation
+- RGB/RGBW ohne Auswahl, 3 Byte oder 6 Byte erklärt
+
+### Build 7 (23.10.2026)
+
+#### Neu
+- RGB(W)-Aktor: Eingang und Status „RGBW 6 Byte (DPT 251.600)“ im RGBW-Modus; Weiß-Bereich (0–100/0–255) wird aus der KNX-Variable erkannt, Status über `EIB_SetRGBW`
+- Weitere Eingänge: Funktion „RGBW 6 Byte“
+
+#### Dokumentation
+- Unterschied RGB/RGBW und DPT 232.600/251.600 erklärt
+
+### Build 6 (23.10.2026)
+
+#### Geändert
+- Hinweistexte bei Eingängen und Rückmeldungen in allen drei Geräten einheitlich
+
+#### Dokumentation
+- Erklärung zu den Status-Objekten (warum der Taster die Rückmeldung braucht) im README unter „Gut zu wissen“
+
+### Build 5 (23.10.2026)
+
+#### Neu
+- Neues Gerät „Virtueller Tunable-White-Aktor“ nach Vorbild eines KNX-LED-Controllers: Schalten, Helligkeit und Farbtemperatur (% Kaltweiß / Kelvin) absolut und relativ, Einzelkanäle Kaltweiß/Warmweiß, alle Status-Objekte, weitere Eingänge
+- Helligkeit über die Farbtemperatur konstant oder maximal, Dim2Warm, Einschaltverhalten, Dimmzeiten
+- Lampe: Ein/Aus, Helligkeit, Farbtemperatur (Kelvin, Mired, %) und/oder Kanäle KW/WW, mit Rückmeldung
+
+### Build 4 (23.10.2026)
+
+#### Neu
+- Neues Gerät „Virtueller RGB(W)-Aktor“ nach Vorbild eines KNX-LED-Controllers: Schalten, RGB/HSV 3 Byte, H/S/V absolut und relativ, Einzelkanäle R/G/B/W, alle Status-Objekte, weitere Eingänge
+- Verhalten wie bei KNX-LED-Controllern: Einschaltverhalten, Ein-/Ausschaltzeit, Übergang absolut, Dimmzeiten für H/S/V, Einschalten mit H/S
+- Lampe: Ein/Aus, Farbe (volle Farbe oder mit eingerechneter Helligkeit), Helligkeit, Weiß, Rückmeldung
+
+#### Geändert
+- Schalt-/Dimmaktor heißt in „Instanz hinzufügen“ jetzt „Virtueller Schalt-/Dimmaktor“ und steht wie der RGB(W)-Aktor unter Hersteller KNX
+- Gemeinsame Funktionen beider Geräte in `libs/SymaktorHelper.php`
+
+## Version 1.0
+
+### Build 3 (23.10.2026)
+
+#### Geändert
+- Formular „Verhalten“ übersichtlicher: Zahlenfelder nebeneinander, kurze Beschriftungen ohne Abschneiden, Erklärungen als Hinweistext
+- „Einschaltwert (%)“ erscheint nur bei „Beim Einschalten: Festen Wert“
+
+### Build 2 (23.10.2026)
+
+#### Neu
+- Liste „Weitere Eingänge“: beliebig viele zusätzliche Gruppenadressen (z. B. Zentral-Aus, Raum-Aus, Panik-Ein, zweite Taste)
+- Funktionen je Eingang: Schalten, Nur Ausschalten (bei 0), Nur Einschalten (bei 1), Ausschalten bei jedem Telegramm, Umschalten bei jedem Telegramm, Dimmen absolut, Dimmen relativ
+- Prüfung meldet doppelt eingetragene Instanzen
+
+### Build 1 (23.10.2026)
+
+#### Neu
+- Modul „Virtueller Schalt-/Dimmaktor“: bildet einen KNX-Schalt-/Dimmkanal nach
+- Eingänge Schalten (1.001), Dimmen relativ (3.007), Dimmen absolut (5.001) über vorhandene KNX-Instanzen
+- Rückmeldungen Status Ein/Aus (1.001) und Status Dimmwert (5.001)
+- Zeitbasiertes Start-Stopp-Dimmen, Stufendimmen mit Telegrammwiederholung
+- Einschaltverhalten (letzter/fester Wert), Mindesthelligkeit, Ausschalten beim Dunklerdimmen, Übergangszeit
+- Verknüpfung einer Lampe (Ein/Aus- und Helligkeits-Variable, frei wählbarer Wertebereich) mit Rückmeldung
+- Prüfung im Formular zeigt die gefundenen Variablen
+- In „Instanz hinzufügen“ unter Hersteller KNX zu finden
