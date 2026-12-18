@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 98)
+Aktuelle Version: 1.5 (Build 99)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -378,6 +378,8 @@ Ganz oben in jedem Formular stehen kurz die wichtigsten Angaben zur Instanz – 
 Der Satz darunter, der erklärt, wofür das Gerät da ist, steht nur beim ersten Öffnen einer Instanz; danach beginnt das Formular gleich mit dem Zustand. Nachlesen lässt er sich hier in der Anleitung (Knopf „Dokumentation“ oben rechts im Formular).
 
 Ausblenden lässt sich das je Instanz mit dem Haken **„Zustand oben im Formular anzeigen“** unten im *Überblick* (beim KNX-Adressbuch am Ende des Formulars) – wirkt sofort, ohne „Übernehmen“.
+
+**Variable „Zustand“ unter der Instanz:** Jedes Gerät (alle Module außer dem KNX-Adressbuch) legt eine Variable *Zustand* an. Sie zeigt **„In Ordnung“**, solange der *Überblick* keine Hinweise hat, sonst deren Anzahl (**„1 Hinweis“**, **„2 Hinweise“** …, rot) – zum Anzeigen in der Visualisierung, für eine Benachrichtigung (Ereignis „wenn Zustand > 0“) oder fürs Archiv. Sie wird beim Übernehmen, beim Öffnen des Formulars und bei einer Änderung des KNX-Gateways (aktiv/inaktiv) aktualisiert; die Wetterstation prüft zusätzlich jede Minute, ob noch neue Werte kommen. Name und Position setzt connect2KNX nur beim Anlegen, danach gehören sie dir. Abschalten lässt sie sich je Instanz mit dem Schalter **„Variable „Zustand“ unter der Instanz“** unten im *Überblick*: Die Variable wird dann entfernt – außer sie wird archiviert. Dann bleibt sie, und im *Überblick* steht der Knopf **Trotzdem entfernen** (mit Rückfrage).
 
 ## Treppenlicht und Verzögerung (alle Geräte)
 

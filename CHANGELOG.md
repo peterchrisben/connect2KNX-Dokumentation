@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 99 (18.12.2026)
+
+#### Neu (alle Module außer dem KNX-Adressbuch)
+- **Variable „Zustand“ unter der Instanz** (Wunsch 18.12.2026, Bild „In_Ordnung_Variable“, Variante B): Zahl mit Darstellung – 0 = „In Ordnung“ (grün), sonst „1 Hinweis“ / „n Hinweise“ (rot), genau die Hinweise aus dem *Überblick*. Für Visualisierung, Benachrichtigungen und Archiv. Aktualisiert beim Übernehmen, beim Öffnen des Formulars und wenn das KNX-Gateway aktiv/inaktiv wird; die Wetterstation prüft zusätzlich jede Minute „keine neuen Werte seit …“. Name und Position nur beim Anlegen.
+- **Schalter „Variable „Zustand“ unter der Instanz“** im *Überblick* unter „Zustand oben im Formular anzeigen“, Standard an, wirkt sofort. Aus: Die Variable wird entfernt – wird sie archiviert, bleibt sie, und im *Überblick* steht „Trotzdem entfernen“ mit Rückfrage.
+
+#### Intern
+- Zeilen des Überblicks je Modul in `OverviewLabels()` (für Formular und Variable gleich), `C2KTop`: StateApply/StateMessage/StateUpdate; Nachricht IM_CHANGESTATUS des Gateways und FM_CONNECT/FM_DISCONNECT.
+
 ### Build 98 (18.12.2026)
 
 #### Geändert
