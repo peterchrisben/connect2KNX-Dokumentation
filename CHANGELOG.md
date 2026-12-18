@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 105 (18.12.2026)
+
+#### Behoben (connect2KNX Variable)
+- **Falscher Vorschlag bei Ganzzahlen in % über 100** (Forum, Penttis 18.12.2026): Eine Variable wie die Hue-Helligkeit (Ganzzahl 0–255 mit „%“) bekam beim Auswählen 7.001 (Zählwert) vorgeschlagen – für einen Wert in Prozent nie richtig, und an einer 5.001-Adresse aus der ETS meldet die Instanz dann zu Recht „Falscher Datentyp“. Jetzt: Ganzzahl in % von 0 bis 101–255 → **5.001 Prozent** mit passender **Umrechnung** (z. B. Faktor 0,3922: 255 = 100 %). Alle anderen Vorschläge bleiben wie bisher; bestehende Instanzen werden nicht verändert.
+
 ### Build 104 (18.12.2026)
 
 #### Zurückgenommen

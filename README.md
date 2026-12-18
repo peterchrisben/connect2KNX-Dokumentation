@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 104)
+Aktuelle Version: 1.5 (Build 105)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -524,7 +524,7 @@ In einer Anlage mit echter Wetterstation eigene Gruppenadressen verwenden – zw
 
 Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit dem KNX-Bus – in eine oder in beide Richtungen. Damit wird jeder Wert eines beliebigen Geräts zu einem KNX-Wert, ohne Skript und ohne Ereignisse: der Sollwert eines Thermostats, der Zustand einer Funksteckdose, ein Zählerstand, ein Titeltext. Eine Instanz koppelt einen Wert.
 
-**Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
+**Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX; Ganzzahl in % von 0 bis 255 wie die Hue-Helligkeit → 5.001 Prozent mit Umrechnung Faktor 0,3922, also 255 = 100 %), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
 
 - **1 · … als Wert (Datentyp)** – Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
 - **2 · Hört auch auf** – weitere Adressen, nur hören (zugeklappt, Anzahl in der Überschrift).
