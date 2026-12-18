@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 103 (18.12.2026)
+
+#### Geändert
+- **Variable „Überblick“ ist jetzt standardmäßig aus** (Wunsch 18.12.2026) – wer sie braucht, schaltet sie je Instanz ein. Instanzen, bei denen der Schalter schon einmal mit „Übernehmen“ gespeichert wurde, behalten ihre Einstellung.
+
 ### Build 102 (18.12.2026)
 
 #### Behoben / geändert
