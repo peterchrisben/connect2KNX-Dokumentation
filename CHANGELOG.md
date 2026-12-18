@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 97 (18.12.2026)
+
+#### Behoben
+- **Dringend – Build 96 legt das ganze System lahm** (Rückmeldung 18.12.2026, 08:26): Die neue Funktion `C2KAB_AdoptTypes` hatte einen Parameter namens `$InstanceID`. Symcon erzeugt für jede Modulfunktion eine Zeile in einer gemeinsamen Datei und setzt `$InstanceID` dort selbst als ersten Parameter – doppelt ist die Datei ungültig („Fatal error: Redefinition of parameter $InstanceID … __generated.inc.php“), und keine Skripte und Module laufen mehr, auch fremde nicht. Parameter umbenannt. **Wer Build 96 installiert hat: bitte sofort auf Build 97 aktualisieren.**
+
+#### Intern
+- Neuer Test: Kein Parameter einer öffentlichen Funktion darf `$InstanceID` heißen.
+
 ### Build 96 (18.12.2026)
 
 #### connect2KNX Address Book
