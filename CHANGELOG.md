@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 100 (18.12.2026)
+
+#### Geändert (Rückmeldung zu Build 99, der nicht im Store war)
+- **Die Variable heißt „Überblick“** statt „Zustand“ – „Zustand“ ließ sich mit dem Ein/Aus einer Lampe verwechseln, und *Überblick* ist genau der Bereich im Formular, aus dem der Wert kommt. Schon angelegte Variablen behalten ihren Namen (der gehört dem Benutzer).
+- **Ein/aus ist jetzt eine Einstellung** („Variable „Überblick“ unter der Instanz“, Standard an): letztes Feld im oberen Teil, direkt über dem *Überblick*, wirkt erst mit **Änderungen übernehmen** – vorher lässt es sich zurückstellen.
+- **Entfernt wird nur, woran nichts hängt:** Wird die Variable archiviert, löst ein Ereignis auf sie aus (Auslöser oder Bedingung) oder zeigt ein Link auf sie, bleibt sie beim Ausschalten. Der *Überblick* nennt den Grund („… bleibt – sie wird archiviert, von 2 Ereignissen benutzt und von 1 Link angezeigt. Sie wird nicht mehr aktualisiert.“) und bietet **Trotzdem entfernen …** mit Rückfrage.
+
 ### Build 99 (18.12.2026)
 
 #### Neu (alle Module außer dem KNX-Adressbuch)
