@@ -2,38 +2,10 @@
 
 ## Version 1.5
 
-### Build 103 (18.12.2026)
+### Build 104 (18.12.2026)
 
-#### Geändert
-- **Variable „Überblick“ ist jetzt standardmäßig aus** (Wunsch 18.12.2026) – wer sie braucht, schaltet sie je Instanz ein. Instanzen, bei denen der Schalter schon einmal mit „Übernehmen“ gespeichert wurde, behalten ihre Einstellung.
-
-### Build 102 (18.12.2026)
-
-#### Behoben / geändert
-- **Dringend – Build 101 ließ Instanzen nicht mehr anlegen** („Kann Schnittstellen-Instanz nicht erstellen … Der Eintrag im Parameter INTERVALS enthält unbekannte Unterparameter“): Die Wertebereiche der Darstellung stimmten nicht mit dem überein, was Symcon erwartet.
-- **Variable „Überblick“ ist jetzt Ja/Nein** (Wunsch 18.12.2026): **Aus** = alles in Ordnung, **An** = der Überblick hat mindestens einen Hinweis. Systemprofil ~Switch – keine Darstellung, die eine Aktion braucht, lässt sich archivieren. Ereignis: „wenn Überblick = An“.
-- Die Zahl aus den Test-Builds 99–101 (Ident OverviewState) wird beim Übernehmen entfernt, wenn nichts an ihr hängt; sonst bleibt sie und kann von Hand gelöscht werden.
-
-### Build 101 (18.12.2026)
-
-#### Behoben
-- **Variable „Überblick“ ließ sich nicht archivieren** (Rückmeldung 18.12.2026: „Diese Darstellung ist nur für Variablen mit einer Variablenaktion verfügbar“): Die Darstellung *Aufzählung* gibt es in Symcon nur für schaltbare Variablen. Jetzt *Wertanzeige* mit Bereichen – 0 zeigt „In Ordnung“ (grün), 1 „1 Hinweis“, ab 2 „n Hinweise“ (rot). Schon angelegte Variablen bekommen die neue Darstellung beim nächsten Übernehmen bzw. Update; Name und Position bleiben.
-
-### Build 100 (18.12.2026)
-
-#### Geändert (Rückmeldung zu Build 99, der nicht im Store war)
-- **Die Variable heißt „Überblick“** statt „Zustand“ – „Zustand“ ließ sich mit dem Ein/Aus einer Lampe verwechseln, und *Überblick* ist genau der Bereich im Formular, aus dem der Wert kommt. Schon angelegte Variablen behalten ihren Namen (der gehört dem Benutzer).
-- **Ein/aus ist jetzt eine Einstellung** („Variable „Überblick“ unter der Instanz“, Standard an): letztes Feld im oberen Teil, direkt über dem *Überblick*, wirkt erst mit **Änderungen übernehmen** – vorher lässt es sich zurückstellen.
-- **Entfernt wird nur, woran nichts hängt:** Wird die Variable archiviert, löst ein Ereignis auf sie aus (Auslöser oder Bedingung) oder zeigt ein Link auf sie, bleibt sie beim Ausschalten. Der *Überblick* nennt den Grund („… bleibt – sie wird archiviert, von 2 Ereignissen benutzt und von 1 Link angezeigt. Sie wird nicht mehr aktualisiert.“) und bietet **Trotzdem entfernen …** mit Rückfrage.
-
-### Build 99 (18.12.2026)
-
-#### Neu (alle Module außer dem KNX-Adressbuch)
-- **Variable „Zustand“ unter der Instanz** (Wunsch 18.12.2026, Bild „In_Ordnung_Variable“, Variante B): Zahl mit Darstellung – 0 = „In Ordnung“ (grün), sonst „1 Hinweis“ / „n Hinweise“ (rot), genau die Hinweise aus dem *Überblick*. Für Visualisierung, Benachrichtigungen und Archiv. Aktualisiert beim Übernehmen, beim Öffnen des Formulars und wenn das KNX-Gateway aktiv/inaktiv wird; die Wetterstation prüft zusätzlich jede Minute „keine neuen Werte seit …“. Name und Position nur beim Anlegen.
-- **Schalter „Variable „Zustand“ unter der Instanz“** im *Überblick* unter „Zustand oben im Formular anzeigen“, Standard an, wirkt sofort. Aus: Die Variable wird entfernt – wird sie archiviert, bleibt sie, und im *Überblick* steht „Trotzdem entfernen“ mit Rückfrage.
-
-#### Intern
-- Zeilen des Überblicks je Modul in `OverviewLabels()` (für Formular und Variable gleich), `C2KTop`: StateApply/StateMessage/StateUpdate; Nachricht IM_CHANGESTATUS des Gateways und FM_CONNECT/FM_DISCONNECT.
+#### Zurückgenommen
+- Die Variable „Überblick“/„Zustand“ unter der Instanz und ihr Schalter aus den Builds 99–103 (nur auf dem Testsystem, nie im Store) sind wieder ausgebaut. Der Code entspricht wieder Build 98.
 
 ### Build 98 (18.12.2026)
 

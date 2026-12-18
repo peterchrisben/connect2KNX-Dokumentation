@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 103)
+Aktuelle Version: 1.5 (Build 104)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -378,8 +378,6 @@ Ganz oben in jedem Formular stehen kurz die wichtigsten Angaben zur Instanz – 
 Der Satz darunter, der erklärt, wofür das Gerät da ist, steht nur beim ersten Öffnen einer Instanz; danach beginnt das Formular gleich mit dem Zustand. Nachlesen lässt er sich hier in der Anleitung (Knopf „Dokumentation“ oben rechts im Formular).
 
 Ausblenden lässt sich das je Instanz mit dem Haken **„Zustand oben im Formular anzeigen“** unten im *Überblick* (beim KNX-Adressbuch am Ende des Formulars) – wirkt sofort, ohne „Übernehmen“.
-
-**Variable „Überblick“ unter der Instanz:** Auf Wunsch legt jedes Gerät (alle Module außer dem KNX-Adressbuch) eine Ja/Nein-Variable *Überblick* an – Standard ist aus: **Aus**, solange der *Überblick* im Formular keine Hinweise hat, **An**, sobald er mindestens einen hat (was genau, steht im *Überblick*). Zum Anzeigen in der Visualisierung, für eine Benachrichtigung (Ereignis „wenn Überblick = An“) oder fürs Archiv. Sie wird beim Übernehmen, beim Öffnen des Formulars und bei einer Änderung des KNX-Gateways (aktiv/inaktiv) aktualisiert; die Wetterstation prüft zusätzlich jede Minute, ob noch neue Werte kommen. Name und Position setzt connect2KNX nur beim Anlegen, danach gehören sie dir. Einschalten lässt sie sich je Instanz mit **„Variable „Überblick“ unter der Instanz“** – das letzte Feld im oberen Teil des Formulars, direkt über dem *Überblick*; es wirkt mit **Änderungen übernehmen**. Ausgeschaltet wird die Variable entfernt – außer etwas hängt an ihr (Archiv, Ereignis, Link). Dann bleibt sie, wird nicht mehr aktualisiert, und im *Überblick* steht, warum, mit dem Knopf **Trotzdem entfernen …** (mit Rückfrage).
 
 ## Treppenlicht und Verzögerung (alle Geräte)
 
