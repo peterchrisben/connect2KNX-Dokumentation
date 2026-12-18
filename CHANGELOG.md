@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 98 (18.12.2026)
+
+#### Geändert
+- **Fenster „Gruppenadresse wählen“ mit fester Breite (1200 px)** – alle Geräte mit Adressauswahl (Rückmeldung 18.12.2026): Bisher richtete sich die Breite nach dem Inhalt, beim Umschalten von „Nur Adressen mit Datentyp anzeigen“ sprang das Fenster in der Größe, und bei wenigen Treffern wurden die Namen abgeschnitten. Jetzt bleibt es gleich breit, der Name hat genug Platz.
+
 ### Build 97 (18.12.2026)
 
 #### Behoben
