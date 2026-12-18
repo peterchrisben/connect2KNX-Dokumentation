@@ -48,6 +48,8 @@ Direkt unter dem einleitenden Text wählst du zuerst die **Anbindung an den KNX-
 
 Ganz oben im Formular stehen jetzt **Zustand und Bus** der Instanz (z. B. „● Bereit · Wohnzimmer › Temperatur: 21,5 °C …“ und wann zuletzt etwas vom Bus kam bzw. auf den Bus ging). Hilft dir das, oder stört es? Probier ruhig auch, wie es ohne aussieht – mit dem Haken „Zustand oben im Formular anzeigen“ unten im Überblick. Fehlt dir dort etwas Wichtiges?
 
+Im **Adressbuch** lassen sich jetzt auch **Adressen aus der ETS bearbeiten** (Schalter „ETS-Adressen bearbeiten“ über der Liste, dann das Zahnrad in der Zeile). Benutzt eine Instanz eine Adresse ohne Datentyp, trägt das Adressbuch ihren Datentyp selbst ein. Alles, was von der ETS abweicht, steht als „ETS, geändert“ in der Liste und oben im Bericht. Ist das verständlich? Würdest du so etwas nutzen, oder änderst du lieber gleich in der ETS?
+
 Der **Schalt-/Dimmaktor** kann jetzt auch **Sperre, Nachtbetrieb, Störmeldung und Zähler** – jede Funktion mit eigenem Schalter in ihrem Abschnitt. Braucht ihr das? Fehlt euch eine Funktion, die euer echter Aktor hat (z. B. Szenen im Aktor oder Zwangsführung)?
 
 ## Fehler und Rückmeldungen melden
@@ -79,5 +81,7 @@ Auch Rückmeldungen ohne Fehler sind willkommen: „Das war unklar“, „Das h�
 ## Updates
 
 Neue Builds kommen über den Testkanal, du aktualisierst wie gewohnt im Module Store. Was sich geändert hat, steht im [CHANGELOG](CHANGELOG.md).
+
+**Meldung „Timer KnxSend existiert nicht“:** Kam bis Build 92 manchmal direkt nach einem Update – Symcon baut dabei jede Instanz neu auf, und ein Telegramm genau in diesem Moment fand den Timer noch nicht vor. Seit Build 93 ist das abgefangen: Das Telegramm wartet und wird mit dem nächsten verarbeitet, im Debug steht „Timer noch nicht bereit“. Taucht die Meldung trotzdem auf, bitte melden.
 
 Danke fürs Mittesten!

@@ -2,6 +2,57 @@
 
 ## Version 1.5
 
+### Build 96 (18.12.2026)
+
+#### connect2KNX Address Book
+- **Neu: ETS-Adressen bearbeiten** (Wunsch 18.12.2026, Bilder „Adressbuch_bearbeiten“ und „Adressbuch_Info_Fenster“): Schalter **ETS-Adressen bearbeiten** über der Liste, Standard aus. Eingeschaltet erklärt ein Fenster, was das bedeutet, und jede Zeile bekommt ein Zahnrad. Name und Beschreibung lassen sich immer ändern. Der Datentyp nie, solange eine Instanz die Adresse benutzt – das Fenster nennt die Instanzen. Bei unbenutzten Adressen mit Datentyp aus der ETS erst über den Schalter **Datentyp abweichend von der ETS ändern** mit Hinweisfenster; der Schalter wird nicht gespeichert. **Auf den ETS-Stand zurücksetzen** für unbenutzte, geänderte Adressen.
+- **Neu: Datentyp aus den Instanzen:** Benutzt eine Instanz eine Adresse ohne Datentyp (oder nur mit dem Haupttyp), trägt das Adressbuch beim Übernehmen der Instanz deren Datentyp ein – mit Instanz und Datum. Ein vorhandener Datentyp wird nie überschrieben; er bleibt auch, wenn die Instanz gelöscht wird.
+- **Neu: Bericht „abweichend von der ETS“:** Quelle **ETS, geändert** in der Liste, neutraler Hinweis im Zahnrad-Fenster („Abweichend vom ETS-Import vom …: Datentyp (dort 1.011)“), oben im Formular „n Adressen in Symcon geändert – abweichend vom ETS-Import vom …“ mit **Geänderte anzeigen**, unter *Anzeigen* der Filter „in Symcon geändert, abweichend von ETS“.
+- **Neuer Import:** Was die ETS inzwischen genauso hat, verliert die Markierung. Der Rest behält den Stand aus Symcon und steht im Bericht des Imports als „abweichend von der ETS (Symcon bleibt)“.
+- Bei einer markierten ETS-Adresse sagt der Knopf unter der Liste, wie es geht („Bearbeiten: Schalter über der Liste“ bzw. „… Zahnrad in der Zeile“).
+
+#### Intern
+- Neues Attribut „Edits“ im Adressbuch (ETS-Stand, Herkunft des Typs); öffentliche Funktionen `C2KAB_RowEditForm`, `C2KAB_RowEdited`, `C2KAB_AdoptTypes`. libs/C2KKnx.php meldet beim Übernehmen benutzte Adressen ohne Datentyp ans Adressbuch.
+
+### Build 95 (18.12.2026)
+
+#### Geändert
+- **Zeilen ganz oben aufgeräumt – alle Module** (Rückmeldung „Textsuppe“, Bild „Telegramme_eine_Zeile“, abgestimmt 18.12.2026):
+  - **„Telegramme“ statt Satz:** vorne fett „Telegramme“, dahinter die Werte als einzelne Felder – `↓ empfangen  04:44:36  1/1/10  Ein   ↑ gesendet  05:09:49  1/1/11  Ein`; reine Sender nur „↑ gesendet“ (bei Leseanfragen mit `↓ Leseanfrage  05:12:03`), reine Empfänger nur „↓ empfangen“; „noch nichts seit 05:31:12“.
+  - **Zustand kürzer:** ohne das, was schon in der Überschrift „… und Anbindung“ steht – connect2KNX Variable „● Bereit · Luftfeuchte 50 % · 15/3/31 · nur Gerät → KNX“ (ohne Gerät/Pfad und „(DPT …)“), Aktoren nur der Zustand der Lampe („Ein, 80 %“, ohne »Lampe«), Device „4 von 12 Variablen mit KNX verbunden“ (ohne den Gerätenamen).
+
+### Build 94 (18.12.2026)
+
+#### Geändert
+- **„Vom Bus zuletzt“ zeigt nur noch Telegramme der eigenen Adressen** (alle Geräte mit Bus-Anbindung; Rückmeldung 18.12.2026: eine connect2KNX Variable auf 15/3/11 zeigte „7/1/25: 81“ – einen Fensterkontakt). Ein fremdes Telegramm war in dem Moment durchgerutscht, in dem die Instanz neu aufgebaut wurde (Anlegen oder Update der Bibliothek); verarbeitet wurde es nicht, aber oben angezeigt.
+- **Die Zeile zeigt nur die Richtungen, die die Instanz benutzt** (Rückmeldung 18.12.2026): Ein reiner Sender – connect2KNX Variable „nur Gerät → KNX“, Wetterstation, Uhrzeit ohne „Zeit anfordern“, ein Device, dessen Zeilen nur senden – zeigt nur „Auf den Bus zuletzt …“, bei einer Leseanfrage mit „· Leseanfrage zuletzt …“; wer nur empfängt, nur „Vom Bus zuletzt …“.
+- **„noch nichts seit dem Start von Symcon“ → „noch nichts seit 05:31:12“:** Auch ein Update von connect2KNX setzt die Anzeige zurück – die Uhrzeit sagt, ab wann gezählt wird.
+- **Kein Telegramm mehr, bevor die Instanz ihre Adressen kennt:** Der Empfangsfilter sperrt jetzt schon beim Anlegen, beim Start von Symcon und beim Update alles, bis „Übernehmen“ bzw. der Start die eigenen Adressen gesetzt hat. Das spart in diesen Sekunden auch Arbeit bei vielen Instanzen.
+
+### Build 93 (17.12.2026)
+
+#### connect2KNX Device
+- **Neu: „Senden ab einer Änderung von“ je Zeile** (Wunsch 17.12.2026, Bild „Mindestaenderung_Wert_oder_Prozent“): im Bearbeiten-Dialog unter *Erweitert* → *Zu 1 · Wert*, direkt unter „Bei Änderung senden“. Gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken (z. B. die Leistung eines Geräts im Standby). Verglichen wird mit dem zuletzt gesendeten Wert – langsame Änderungen kommen trotzdem an. Zyklisch senden, Neustart und Leseanfragen senden immer; jedes gesendete Telegramm wird der neue Vergleichswert. Nur bei Zahlen-Datentypen und wenn „Bei Änderung senden“ an ist; Standard 0 (wie bisher).
+
+#### connect2KNX Device und connect2KNX Variable
+- **Mindeständerung wahlweise als fester Wert oder in Prozent:** neben dem Feld die Auswahl *Angabe als* – *fester Wert (Einheit)* oder *Prozent vom gesendeten Wert*; die Einheit im Feld zieht mit (W, °C … bzw. %). Bestehende Einstellungen bleiben „fester Wert“.
+
+#### Geändert
+- **Meldung „Timer KnxSend existiert nicht“ beim Update abgefangen** (alle Geräte mit Bus-Anbindung): Kommt ein Telegramm genau in dem Moment, in dem Symcon die Instanz beim Update neu aufbaut, wartet es jetzt im Posteingang und wird mit dem nächsten verarbeitet – statt einer Warnung im Meldungsfenster steht ein Hinweis im Debug.
+
+#### Intern
+- libs/C2KHelper.php: `C2KChange` – Vergleich „gleich genug, um nicht zu senden?“, Auswahl, Einheit und Erklärsatz für beide Module.
+
+### Build 92 (17.12.2026)
+
+#### Geändert
+- TESTEN.md: Die Meldung „Warning: Timer KnxSend existiert nicht“ direkt nach einem Update ist als bekannt und harmlos erklärt (das Telegramm wird mit dem nächsten verarbeitet); im normalen Betrieb bitte melden.
+
+### Build 91 (17.12.2026)
+
+#### Geändert
+- **Lizenz klargestellt** (README unter „Lizenz und Markenhinweis“ und LICENSE): privat frei nutzbar (CC BY-NC-SA 4.0); Testen und Ausprobieren ist für alle frei, auch für Integratoren in eigenen Test- und Vorführanlagen; für den gewerblichen Einsatz (z. B. bei Kunden oder in Firmengebäuden) gibt es eine eigene Lizenz auf Anfrage.
+
 ### Build 90 (17.12.2026)
 
 #### Geändert
