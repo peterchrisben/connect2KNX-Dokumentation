@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 102 (18.12.2026)
+
+#### Behoben / geändert
+- **Dringend – Build 101 ließ Instanzen nicht mehr anlegen** („Kann Schnittstellen-Instanz nicht erstellen … Der Eintrag im Parameter INTERVALS enthält unbekannte Unterparameter“): Die Wertebereiche der Darstellung stimmten nicht mit dem überein, was Symcon erwartet.
+- **Variable „Überblick“ ist jetzt Ja/Nein** (Wunsch 18.12.2026): **Aus** = alles in Ordnung, **An** = der Überblick hat mindestens einen Hinweis. Systemprofil ~Switch – keine Darstellung, die eine Aktion braucht, lässt sich archivieren. Ereignis: „wenn Überblick = An“.
+- Die Zahl aus den Test-Builds 99–101 (Ident OverviewState) wird beim Übernehmen entfernt, wenn nichts an ihr hängt; sonst bleibt sie und kann von Hand gelöscht werden.
+
 ### Build 101 (18.12.2026)
 
 #### Behoben
