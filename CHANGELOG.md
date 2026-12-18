@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 101 (18.12.2026)
+
+#### Behoben
+- **Variable „Überblick“ ließ sich nicht archivieren** (Rückmeldung 18.12.2026: „Diese Darstellung ist nur für Variablen mit einer Variablenaktion verfügbar“): Die Darstellung *Aufzählung* gibt es in Symcon nur für schaltbare Variablen. Jetzt *Wertanzeige* mit Bereichen – 0 zeigt „In Ordnung“ (grün), 1 „1 Hinweis“, ab 2 „n Hinweise“ (rot). Schon angelegte Variablen bekommen die neue Darstellung beim nächsten Übernehmen bzw. Update; Name und Position bleiben.
+
 ### Build 100 (18.12.2026)
 
 #### Geändert (Rückmeldung zu Build 99, der nicht im Store war)
