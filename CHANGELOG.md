@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 110 (19.12.2026)
+
+#### Geändert (connect2KNX Device, Rückmeldung nach dem Test von Build 109)
+- **„Mit KNX verbunden“ mit Pfeil** wie in der Spalte „Info“: „Wert → 15/3/104 · Status ← 15/3/204“, „Wert ⇄ 31/4/1 · Dimmen → 31/4/3“ – Problem: Man sah nicht, welche Adressen nur vom Bus kommen, und lief beim Lesen ins Leere.
+- **Test-Knöpfe ausgegraut**, wenn es nichts zu tun gibt („Werte vom Bus lesen“ ohne Zeile mit Richtung KNX → Symcon, „Werte senden“ ohne sendende Adresse); der Satz darunter sagt warum und was man dafür einstellen muss.
+- **Test-Fenster breiter** (1400 px, Ergebnis-Spalte 520 px) – der Hinweis zur Befehlsadresse war abgeschnitten.
+
 ### Build 109 (19.12.2026)
 
 #### Neu (abgestimmt 19.12.2026, Bilder „Build109_Info_Senden“ und „Build109_Testen“)

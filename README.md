@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 109)
+Aktuelle Version: 1.5 (Build 110)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -643,7 +643,7 @@ Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Aus
 2. In der Liste steht **eine Zeile je Variable**. Beim **Zahnrad** der Variable die Gruppenadressen eintragen – **eine leere Adresse heißt: wird nicht benutzt**.
 3. *Änderungen übernehmen*.
 
-Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist, z. B. „Wert 31/4/1 · Dimmen 31/4/3 · Pause 31/4/11“. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren – das geht nur dort, nicht im Zahnrad-Fenster. Am Ende der Spalte steht **„zuletzt …“**: was zuletzt auf einer Adresse der Zeile auf dem Bus war, gesendet oder empfangen (seit dem Start von Symcon).
+Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – direkt am Gateway mit Pfeil wie in der Spalte „Info“ (→ vom Bus zum Gerät, ← vom Gerät auf den Bus, ⇄ beides), z. B. „Wert → 15/3/104 · Status ← 15/3/204“, „Wert ⇄ 31/4/1 · Dimmen → 31/4/3 · Pause → 31/4/11“. So sieht man gleich, welche Adressen nur vom Bus kommen. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren – das geht nur dort, nicht im Zahnrad-Fenster. Am Ende der Spalte steht **„zuletzt …“**: was zuletzt auf einer Adresse der Zeile auf dem Bus war, gesendet oder empfangen (seit dem Start von Symcon).
 
 **Haken „Anzeigen“** (direkt am Gateway, neue Zeilen: an): Je Adresse aus Abschnitt 1 legt das Device beim Übernehmen eine kleine Instanz **connect2KNX Group Address** unter sich an – mit der Variable „Wert“, die zeigt, was auf dieser Adresse auf dem Bus ist, und mit Richtung und Adresse in der Spalte „Info“ des Objektbaums (siehe [connect2KNX Group Address](#connect2knx-group-address)). Nur für Zeilen mit Haken „Aktiv“ und Adresse. Zeilen, die vor Build 108 gespeichert wurden, haben den Haken aus – Instanzen gibt es erst, wenn man ihn setzt. Haken raus: Die Instanzen verschwinden beim Übernehmen; ist eine archiviert, kommt beim Abhaken ein Hinweis, dass der Verlauf mit gelöscht wird. Fällt eine Adresse weg oder ist die Zeile nicht mehr aktiv, verschwindet ihre Instanz ebenfalls – archivierte (oder mit eigenen Objekten darunter) bleiben stehen, der Überblick meldet sie, gelöscht wird dann nur per Knopf mit Rückfrage. Archivierung setzt connect2KNX nie selbst.
 
@@ -653,10 +653,10 @@ Kommen später Variablen dazu oder fallen weg: **„Variablen neu einlesen“** 
 
 ### Testen: Werte senden, Werte vom Bus lesen
 
-Im Bereich **„Gerät: einlesen, übernehmen, testen“** (direkt am Gateway) – es gilt der übernommene Stand:
+Im Bereich **„Gerät: einlesen, übernehmen, testen“** (direkt am Gateway) – es gilt der übernommene Stand. Gibt es für einen Knopf nichts zu tun, ist er ausgegraut, und der Satz darunter sagt warum:
 
 - **„Werte senden“** schickt den aktuellen Wert jeder aktiven Zeile auf jede Adresse, auf die das Gerät sendet: Status-Adresse, Symcon → KNX und ⇄. „Als 0 senden unter“ gilt, die Mindeständerung nicht. Ein Fenster zeigt je Adresse den gesendeten Wert und „auf dem Bus“, sobald das Gateway das Telegramm zurückgemeldet hat (grün); fehlt die Rückmeldung nach 2 Sekunden: „vom Gateway nicht bestätigt“ (rot).
-- **„Werte vom Bus lesen“** stellt eine Leseanfrage auf jede Adresse, die nur vom Bus kommt (KNX → Symcon). Die Antwort setzt das Gerät. Das Fenster trägt die Antworten ein, sobald sie kommen („an – nach 0,2 s“), und wartet 3 Sekunden (Fortschrittsbalken). Keine Antwort: „keine Antwort – L-Flag in der ETS prüfen“; antworten mehrere: „mehrere Antworten – nur ein L-Flag je Gruppenadresse“.
+- **„Werte vom Bus lesen“** braucht eine Zeile, deren Wert ein KNX-Gerät hat: Richtung **„KNX → Symcon“** (Zahnrad, Abschnitt 1), eine Variable mit Aktion und als Wert-Adresse eine Gruppenadresse, auf der ein KNX-Gerät antwortet – z. B. die Status-Adresse eines KNX-Aktors oder ein KNX-Fühler. Achtung: Die Antwort setzt die Variable wirklich (eine Steckdose schaltet). Der Knopf stellt eine Leseanfrage auf jede Adresse, die nur vom Bus kommt (KNX → Symcon). Die Antwort setzt das Gerät. Das Fenster trägt die Antworten ein, sobald sie kommen („an – nach 0,2 s“), und wartet 3 Sekunden (Fortschrittsbalken). Keine Antwort: „keine Antwort – L-Flag in der ETS prüfen“; antworten mehrere: „mehrere Antworten – nur ein L-Flag je Gruppenadresse“.
 - **Nicht getestet** werden – nach den KNX-Regeln – die Befehlsadresse neben einer Status-Adresse (das ist der Eingang des Geräts: mit dem Taster oder der schaltbaren Group Address testen; im Fenster grau mit diesem Hinweis) sowie Dimmen relativ (3.007) und feste Werte – das sind Befehle, sie würden echte Aktionen auslösen.
 
 ### Der Dialog beim Zahnrad
