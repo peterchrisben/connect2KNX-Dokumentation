@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 107 (19.12.2026)
+
+#### Neu (Wunsch 19.12.2026, Bild „Als_0_senden_unter“)
+- **„Als 0 senden unter“** (connect2KNX Device im Zahnrad-Fenster unter *Erweitert → Zu 1 · Wert*, connect2KNX Variable unter *Senden*): Liegt der Wert näher an 0 als die eingetragene Zahl, geht 0 auf den Bus – z. B. der Standby-Verbrauch einer Spielekonsole oder Wallbox (bei 5 W: alles zwischen −5 und +5 W wird 0, auch kleine Minuswerte). Gilt für jedes Senden: bei Änderung, zyklisch, nach dem Start und für Leseanfragen. Erst wird auf 0 gesetzt, dann mit „Senden ab einer Änderung von“ verglichen – schwankt der Standby (0,12 ↔ 1 W), geht nach der ersten 0 nichts mehr auf den Bus. Die Variable in Symcon bleibt, wie sie ist. In der Variable gilt die Zahl für den Wert, wie er in Symcon steht (vor dem Faktor). Nur bei Zahlen und nur, wenn gesendet wird – bei KNX → Symcon bzw. „nur KNX → Gerät“ ausgeblendet. Der Satz darunter rechnet die Grenzen mit der eingetragenen Zahl vor. Standard 0 = aus, bestehende Instanzen ändern sich nicht.
+
+#### Geändert (connect2KNX Device)
+- **Schalter „Variable aktiv“ aus dem Zahnrad-Fenster entfernt** (Rückmeldung 19.12.2026): Er tat dasselbe wie der Haken vorne in der Liste – zwei Stellen für eine Einstellung verwirren nur. Ab- und angeschaltet wird nur noch mit dem Haken in der Liste; OK im Fenster lässt ihn, wie er ist.
+
 ### Build 106 (19.12.2026)
 
 #### Behoben / geändert (Rückmeldungen 19.12.2026, Bilder „Ueberblick_noch_nicht_eingerichtet“ und „Device_Abfragen_nach_Richtung“)
