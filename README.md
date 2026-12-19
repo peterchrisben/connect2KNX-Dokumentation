@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 111)
+Aktuelle Version: 1.5 (Build 112)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -544,9 +544,11 @@ Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit
 
 **Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX; Ganzzahl in % von 0 bis 255 wie die Hue-Helligkeit → 5.001 Prozent mit Umrechnung Faktor 0,3922, also 255 = 100 %), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
 
-- **1 · … als Wert (Datentyp)** – Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
+- **1 · … als Wert (Datentyp)** – ganz oben **Datentyp** und **Bedeutung** (Bedeutung vorne, Nummer dahinter, z. B. „Temperatur (°C) – 9.001“) mit dem Satz zum Leeren, dann Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
 - **2 · Hört auch auf** – weitere Adressen, nur hören (zugeklappt, Anzahl in der Überschrift).
-- **Erweitert: Datentyp, Umrechnung und Senden** (zugeklappt) – Datentyp und Einheit zum Ändern, Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
+- **Erweitert: Umrechnung und Senden** (zugeklappt) – Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
+
+**Variable ohne Einheit** (z. B. ein Messwert „Value“ aus MQTT): Dann kommen mehrere Datentypen in Frage – geraten wird nicht. Oben steht **„Bitte wählen“**, ein Satz dazu und der Knopf **Datentyp-Helfer …**; die Adressfelder sind gesperrt, bis ein Datentyp gewählt ist. Wer den Datentyp kennt, wählt ihn direkt. Der Helfer fragt in Alltagssprache: *Was ist „Value“?* (Temperatur, Leistung, Energie/Zählerstand, Spannung, Prozent … oder *etwas anderes*), wo nötig *In welcher Einheit?* (z. B. W oder kW) – bei *etwas anderes* zählt, was in der ETS an der Gruppenadresse steht (2 Byte 9.xxx, 4 Byte 14.xxx …). Ein grüner Satz zeigt das Ergebnis, **Übernehmen** setzt den Datentyp. Angeboten wird nur, was zur Variable passt. Erkannt werden Einheiten großzügig (W, kW, kWh, Wh, V, A, Hz, lx/Lux, °C, m/s, km/h, ppm … – groß oder klein, mit oder ohne Leerzeichen).
 
 Stehen schon Adressen da, wenn die Variable gewechselt wird, ändert sich der Datentyp nicht von selbst – es erscheint nur „Vorschlag aus der Variable: …“ mit **Übernehmen** (ein anderer Datentyp kann die Adressen leeren). **Experte** zeigt das ganze Formular leer, z. B. um zuerst die Gruppenadresse aus dem Adressbuch zu holen; gemerkt wird das nicht.
 
@@ -559,7 +561,7 @@ Bei beiden Wegen gilt: Der Name wird sofort geändert, alles andere erst mit *Ä
 
 ### Datentyp
 
-Gewählt wird in zwei Stufen: erst der Haupttyp, dann die Einheit – mit den Bezeichnungen aus dem KNX-Standard, z. B. „9.007 - Luftfeuchte (%)“. Zur Wahl stehen rund 180 Datentypen. Gibt es keinen passenden, nimmt man den allgemeinen Eintrag ganz oben (z. B. „9.* - 2-Byte Gleitkommawert“); er wird genauso übertragen.
+Gewählt wird in zwei Stufen: erst der Haupttyp, dann die Bedeutung – Bedeutung vorne, Nummer dahinter, z. B. „Luftfeuchte (%) – 9.007“. Zur Wahl stehen rund 180 Datentypen; dieselbe Liste nutzt auch der connect2KNX Device. Gibt es keinen passenden, nimmt man den allgemeinen Eintrag ganz oben (z. B. „2-Byte Gleitkommawert – 9.*“); er wird genauso übertragen.
 
 | Haupttyp | Beispiele | Passende Variable |
 |---|---|---|
@@ -661,7 +663,7 @@ Im Bereich **„Gerät: einlesen, übernehmen, testen“** (direkt am Gateway) �
 
 ### Der Dialog beim Zahnrad
 
-Er zeigt alles, was zur Variable passt – in drei Abschnitten, jeweils mit dem KNX-Datentyp in der Überschrift, damit klar ist, welches Objekt am Taster dazugehört:
+Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in jedem Abschnitt steht sein Datentyp**, direkt darunter der Satz, was eine Änderung bewirkt; danach die Adressen:
 
 | Abschnitt | Was passiert | Am Taster | Gibt es bei |
 |---|---|---|---|
@@ -669,15 +671,17 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten, jeweils mit dem 
 | **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. Schrittweite, Ober- und Untergrenze einstellbar | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
 | **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion |
 
-Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp wählt der Dialog selbst (aus Typ und Darstellung der Variable: Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …).
+Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Bedeutung vorne („Prozent (0–100 %) – 5.001“). Abschnitt 2: *Dimmen relativ – gedrückt halten (3.007)*, *Schritt je Druck (1.007)*, *Auf/Ab je Druck (1.008)*. Abschnitt 3 (gilt für alle festen Werte): *Schalten – nur „Ein“ zählt (1.001)*, *Auslöser – jedes Telegramm (1.017)*.
 
-**„Erweitert“** ist nach den drei Abschnitten gegliedert (*Zu 1 · Wert*, *Zu 2 · Dimmen*, *Zu 3 · Feste Werte*). Unter jeder Einstellung steht ein Satz, was sie bewirkt – nachschlagen muss man nichts. Dort: Datentyp des Werts, „Bei Änderung senden“ mit „Senden ab einer Änderung von“ (fester Wert oder Prozent vom zuletzt gesendeten Wert, nur bei Zahlen – gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken, z. B. eine Leistung im Standby; zyklisch, Neustart und Leseanfragen senden immer), „Als 0 senden unter“ (nur bei Zahlen: Werte näher an 0 als die Zahl gehen als 0 auf den Bus, z. B. Standby-Verbrauch – bei 5 W alles zwischen −5 und +5 W; gilt für jedes Senden, das Gerät behält seinen Wert; 0 = aus), „Zyklisch senden“, „Nach einem Neustart von Symcon“ und „Leseanfragen beantworten“ – je nach **Richtung** wie bei einem echten KNX-Gerät: Hat das Gerät den Wert (KNX ↔ Symcon, Symcon → KNX), gibt es „nichts tun / aktuellen Wert auf den Bus senden“ und „Leseanfragen beantworten“; bei KNX → Symcon (der Wert gehört einem anderen KNX-Gerät, z. B. Uhrzeit, Temperatur) gibt es nur „nichts tun / Wert vom Bus abfragen, Gerät darauf setzen“ – die Antwort setzt das Gerät, Senden und Leseanfragen sind ausgeblendet. Ältere Zeilen mit „abfragen“ bei einer anderen Richtung gelten als „nichts tun“. Der Satz unter jedem Datentyp sagt in Großbuchstaben: ÄNDERN LEERT DIE GRUPPENADRESSEN; Datentyp fürs Dimmen (3.007 solange gedrückt, 1.007/1.008 je Druck ein Schritt) und Wiederholzeit; Datentyp der festen Werte (1.001 nur „Ein“ oder 1.017 jedes Telegramm).
+**Variable ohne Einheit:** „Bitte wählen“ statt eines geratenen Datentyps, dazu ein Satz und der **Datentyp-Helfer** – genau wie in der [connect2KNX Variable](#connect2knx-variable). Bis ein Datentyp gewählt ist, sind die Adressfelder in Abschnitt 1 gesperrt; *Gruppenadresse zuordnen …* bietet den Wert dann noch nicht an, und eine Adresse ohne Datentyp meldet der Überblick („Datentyp noch nicht gewählt“) – sie wird nicht benutzt. Zeilen aus früheren Builds, die für eine Zahl ohne Einheit 14.000, 7.001 oder 13.001 bekommen hatten und noch keine Adresse haben, fragen ebenfalls; mit Adresse bleibt der Datentyp, wie er ist.
+
+**„Erweitert: Senden“** hat keinen Datentyp mehr, nur noch die Einstellungen zum Senden (*Zu 1 · Wert*, *Zu 2 · Dimmen*). Unter jeder Einstellung steht ein Satz, was sie bewirkt – nachschlagen muss man nichts. Dort: „Bei Änderung senden“ mit „Senden ab einer Änderung von“ (fester Wert oder Prozent vom zuletzt gesendeten Wert, nur bei Zahlen – gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken, z. B. eine Leistung im Standby; zyklisch, Neustart und Leseanfragen senden immer), „Als 0 senden unter“ (nur bei Zahlen: Werte näher an 0 als die Zahl gehen als 0 auf den Bus, z. B. Standby-Verbrauch – bei 5 W alles zwischen −5 und +5 W; gilt für jedes Senden, das Gerät behält seinen Wert; 0 = aus), „Zyklisch senden“, „Nach einem Neustart von Symcon“ und „Leseanfragen beantworten“ – je nach **Richtung** wie bei einem echten KNX-Gerät: Hat das Gerät den Wert (KNX ↔ Symcon, Symcon → KNX), gibt es „nichts tun / aktuellen Wert auf den Bus senden“ und „Leseanfragen beantworten“; bei KNX → Symcon (der Wert gehört einem anderen KNX-Gerät, z. B. Uhrzeit, Temperatur) gibt es nur „nichts tun / Wert vom Bus abfragen, Gerät darauf setzen“ – die Antwort setzt das Gerät, Senden und Leseanfragen sind ausgeblendet. Ältere Zeilen mit „abfragen“ bei einer anderen Richtung gelten als „nichts tun“. Zum Dimmen die Wiederholzeit. Der Satz unter jedem Datentyp (oben in den Abschnitten) sagt in Großbuchstaben: ÄNDERN LEERT DIE GRUPPENADRESSEN.
 
 **Jedes Adressfeld** hat dieselbe Reihe: Feld · **✕** (leert das Feld) · **Auswählen** · Name aus dem Adressbuch. *Auswählen* öffnet das Auswahlfenster für genau dieses Feld – nur passende Datentypen, schon mit dem Namen der Variable gesucht; *Übernehmen* schreibt die Adresse ins Feld im Dialog. Adressen dürfen mit Leerzeichen eingetippt werden („31 4 1“ wird sofort „31/4/1“).
 
 **Falscher Datentyp:** Ist die Adresse in der ETS mit einem Datentyp angelegt, der nicht zum Feld passt (z. B. 3.007 in einem Feld für 13.001), steht in der Zeile unter dem Feld rot und fett „Falscher Datentyp: in der ETS … – dieses Feld braucht …“. Der Überblick meldet es, und die Adresse wird nicht benutzt – so würde es nicht funktionieren. Verglichen wird die Kodierung auf dem Bus: 5.001 (Prozent) gegen 5.010 (Zahl 0–255) gilt deshalb auch als falsch, obwohl beide 1 Byte sind.
 
-**Datentyp ändern leert die Adressen** – wie in der ETS: Wird im Dialog ein Datentyp geändert und kommt der Wert dadurch anders auf dem Bus an, werden die Adressen des zugehörigen Abschnitts geleert – unter jedem geleerten Feld steht dann rot „Geleert – Datentyp geändert (war 31/4/1)“, und die Überschrift des Abschnitts zeigt gleich den neuen Datentyp, unter dem Datentyp „Abschnitt 1 geleert – Datentyp geändert.“ Bei gleicher Kodierung (z. B. 9.001 → 9.004) bleiben sie stehen; dann nur in der ETS den Datentyp nachziehen, damit der Gruppenmonitor richtig anzeigt. *Abbrechen* im Dialog nimmt alles zurück.
+**Datentyp ändern leert die Adressen** – wie in der ETS: Wird im Dialog ein Datentyp geändert und kommt der Wert dadurch anders auf dem Bus an, werden die Adressen des zugehörigen Abschnitts geleert – unter jedem geleerten Feld steht dann rot „Geleert – Datentyp geändert (war 31/4/1)“, unter dem Datentyp „Abschnitt 1 geleert – Datentyp geändert.“ Bei gleicher Kodierung (z. B. 9.001 → 9.004) bleiben sie stehen; dann nur in der ETS den Datentyp nachziehen, damit der Gruppenmonitor richtig anzeigt. *Abbrechen* im Dialog nimmt alles zurück.
 
 ### Gruppenadresse zuordnen
 

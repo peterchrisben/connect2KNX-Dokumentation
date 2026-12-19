@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 112 (19.12.2026)
+
+#### Geändert (connect2KNX Device und Variable, abgestimmt 19.12.2026, Bilder „Build112_Datentyp_je_Abschnitt“ und „Build112_Datentyp_Helfer“)
+- **Kein geratener Datentyp mehr** – Problem: Eine Zahl ohne Einheit (z. B. „Value“ aus MQTT) bekam 14.000, 7.001 oder 13.001; passte das nicht zur Gruppenadresse, blendete *Auswählen* die richtige Adresse aus (Forum, Stefan). Lösung: Ohne bekannte Einheit steht „Bitte wählen“ da, mit einem Satz und dem Knopf **Datentyp-Helfer …**; die Adressfelder sind gesperrt, bis ein Datentyp gewählt ist. Eine Adresse ohne Datentyp meldet der Überblick und wird nicht benutzt.
+- **Datentyp-Helfer** – fragt in Alltagssprache „Was ist „Value“?“, wo nötig die Einheit, bei „etwas anderes“ was in der ETS an der Gruppenadresse steht; grüner Satz mit dem Ergebnis, *Übernehmen* setzt den Datentyp. Nichts wird vorgegeben.
+- **Datentyp oben in den Abschnitten** – Problem: Der Datentyp stand unter „Erweitert“, man suchte ihn. Lösung: Im Zahnrad des Device steht er oben in Abschnitt 1, 2 und 3 (darunter der Satz zum Leeren), „Erweitert“ heißt jetzt „Erweitert: Senden“; die Überschriften der Abschnitte ohne Datentyp. In der Variable oben in „1 · Wert“, „Erweitert: Umrechnung und Senden“.
+- **Eine Liste für Device und Variable**, Bedeutung vorne („Temperatur (°C) – 9.001“, „Dimmen relativ – gedrückt halten (3.007)“). Der Device bietet damit alle Datentypen an, die zur Variable passen, nicht nur 21.
+- **Einheiten großzügiger erkannt** – W/Watt, kW, kWh, Wh, MWh, VA, V/Volt, mV, A/Ampere, mA, Hz, lx/Lux, °C/°F, m/s, km/h, Pa, ppm, l/h, m³/h, W/m², g/m³, µg/m³ und Zeiten; groß oder klein, mit oder ohne Leerzeichen.
+- Frühere Zeilen im Device mit 14.000/7.001/13.001 für eine Zahl ohne Einheit und noch ohne Adresse fragen ebenfalls; mit Adresse bleibt der Datentyp (benutzte Adressen werden nie geändert).
+
 ### Build 111 (19.12.2026)
 
 #### Geändert (connect2KNX Device / Group Address, abgestimmt 19.12.2026)
