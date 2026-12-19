@@ -2,6 +2,25 @@
 
 ## Version 1.5
 
+### Build 115 (19.12.2026)
+
+#### Neu (connect2KNX Device, abgestimmt 19.12.2026, Bilder „Build115_Device_mit_Links“ und „Build115_Liste_zeigt_die_Instanz“)
+- **Links als Variablen des Geräts** – Problem: Kommt ein Gerät als viele Instanzen mit je einem Wert (z. B. je Fühler ein MQTT Server Gerät), passte es nicht in ein Device, und seit Build 114 lassen sich keine Variablen mehr aus dem Objektbaum dazuholen. Lösung: Eine Dummy-Instanz mit Links auf die Variablen als Gerät wählen – Links direkt darunter, die auf eine Variable zeigen, werden eingelesen wie Variablen; Name und Reihenfolge vom Link, gearbeitet wird mit der Zielvariable. Links auf Instanzen, Skripte oder Kategorien, Links ins Leere und ein zweiter Link auf dieselbe Variable werden übergangen – das Einlesen sagt es in einem Satz.
+- **Umgebogener Link sperrt die Zeile** – Zeigt ein Link auf eine andere Variable, bleibt die Zeile bei der bisherigen und ist gesperrt (kein stiller Wechsel, kein anderer Datentyp unter einer benutzten Adresse). Das Device bemerkt Umbiegen und Löschen eines Links sofort. Ohne Adressen folgt die Zeile beim nächsten Einlesen dem Link.
+- **Die Liste zeigt immer die ganze Instanz** – Problem: Von 10 Variablen 4 nutzen hieß, 6 Zeilen mit dem Papierkorb löschen; sollten später 2 mehr dazu, musste man alles neu einlesen und wieder löschen. Lösung: Beim Öffnen gleicht sich die Liste selbst mit der Instanz ab – neue Variablen und Links kommen ohne Haken dazu („neu“ bis zum Übernehmen, ein Satz oben), genutzt wird, was „Aktiv“ hat. Auch beim ersten Mal stehen alle ohne Haken da. Kein Papierkorb, kein „Variablen neu einlesen“ mehr; der Bereich heißt „Gerät: übernehmen, testen“, die Überschrift der Liste zählt auch die aktiven.
+- **Was nicht mehr zur Instanz gehört** (Variable gelöscht, Link weg, aus anderen Instanzen dazugeholt), verschwindet ohne Gruppenadressen von selbst; mit Gruppenadressen bleibt die Zeile gesperrt stehen – ganze Zeile rot, Satz in Liste und Überblick: „Gruppenadressen im Zahnrad leeren (✕) und übernehmen, dann verschwindet die Zeile.“
+- Doku: neuer Abschnitt „Einzelne Werte aus verschiedenen Instanzen: Dummy-Instanz mit Links“.
+
+### Build 114 (19.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 19.12.2026, Bild „Build114_Device_nur_Eltern_Instanz“)
+- **Device nur für die Variablen der Eltern-Instanz** – Problem: Über „Variable hinzufügen“ und die freie Variablen-Auswahl im Zahnrad ließen sich Variablen aus dem ganzen Objektbaum in ein Device holen (z. B. je Sensor eine MQTT-Instanz). Dafür ist das Device nicht gedacht; für einzelne Werte gibt es die connect2KNX Variable. Lösung: „Variable hinzufügen“ ist weg, Zeilen kommen nur aus „Variablen neu einlesen“; im Zahnrad steht die Variable fest (keine Auswahl mehr). Vorhandene Zeilen mit einer Variable von woanders bleiben in der Liste, werden aber nicht benutzt – Liste („gehört nicht zum Gerät“, „gesperrt“), Zahnrad (rot) und Überblick sagen klar, warum und was stattdessen gedacht ist. Kein Telegramm, keine Group Address für diese Zeilen.
+
+### Build 113 (19.12.2026)
+
+#### Behoben (connect2KNX Device, Forum Stefan 19.12.2026)
+- **„Variablen einlesen“ nahm Haken von Zeilen, die es noch gibt** – Problem: Einlesen nahm jeder Zeile den Haken, deren Variable nicht unter dem Gerät hängt – auch wenn sie benutzt wurde. Lösung: Einlesen nimmt den Haken nur noch, wenn es die Variable nicht mehr gibt.
+
 ### Build 112 (19.12.2026)
 
 #### Geändert (connect2KNX Device und Variable, abgestimmt 19.12.2026, Bilder „Build112_Datentyp_je_Abschnitt“ und „Build112_Datentyp_Helfer“)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 112)
+Aktuelle Version: 1.5 (Build 115)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -641,8 +641,8 @@ Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Aus
 
 ### Einrichten
 
-1. Ein neuer Device zeigt zuerst nur **Gerät (Instanz)** (und **Experte**). Instanz wählen – beim ersten Mal (Liste noch leer) werden ihre Variablen **gleich eingelesen**, je Zeile mit passendem Datentyp und Richtung. *Experte* zeigt das ganze Formular leer, z. B. um Zeilen von Hand anzulegen.
-2. In der Liste steht **eine Zeile je Variable**. Beim **Zahnrad** der Variable die Gruppenadressen eintragen – **eine leere Adresse heißt: wird nicht benutzt**.
+1. Ein neuer Device zeigt zuerst nur **Gerät (Instanz)** (und **Experte**). Instanz wählen – ihre Variablen stehen **gleich in der Liste**, je Zeile mit passendem Datentyp und Richtung, alle **ohne Haken**. *Experte* zeigt das ganze Formular leer.
+2. Bei den Variablen, die genutzt werden sollen, den Haken **„Aktiv“** setzen und beim **Zahnrad** die Gruppenadressen eintragen – **eine leere Adresse heißt: wird nicht benutzt**.
 3. *Änderungen übernehmen*.
 
 Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – direkt am Gateway mit Pfeil wie in der Spalte „Info“ (→ vom Bus zum Gerät, ← vom Gerät auf den Bus, ⇄ beides), z. B. „Wert-GA → 15/3/104 · Status-GA ← 15/3/204“, „Wert-GA ⇄ 31/4/1 · Dimmen → 31/4/3 · Pause → 31/4/11“. So sieht man gleich, welche Adressen nur vom Bus kommen. **„Wert-GA“ / „Status-GA“** sind die Kurzform von „Gruppenadresse Wert“ / „Gruppenadresse Status“ im Zahnrad – „Status“ wie in der ETS, „-GA“ trennt die Adresse von einer Gerätevariable, die selbst „Status“ heißt. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren – das geht nur dort, nicht im Zahnrad-Fenster. Am Ende der Spalte steht **„zuletzt …“**: was zuletzt auf einer Adresse der Zeile auf dem Bus war, gesendet oder empfangen (seit dem Start von Symcon).
@@ -651,11 +651,28 @@ Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – 
 
 **Gerät wechseln:** Solange keine Gruppenadresse eingetragen ist, einfach ein anderes Gerät wählen – die Liste baut sich neu auf. Mit Adressen ist das Feld gesperrt; für ein anderes Gerät einen neuen connect2KNX Device anlegen oder mit **„Alle Gruppenadressen löschen …“** die Adressen entfernen (im Adressbuch bleiben sie).
 
-Kommen später Variablen dazu oder fallen weg: **„Variablen neu einlesen“** (zugeklappt unter *Gerät: einlesen, übernehmen, testen*) – nur auf Knopfdruck, auch nach dem Wechsel auf eine andere Instanz: Vorhandene Zeilen bleiben, neue werden angehängt, Zeilen fehlender Variablen verlieren ihren Haken und sind markiert („#12345 fehlt“).
+**Die Liste zeigt immer die ganze Instanz.** Hat ein Gerät 10 Variablen und es werden 4 genutzt, stehen alle 10 in der Liste, 4 davon mit Haken – sollen später 2 mehr genutzt werden, reichen 2 Haken. Es gibt keinen Papierkorb und kein „Neu einlesen“: Beim Öffnen des Formulars gleicht sich die Liste selbst ab.
+- **Neue Variablen** (und neue Links, siehe unten) kommen **ohne Haken** dazu – am Bus ändert sich nichts. Ein Satz oben sagt, was dazugekommen ist; in der Zeile steht „neu“, bis einmal übernommen wurde.
+- **Was nicht mehr zur Instanz gehört** (Variable gelöscht, Link weg), verschwindet **ohne Gruppenadressen** von selbst aus der Liste. **Mit Gruppenadressen** bleibt die Zeile gesperrt stehen – die ganze Zeile rot, „gesperrt – Gruppenadressen im Zahnrad leeren (✕)“, der Überblick sagt dasselbe. Nach dem Leeren und *Änderungen übernehmen* verschwindet sie. So geht nie still eine benutzte Adresse verloren.
+- Gespeichert wird der Abgleich wie alles andere erst mit *Änderungen übernehmen*.
+
+**Nur die Variablen der Eltern-Instanz:** Ein Device ist für die Variablen **einer** Instanz (das Gerät oben). Im Zahnrad steht die Variable fest – Variablen aus dem übrigen Objektbaum lassen sich nicht dazuholen. Zeilen aus früheren Builds mit einer Variable, die nicht zum Gerät gehört, werden **nicht benutzt**: ohne Gruppenadressen verschwinden sie, mit Gruppenadressen stehen sie gesperrt da („gehört nicht mehr zum Gerät“), bis die Adressen geleert sind. Nichts geht auf den Bus, es gibt keine Group Address dafür.
+
+#### Einzelne Werte aus verschiedenen Instanzen: Dummy-Instanz mit Links
+
+Manche Geräte kommen nicht als eine Instanz mit vielen Variablen, sondern als viele Instanzen mit je einem Wert – z. B. eine Heizung über MQTT, je Fühler ein „MQTT Server Gerät“ mit einer Variable „Value“. Für einen oder zwei Werte reicht je eine [connect2KNX Variable](#connect2knx-variable). Sollen viele davon zusammen wie ein Gerät laufen:
+
+1. In Symcon eine **Dummy-Instanz** anlegen, z. B. „Heizung“.
+2. Darunter je Wert einen **Link** auf die Variable anlegen und ihn benennen, wie er heißen soll („Puffer oben“, „Puffer Mitte“ …). Links kosten keine Variablen.
+3. Im connect2KNX Device die Dummy-Instanz als **Gerät** wählen – die Links stehen in der Liste wie Variablen (ohne Haken), neue Links kommen beim nächsten Öffnen dazu.
+
+Gearbeitet wird mit der Variable, auf die der Link zeigt; Name und Reihenfolge kommen vom Link. In der Liste steht z. B. „Puffer Mitte (Link auf 51210)“, im Zahnrad „Variable: Puffer Mitte – Link auf Value (51210)“, die Group Address beim Haken „Anzeigen“ heißt beim Anlegen wie der Link. Es zählen nur Links direkt unter dem Gerät. Was nicht passt, wird übergangen, und ein Satz oben in der Liste sagt es: Links auf eine Instanz, ein Skript oder eine Kategorie („zeigt nicht auf eine Variable“), Links ins Leere und ein zweiter Link auf dieselbe Variable.
+
+**Link später umgebogen:** Zeigt ein Link auf eine andere Variable, bleibt die Zeile bei der bisherigen und ist **gesperrt** – die neue Variable kann einen ganz anderen Typ haben, und an einer benutzten Adresse ändert sich der Datentyp nie von selbst. Liste („Link zeigt woanders hin“) und Überblick sagen es; das Device merkt das Umbiegen sofort. Gruppenadressen der Zeile im Zahnrad leeren (✕) und übernehmen – dann folgt die Zeile dem Link, mit neu vorgeschlagenem Datentyp. Wird ein Link gelöscht, gehört seine Variable nicht mehr zum Gerät: ohne Adressen verschwindet die Zeile, mit Adressen ist sie gesperrt.
 
 ### Testen: Werte senden, Werte vom Bus lesen
 
-Im Bereich **„Gerät: einlesen, übernehmen, testen“** (direkt am Gateway) – es gilt der übernommene Stand. Gibt es für einen Knopf nichts zu tun, ist er ausgegraut, und der Satz darunter sagt warum:
+Im Bereich **„Gerät: übernehmen, testen“** (direkt am Gateway) – es gilt der übernommene Stand. Gibt es für einen Knopf nichts zu tun, ist er ausgegraut, und der Satz darunter sagt warum:
 
 - **„Werte senden“** schickt den aktuellen Wert jeder aktiven Zeile auf jede Adresse, auf die das Gerät sendet: Status-Adresse, Symcon → KNX und ⇄. „Als 0 senden unter“ gilt, die Mindeständerung nicht. Ein Fenster zeigt je Adresse den gesendeten Wert und „auf dem Bus“, sobald das Gateway das Telegramm zurückgemeldet hat (grün); fehlt die Rückmeldung nach 2 Sekunden: „vom Gateway nicht bestätigt“ (rot).
 - **„Werte vom Bus lesen“** braucht eine Zeile, deren Wert ein KNX-Gerät hat: Richtung **„KNX → Symcon“** (Zahnrad, Abschnitt 1), eine Variable mit Aktion und als Wert-Adresse eine Gruppenadresse, auf der ein KNX-Gerät antwortet – z. B. die Status-Adresse eines KNX-Aktors oder ein KNX-Fühler. Achtung: Die Antwort setzt die Variable wirklich (eine Steckdose schaltet). Der Knopf stellt eine Leseanfrage auf jede Adresse, die nur vom Bus kommt (KNX → Symcon). Die Antwort setzt das Gerät. Das Fenster trägt die Antworten ein, sobald sie kommen („an – nach 0,2 s“), und wartet 3 Sekunden (Fortschrittsbalken). Keine Antwort: „keine Antwort – L-Flag in der ETS prüfen“; antworten mehrere: „mehrere Antworten – nur ein L-Flag je Gruppenadresse“.
