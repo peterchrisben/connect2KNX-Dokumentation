@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 119 (19.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 19.12.2026)
+- **„Gruppenadresse zuordnen …“ unter der Liste entfernt** – Problem: Der Knopf konnte nichts, was das Zahnrad nicht auch kann; im Fenster musste man erst wählen, wofür die Adresse ist, ohne Datentyp und Abschnitt vor Augen. Lösung: Adressen kommen nur noch über das Zahnrad („Auswählen“ neben jedem Feld – passender Datentyp, mit dem Namen der Variable gesucht). Unter der Liste steht nur noch „„Gerät“ öffnen“, bei einer gesperrten Zeile nur „Zeile löschen …“.
+
 ### Build 118 (19.12.2026)
 
 #### Geändert (connect2KNX Device, Test 19.12.2026)

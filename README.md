@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 118)
+Aktuelle Version: 1.5 (Build 119)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -691,7 +691,7 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in j
 
 Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Bedeutung vorne („Prozent (0–100 %) – 5.001“). Abschnitt 2: *Dimmen relativ – gedrückt halten (3.007)*, *Schritt je Druck (1.007)*, *Auf/Ab je Druck (1.008)*. Abschnitt 3 (gilt für alle festen Werte): *Schalten – nur „Ein“ zählt (1.001)*, *Auslöser – jedes Telegramm (1.017)*.
 
-**Variable ohne Einheit:** „Bitte wählen“ statt eines geratenen Datentyps, dazu ein Satz und der **Datentyp-Helfer** – genau wie in der [connect2KNX Variable](#connect2knx-variable). Bis ein Datentyp gewählt ist, sind die Adressfelder in Abschnitt 1 gesperrt; *Gruppenadresse zuordnen …* bietet den Wert dann noch nicht an, und eine Adresse ohne Datentyp meldet der Überblick („Datentyp noch nicht gewählt“) – sie wird nicht benutzt. Zeilen aus früheren Builds, die für eine Zahl ohne Einheit 14.000, 7.001 oder 13.001 bekommen hatten und noch keine Adresse haben, fragen ebenfalls; mit Adresse bleibt der Datentyp, wie er ist.
+**Variable ohne Einheit:** „Bitte wählen“ statt eines geratenen Datentyps, dazu ein Satz und der **Datentyp-Helfer** – genau wie in der [connect2KNX Variable](#connect2knx-variable). Bis ein Datentyp gewählt ist, sind die Adressfelder in Abschnitt 1 gesperrt, und eine Adresse ohne Datentyp meldet der Überblick („Datentyp noch nicht gewählt“) – sie wird nicht benutzt. Zeilen aus früheren Builds, die für eine Zahl ohne Einheit 14.000, 7.001 oder 13.001 bekommen hatten und noch keine Adresse haben, fragen ebenfalls; mit Adresse bleibt der Datentyp, wie er ist.
 
 **„Erweitert: Senden“** hat keinen Datentyp mehr, nur noch die Einstellungen zum Senden (*Zu 1 · Wert*, *Zu 2 · Dimmen*). Unter jeder Einstellung steht ein Satz, was sie bewirkt – nachschlagen muss man nichts. Dort: „Bei Änderung senden“ mit „Senden ab einer Änderung von“ (fester Wert oder Prozent vom zuletzt gesendeten Wert, nur bei Zahlen – gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken, z. B. eine Leistung im Standby; zyklisch, Neustart und Leseanfragen senden immer), „Als 0 senden unter“ (nur bei Zahlen: Werte näher an 0 als die Zahl gehen als 0 auf den Bus, z. B. Standby-Verbrauch – bei 5 W alles zwischen −5 und +5 W; gilt für jedes Senden, das Gerät behält seinen Wert; 0 = aus), „Zyklisch senden“, „Nach einem Neustart von Symcon“ und „Leseanfragen beantworten“ – je nach **Richtung** wie bei einem echten KNX-Gerät: Hat das Gerät den Wert (KNX ↔ Symcon, Symcon → KNX), gibt es „nichts tun / aktuellen Wert auf den Bus senden“ und „Leseanfragen beantworten“; bei KNX → Symcon (der Wert gehört einem anderen KNX-Gerät, z. B. Uhrzeit, Temperatur) gibt es nur „nichts tun / Wert vom Bus abfragen, Gerät darauf setzen“ – die Antwort setzt das Gerät, Senden und Leseanfragen sind ausgeblendet. Ältere Zeilen mit „abfragen“ bei einer anderen Richtung gelten als „nichts tun“. Zum Dimmen die Wiederholzeit. Der Satz unter jedem Datentyp (oben in den Abschnitten) sagt in Großbuchstaben: ÄNDERN LEERT DIE GRUPPENADRESSEN.
 
@@ -701,9 +701,9 @@ Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschn
 
 **Datentyp ändern leert die Adressen** – wie in der ETS: Wird im Dialog ein Datentyp geändert und kommt der Wert dadurch anders auf dem Bus an, werden die Adressen des zugehörigen Abschnitts geleert – unter jedem geleerten Feld steht dann rot „Geleert – Datentyp geändert (war 31/4/1)“, unter dem Datentyp „Abschnitt 1 geleert – Datentyp geändert.“ Bei gleicher Kodierung (z. B. 9.001 → 9.004) bleiben sie stehen; dann nur in der ETS den Datentyp nachziehen, damit der Gruppenmonitor richtig anzeigt. *Abbrechen* im Dialog nimmt alles zurück.
 
-### Gruppenadresse zuordnen
+### Adresse aus dem Adressbuch
 
-Alternativ zum Dialog: Variable in der Liste markieren und **„Gruppenadresse zuordnen …“** drücken. Im Fenster zuerst wählen, **wofür die Adresse ist** – die Auswahl heißt wie die Abschnitte im Dialog, mit der jetzigen Adresse („1 · Lautstärke als Wert – Gruppenadresse Wert (jetzt 31/4/1)“, „2 · Lautstärke dimmen per Taster (leer)“ …). Erst danach erscheint die Liste, gefiltert nach dem passenden Datentyp und mit dem Variablennamen vorgesucht. Eine Adresse, die nicht im Adressbuch steht, einfach ins Suchfeld tippen und „Übernehmen“.
+Gruppenadressen kommen nur über das **Zahnrad** dazu: neben jedem Adressfeld **„Auswählen“** – das Fenster zeigt nur Adressen mit passendem Datentyp, schon mit dem Namen der Variable gesucht. Eine Adresse, die nicht im Adressbuch steht, einfach ins Suchfeld tippen und „Übernehmen“. (Den Knopf „Gruppenadresse zuordnen …“ unter der Liste gibt es seit Build 119 nicht mehr – er konnte nichts, was das Zahnrad nicht auch kann.)
 
 ### Von anderem connect2KNX Device übernehmen
 
