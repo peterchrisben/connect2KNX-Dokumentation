@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 115)
+Aktuelle Version: 1.5 (Build 117)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -653,10 +653,11 @@ Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – 
 
 **Die Liste zeigt immer die ganze Instanz.** Hat ein Gerät 10 Variablen und es werden 4 genutzt, stehen alle 10 in der Liste, 4 davon mit Haken – sollen später 2 mehr genutzt werden, reichen 2 Haken. Es gibt keinen Papierkorb und kein „Neu einlesen“: Beim Öffnen des Formulars gleicht sich die Liste selbst ab.
 - **Neue Variablen** (und neue Links, siehe unten) kommen **ohne Haken** dazu – am Bus ändert sich nichts. Ein Satz oben sagt, was dazugekommen ist; in der Zeile steht „neu“, bis einmal übernommen wurde.
-- **Was nicht mehr zur Instanz gehört** (Variable gelöscht, Link weg), verschwindet **ohne Gruppenadressen** von selbst aus der Liste. **Mit Gruppenadressen** bleibt die Zeile gesperrt stehen – die ganze Zeile rot, „gesperrt – Gruppenadressen im Zahnrad leeren (✕)“, der Überblick sagt dasselbe. Nach dem Leeren und *Änderungen übernehmen* verschwindet sie. So geht nie still eine benutzte Adresse verloren.
+- **Was nicht mehr zur Instanz gehört** (Variable gelöscht, Link weg), verschwindet **ohne Gruppenadressen** von selbst aus der Liste. **Mit Gruppenadressen** bleibt die Zeile gesperrt stehen – die ganze Zeile rot, „gesperrt – unter der Liste löschen“, der Überblick sagt dasselbe. So geht nie still eine benutzte Adresse verloren. Ist eine gesperrte Zeile markiert (und nur dann), erscheint unter der Liste **„Zeile löschen …“**; eine Rückfrage nennt die Gruppenadressen, die im Device verloren gehen (in der ETS und im Adressbuch bleibt alles). Das Zahnrad einer gesperrten Zeile zeigt nur noch, womit sie verknüpft war – die Adressen trägt man bei der richtigen Variable neu ein. Beispiel: Ein Gerätemodul legt eine verschobene Variable unter seiner Instanz neu an – die alte Zeile löschen, bei der neuen („neu“) die Adressen eintragen und „Aktiv“ setzen.
 - Gespeichert wird der Abgleich wie alles andere erst mit *Änderungen übernehmen*.
+- Unter der Liste öffnet **„„Gerät“ öffnen“** die Mutter-Instanz. Einen Knopf zur einzelnen Variable gibt es nicht: Symcons Fenster einer Variable bietet über *Ort* den ganzen Objektbaum an. Wird eine Variable trotzdem verschoben (z. B. im Objektbaum), ist ihre Zeile gesperrt, bis sie wieder unter dem Gerät liegt.
 
-**Nur die Variablen der Eltern-Instanz:** Ein Device ist für die Variablen **einer** Instanz (das Gerät oben). Im Zahnrad steht die Variable fest – Variablen aus dem übrigen Objektbaum lassen sich nicht dazuholen. Zeilen aus früheren Builds mit einer Variable, die nicht zum Gerät gehört, werden **nicht benutzt**: ohne Gruppenadressen verschwinden sie, mit Gruppenadressen stehen sie gesperrt da („gehört nicht mehr zum Gerät“), bis die Adressen geleert sind. Nichts geht auf den Bus, es gibt keine Group Address dafür.
+**Nur die Variablen der Eltern-Instanz:** Ein Device ist für die Variablen **einer** Instanz (das Gerät oben). Im Zahnrad steht die Variable fest – Variablen aus dem übrigen Objektbaum lassen sich nicht dazuholen. Zeilen aus früheren Builds mit einer Variable, die nicht zum Gerät gehört, werden **nicht benutzt**: ohne Gruppenadressen verschwinden sie, mit Gruppenadressen stehen sie gesperrt da („gehört nicht mehr zum Gerät“), bis sie mit „Zeile löschen …“ entfernt werden. Nichts geht auf den Bus, es gibt keine Group Address dafür.
 
 #### Einzelne Werte aus verschiedenen Instanzen: Dummy-Instanz mit Links
 
@@ -668,7 +669,7 @@ Manche Geräte kommen nicht als eine Instanz mit vielen Variablen, sondern als v
 
 Gearbeitet wird mit der Variable, auf die der Link zeigt; Name und Reihenfolge kommen vom Link. In der Liste steht z. B. „Puffer Mitte (Link auf 51210)“, im Zahnrad „Variable: Puffer Mitte – Link auf Value (51210)“, die Group Address beim Haken „Anzeigen“ heißt beim Anlegen wie der Link. Es zählen nur Links direkt unter dem Gerät. Was nicht passt, wird übergangen, und ein Satz oben in der Liste sagt es: Links auf eine Instanz, ein Skript oder eine Kategorie („zeigt nicht auf eine Variable“), Links ins Leere und ein zweiter Link auf dieselbe Variable.
 
-**Link später umgebogen:** Zeigt ein Link auf eine andere Variable, bleibt die Zeile bei der bisherigen und ist **gesperrt** – die neue Variable kann einen ganz anderen Typ haben, und an einer benutzten Adresse ändert sich der Datentyp nie von selbst. Liste („Link zeigt woanders hin“) und Überblick sagen es; das Device merkt das Umbiegen sofort. Gruppenadressen der Zeile im Zahnrad leeren (✕) und übernehmen – dann folgt die Zeile dem Link, mit neu vorgeschlagenem Datentyp. Wird ein Link gelöscht, gehört seine Variable nicht mehr zum Gerät: ohne Adressen verschwindet die Zeile, mit Adressen ist sie gesperrt.
+**Link später umgebogen:** Zeigt ein Link auf eine andere Variable, bleibt die Zeile bei der bisherigen und ist **gesperrt** – die neue Variable kann einen ganz anderen Typ haben, und an einer benutzten Adresse ändert sich der Datentyp nie von selbst. Liste („Link zeigt woanders hin“) und Überblick sagen es; das Device merkt das Umbiegen sofort. Die gesperrte Zeile markieren und „Zeile löschen …“ – beim nächsten Öffnen steht die neue Variable des Links ohne Haken in der Liste. Wird ein Link gelöscht, gehört seine Variable nicht mehr zum Gerät: ohne Adressen verschwindet die Zeile, mit Adressen ist sie gesperrt.
 
 ### Testen: Werte senden, Werte vom Bus lesen
 

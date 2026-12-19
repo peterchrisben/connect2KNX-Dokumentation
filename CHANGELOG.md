@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 117 (19.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 19.12.2026, Bild „Build117_Gesperrte_Zeile_loeschen“)
+- **Gesperrte Zeile löschen** – Problem: Wurde eine Variable verschoben und vom Gerätemodul neu angelegt, blieb die alte Zeile mit ihren Adressen gesperrt stehen; ohne Papierkorb ging sie nur über das Leeren jeder Adresse weg. Lösung: Ist eine gesperrte (rote) Zeile markiert – und nur dann –, erscheint unter der Liste „Zeile löschen …“; er löscht genau diese Zeile, nach einer Rückfrage, die die verlorenen Gruppenadressen nennt. „Gruppenadresse zuordnen“ ist für gesperrte Zeilen grau.
+- **Zahnrad einer gesperrten Zeile** zeigt nur noch den roten Satz und „Verknüpft waren: …“ – nichts mehr einzustellen. Die Adressen trägt man bei der richtigen Variable neu ein.
+
+### Build 116 (19.12.2026)
+
+#### Geändert (connect2KNX Device, Test 19.12.2026)
+- **„Variable öffnen“ öffnet jetzt die Mutter-Instanz** – Problem: Der Knopf unter der Liste öffnete Symcons Fenster der markierten Variable; dort lässt sich unter „Ort“ der ganze Objektbaum anwählen und die Variable aus dem Gerät verschieben. Lösung: Der Knopf heißt „„Gerät“ öffnen“ und öffnet nur die Instanz oben (das Gerät), unabhängig von der markierten Zeile. Eine verschobene Variable bleibt wie in Build 115 gesperrt, bis sie wieder unter dem Gerät liegt.
+
 ### Build 115 (19.12.2026)
 
 #### Neu (connect2KNX Device, abgestimmt 19.12.2026, Bilder „Build115_Device_mit_Links“ und „Build115_Liste_zeigt_die_Instanz“)
