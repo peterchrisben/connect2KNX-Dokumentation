@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 118 (19.12.2026)
+
+#### Geändert (connect2KNX Device, Test 19.12.2026)
+- **Gesperrte Zeile markiert: nur „Zeile löschen …“** – Problem: Daneben standen weiter „Gruppenadresse zuordnen“ (grau) und „„Gerät“ öffnen“, die dort nichts bringen. Lösung: Ist eine gesperrte Zeile markiert, sind die anderen Knöpfe ausgeblendet; nach dem Löschen oder bei einer anderen Zeile kommen sie zurück.
+- **Zahnrad einer gesperrten Zeile: Adressen untereinander** („Wert-GA 31/4/2“, „Play 31/6/1“ …) statt in einer Zeile – übersichtlicher zum Neu-Eintragen. Die Rückfrage beim Löschen nennt Wert-GA/Status-GA ebenso.
+
 ### Build 117 (19.12.2026)
 
 #### Geändert (connect2KNX Device, abgestimmt 19.12.2026, Bild „Build117_Gesperrte_Zeile_loeschen“)
