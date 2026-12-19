@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 122 (19.12.2026)
+
+#### Behoben (connect2KNX Device, Test 19.12.2026)
+- **Haken „Aktiv“/„Anzeigen“ kamen ohne Zeilendaten beim Modul an** – Problem: Der Klick auf einen Haken in der Liste reichte die Zeile nicht durch (im Debug fehlte jede „Liste“-Zeile), deshalb ging „Anzeigen“ mit „Aktiv“ nicht mit raus. Lösung: Der Haken reicht die Daten Feld für Feld durch – wie die Knöpfe unter der Liste. Das Debug „Liste“ sagt zuerst, was angekommen ist.
+
 ### Build 121 (19.12.2026)
 
 #### Behoben (connect2KNX Device, Test 19.12.2026)
