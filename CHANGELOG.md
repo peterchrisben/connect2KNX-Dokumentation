@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 121 (19.12.2026)
+
+#### Behoben (connect2KNX Device, Test 19.12.2026)
+- **„Aktiv“ raus nahm „Anzeigen“ in der Konsole nicht mit** (Build 120) – Problem: Die ganze Liste neu zu setzen, während in ihr ein Haken geklickt wird, nimmt die Konsole nicht an; „Anzeigen“ blieb stehen und wurde so übernommen. Lösung: Nur die eine Zelle wird gesetzt (Punkt-Schreibweise `values.N.Show`), dazu ein Debug-Eintrag „Liste“, was beim Klick ankam.
+
 ### Build 120 (19.12.2026)
 
 #### Geändert (connect2KNX Device, Test 19.12.2026)
