@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 120 (19.12.2026)
+
+#### Geändert (connect2KNX Device, Test 19.12.2026)
+- **Haken „Aktiv“ raus nimmt „Anzeigen“ mit** – Problem: Ohne „Aktiv“ blieb „Anzeigen“ gesetzt, die Group Address verschwand aber beim Übernehmen – der Haken zeigte etwas, das es nicht gab. Lösung: Wird „Aktiv“ abgehakt, geht „Anzeigen“ sofort in der Liste mit raus (vor dem Übernehmen, sichtbar und änderbar). Ausnahme: Wird die Variable „Wert“ einer Group Address der Zeile archiviert, bleibt „Anzeigen“ gesetzt – die Instanz bleibt wegen des Verlaufs stehen. „Aktiv“ wieder an setzt „Anzeigen“ nicht von selbst.
+
 ### Build 119 (19.12.2026)
 
 #### Geändert (connect2KNX Device, abgestimmt 19.12.2026)
