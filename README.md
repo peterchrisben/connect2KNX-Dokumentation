@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 105)
+Aktuelle Version: 1.5 (Build 106)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -599,9 +599,9 @@ Beispiele für eine Leuchte (Hauptadresse 1 Bit):
 - **Senden ab einer Änderung von:** Mindestabstand zum zuletzt gesendeten Wert – wahlweise als **fester Wert** in der Einheit auf dem Bus (z. B. 1 W) oder in **Prozent vom gesendeten Wert** (z. B. 5 %: bei zuletzt 20 °C ab 1 °C); 0 = jede Änderung. Bei Werten um null besser ein fester Wert (Prozent von 0 ist 0 – dann geht jede Änderung raus). Auslöser (1.017) und Szenen werden bei jeder Aktualisierung gesendet, auch mit demselben Wert.
 - **Zyklisch senden:** Abstand in Sekunden, bis 3600; 0 = aus.
 - **Nach „Änderungen übernehmen“** gleicht die Instanz einmal von selbst ab, damit Bus und die Variable „Wert“ sofort stimmen – beim ersten Mal und immer dann, wenn sich Datentyp, Adresse, Variable oder Richtung geändert haben (nicht bei Änderungen am Verhalten): Geht der Wert des Geräts auf den Bus, wird er gesendet; wird nur vom Bus zum Gerät abgeglichen, wird er dort abgefragt. Auslöser und Szenen werden dabei nicht gesendet.
-- **Nach dem Start von Symcon:** nichts tun, den Wert der Variable senden oder den Wert vom Bus abfragen.
+- **Nach dem Start von Symcon:** nichts tun, den Wert der Variable senden (wenn das Gerät den Wert hat: „in beide Richtungen“, „nur Gerät → KNX“) oder den Wert vom Bus abfragen (nur bei „nur KNX → Gerät“ – dann gehört der Wert einem anderen KNX-Gerät). Wie bei einem echten KNX-Aktor: Wer den Wert hat, beantwortet Leseanfragen und fragt nie selbst ab.
 - **Leseanfragen** werden direkt am Gateway mit dem Wert der Variable beantwortet (abschaltbar) – mit separater Status-Adresse dort, sonst auf der einen Adresse. Bei „nur KNX → Gerät“ wird nicht geantwortet.
-- Die Knöpfe **Wert jetzt senden** und **Wert vom Bus abfragen** tun dasselbe von Hand. Abfragen gibt es nur, solange „Leseanfragen beantworten“ ausgeschaltet ist – sonst würde die Instanz sich selbst antworten.
+- Die Knöpfe **Wert jetzt senden** und **Wert vom Bus abfragen** tun dasselbe von Hand. Abfragen gibt es nur bei „nur KNX → Gerät“ – sonst hat das Gerät den Wert und beantwortet Leseanfragen. Eine ältere Einstellung „abfragen“ bei einer anderen Richtung gilt als „nichts tun“.
 
 ### Variablen
 
@@ -641,7 +641,7 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten, jeweils mit dem 
 
 Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp wählt der Dialog selbst (aus Typ und Darstellung der Variable: Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …).
 
-**„Erweitert“** ist nach den drei Abschnitten gegliedert (*Zu 1 · Wert*, *Zu 2 · Dimmen*, *Zu 3 · Feste Werte*). Unter jeder Einstellung steht ein Satz, was sie bewirkt – nachschlagen muss man nichts. Dort: Datentyp des Werts, „Bei Änderung senden“ mit „Senden ab einer Änderung von“ (fester Wert oder Prozent vom zuletzt gesendeten Wert, nur bei Zahlen – gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken, z. B. eine Leistung im Standby; zyklisch, Neustart und Leseanfragen senden immer), „Zyklisch senden“, „Nach einem Neustart von Symcon“ (nichts tun / aktuellen Wert auf den Bus senden / Wert vom Bus abfragen, Gerät darauf setzen), „Leseanfragen beantworten“; Datentyp fürs Dimmen (3.007 solange gedrückt, 1.007/1.008 je Druck ein Schritt) und Wiederholzeit; Datentyp der festen Werte (1.001 nur „Ein“ oder 1.017 jedes Telegramm).
+**„Erweitert“** ist nach den drei Abschnitten gegliedert (*Zu 1 · Wert*, *Zu 2 · Dimmen*, *Zu 3 · Feste Werte*). Unter jeder Einstellung steht ein Satz, was sie bewirkt – nachschlagen muss man nichts. Dort: Datentyp des Werts, „Bei Änderung senden“ mit „Senden ab einer Änderung von“ (fester Wert oder Prozent vom zuletzt gesendeten Wert, nur bei Zahlen – gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken, z. B. eine Leistung im Standby; zyklisch, Neustart und Leseanfragen senden immer), „Zyklisch senden“, „Nach einem Neustart von Symcon“ und „Leseanfragen beantworten“ – je nach **Richtung** wie bei einem echten KNX-Gerät: Hat das Gerät den Wert (KNX ↔ Symcon, Symcon → KNX), gibt es „nichts tun / aktuellen Wert auf den Bus senden“ und „Leseanfragen beantworten“; bei KNX → Symcon (der Wert gehört einem anderen KNX-Gerät, z. B. Uhrzeit, Temperatur) gibt es nur „nichts tun / Wert vom Bus abfragen, Gerät darauf setzen“ – die Antwort setzt das Gerät, Senden und Leseanfragen sind ausgeblendet. Ältere Zeilen mit „abfragen“ bei einer anderen Richtung gelten als „nichts tun“. Der Satz unter jedem Datentyp sagt in Großbuchstaben: ÄNDERN LEERT DIE GRUPPENADRESSEN; Datentyp fürs Dimmen (3.007 solange gedrückt, 1.007/1.008 je Druck ein Schritt) und Wiederholzeit; Datentyp der festen Werte (1.001 nur „Ein“ oder 1.017 jedes Telegramm).
 
 **Jedes Adressfeld** hat dieselbe Reihe: Feld · **✕** (leert das Feld) · **Auswählen** · Name aus dem Adressbuch. *Auswählen* öffnet das Auswahlfenster für genau dieses Feld – nur passende Datentypen, schon mit dem Namen der Variable gesucht; *Übernehmen* schreibt die Adresse ins Feld im Dialog. Adressen dürfen mit Leerzeichen eingetippt werden („31 4 1“ wird sofort „31/4/1“).
 

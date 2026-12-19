@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 106 (19.12.2026)
+
+#### Behoben / geändert (Rückmeldungen 19.12.2026, Bilder „Ueberblick_noch_nicht_eingerichtet“ und „Device_Abfragen_nach_Richtung“)
+- **Device: „Wert vom Bus abfragen“ funktionierte nicht und konnte sich selbst antworten.** Die Antwort des KNX-Geräts wurde verworfen (ausgewertet wurde nur Schreiben), und ohne Status-Adresse mit „Leseanfragen beantworten“ beantwortete das Device die eigene Leseanfrage mit dem Wert des Geräts. Jetzt wie bei einem echten KNX-Gerät: Abfragen nach dem Start gibt es nur bei Richtung **KNX → Symcon** (der Wert gehört einem anderen KNX-Gerät) – die Antwort setzt das Gerät; „Bei Änderung senden“, „Zyklisch senden“ und „Leseanfragen beantworten“ sind dort ausgeblendet. Bei **KNX ↔ Symcon** und **Symcon → KNX** (das Gerät hat den Wert, wie ein Aktor) gibt es nur „nichts tun / aktuellen Wert senden“ und „Leseanfragen beantworten“. Wechselt man im Zahnrad-Fenster die Richtung, stellt sich die Auswahl sofort um. Ältere Zeilen mit „abfragen“ bei einer anderen Richtung gelten als „nichts tun“.
+- **Variable: dieselbe Regel.** „Nach einem Neustart“ bietet je nach Richtung „senden“ oder „abfragen“; der Knopf „Wert vom Bus abfragen“ erscheint nur bei „nur KNX → Gerät“. Eine ältere Einstellung, die nicht zur Richtung passt, bleibt sichtbar („geht hier nicht, gilt als „nichts tun““).
+- **Device: Überblick „noch nicht fertig eingerichtet“** – solange keine Gruppenadresse eingetragen ist (oben „Instanz ist inaktiv“), steht im Überblick „Noch keine Gruppenadresse eingetragen – Zahnrad am Ende der Zeile.“ statt „alles in Ordnung“ (wie bei den anderen Modulen).
+- **Satz unter den Datentypen deutlicher** (Device und Variable): „Datentyp (DPT) der Gruppenadressen … – passend zur Variable gewählt. ÄNDERN LEERT DIE GRUPPENADRESSEN … Nur ändern, wenn die Gruppenadresse in der ETS einen anderen Datentyp hat.“
+
 ### Build 105 (18.12.2026)
 
 #### Behoben (connect2KNX Variable)
