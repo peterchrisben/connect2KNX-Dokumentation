@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 123 (19.12.2026)
+
+#### Behoben (connect2KNX Device, Test 19.12.2026)
+- **„Aktiv“ raus nimmt „Anzeigen“ jetzt wirklich mit** – Problem (Builds 120–122): Die Logik hing an einem onChange der Listenspalten; das gibt es in Symcon nicht. Ein Haken in einer CheckBox-Spalte löst laut Doku onEdit aus (ohne Dialog). Lösung: Die Logik sitzt jetzt in onEdit – demselben Weg, über den auch das Zahnrad nach „OK“ meldet. Debug „Liste“ zeigt je Klick „Aktiv an → aus, Anzeigen an → aus“.
+
 ### Build 122 (19.12.2026)
 
 #### Behoben (connect2KNX Device, Test 19.12.2026)
