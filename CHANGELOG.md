@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 109 (19.12.2026)
+
+#### Neu (abgestimmt 19.12.2026, Bilder „Build109_Info_Senden“ und „Build109_Testen“)
+- **connect2KNX Device: „Werte senden“ und „Werte vom Bus lesen“** im Bereich „Gerät: einlesen, übernehmen, testen“ (direkt am Gateway). Senden: aktueller Wert auf jede Adresse, auf die das Gerät sendet (Status, Symcon → KNX, ⇄). Lesen: Leseanfrage auf jede Adresse, die nur vom Bus kommt (KNX → Symcon); die Antwort setzt das Gerät. Je ein Fenster mit Liste: gesendet und „auf dem Bus“ (Rückmeldung des Gateways) bzw. Antwort mit Zeit, Fortschrittsbalken beim Lesen; ohne Antwort nach 3 s „keine Antwort – L-Flag in der ETS prüfen“, bei mehreren „nur ein L-Flag je Gruppenadresse“. Befehlsadressen neben einer Status-Adresse, Dimmen relativ und feste Werte werden nach den KNX-Regeln nicht gesendet; die Befehlsadresse steht grau mit Hinweis in der Liste.
+- **Spalte „Info“ im Objektbaum mit Pfeil – in allen Modulen**: → Adresse = vom Bus zum Gerät, ← Adresse = vom Gerät auf den Bus, ⇄ = beides. Neu bei Schalt-/Dimm-, RGBW- und Tunable-White-Aktor (Schalten · Status), Uhr und Wetterstation (bei mehr als zwei Adressen gezählt); Variable und Szenen-Aktor mit Pfeil.
+
+#### Geändert
+- **„connect2KNX Device Address“ heißt jetzt „connect2KNX Group Address“** (Ordner connect2KNXGroupAddress, Kürzel C2KGA) – vorhandene Instanzen laufen weiter. Pfeile in der Info andersherum (Adresse steht fürs Gerät, siehe oben); neue Instanzen heißen ohne Pfeil „Variable Adresse“, die Status-Adresse „Variable (Rückmeldung) Adresse“; das Formular erklärt die Pfeile.
+- **connect2KNX Variable: bei „nur KNX → Gerät“** sind „Bei Änderung senden“, „Senden ab einer Änderung von“ und „Zyklisch senden“ jetzt ausgeblendet (wie „Als 0 senden unter“ und „Leseanfragen beantworten“) – die Variable sendet dann nicht.
+- Eigenes Echo vom Gateway wird im Device an den Bytes erkannt (wie bei der Zeile ganz oben).
+
 ### Build 108 (19.12.2026)
 
 #### Neu (Wunsch 19.12.2026, Bilder „Device_Bus_Variablen“ und „Device_Adress_Instanzen“)
