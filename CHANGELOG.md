@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 111 (19.12.2026)
+
+#### Geändert (connect2KNX Device / Group Address, abgestimmt 19.12.2026)
+- **Ein Begriff für die Status-Adresse: „Status-GA“** – Problem: Das Feld heißt „Gruppenadresse Status (optional)“, die Group Address aber „(Rückmeldung)“; heißt die Gerätevariable selbst „Status“ (z. B. Steckdose), war „Status 15/3/204“ in der Liste nicht von der Variable zu unterscheiden. Lösung: „Status“ wie in der ETS, als Kurzform „Status-GA“ bzw. „Wert-GA“: Liste „Wert-GA → 15/3/104 · Status-GA ← 15/3/204“, neue Group-Address-Instanzen „… (Status-GA) 15/3/204“, Test-Fenster ebenso, Formular der Group Address „Wert-GA, Befehle vom Bus“ / „Status-GA, vom Gerät auf den Bus“. „Rückmeldung“ ist dort weg; bestehende Instanznamen bleiben. Die Zahnrad-Felder heißen weiter „Gruppenadresse Wert“ / „Gruppenadresse Status (optional)“.
+
 ### Build 110 (19.12.2026)
 
 #### Geändert (connect2KNX Device, Rückmeldung nach dem Test von Build 109)
