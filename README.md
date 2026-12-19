@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 107)
+Aktuelle Version: 1.5 (Build 108)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -49,6 +49,7 @@ Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dim
 - [connect2KNX Weather Station](#connect2knx-weather-station)
 - [connect2KNX Variable](#connect2knx-variable)
 - [connect2KNX Device](#connect2knx-device)
+- [connect2KNX Device Address](#connect2knx-device-address)
 - [Szenen](#szenen)
 - [connect2KNX Address Book](#connect2knx-address-book)
 
@@ -624,7 +625,9 @@ Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Aus
 2. In der Liste steht **eine Zeile je Variable**. Beim **Zahnrad** der Variable die Gruppenadressen eintragen – **eine leere Adresse heißt: wird nicht benutzt**.
 3. *Änderungen übernehmen*.
 
-Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist, z. B. „Wert 31/4/1 · Dimmen 31/4/3 · Pause 31/4/11“. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren – das geht nur dort, nicht im Zahnrad-Fenster.
+Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist, z. B. „Wert 31/4/1 · Dimmen 31/4/3 · Pause 31/4/11“. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren – das geht nur dort, nicht im Zahnrad-Fenster. Am Ende der Spalte steht **„zuletzt …“**: was zuletzt auf einer Adresse der Zeile auf dem Bus war, gesendet oder empfangen (seit dem Start von Symcon).
+
+**Haken „Anzeigen“** (direkt am Gateway, neue Zeilen: an): Je Adresse aus Abschnitt 1 legt das Device beim Übernehmen eine kleine Instanz **connect2KNX Device Address** unter sich an – mit der Variable „Wert“, die zeigt, was auf dieser Adresse auf dem Bus ist, und mit Richtung und Adresse in der Spalte „Info“ des Objektbaums (siehe [connect2KNX Device Address](#connect2knx-device-address)). Nur für Zeilen mit Haken „Aktiv“ und Adresse. Zeilen, die vor Build 108 gespeichert wurden, haben den Haken aus – Instanzen gibt es erst, wenn man ihn setzt. Haken raus: Die Instanzen verschwinden beim Übernehmen; ist eine archiviert, kommt beim Abhaken ein Hinweis, dass der Verlauf mit gelöscht wird. Fällt eine Adresse weg oder ist die Zeile nicht mehr aktiv, verschwindet ihre Instanz ebenfalls – archivierte (oder mit eigenen Objekten darunter) bleiben stehen, der Überblick meldet sie, gelöscht wird dann nur per Knopf mit Rückfrage. Archivierung setzt connect2KNX nie selbst.
 
 **Gerät wechseln:** Solange keine Gruppenadresse eingetragen ist, einfach ein anderes Gerät wählen – die Liste baut sich neu auf. Mit Adressen ist das Feld gesperrt; für ein anderes Gerät einen neuen connect2KNX Device anlegen oder mit **„Alle Gruppenadressen löschen …“** die Adressen entfernen (im Adressbuch bleiben sie).
 
@@ -665,6 +668,19 @@ Statt Gruppenadressen wird je Abschnitt die KNX-Instanz gewählt. Fürs Dimmen m
 ### Funktionen für Skripte
 
 Keine – connect2KNX Device arbeitet nur über seine Liste.
+
+## connect2KNX Device Address
+
+Wird **nur vom connect2KNX Device angelegt** (Haken „Anzeigen“ in dessen Liste) – je Gruppenadresse aus Abschnitt 1 eine, unter dem Device. Unter „Instanz hinzufügen“ steht sie zwar mit in der Liste, von Hand angelegt hat sie aber keine Funktion und sagt das („Noch nicht fertig eingerichtet“).
+
+- **Name** beim Anlegen: Variable am Gerät, Richtung, Adresse – z. B. „XBOX Series X - Status ← 15/3/104“. Danach gehören Name und Position dir; umbenennen ist kein Problem.
+- **Info** im Objektbaum: Richtung und Adresse, immer aktuell – ändert sich die Adresse im Device, zieht die Info mit, der Name nicht.
+  - **←** Wert-Adresse mit Status-Adresse daneben: hier kommen die Befehle vom Bus.
+  - **→** Status-Adresse bzw. bei Symcon → KNX die Adresse, auf die gesendet wird.
+  - **⇄** eine Adresse für beide Richtungen (ohne Status-Adresse).
+- **Variable „Wert“**: was zuletzt auf dieser Adresse auf dem Bus war – mit „Als 0 senden unter“ also auch die 0, die wirklich rausging.
+- **Schalten:** Bei ← und ⇄ (Ein/Aus und Prozent bzw. Zahl 0–255) ist „Wert“ bedienbar – wie ein Taster: ein echtes Telegramm auf die Adresse, das Gerät schaltet, der Status geht wie immer raus. Status und Messwerte sind nur Anzeige.
+- **Formular:** keine eigenen Einstellungen – ein Satz, zu welchem Device und welcher Zeile sie gehört, und ein Knopf, der das Device öffnet.
 
 ## Szenen
 

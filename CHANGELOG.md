@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 108 (19.12.2026)
+
+#### Neu (Wunsch 19.12.2026, Bilder „Device_Bus_Variablen“ und „Device_Adress_Instanzen“)
+- **connect2KNX Device: sehen, was auf dem Bus war.** Bisher zeigte nur die Zeile ganz oben das allerletzte Telegramm der ganzen Instanz – ob z. B. die Leistung als 0 rausging, war kaum zu erkennen.
+  - **„zuletzt …“** am Ende der Spalte „Mit KNX verbunden“: was zuletzt auf einer Adresse der Zeile auf dem Bus war, gesendet oder empfangen.
+  - **Haken „Anzeigen“** (neue Spalte neben „Aktiv“, nur direkt am Gateway; neue Zeilen an, vor Build 108 gespeicherte aus): Je Adresse aus Abschnitt 1 legt das Device beim Übernehmen eine kleine Instanz **connect2KNX Device Address** unter sich an. Ihre Spalte „Info“ im Objektbaum zeigt immer Richtung und Adresse („← 15/3/104“), egal wie man sie nennt; die Variable „Wert“ zeigt, was auf der Adresse auf dem Bus war. Wert-Adressen (← bzw. ⇄) sind schaltbar – ein echtes Telegramm wie von einem Taster, das Gerät schaltet, der Status geht raus. Name und Position nur beim Anlegen.
+  - **Wegfallen:** Haken raus → Instanz verschwindet beim Übernehmen (bei archivierter Variable vorher ein Hinweis). Adresse leer, Zeile nicht mehr aktiv oder gelöscht → verschwindet ebenfalls; archivierte oder solche mit eigenen Objekten darunter bleiben, der Überblick meldet sie, Löschen per Knopf mit Rückfrage. Archivierung setzt connect2KNX nie selbst.
+- **Neues Modul connect2KNX Device Address** – wird nur vom Device angelegt; von Hand angelegt sagt es „Noch nicht fertig eingerichtet“ und tut nichts.
+- Der Haken „Anzeigen“ schickt nichts auf den Bus (kein Abgleich nach dem Übernehmen).
+
 ### Build 107 (19.12.2026)
 
 #### Neu (Wunsch 19.12.2026, Bild „Als_0_senden_unter“)
