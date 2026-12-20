@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 126 (20.12.2026)
+
+#### Neu (connect2KNX Device, abgestimmt 20.12.2026, Bild „Build126_Hoert_auch_auf_schlank“)
+- **Hört auch auf** – Problem: Im Device ließ sich eine Zeile nicht auf weitere Adressen (z. B. Zentral-Aus) hören lassen. Lösung: Im Zahnrad, Abschnitt 1, unter Wert-GA und Status-GA die Liste „Hört auch auf“ – wie in der ETS gleicher Datentyp, nur hören (Schreiben setzt die Variable; nie senden, keine Antwort auf Leseanfragen). „Aus Adressbuch hinzufügen …“ zeigt nur passende Adressen, Spalte „Name im Adressbuch“. In der Liste „hört auch auf N“. Über KNX-Instanzen mit KNX-Instanz statt Adresse.
+
+#### Geändert (connect2KNX Variable)
+- **Hört auch auf schlank wie in der ETS** – Problem: „Datentyp“, „Hört auf Wert“ und „Gerät bekommt“ gingen über die ETS hinaus (Szenen gehören in den Szenenaktor). Lösung: Abschnitt „2 · Hört auch auf (Zentral, Gruppen)“ nur noch mit Gruppenadresse und Name im Adressbuch, gleicher Datentyp wie oben; „Aus Adressbuch hinzufügen …“ zeigt nur passende Adressen. Einträge aus früheren Builds mit anderem Datentyp, „Hört auf Wert“ oder „Gerät bekommt“ bleiben gespeichert, sind aber gesperrt (Zeile rot mit Grund, Satz im Überblick) – die Instanz läuft weiter, gelöscht wird nichts von selbst.
+- Adressbuch „Wo wird die Adresse verwendet?“ nennt „Hört auch auf, Zeile N“.
+
 ### Build 125 (20.12.2026)
 
 #### Behoben (connect2KNX Device, Test 20.12.2026)

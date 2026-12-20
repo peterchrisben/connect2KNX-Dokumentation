@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 125)
+Aktuelle Version: 1.5 (Build 126)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -545,7 +545,7 @@ Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit
 **Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX; Ganzzahl in % von 0 bis 255 wie die Hue-Helligkeit → 5.001 Prozent mit Umrechnung Faktor 0,3922, also 255 = 100 %), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
 
 - **1 · … als Wert (Datentyp)** – ganz oben **Datentyp** und **Bedeutung** (Bedeutung vorne, Nummer dahinter, z. B. „Temperatur (°C) – 9.001“) mit dem Satz zum Leeren, dann Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
-- **2 · Hört auch auf** – weitere Adressen, nur hören (zugeklappt, Anzahl in der Überschrift).
+- **2 · Hört auch auf (Zentral, Gruppen)** – weitere Adressen mit gleichem Datentyp, nur hören (zugeklappt, Anzahl in der Überschrift).
 - **Erweitert: Umrechnung und Senden** (zugeklappt) – Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
 
 **Variable ohne Einheit** (z. B. ein Messwert „Value“ aus MQTT): Dann kommen mehrere Datentypen in Frage – geraten wird nicht. Oben steht **„Bitte wählen“**, ein Satz dazu und der Knopf **Datentyp-Helfer …**; die Adressfelder sind gesperrt, bis ein Datentyp gewählt ist. Wer den Datentyp kennt, wählt ihn direkt. Der Helfer fragt in Alltagssprache: *Was ist „Value“?* (Temperatur, Leistung, Energie/Zählerstand, Spannung, Prozent … oder *etwas anderes*), wo nötig *In welcher Einheit?* (z. B. W oder kW) – bei *etwas anderes* zählt, was in der ETS an der Gruppenadresse steht (2 Byte 9.xxx, 4 Byte 14.xxx …). Ein grüner Satz zeigt das Ergebnis, **Übernehmen** setzt den Datentyp. Angeboten wird nur, was zur Variable passt. Erkannt werden Einheiten großzügig (W, kW, kWh, Wh, V, A, Hz, lx/Lux, °C, m/s, km/h, ppm … – groß oder klein, mit oder ohne Leerzeichen).
@@ -585,31 +585,18 @@ Geschrieben wird in die Variable über ihre Aktion (so, als würde man sie in de
 
 **Status-Adresse (optional):** Leer heißt: alles läuft über eine Gruppenadresse (einen eigenen Schalter dafür gibt es nicht mehr). Mit Status-Adresse verhält sich die Instanz wie ein Aktor: Was auf der ersten Adresse ankommt, geht an die Variable – und der Wert der Variable wird auf der Status-Adresse gemeldet. Das ist die übliche Aufteilung, wenn ein Taster schaltet und eine Anzeige den Zustand zeigt.
 
-### Weitere Adressen (nur hören)
+### Hört auch auf
 
-Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der Liste *Weitere Adressen (nur hören)* stehen Adressen, die das Gerät zusätzlich schalten dürfen – Zentral-Aus, Gruppenadressen, Szenen. Auf diesen Adressen wird **nur gehört**, nie gesendet und nie auf Leseanfragen geantwortet.
+Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der Liste unter **2 · Hört auch auf (Zentral, Gruppen)** stehen Adressen, die die Variable zusätzlich setzen – Zentral-Aus, Gruppenadressen. Wie in der ETS haben sie **denselben Datentyp** wie die Gruppenadresse oben, und ihr Wert landet einfach in der Variable. Auf diesen Adressen wird **nur gehört**, nie gesendet und nie auf Leseanfragen geantwortet. Für Szenen gibt es den [connect2KNX Szenenaktor](#szenenaktor).
 
 | Spalte | Bedeutung |
 |---|---|
-| Gruppenadresse | eintippen oder über *Aus Adressbuch hinzufügen* (der Datentyp kommt dann gleich mit) |
-| Datentyp | *wie Hauptadresse* oder ein anderer – eine Szenen-Adresse kann eine Leuchte schalten |
-| Hört auf Wert | nur dieser Wert löst etwas aus; leer = jeder Wert. Bei 1 Bit **EIN** oder **AUS** (auch 1/0), sonst eine Zahl |
-| Gerät bekommt | was dann gesetzt wird, als käme es auf der Hauptadresse an; leer bzw. *empfangenen Wert* = der Wert vom Bus |
+| Gruppenadresse | eintippen (*Hinzufügen*) oder über **Aus Adressbuch hinzufügen …** – das Fenster zeigt nur Adressen mit passendem Datentyp |
+| Name im Adressbuch | füllt das Modul; „– nicht im Adressbuch –“, wenn die Adresse dort fehlt |
 
-Beispiele für eine Leuchte (Hauptadresse 1 Bit):
-
-| Adresse | Datentyp | Hört auf Wert | Gerät bekommt | Wirkung |
-|---|---|---|---|---|
-| 0/0/1 Zentral-Aus | wie Hauptadresse | AUS | empfangenen Wert | schaltet nur aus – eine 1 auf der Adresse bleibt ohne Wirkung |
-| 1/1/20 Gruppe | wie Hauptadresse | | empfangenen Wert | schaltet mit der Gruppe ein und aus |
-| 0/0/8 Szenen | Szenennummer | 3 | AUS | bei Szene 3 geht die Leuchte aus |
-| 0/0/8 Szenen | Szenennummer | 1 | EIN | bei Szene 1 geht sie an |
-
-- Dieselbe Adresse darf mehrfach vorkommen, mit verschiedenen Werten; die erste passende Zeile gilt.
-- Hat die Adresse einen anderen Datentyp als die Hauptadresse, muss unter *Gerät bekommt* etwas stehen – der Überblick weist darauf hin.
-- Ist die Hauptadresse 1 Bit, ist *Gerät bekommt* eine Auswahl (EIN/AUS), sonst ein Feld für die Zahl. Nach einem Wechsel des Datentyps der Hauptadresse einmal übernehmen und das Formular neu öffnen.
 - Die Liste wirkt bei *in beide Richtungen* und *nur KNX → Gerät*.
-- **Rückmeldung:** Mit separater Status-Adresse meldet die Instanz den neuen Zustand dort, sobald das Gerät geschaltet hat. Ohne Status-Adresse wird – wie bei einem Aktor ohne Statusobjekt – nichts gesendet; auf die Hauptadresse zu senden würde andere Geräte an dieser Adresse mitschalten. Wer Zentral- oder Szenenadressen nutzt, sollte deshalb eine Status-Adresse eintragen.
+- **Einträge aus früheren Builds** mit anderem Datentyp (z. B. Szene), *Hört auf Wert* oder *Gerät bekommt* bleiben stehen, sind aber **gesperrt**: Zeile rot mit Grund, im Überblick ein Satz, was zu tun ist. Die Instanz läuft weiter, nur dieser Eintrag wird nicht benutzt. Gelöscht wird nichts von selbst.
+- **Rückmeldung:** Mit separater Status-Adresse meldet die Instanz den neuen Zustand dort, sobald das Gerät geschaltet hat. Ohne Status-Adresse wird – wie bei einem Aktor ohne Statusobjekt – nichts gesendet; auf die Hauptadresse zu senden würde andere Geräte an dieser Adresse mitschalten. Wer Zentraladressen nutzt, sollte deshalb eine Status-Adresse eintragen.
 
 ### Umrechnung und Senden
 
@@ -659,6 +646,10 @@ Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – 
 - Unter der Liste öffnet **„„Gerät“ öffnen“** die Mutter-Instanz. Einen Knopf zur einzelnen Variable gibt es nicht: Symcons Fenster einer Variable bietet über *Ort* den ganzen Objektbaum an. Wird eine Variable trotzdem verschoben (z. B. im Objektbaum), ist ihre Zeile gesperrt, bis sie wieder unter dem Gerät liegt.
 
 **Nur die Variablen der Eltern-Instanz:** Ein Device ist für die Variablen **einer** Instanz (das Gerät oben). Im Zahnrad steht die Variable fest – Variablen aus dem übrigen Objektbaum lassen sich nicht dazuholen. Zeilen aus früheren Builds mit einer Variable, die nicht zum Gerät gehört, werden **nicht benutzt**: ohne Gruppenadressen verschwinden sie, mit Gruppenadressen stehen sie gesperrt da („gehört nicht mehr zum Gerät“), bis sie mit „Zeile löschen …“ entfernt werden. Nichts geht auf den Bus, es gibt keine Group Address dafür.
+
+#### Hört auch auf (im Zahnrad, Abschnitt 1)
+
+Wie in der ETS weitere Adressen am selben Objekt, z. B. **Zentral-Aus** für einen Fernseher: Im Zahnrad steht in Abschnitt 1 unter Wert-GA und Status-GA die Liste **Hört auch auf** – Gruppenadresse und Name im Adressbuch. Der Datentyp ist immer der aus Abschnitt 1; **Aus Adressbuch hinzufügen …** zeigt nur passende Adressen, *Hinzufügen* für eine getippte. Kommt dort ein Telegramm (Schreiben), setzt es die Variable; gesendet wird darauf nie, Leseanfragen werden dort nicht beantwortet, Antworten zählen nicht. Dieselbe Zentral-Adresse darf an vielen Zeilen hängen. Nur bei Variablen mit Aktion und nicht bei „Gerät → KNX“. In der Liste steht „hört auch auf 2“, über KNX-Instanzen steht statt der Adresse eine KNX-Instanz.
 
 #### Einzelne Werte aus verschiedenen Instanzen: Dummy-Instanz mit Links
 
