@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 132 (20.12.2026)
+
+#### Neu (Anleitung, keine Änderung an den Modulen)
+- **Kurzanleitung EINSTIEG.md** – Problem: Für den Einstieg gab es nur das ausführliche README und drei Zeilen in TESTEN.md. Lösung: eine Seite mit Modulwahl, Vorbereitung (Adressbuch), der ersten Lampe Schritt für Schritt, „Läuft es?“ und den häufigsten Stolpersteinen, dazu drei schematische Bilder (docs/). Verweis oben im README und in TESTEN.md. Die Kurzanleitung nennt bewusst keine Build-Nummern und wird bei jeder Änderung an der Bedienung mit angepasst.
+
 ### Build 131 (20.12.2026)
 
 #### Behoben (connect2KNX Device)

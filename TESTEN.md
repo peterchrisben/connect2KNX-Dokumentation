@@ -34,7 +34,7 @@ Ganz unten in jedem Formular steht die installierte Version, z. B. „connect2KN
    - **connect2KNX Scene** und **Scene Actuator**: Szenen vom Bus in Symcon ausführen
 3. In der ETS die Gruppenadressen wie gewohnt mit Tastern und Panels verbinden, dann ausprobieren.
 
-Was jedes Gerät kann, steht im [README](README.md). Der Knopf **„Dokumentation“** oben in jeder Instanz springt direkt zum passenden Abschnitt.
+Schritt für Schritt zur ersten Lampe führt die [Kurzanleitung](EINSTIEG.md). Was jedes Gerät kann, steht im [README](README.md). Der Knopf **„Dokumentation“** oben in jeder Instanz springt direkt zum passenden Abschnitt.
 
 ## Eine Bitte
 

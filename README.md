@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 131)
+Aktuelle Version: 1.5 (Build 132)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -17,6 +17,8 @@ Symcon spielt KNX-Geräte. Die Bibliothek enthält:
 - **[connect2KNX Address Book](#connect2knx-address-book)** – Adressbuch: Namen und Datentypen aus der ETS für Auswahl und Vorschläge
 
 Alle stehen in „Instanz hinzufügen“ unter dem Hersteller **KNX** und beginnen mit **connect2KNX** – einfach „connect2KNX“ ins Suchfeld tippen. Der Name steht genauso in der Spalte „Typ“ im Objektbaum.
+
+**Neu hier?** Die [Kurzanleitung](EINSTIEG.md) führt in zehn Minuten zur ersten Lampe am KNX-Taster.
 
 **Mittesten?** Alles Nötige steht in [TESTEN.md](TESTEN.md).
 
