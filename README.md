@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 139)
+Aktuelle Version: 1.5 (Build 140)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -645,7 +645,7 @@ Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – 
 - **Die Haken folgen den Adressen:** Bekommt eine Zeile im Zahnrad ihre erste Gruppenadresse, gehen „Aktiv“ und „Anzeigen“ an; werden alle Adressen geleert, gehen beide aus. Nur beim Wechsel – eine Zeile mit Adressen, bei der „Aktiv“ bewusst weggenommen wurde, bleibt pausiert, auch wenn eine weitere Adresse dazukommt. Von Hand lässt sich jeder Haken weiter setzen. Ein Satz oben sagt, was dazugekommen ist; in der Zeile steht „neu“, bis einmal übernommen wurde.
 - **Was nicht mehr zur Instanz gehört** (Variable gelöscht, Link weg), verschwindet **ohne Gruppenadressen** von selbst aus der Liste. **Mit Gruppenadressen** bleibt die Zeile gesperrt stehen – die ganze Zeile rot, „gesperrt – unter der Liste löschen“, der Überblick sagt dasselbe. So geht nie still eine benutzte Adresse verloren. Ist eine gesperrte Zeile markiert (und nur dann), steht unter der Liste nur noch **„Zeile löschen …“** – die anderen Knöpfe sind dann ausgeblendet; eine Rückfrage nennt die Gruppenadressen, die im Device verloren gehen (in der ETS und im Adressbuch bleibt alles). Das Zahnrad einer gesperrten Zeile zeigt nur noch, womit sie verknüpft war, die Adressen untereinander – die Adressen trägt man bei der richtigen Variable neu ein. Beispiel: Ein Gerätemodul legt eine verschobene Variable unter seiner Instanz neu an – die alte Zeile löschen, bei der neuen („neu“) die Adressen eintragen und „Aktiv“ setzen.
 - Gespeichert wird der Abgleich wie alles andere erst mit *Änderungen übernehmen*.
-- Unter der Liste öffnet **„„Gerät“ öffnen“** die Mutter-Instanz. Einen Knopf zur einzelnen Variable gibt es nicht: Symcons Fenster einer Variable bietet über *Ort* den ganzen Objektbaum an. Wird eine Variable trotzdem verschoben (z. B. im Objektbaum), ist ihre Zeile gesperrt, bis sie wieder unter dem Gerät liegt.
+- Oben im Bereich *Gerät und Anbindung* steht neben der Auswahl des Geräts **Gerät öffnen** – der Knopf öffnet die Einstellungen der Mutter-Instanz. Ist das Gerät ein Dummy-Modul, gibt es ihn nicht: das hat keine Einstellungsseite, Links legt man im Objektbaum an, und das Device liest sie beim nächsten Öffnen ein. Einen Knopf zur einzelnen Variable gibt es nicht: Symcons Fenster einer Variable bietet über *Ort* den ganzen Objektbaum an. Wird eine Variable trotzdem verschoben (z. B. im Objektbaum), ist ihre Zeile gesperrt, bis sie wieder unter dem Gerät liegt.
 
 **Nur die Variablen der Eltern-Instanz:** Ein Device ist für die Variablen **einer** Instanz (das Gerät oben). Im Zahnrad steht die Variable fest – Variablen aus dem übrigen Objektbaum lassen sich nicht dazuholen. Zeilen aus früheren Builds mit einer Variable, die nicht zum Gerät gehört, werden **nicht benutzt**: ohne Gruppenadressen verschwinden sie, mit Gruppenadressen stehen sie gesperrt da („gehört nicht mehr zum Gerät“), bis sie mit „Zeile löschen …“ entfernt werden. Nichts geht auf den Bus, es gibt keine Group Address dafür.
 
@@ -768,7 +768,7 @@ Funktionen für Skripte: `C2KSZ_Run(int $SzenenID): bool` – startet die Szene 
 
 ### connect2KNX Scene Actuator
 
-Die Überschriften zeigen den Stand, z. B. „1 · Szenen-Adresse – 1/5/0 · Wohnzimmer Szenen“ und „2 · Szenen – 4 zugeordnet (1, 2, 5, 12)“; die Liste ist beim Öffnen zugeklappt, solange schon Szenen darin stehen.
+Die Überschriften zeigen den Stand, z. B. „1 · Szenen-Adresse – 1/5/0 · Wohnzimmer Szenen“ und „2 · Szenen – 4 zugeordnet (1, 2, 5, 12)“; Abschnitt 1 ist beim Öffnen zugeklappt, sobald die Szenen-Adresse eingetragen ist (sie steht in der Überschrift); Abschnitt 2 mit der Liste ist immer offen.
 
 | Bereich | Inhalt |
 |---|---|

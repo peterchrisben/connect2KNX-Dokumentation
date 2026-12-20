@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 140 (20.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 20.12.2026)
+- **„Gerät öffnen“ nach oben, nicht bei Dummy-Modulen** – Problem: Unter der Variablenliste stand der Knopf „„Name“ öffnen“ – am falschen Ort, laut im Aussehen, und bei einem Dummy-Modul führte er auf eine leere Seite („Das Modul hat keine Eigenschaftsseite“). Lösung: Der Knopf heißt „Gerät öffnen“ und steht oben im Bereich „Gerät und Anbindung“ neben der Auswahl des Geräts. Ist das Gerät ein Dummy-Modul, gibt es ihn nicht.
+
+#### Geändert (connect2KNX Scene Actuator, abgestimmt 20.12.2026)
+- **Abschnitt 2 „Szenen“ immer offen, Abschnitt 1 zu, sobald eingerichtet** – Problem: Die Szenenliste, mit der man arbeitet, war zugeklappt, sobald Szenen darin standen; die Szenen-Adresse, die man nur einmal einträgt, stand dagegen immer offen darüber. Lösung: umgekehrt – Abschnitt 1 klappt zu, sobald die Adresse eingetragen ist (die Überschrift zeigt sie), Abschnitt 2 ist immer offen.
+
 ### Build 139 (20.12.2026)
 
 #### Geändert (alle Module mit „Auswählen“, abgestimmt 20.12.2026, Bild „Build139_Auswahlfenster_Frage“)
