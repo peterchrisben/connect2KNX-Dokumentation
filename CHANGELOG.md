@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 141 (20.12.2026)
+
+#### Geändert (connect2KNX Variable, abgestimmt 20.12.2026)
+- **Auswahl „Datentyp“ bricht nicht mehr um** – Problem: Die Namen der Haupttypen („5 - 1 Byte ohne Vorzeichen“) waren länger als die aufgeklappte Liste breit ist und standen zweizeilig da. Lösung: kürzere Namen mit demselben Strich wie bei der Bedeutung daneben („5 – 1 Byte (0–255)“, „9 – 2 Byte Gleitkomma“ …) und das Feld 420 statt 300 Pixel breit. Die Auswahl in zwei Stufen (Datentyp, dann Bedeutung) bleibt.
+
 ### Build 140 (20.12.2026)
 
 #### Geändert (connect2KNX Device, abgestimmt 20.12.2026)
