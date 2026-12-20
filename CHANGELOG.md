@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 142 (20.12.2026)
+
+#### Behoben (connect2KNX Variable)
+- **Auswahl „Datentyp“ brach bei zwei Einträgen weiter um** – Problem: Die aufgeklappte Liste ist im Formular rund 230 Pixel breit, unabhängig von der Breite des Felds; „12 – 4 Byte (ohne Vorzeichen)“ und „13 – 4 Byte (mit Vorzeichen)“ passten nicht hinein. Lösung: „12 – 4 Byte (ab 0)“ und „13 – 4 Byte (±)“, passend zu „7 – 2 Byte (0–65535)“ und „8 – 2 Byte (±32767)“. Das Feld ist wieder 300 Pixel breit, die Verbreiterung aus Build 141 hat nichts gebracht.
+
 ### Build 141 (20.12.2026)
 
 #### Geändert (connect2KNX Variable, abgestimmt 20.12.2026)
