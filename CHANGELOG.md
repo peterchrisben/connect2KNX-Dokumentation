@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 130 (20.12.2026)
+
+#### Geändert (connect2KNX Device und connect2KNX Variable, abgestimmt 20.12.2026, Bild „Build130_Hoert_auch_auf_Eintippen“)
+- **„Hört auch auf“: Eintippen im Feld statt in der Zeile** – Problem: „Adresse eintippen“ hängte eine leere Zeile an; bearbeiten ging nur über ein Zahnrad je Zeile, und „31 2 45“ blieb so stehen, ohne Namen. Lösung: Die Liste zeigt nur an (nur Mülleimer, kein Zahnrad). Neben „Aus Adressbuch hinzufügen …“ das Feld „oder Gruppenadresse eintippen“ mit „Hinzufügen“: Adresse einheitlich (31 2 46 → 31/2/46), Name aus dem Adressbuch, Feld danach leer. Ungültige, doppelte oder schon oben als Wert-/Status-GA eingetragene Adressen werden nicht angehängt, ein Satz unter dem Feld sagt warum. Über KNX-Instanzen: Auswahl einer KNX-Instanz + „Hinzufügen“, die Liste zeigt den Namen der Instanz. Bestehende Einträge wie „31 2 45“ erscheinen einheitlich als 31/2/45.
+
 ### Build 129 (20.12.2026)
 
 #### Behoben (connect2KNX Device und connect2KNX Variable)
