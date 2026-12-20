@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 138 (20.12.2026)
+
+#### Neu (alle Module mit „Auswählen“, abgestimmt 20.12.2026, Bild „Build138_Auswahlfenster_Gewaehlt“)
+- **„Gewählt: …“ unter der Liste im Auswahlfenster** – Problem: Nach dem Anklicken einer Zeile war nur die graue Markierung zu sehen, lange Namen sind in der Tabelle abgeschnitten – man sah nicht sicher, was „Übernehmen“ einträgt. Lösung: Unter der Liste steht fett „Gewählt: 15/3/111 – voller Name · 13.013 – Wirkenergie (kWh)“, daneben der Knopf „Übernehmen“. Die Zeile wechselt mit jedem Klick und verschwindet bei einer neuen Suche; das Suchfeld bleibt unverändert.
+
 ### Build 137 (20.12.2026)
 
 #### Neu (alle Module mit „Auswählen“, abgestimmt 20.12.2026)
