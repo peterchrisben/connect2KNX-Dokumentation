@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 145 (20.12.2026)
+
+#### Behoben (alle Module mit Datentyp-Auswahl)
+- **Einträge der Datentyp-Auswahlen brachen um** – Problem: Die aufgeklappte Liste ist so breit wie ihr längster Eintrag; sobald die Bildlaufleiste dazukommt, brechen die längsten Einträge in zwei Zeilen um. Breite des Felds und kürzere Namen ändern daran nichts. Lösung: Die Namen stehen mit geschützten Leerzeichen in der Liste, hinter Gedankenstrich, Bindestrich und Schrägstrich steht ein unsichtbarer Wortverbinder – der Browser darf sie nicht mehr umbrechen (Versuch aus Build 143/144, jetzt überall). Betroffen: Variable (Datentyp und Bedeutung), Device (Datentyp, Dimmen relativ, Auslöser), Szenen-Assistent, Adressbuch und Wetterstation. Nur die Anzeige ist betroffen, gespeichert werden weiter die Nummern.
+
 ### Build 144 (20.12.2026)
 
 #### Versuch (connect2KNX Variable)
