@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 133 (20.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 20.12.2026)
+- **„Hört auch auf“ nur, wenn auch gehört wird** – Problem: Bei Richtung „Symcon → KNX“ standen Liste und Knöpfe von „Hört auch auf“ im Zahnrad, obwohl in dieser Richtung nichts vom Bus übernommen wird. Lösung: Der Block ist bei „Symcon → KNX“ ausgeblendet und erscheint sofort wieder, wenn die Richtung umgestellt wird. Schon eingetragene Adressen bleiben gespeichert.
+
 ### Build 132 (20.12.2026)
 
 #### Neu (Anleitung, keine Änderung an den Modulen)

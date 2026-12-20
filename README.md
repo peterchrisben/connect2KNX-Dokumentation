@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 132)
+Aktuelle Version: 1.5 (Build 133)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -651,7 +651,7 @@ Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – 
 
 #### Hört auch auf (im Zahnrad, Abschnitt 1)
 
-Wie in der ETS weitere Adressen am selben Objekt, z. B. **Zentral-Aus** für einen Fernseher: Im Zahnrad steht in Abschnitt 1 unter Wert-GA und Status-GA die Liste **Hört auch auf** – Gruppenadresse und Name im Adressbuch. Der Datentyp ist immer der aus Abschnitt 1; Die Liste zeigt nur an (Löschen über den Mülleimer in der Zeile). Darunter: **Aus Adressbuch hinzufügen …** zeigt nur passende Adressen; daneben das Feld **oder Gruppenadresse eintippen** mit **Hinzufügen** – die Adresse wird einheitlich geschrieben (31 2 46 → 31/2/46) und bekommt ihren Namen aus dem Adressbuch. Eine ungültige Adresse oder eine, die schon in der Liste oder oben als Wert-GA/Status-GA steht, wird nicht angehängt; dann steht ein kurzer Satz unter dem Feld. Über KNX-Instanzen statt des Felds die Auswahl einer KNX-Instanz. Kommt dort ein Telegramm (Schreiben), setzt es die Variable; gesendet wird darauf nie, Leseanfragen werden dort nicht beantwortet, Antworten zählen nicht. Dieselbe Zentral-Adresse darf an vielen Zeilen hängen. Nur bei Variablen mit Aktion und nicht bei „Gerät → KNX“. In der Liste steht „hört auch auf 2“, über KNX-Instanzen steht statt der Adresse eine KNX-Instanz.
+Wie in der ETS weitere Adressen am selben Objekt, z. B. **Zentral-Aus** für einen Fernseher: Im Zahnrad steht in Abschnitt 1 unter Wert-GA und Status-GA die Liste **Hört auch auf** – Gruppenadresse und Name im Adressbuch. Der Datentyp ist immer der aus Abschnitt 1; Die Liste zeigt nur an (Löschen über den Mülleimer in der Zeile). Darunter: **Aus Adressbuch hinzufügen …** zeigt nur passende Adressen; daneben das Feld **oder Gruppenadresse eintippen** mit **Hinzufügen** – die Adresse wird einheitlich geschrieben (31 2 46 → 31/2/46) und bekommt ihren Namen aus dem Adressbuch. Eine ungültige Adresse oder eine, die schon in der Liste oder oben als Wert-GA/Status-GA steht, wird nicht angehängt; dann steht ein kurzer Satz unter dem Feld. Über KNX-Instanzen statt des Felds die Auswahl einer KNX-Instanz. Kommt dort ein Telegramm (Schreiben), setzt es die Variable; gesendet wird darauf nie, Leseanfragen werden dort nicht beantwortet, Antworten zählen nicht. Dieselbe Zentral-Adresse darf an vielen Zeilen hängen. Nur bei Variablen mit Aktion; steht die Richtung auf „Symcon → KNX“, wird nicht gehört und der Block ist ausgeblendet (Einträge bleiben gespeichert). In der Liste steht „hört auch auf 2“, über KNX-Instanzen steht statt der Adresse eine KNX-Instanz.
 
 #### Einzelne Werte aus verschiedenen Instanzen: Dummy-Instanz mit Links
 
