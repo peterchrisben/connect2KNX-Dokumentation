@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 144 (20.12.2026)
+
+#### Versuch (connect2KNX Variable)
+- **Auswahl „Datentyp“ brach hinter dem Gedankenstrich um** – Problem: Mit den geschützten Leerzeichen aus Build 143 brach der Browser stattdessen direkt hinter dem Gedankenstrich um („9 –“, darunter „2 Byte Gleitkomma“). Lösung: Hinter jedem Gedankenstrich dieser Auswahl steht ein unsichtbarer Wortverbinder (U+2060), der den Umbruch dort verbietet.
+
 ### Build 143 (20.12.2026)
 
 #### Versuch (connect2KNX Variable)
