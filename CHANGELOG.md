@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 134 (20.12.2026)
+
+#### Geändert (alle Module, abgestimmt 20.12.2026 – Rückmeldung aus dem Test)
+- **Datentypen mit der Nummer vorne, wie in der ETS** – Problem: In den Auswahlen stand die Bedeutung vorne („Temperatur (°C) – 9.001“), in kleinen Auswahlen die Nummer in Klammern dahinter; in der ETS sucht man nach der Nummer. Lösung: Überall, wo ein Datentyp gewählt oder genannt wird, steht jetzt „9.001 Temperatur (°C)“ – Datentyp in Device und Variable (auch in den Überschriften der Abschnitte und im Datentyp-Helfer), Dimmen und feste Werte im Device, Szenen, Wetterstation und die Angaben im Adressbuch. Feldnamen wie „Schalten (DPT 1.001)“ bleiben.
+- **Szenen: gleiche Namen wie in den anderen Modulen** – Problem: Die Auswahl im Szenen-Assistenten hatte eigene Bezeichnungen. Lösung: Namen aus der gemeinsamen Liste; nur wo diese für eine kurze Auswahl nicht eindeutig ist (viermal „Zählimpulse“), steht der Bereich dabei, z. B. „7.001 Zählimpulse (0–65535)“.
+
+#### Geändert (connect2KNX Scene)
+- **Assistent fragt den Datentyp nur, wenn nötig** – Problem: Bei „KNX-Wert senden“ stand das Feld „Datentyp“ schon da, bevor eine Adresse gewählt war, und sah nach Pflicht aus. Lösung: Das Feld erscheint erst, wenn eine Adresse gewählt ist, die das Adressbuch nicht oder ohne sendbaren Datentyp kennt. Mit Adressbuch sieht man es im Normalfall nicht.
+
 ### Build 133 (20.12.2026)
 
 #### Geändert (connect2KNX Device, abgestimmt 20.12.2026)
