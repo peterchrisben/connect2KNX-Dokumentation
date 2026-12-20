@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 125 (20.12.2026)
+
+#### Behoben (connect2KNX Device, Test 20.12.2026)
+- **Neuer Device: nach dem Wählen der Instanz alle Zeilen rot** – Problem: Die Prüfung „gehört nicht zum Gerät“ (seit Build 114) verglich im offenen Formular mit dem gespeicherten Gerät – vor dem ersten Übernehmen ist dort noch keins, also galt jede Variable als fremd. Lösung: Im Formular (Liste, Zahnrad, „Zeile löschen“) zählt das gerade gewählte Gerät; Prüfung und Group Addresses zur Laufzeit weiter das gespeicherte.
+
 ### Build 124 (19.12.2026)
 
 #### Geändert (connect2KNX Device, abgestimmt 19.12.2026)
