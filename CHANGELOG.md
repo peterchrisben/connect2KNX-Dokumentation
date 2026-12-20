@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 124 (19.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 19.12.2026)
+- **Haken folgen den Gruppenadressen** – Problem: Zeilen ohne Gruppenadresse standen mit „Anzeigen“ (und nach dem Einlesen früher auch „Aktiv“) da, obwohl sie nichts tun; nach dem Eintragen einer Adresse musste man „Aktiv“ selbst setzen. Lösung: Neue Zeilen kommen ohne beide Haken. Die erste Gruppenadresse im Zahnrad setzt „Aktiv“ und „Anzeigen“, das Leeren aller Adressen nimmt beide weg – nur beim Wechsel, eine bewusst pausierte Zeile bleibt pausiert. Bestehende Zeilen bleiben, bis sie im Zahnrad geändert werden.
+
 ### Build 123 (19.12.2026)
 
 #### Behoben (connect2KNX Device, Test 19.12.2026)
