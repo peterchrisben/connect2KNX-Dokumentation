@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 137 (20.12.2026)
+
+#### Neu (alle Module mit „Auswählen“, abgestimmt 20.12.2026)
+- **Spalte „Verwendet“ im Auswahlfenster** – Problem: Beim Zuordnen einer Reihe von Adressen (z. B. Leistung 1 bis 4) war nicht zu sehen, welche schon vergeben ist. Lösung: Spalte „Verwendet“ mit der Anzahl („–“, „1×“, „2×“). Andere Instanzen zählen nach dem gespeicherten Stand, die eigene nach dem offenen Formular – auch was noch nicht übernommen ist; im connect2KNX Device alle Zeilen der Liste samt dem offenen Zahnrad.
+
+#### Geändert (alle Module mit „Auswählen“)
+- **Getippte Adresse mit unpassendem Datentyp wird nicht mehr angeboten** – Problem: Eine vollständig getippte Adresse stand immer oben in der Liste, auch wenn ihr Datentyp im Adressbuch nicht zum Feld passte (9.001 für ein 14.x-Feld); übernommen meldete das Gerät sie dann als Fehler. Lösung: Sie erscheint nicht mehr und lässt sich auch nicht über „Übernehmen“ eintragen; über der Liste steht der Grund. Getippte Adressen, die nicht im Adressbuch stehen, bleiben wählbar.
+
 ### Build 136 (20.12.2026)
 
 #### Geändert (connect2KNX Device, abgestimmt 20.12.2026 – Rückmeldung aus dem Test)
