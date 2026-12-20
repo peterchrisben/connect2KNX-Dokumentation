@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 127 (20.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **Zahnrad ließ sich bei Variablen mit Aktion nicht öffnen** – Problem: Seit Build 126 kam bei schaltbaren Variablen (z. B. „… Status“) „Konnte Formular nicht laden – SyntaxError: Unexpected end of JSON input“. Die Liste „Hört auch auf“ im Zahnrad hatte in der Geräteliste keine passende Spalte, Symcon erwartete ihren Wert dann als Text. Lösung: unsichtbare Spalte „Listen“ vom Typ Liste in der Geräteliste – so steht der Wert als Liste in der Zeile, wie es Symcon für Listen im Zahnrad-Dialog vorsieht.
+
 ### Build 126 (20.12.2026)
 
 #### Neu (connect2KNX Device, abgestimmt 20.12.2026, Bild „Build126_Hoert_auch_auf_schlank“)
