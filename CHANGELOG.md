@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 139 (20.12.2026)
+
+#### Geändert (alle Module mit „Auswählen“, abgestimmt 20.12.2026, Bild „Build139_Auswahlfenster_Frage“)
+- **Auswahlfenster: Frage statt zweitem Knopf** – Problem: Neben „Gewählt: …“ stand seit Build 138 ein zweiter Knopf „Übernehmen“, doppelt zum Knopf unten im Fenster. Lösung: kein zweiter Knopf. Unter der Liste steht in normaler Schrift „Diese Adresse übernehmen?“ und darunter fett die Adresse mit vollem Namen und Datentyp; geantwortet wird mit „Abbrechen“ oder „Übernehmen“ unten.
+
 ### Build 138 (20.12.2026)
 
 #### Neu (alle Module mit „Auswählen“, abgestimmt 20.12.2026, Bild „Build138_Auswahlfenster_Gewaehlt“)
