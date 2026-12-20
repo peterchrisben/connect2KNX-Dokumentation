@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 136 (20.12.2026)
+
+#### Geändert (connect2KNX Device, abgestimmt 20.12.2026 – Rückmeldung aus dem Test)
+- **Anzeige-Instanzen ohne Adresse im Namen** – Problem: Die Instanzen unter dem Device hießen „Vorlauf MK1 10/0/11“, die Adresse steht aber schon in der Spalte „Info“ – doppelt, und nach einer geänderten Adresse im Namen veraltet. Lösung: Neu angelegte Instanzen heißen wie die Variable („Vorlauf MK1“, Status: „Vorlauf MK1 (Status-GA)“). Bestehende Namen bleiben – sie gehören dem Nutzer, umbenennen von Hand.
+- **Datentyp-Namen bei Dimmen und festen Werten mit Komma** – Problem: Seit Build 135 standen zwei Striche in einer Zeile („1.001 – Schalten – nur „Ein“ zählt“). Lösung: „1.001 – Schalten, nur „Ein“ zählt“, „1.017 – Auslöser, jedes Telegramm“, „3.007 – Dimmen relativ, gedrückt halten“.
+
 ### Build 135 (20.12.2026)
 
 #### Geändert (alle Module, abgestimmt 20.12.2026)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 135)
+Aktuelle Version: 1.5 (Build 136)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -683,7 +683,7 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in j
 | **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. Schrittweite, Ober- und Untergrenze einstellbar | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
 | **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion |
 
-Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ – gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten – nur „Ein“ zählt*, *1.017 – Auslöser – jedes Telegramm*.
+Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ, gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten, nur „Ein“ zählt*, *1.017 – Auslöser, jedes Telegramm*.
 
 **Variable ohne Einheit:** „Bitte wählen“ statt eines geratenen Datentyps, dazu ein Satz und der **Datentyp-Helfer** – genau wie in der [connect2KNX Variable](#connect2knx-variable). Bis ein Datentyp gewählt ist, sind die Adressfelder in Abschnitt 1 gesperrt, und eine Adresse ohne Datentyp meldet der Überblick („Datentyp noch nicht gewählt“) – sie wird nicht benutzt. Zeilen aus früheren Builds, die für eine Zahl ohne Einheit 14.000, 7.001 oder 13.001 bekommen hatten und noch keine Adresse haben, fragen ebenfalls; mit Adresse bleibt der Datentyp, wie er ist.
 
@@ -715,7 +715,7 @@ Keine – connect2KNX Device arbeitet nur über seine Liste.
 
 Wird **nur vom connect2KNX Device angelegt** (Haken „Anzeigen“ in dessen Liste) – je Gruppenadresse aus Abschnitt 1 eine, unter dem Device. Unter „Instanz hinzufügen“ steht sie zwar mit in der Liste, von Hand angelegt hat sie aber keine Funktion und sagt das („Noch nicht fertig eingerichtet“). (Bis Build 108 hieß sie „connect2KNX Device Address“ – vorhandene Instanzen laufen unverändert weiter.)
 
-- **Name** beim Anlegen: Variable am Gerät und Adresse, ohne Pfeil – z. B. „XBOX Series X - Status 15/3/104“; die Status-Adresse heißt „XBOX Series X - Status (Status-GA) 15/3/204“ (bis Build 110: „(Rückmeldung)“ – bestehende Namen bleiben). Danach gehören Name und Position dir; umbenennen ist kein Problem.
+- **Name** beim Anlegen: wie die Variable am Gerät, ohne Pfeil und ohne Adresse – z. B. „XBOX Series X - Status“; die Status-Adresse heißt „XBOX Series X - Status (Status-GA)“. Die Adresse steht in der Spalte „Info“ und bleibt dort aktuell. (Bis Build 135 stand die Adresse mit im Namen, bis Build 110 hieß es „(Rückmeldung)“ – bestehende Namen bleiben, umbenennen von Hand.) Danach gehören Name und Position dir; umbenennen ist kein Problem.
 - **Info** im Objektbaum: Pfeil und Adresse, immer aktuell – ändert sich die Adresse im Device, zieht die Info mit, der Name nicht. Die Adresse steht fürs Gerät:
   - **→ 15/3/104** vom Bus zum Gerät (Befehle, bzw. bei KNX → Symcon der Wert vom Bus).
   - **← 15/3/204** vom Gerät auf den Bus (Status bzw. bei Symcon → KNX der gesendete Wert).
