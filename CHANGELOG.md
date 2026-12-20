@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 135 (20.12.2026)
+
+#### Geändert (alle Module, abgestimmt 20.12.2026)
+- **Strich zwischen Nummer und Name** – Problem: Seit Build 134 standen Nummer und Name nur mit Leerzeichen hintereinander („5.001 Prozent (0–100 %)“), das las sich schlechter als vorher. Lösung: wieder mit Strich, „5.001 – Prozent (0–100 %)“ – überall, wo ein Datentyp gewählt oder genannt wird.
+
 ### Build 134 (20.12.2026)
 
 #### Geändert (alle Module, abgestimmt 20.12.2026 – Rückmeldung aus dem Test)
