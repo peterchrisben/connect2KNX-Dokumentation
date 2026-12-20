@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 147)
+Aktuelle Version: 1.5 (Build 148)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -547,7 +547,7 @@ Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit
 **Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX; Ganzzahl in % von 0 bis 255 wie die Hue-Helligkeit → 5.001 Prozent mit Umrechnung Faktor 0,3922, also 255 = 100 %), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
 
 - **1 · … als Wert (Datentyp)** – ganz oben **Datentyp** und **Bedeutung** (Nummer vorne wie in der ETS, z. B. „9.001 – Temperatur (°C)“) mit dem Satz zum Leeren, dann Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
-- **2 · Hört auch auf (Zentral, Gruppen)** – weitere Adressen mit gleichem Datentyp, nur hören (zugeklappt, Anzahl in der Überschrift).
+- **2 · Hört auch auf (Zentral, Gruppen)** – weitere Adressen mit gleichem Datentyp, nur hören (zugeklappt, Anzahl in der Überschrift) Bei *nur Gerät → KNX* ausgeblendet – dann wird nicht gehört.
 - **Erweitert: Umrechnung und Senden** (zugeklappt) – Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
 
 **Variable ohne Einheit** (z. B. ein Messwert „Value“ aus MQTT): Dann kommen mehrere Datentypen in Frage – geraten wird nicht. Oben steht **„Bitte wählen“**, ein Satz dazu und der Knopf **Datentyp-Helfer …**; die Adressfelder sind gesperrt, bis ein Datentyp gewählt ist. Wer den Datentyp kennt, wählt ihn direkt. Der Helfer fragt in Alltagssprache: *Was ist „Value“?* (Temperatur, Leistung, Energie/Zählerstand, Spannung, Prozent … oder *etwas anderes*), wo nötig *In welcher Einheit?* (z. B. W oder kW) – bei *etwas anderes* zählt, was in der ETS an der Gruppenadresse steht (2 Byte 9.xxx, 4 Byte 14.xxx …). Ein grüner Satz zeigt das Ergebnis, **Übernehmen** setzt den Datentyp. Angeboten wird nur, was zur Variable passt. Erkannt werden Einheiten großzügig (W, kW, kWh, Wh, V, A, Hz, lx/Lux, °C, m/s, km/h, ppm … – groß oder klein, mit oder ohne Leerzeichen).
@@ -591,7 +591,6 @@ Ein Text-Telegramm fasst in KNX 14 Zeichen. Beim Datentyp Text steht in Abschnit
 - **Neuer Text:** beginnt sofort mit Seite 1, ein laufender Wechsel endet. Wird die Variable nur aktualisiert und der Text ist derselbe, läuft der Wechsel ungestört weiter.
 - **Leseanfrage:** Die Antwort ist Seite 1, danach laufen die übrigen Seiten noch einmal durch – ein Display, das nach einem Neustart abfragt, bekommt so den ganzen Text.
 - Der Block erscheint nur, wenn gesendet wird (nicht bei *nur KNX → Gerät*).
-- **„Hört auch auf“** gibt es beim Datentyp Text nur, wenn dort schon etwas eingetragen ist – mehrere Adressen, die denselben Text setzen, braucht praktisch niemand.
 - **Testen:** „Jetzt senden“ (Device) und „Wert jetzt senden“ (Variable) schicken Seite 1 und lassen die übrigen Seiten laufen, wie bei einem neuen Text.
 
 ### Abgleich

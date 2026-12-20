@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 148 (20.12.2026)
+
+#### Geändert
+- **Sonderfall aus Build 147 zurückgenommen: „Hört auch auf“ richtet sich wieder nur nach der Richtung, nicht nach dem Datentyp** – Problem: Bei Text war der Block ohne Einträge ausgeblendet, bei allen anderen Datentypen nicht – gleiche Richtung, anderes Formular. Der Block stand bei einer Text-Zeile nur, weil die Richtung „KNX ↔ Symcon“ war. Lösung: Sonderfall entfernt (Device und Variable). Wer einen Text nur anzeigt, stellt „Symcon → KNX“ ein – dann ist der Block weg.
+- **connect2KNX Variable: Abschnitt „2 · Hört auch auf“ ist bei „nur Gerät → KNX“ ausgeblendet** – Problem: Der Abschnitt stand immer da, auch wenn die Instanz nur sendet und auf nichts hört; im Device ist der Block in dieser Richtung seit Build 133 weg. Lösung: Gleiches Verhalten in der Variable, auch wenn die Richtung im offenen Formular wechselt. Einträge bleiben gespeichert.
+
 ### Build 147 (20.12.2026)
 
 #### Behoben (connect2KNX Device)
