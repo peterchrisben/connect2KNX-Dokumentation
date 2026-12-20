@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 128 (20.12.2026)
+
+#### Geändert (connect2KNX Device und connect2KNX Variable, abgestimmt 20.12.2026, Bild „Build127_Hoert_auch_auf_Knoepfe“, Vorschlag B)
+- **Knöpfe bei „Hört auch auf“ nebeneinander** – Problem: Das eingebaute „Hinzufügen“ der Liste sitzt bei Symcon fest rechts unten, „Aus Adressbuch hinzufügen …“ stand darunter mit großer Lücke. Lösung: Liste ohne eingebautes „Hinzufügen“, darunter nebeneinander „Aus Adressbuch hinzufügen …“ und „Adresse eintippen“ (hängt eine leere Zeile an, getippt wird in der Zeile; über KNX-Instanzen „KNX-Instanz hinzufügen“). Löschen bleibt der Mülleimer in der Zeile. Eine leer gelassene Zeile nimmt das Device beim Speichern nicht mit, in der Variable meldet der Überblick „Es fehlt die Gruppenadresse“.
+
 ### Build 127 (20.12.2026)
 
 #### Behoben (connect2KNX Device)
