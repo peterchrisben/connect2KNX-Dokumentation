@@ -40,7 +40,7 @@ Schritt für Schritt zur ersten Lampe führt die [Kurzanleitung](EINSTIEG.md). W
 
 Wer ein **Display, eine Zeitschaltuhr oder ein Panel mit Uhrzeit** am Bus hat: Probiere bitte **connect2KNX Clock** (Uhrzeit, Datum, Datum+Uhrzeit) und **connect2KNX Weather Station** aus und schreib, ob dein Gerät die Werte richtig anzeigt. Das können wir selbst nicht für alle Geräte prüfen.
 
-Wer **Texte auf Displays** zeigt, z. B. Titel und Interpret vom Player: Wie lang sind die Texte bei euch, und wie soll ein langer Text am liebsten aussehen? Gekürzt, auf mehrere Zeilen verteilt oder im Wechsel? Eine Textzeile fasst in KNX nur 14 Zeichen.
+Wer **Texte auf Displays** zeigt, z. B. Titel und Interpret vom Player: Seit Build 146 gibt es für Texte über 14 Zeichen „Kürzen“ und „Seiten im Wechsel“, dazu „Zusätze weglassen“ (connect2KNX Device: Zahnrad der Text-Zeile, Abschnitt 1; connect2KNX Variable: Abschnitt 1). Welche Art passt bei euch, wie schnell soll gewechselt werden – und fehlt eine Art, etwa der Text auf mehrere Zeilen verteilt?
 
 Unten in jedem Formular steht der Bereich **Überblick**: zugeklappt, wenn alles in Ordnung ist, sonst offen mit den Hinweisen in Rot. Hilft er dir, oder schaust du da nie hin? Was fehlt dir dort, was ist zu viel?
 

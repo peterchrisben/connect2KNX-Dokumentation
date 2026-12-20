@@ -2,6 +2,27 @@
 
 ## Version 1.5
 
+### Build 146 (20.12.2026)
+
+#### Neu (connect2KNX Device, connect2KNX Variable)
+- **Text länger als 14 Zeichen** – Problem: Ein Text-Telegramm fasst 14 Zeichen, längere Texte (Titel vom Player) wurden einfach nach dem 14. Zeichen abgeschnitten. Lösung: Beim Datentyp Text steht in Abschnitt 1 unter „Richtung“ ein eigener Block (Device: im Zahnrad der Text-Zeile):
+  - **Kürzen mit „...“** (Vorgabe): 11 Zeichen und drei Punkte, z. B. „Bohemian Rh...“.
+  - **Seiten im Wechsel:** an Wortgrenzen in Seiten zu höchstens 14 Zeichen geteilt; Seite 1 sofort, die nächsten im Abstand „Nächste Seite nach“ (1–60 s, Vorgabe 3 s). Nach den „Durchläufen“ (Vorgabe 2, 0 = dauernd) bleibt Seite 1 stehen. Ein neuer Text beginnt sofort von vorn; wird die Variable nur aktualisiert, läuft der Wechsel weiter.
+  - **Zusätze weglassen:** entfernt Klammern samt Inhalt und „feat. …“, bevor gekürzt oder geteilt wird. Anfangs aus.
+  - **Beispiel im Formular:** ein Beispieltext und fett, was mit den gewählten Einstellungen auf den Bus geht – ändert sich mit jeder Einstellung.
+  - **Leseanfrage:** Die Antwort ist Seite 1, danach laufen die übrigen Seiten noch einmal durch.
+  - Der Block erscheint nur, wenn gesendet wird. Typografische Zeichen, die DPT 16 nicht kennt („…“, „–“, typografische Anführungszeichen), werden durch einfache ersetzt.
+
+#### Geändert
+- **Lange Texte enden jetzt mit „...“** – bisher hart nach 14 Zeichen abgeschnitten („Ein ziemlich l“), jetzt „Ein zieml...“. Texte bis 14 Zeichen gehen unverändert auf den Bus.
+
+#### Behoben
+- **Text über KNX-Instanzen wurde nicht geschrieben** – Problem: Beim Schreiben in die Variable einer KNX-Instanz wurden alter und neuer Wert als Zahl verglichen; zwei Texte galten damit immer als gleich, ein neuer Text ging nur bei erzwungenem Senden raus. Lösung: Texte werden als Text verglichen (auch beim Erkennen des eigenen Echos).
+
+#### Intern
+- Neue Datei `libs/C2KText.php` (Rechnen, Formularfelder, Ablauf der Seiten über den Timer „Text“) – gemeinsam für Device und Variable; eine weitere Art ist ein weiterer Eintrag.
+- TODO: veraltete Hinweise zu RGBW/TW berichtigt (Sperre und Tag/Nacht aus einer Symcon-Variable gibt es dort seit Build 84/85).
+
 ### Build 145 (20.12.2026)
 
 #### Behoben (alle Module mit Datentyp-Auswahl)

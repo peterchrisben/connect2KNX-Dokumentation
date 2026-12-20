@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 145)
+Aktuelle Version: 1.5 (Build 146)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -571,11 +571,26 @@ Gewählt wird in zwei Stufen: erst der Haupttyp, dann die Bedeutung – Nummer v
 | 5 – Prozent, Zähler | 5.001 Prozent, 5.003 Winkel, 5.010 Zähler | Zahl |
 | 7, 8, 12, 13 – Ganzzahlen | Zähler, Zeiten, Energie | Zahl |
 | 9, 14 – Gleitkomma | Temperatur, Lux, Leistung, Spannung | Zahl |
-| 16 – Text | höchstens 14 Zeichen | Text |
+| 16 – Text | 14 Zeichen je Telegramm, längere Texte siehe unten | Text |
 | 17 – Szene | 17.001 Szenennummer, 18.001 Szene abrufen | Zahl 1–64 |
 | 232 – Farbe | 232.600 RGB | Zahl (Farbwert) |
 
 Passt der Typ der Variable nicht zum Datentyp, steht das unter *Überblick*.
+
+### Text länger als 14 Zeichen
+
+Ein Text-Telegramm fasst in KNX 14 Zeichen. Beim Datentyp Text steht in Abschnitt 1 unter *Richtung* deshalb der Block **Text länger als 14 Zeichen** – im [connect2KNX Device](#connect2knx-device) im Zahnrad jeder Text-Zeile genauso. Kürzere Texte gehen unverändert auf den Bus.
+
+| Langer Text | Was auf den Bus geht |
+|---|---|
+| **Kürzen mit „...“** (Vorgabe) | Die ersten 11 Zeichen und drei Punkte: aus „Bohemian Rhapsody Live at Wembley“ wird „Bohemian Rh...“ |
+| **Seiten im Wechsel** | Der Text wird an Wortgrenzen in Seiten zu höchstens 14 Zeichen geteilt („Bohemian“ · „Rhapsody Live“ · „at Wembley“). Seite 1 geht sofort raus, die nächsten folgen im Abstand *Nächste Seite nach*. Nach den eingestellten *Durchläufen* bleibt Seite 1 stehen; 0 heißt dauernd. |
+
+- **Zusätze weglassen** entfernt vor dem Kürzen oder Teilen Klammern samt Inhalt – „(Remastered 2011)“, „[Live]“ – und „feat. …“. Der Haken ist anfangs aus, damit kein Text ungefragt verändert wird.
+- **Beispiel im Formular:** Unter den Feldern steht ein Beispieltext und fett, was mit den gewählten Einstellungen daraus wird. Die Zeile ändert sich mit jeder Einstellung.
+- **Neuer Text:** beginnt sofort mit Seite 1, ein laufender Wechsel endet. Wird die Variable nur aktualisiert und der Text ist derselbe, läuft der Wechsel ungestört weiter.
+- **Leseanfrage:** Die Antwort ist Seite 1, danach laufen die übrigen Seiten noch einmal durch – ein Display, das nach einem Neustart abfragt, bekommt so den ganzen Text.
+- Der Block erscheint nur, wenn gesendet wird (nicht bei *nur KNX → Gerät*).
 
 ### Abgleich
 
@@ -684,6 +699,8 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in j
 | **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion |
 
 Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ, gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten, nur „Ein“ zählt*, *1.017 – Auslöser, jedes Telegramm*.
+
+**Text-Variablen** (z. B. der Titel vom Player): Im Zahnrad steht in Abschnitt 1 unter *Richtung* der Block **Text länger als 14 Zeichen** – Kürzen, Seiten im Wechsel, Zusätze weglassen. Beschrieben bei der [connect2KNX Variable](#text-länger-als-14-zeichen).
 
 **Variable ohne Einheit:** „Bitte wählen“ statt eines geratenen Datentyps, dazu ein Satz und der **Datentyp-Helfer** – genau wie in der [connect2KNX Variable](#connect2knx-variable). Bis ein Datentyp gewählt ist, sind die Adressfelder in Abschnitt 1 gesperrt, und eine Adresse ohne Datentyp meldet der Überblick („Datentyp noch nicht gewählt“) – sie wird nicht benutzt. Zeilen aus früheren Builds, die für eine Zahl ohne Einheit 14.000, 7.001 oder 13.001 bekommen hatten und noch keine Adresse haben, fragen ebenfalls; mit Adresse bleibt der Datentyp, wie er ist.
 
