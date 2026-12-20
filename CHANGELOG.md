@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 131 (20.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **„Hört auch auf“ wurde im Zahnrad nicht gespeichert** – Problem: Seit Build 130 haben die Spalten Gruppenadresse und KNX-Instanz der Liste kein Bearbeiten-Feld mehr; ohne das speichert Symcon eine Spalte nur, wenn sie ausdrücklich als zu speichern markiert ist. Beim OK kamen die Zeilen leer an, nach dem Schließen waren die Adressen weg. Lösung: beide Spalten als zu speichern markiert; das Speichern beim OK nimmt die Zeilen außerdem in jeder Form an, in der Symcon sie übergibt.
+
+#### Geändert (connect2KNX Device und connect2KNX Variable)
+- **Feld „oder Gruppenadresse eintippen“ breiter** – Problem: Die Beschriftung wurde abgeschnitten. Lösung: 280 statt 200 Pixel.
+
 ### Build 130 (20.12.2026)
 
 #### Geändert (connect2KNX Device und connect2KNX Variable, abgestimmt 20.12.2026, Bild „Build130_Hoert_auch_auf_Eintippen“)
