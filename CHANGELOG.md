@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 129 (20.12.2026)
+
+#### Behoben (connect2KNX Device und connect2KNX Variable)
+- **„Hört auch auf“ behielt nur die zuletzt hinzugefügte Adresse** – Problem: Die Knöpfe „Adresse eintippen“ und „Aus Adressbuch hinzufügen …“ gaben die Liste des offenen Fensters so weiter, wie Symcon sie übergibt – als Objekt. Davon kam nichts an, das Modul nahm den gespeicherten Stand und hängte nur die neue Zeile an; was seit dem Öffnen dazukam, war weg. Lösung: Die Knöpfe lesen die Liste Zeile für Zeile aus und geben sie als einfache Liste weiter, ebenso das Speichern beim OK im Zahnrad. Wird der letzte Eintrag gelöscht, ist die Liste danach auch gespeichert leer.
+
 ### Build 128 (20.12.2026)
 
 #### Geändert (connect2KNX Device und connect2KNX Variable, abgestimmt 20.12.2026, Bild „Build127_Hoert_auch_auf_Knoepfe“, Vorschlag B)
