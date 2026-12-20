@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 143 (20.12.2026)
+
+#### Versuch (connect2KNX Variable)
+- **Auswahl „Datentyp“: Einträge sollen nicht mehr umbrechen** – Problem: Die aufgeklappte Liste ist so breit wie ihr längster Eintrag; sobald die Bildlaufleiste dazukommt, brechen die längsten Einträge um („9 – 2 Byte Gleitkomma“, „14 – 4 Byte Gleitkomma“, „16 – Text (14 Zeichen)“). Breite des Felds und kürzere Namen ändern daran nichts. Lösung (Tipp aus dem Forum): Die Namen dieser einen Auswahl stehen mit geschützten Leerzeichen in der Liste, der Browser darf sie nicht umbrechen. Nur die Anzeige ist betroffen, gespeichert wird weiter die Nummer. Bewährt es sich, folgen die anderen Datentyp-Auswahlen.
+
 ### Build 142 (20.12.2026)
 
 #### Behoben (connect2KNX Variable)
