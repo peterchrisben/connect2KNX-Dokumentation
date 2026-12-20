@@ -2,6 +2,18 @@
 
 ## Version 1.5
 
+### Build 147 (20.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **„Jetzt senden“ schickte bei „Seiten im Wechsel“ nur Seite 1** – Problem: Der Test-Knopf sendet je Zeile ein Telegramm am normalen Sendeweg vorbei; der Wechsel der Seiten startete dabei nicht, es sah aus, als ginge er nicht. Lösung: Bei einer Text-Zeile laufen nach Seite 1 die übrigen Seiten wie bei einem neuen Text.
+
+#### Geändert (connect2KNX Device, connect2KNX Variable)
+- **„Nächste Seite nach (Sekunden)“** – Problem: Das „s“ stand am rechten Rand des Felds direkt vor den Durchläufen, man las „s 2“. Lösung: Die Einheit steht in der Beschriftung, das Feld hat kein Suffix mehr.
+- **„Hört auch auf“ beim Datentyp Text nur noch, wenn dort schon etwas eingetragen ist** – Problem: Der Block bzw. Abschnitt stand bei jeder beschreibbaren Text-Variable, obwohl mehrere Adressen, die denselben Text setzen, praktisch nie vorkommen. Lösung: Ohne Einträge ausgeblendet; vorhandene Einträge bleiben sichtbar und arbeiten weiter.
+
+#### Bestätigt am echten Bus (20.12.2026)
+- Build 146: Textänderung startet den Wechsel sofort, Takt 3 s und 2 Durchläufe stimmen, am Ende bleibt Seite 1 stehen; Leseanfrage wird nach rund 40 ms mit Seite 1 beantwortet, danach ein voller Durchlauf.
+
 ### Build 146 (20.12.2026)
 
 #### Neu (connect2KNX Device, connect2KNX Variable)

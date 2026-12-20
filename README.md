@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 146)
+Aktuelle Version: 1.5 (Build 147)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -584,13 +584,15 @@ Ein Text-Telegramm fasst in KNX 14 Zeichen. Beim Datentyp Text steht in Abschnit
 | Langer Text | Was auf den Bus geht |
 |---|---|
 | **Kürzen mit „...“** (Vorgabe) | Die ersten 11 Zeichen und drei Punkte: aus „Bohemian Rhapsody Live at Wembley“ wird „Bohemian Rh...“ |
-| **Seiten im Wechsel** | Der Text wird an Wortgrenzen in Seiten zu höchstens 14 Zeichen geteilt („Bohemian“ · „Rhapsody Live“ · „at Wembley“). Seite 1 geht sofort raus, die nächsten folgen im Abstand *Nächste Seite nach*. Nach den eingestellten *Durchläufen* bleibt Seite 1 stehen; 0 heißt dauernd. |
+| **Seiten im Wechsel** | Der Text wird an Wortgrenzen in Seiten zu höchstens 14 Zeichen geteilt („Bohemian“ · „Rhapsody Live“ · „at Wembley“). Seite 1 geht sofort raus, die nächsten folgen im Abstand *Nächste Seite nach (Sekunden)*. Nach den eingestellten *Durchläufen* bleibt Seite 1 stehen; 0 heißt dauernd. |
 
 - **Zusätze weglassen** entfernt vor dem Kürzen oder Teilen Klammern samt Inhalt – „(Remastered 2011)“, „[Live]“ – und „feat. …“. Der Haken ist anfangs aus, damit kein Text ungefragt verändert wird.
 - **Beispiel im Formular:** Unter den Feldern steht ein Beispieltext und fett, was mit den gewählten Einstellungen daraus wird. Die Zeile ändert sich mit jeder Einstellung.
 - **Neuer Text:** beginnt sofort mit Seite 1, ein laufender Wechsel endet. Wird die Variable nur aktualisiert und der Text ist derselbe, läuft der Wechsel ungestört weiter.
 - **Leseanfrage:** Die Antwort ist Seite 1, danach laufen die übrigen Seiten noch einmal durch – ein Display, das nach einem Neustart abfragt, bekommt so den ganzen Text.
 - Der Block erscheint nur, wenn gesendet wird (nicht bei *nur KNX → Gerät*).
+- **„Hört auch auf“** gibt es beim Datentyp Text nur, wenn dort schon etwas eingetragen ist – mehrere Adressen, die denselben Text setzen, braucht praktisch niemand.
+- **Testen:** „Jetzt senden“ (Device) und „Wert jetzt senden“ (Variable) schicken Seite 1 und lassen die übrigen Seiten laufen, wie bei einem neuen Text.
 
 ### Abgleich
 
