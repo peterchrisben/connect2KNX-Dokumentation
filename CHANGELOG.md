@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 151 (21.12.2026)
+
+#### Behoben (KNX-Adressbuch)
+- **„Wo verwendet?“ fand keine KNX-Instanzen von Symcon** – Problem: Der Haken „Auch KNX-Instanzen von Symcon durchsuchen“ brachte keinen Treffer, weil die Adresse dort in anderen Feldern steht als angenommen. Lösung: Die Felder sind an einer echten KNX-Instanz abgelesen. Gefunden werden jetzt die Gruppenadresse und die weiteren Rückmeldeadressen (Knopf „Mehr?“) einer KNX-Instanz; in der Spalte „Feld“ steht z. B. „KNX-Instanz von Symcon (KNX DPT 9)“, bei einer weiteren Rückmeldeadresse mit dem Hinweis darauf. Skripte werden nicht durchsucht.
+
 ### Build 150 (21.12.2026)
 
 #### Behoben (alle Module)
