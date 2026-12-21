@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 148)
+Aktuelle Version: 1.5 (Build 150)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -680,6 +680,16 @@ Manche Geräte kommen nicht als eine Instanz mit vielen Variablen, sondern als v
 Gearbeitet wird mit der Variable, auf die der Link zeigt; Name und Reihenfolge kommen vom Link. In der Liste steht z. B. „Puffer Mitte (Link auf 51210)“, im Zahnrad „Variable: Puffer Mitte – Link auf Value (51210)“, die Group Address beim Haken „Anzeigen“ heißt beim Anlegen wie der Link. Es zählen nur Links direkt unter dem Gerät. Was nicht passt, wird übergangen, und ein Satz oben in der Liste sagt es: Links auf eine Instanz, ein Skript oder eine Kategorie („zeigt nicht auf eine Variable“), Links ins Leere und ein zweiter Link auf dieselbe Variable.
 
 **Link später umgebogen:** Zeigt ein Link auf eine andere Variable, bleibt die Zeile bei der bisherigen und ist **gesperrt** – die neue Variable kann einen ganz anderen Typ haben, und an einer benutzten Adresse ändert sich der Datentyp nie von selbst. Liste („Link zeigt woanders hin“) und Überblick sagen es; das Device merkt das Umbiegen sofort. Die gesperrte Zeile markieren und „Zeile löschen …“ – beim nächsten Öffnen steht die neue Variable des Links ohne Haken in der Liste. Wird ein Link gelöscht, gehört seine Variable nicht mehr zum Gerät: ohne Adressen verschwindet die Zeile, mit Adressen ist sie gesperrt.
+
+#### Geräte, die ihre Variablen selbst beschreiben
+
+Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2KNX-Schnittstelle. Wählt man so ein Gerät, steht unter der Auswahl **„Dieses Gerät beschreibt seine Variablen selbst (Wallbox): 28 erkannt – ihre Datentypen kommen vom Gerät.“**
+
+- **Der Datentyp ist schon passend vorgeschlagen,** auch dort, wo sonst „Bitte wählen“ stünde – etwa bei einem Betriebszustand, der als Zahl gemeldet wird.
+- **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät.
+- **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
+
+Für Geräte ohne Schnittstelle ändert sich nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.
 
 ### Testen: Werte senden, Werte vom Bus lesen
 

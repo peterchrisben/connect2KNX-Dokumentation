@@ -1,0 +1,187 @@
+# connect2KNX – Schnittstelle für Module
+
+*Stand 21.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+
+Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
+
+**KNX-Kenntnisse braucht man dafür nicht.** Das Modul sagt nur, *was* eine Variable ist, zum Beispiel „Lautstärke“ oder „Titel“. Welcher KNX-Datentyp dazu passt, ob man per Taster dimmen kann und wie Texte aufs Display kommen, weiß connect2KNX.
+
+Die Schnittstelle ist freiwillig. Auch ohne sie lässt sich jedes Gerät mit connect2KNX verbinden (siehe [Ohne Schnittstelle](#ohne-schnittstelle)).
+
+---
+
+## 1. Was ein Modul tun muss
+
+Eine öffentliche Methode in der `module.php`:
+
+```php
+public function GetKNXDescription(): string
+```
+
+Symcon macht daraus `<Präfix>_GetKNXDescription($InstanceID)`. Daran erkennt connect2KNX, dass ein Modul die Schnittstelle anbietet. Ist connect2KNX nicht installiert, wird die Methode einfach nie aufgerufen, es entsteht also keine Abhängigkeit.
+
+**Regeln für die Methode:**
+
+- Sie **liefert nur eine Beschreibung**. Sie legt nichts an und ändert nichts.
+- Sie arbeitet **schnell und ohne Netzwerk**.
+- Sie beschreibt **nur Variablen, die es in dieser Instanz gerade gibt**.
+- Hat die Instanz noch nichts anzubieten, gibt sie `''` zurück.
+
+connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen des Device, bei der Wahl des Geräts und im Dialog beim Zahnrad. Nie zyklisch, nie beim Start, nie im laufenden Betrieb. Liefert sie nichts, etwas Unbrauchbares oder einen Fehler, behandelt connect2KNX das Gerät wie eines ohne Schnittstelle.
+
+## 2. Aufbau der Beschreibung
+
+```json
+{
+  "version": 1,
+  "device": "Musik-Player",
+  "variables": [
+    { "ident": "Volume",  "role": "volume" },
+    { "ident": "Control", "role": "playback" },
+    { "ident": "Title",   "role": "title" }
+  ]
+}
+```
+
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `version` | ja | derzeit `1` |
+| `device` | nein | Art des Geräts für die Übersicht, z. B. „Musik-Player“, „Steckdose“, „Klimagerät“ |
+| `variables` | ja | je Variable `ident` und `role`, mehr ist nicht nötig |
+
+**Je Variable, optional:**
+
+| Feld | Bedeutung |
+|---|---|
+| `name` | Bezeichnung, wenn sie vom Variablennamen abweichen soll |
+| `channel` | Kanal bei Geräten mit mehreren Kanälen, z. B. „Kanal 1“ |
+| `dpt` | nur für Kenner: eigener KNX-Datentyp statt dem der Rolle |
+| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status` und `mode`, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
+
+## 3. Rollen
+
+Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
+
+- **Richtung:** Hat die Variable eine Aktion, ist sie vom Bus aus bedienbar, und ihr Zustand geht als Status zurück. Ohne Aktion wird sie nur gemeldet.
+- **Feste Werte (Play, Pause …):** Die kommen aus den Optionen der Darstellung der Variable.
+- **Einheit:** Die steht im Suffix der Darstellung, z. B. W oder kW, Wh oder kWh.
+
+**Schalten und Bedienen**
+
+| Rolle | Was ist das? | connect2KNX macht daraus |
+|---|---|---|
+| `switch` | Ein/Aus | Schalten (1.001) |
+| `trigger` | Auslöser ohne Zustand, z. B. „nächster Titel“ | Auslöser (1.017) |
+| `brightness` | Helligkeit in % | Prozent (5.001), per Taster dimmbar |
+| `volume` | Lautstärke in % | Prozent (5.001), per Taster lauter/leiser |
+| `position` | Position in %, z. B. Rollladen | Prozent (5.001) |
+| `level` | sonstiger Stellwert in % | Prozent (5.001) |
+| `setpoint` | Solltemperatur | Temperatur (9.001) |
+| `playback` | Play/Pause/Stopp | feste Werte je Option, Status als Zählwert |
+| `mode` | Betriebsart (Auswahl), z. B. Heizen/Kühlen | feste Werte je Option, Status als Zählwert |
+| `scene` | Szenennummer | Szene (17.001) |
+
+**Licht und Farbe**
+
+| Rolle | Was ist das? | connect2KNX macht daraus |
+|---|---|---|
+| `color` | Farbe (Symcon-Farbvariable, 0xRRGGBB) | RGB (232.600) bzw. zusammen mit `white` RGBW (251.600) |
+| `white` | Weißkanal in % | W-Anteil von RGBW |
+| `color_temperature` | Farbtemperatur | 7.600 Kelvin; Kelvin, Mired oder % je nach Darstellung |
+| `white_cold` / `white_warm` | Kaltweiß- / Warmweiß-Kanal in % | Tunable White aus zwei Kanälen |
+
+**Messwerte**
+
+| Rolle | Was ist das? | connect2KNX macht daraus |
+|---|---|---|
+| `temperature` | Temperatur | 9.001 |
+| `humidity` | Luftfeuchte | 9.007 |
+| `illuminance` | Helligkeit in lx | 9.004 |
+| `power` | Leistung | 14.056 (W) bzw. 9.024 (kW), je nach Suffix |
+| `energy` | Energie, Zählerstand | 13.010 (Wh) bzw. 13.013 (kWh), je nach Suffix |
+| `current` / `voltage` | Strom / Spannung | 14.019 / 14.027 |
+| `battery` | Akku in % | Prozent (5.001) |
+| `counter` | Zähler, nur positiv | 12.001 |
+| `number` | sonstige Zahl | 14.000 (Kommazahl) bzw. 13.001 (Ganzzahl) |
+| `state` | Zustand Wahr/Falsch, z. B. Kontakt, Bewegung, „Fahrzeug verbunden“ | 1.002 |
+| `status` | Zustand als Zahl, nur gemeldet – z. B. Betriebszustand „Bereit / Lädt / Störung“ | Zählwert (5.010); die Bedeutung der Zahlen kommt aus `values` |
+
+**Texte**
+
+| Rolle | Was ist das? | connect2KNX macht daraus |
+|---|---|---|
+| `title`, `artist`, `album`, `station` | Medien-Infos | Text mit Umlauten (16.001), fürs Display aufbereitet |
+| `text` | sonstiger Text | Text (16.001) |
+
+Eine unbekannte Rolle behandelt connect2KNX so, als gäbe es keine Beschreibung: Für diese Variable gilt dann der Vorschlag aus der Darstellung. Die Liste der Rollen kann wachsen. Neue Rollen schaden älteren connect2KNX-Versionen nicht.
+
+### Werte mit Bedeutung
+
+Ein Zustand wie „Lädt“ oder „Störung“ geht als Zahl auf den Bus. Was die 3 oder die 7 bedeutet, legt jedes Modul selbst fest – zwei Module für die gleiche Art Gerät zählen meist verschieden. Der Bus und das Bedienpanel wissen das nicht; dort ordnet man den Zahlen wieder Texte zu. Damit man dafür nicht im Modul oder Handbuch suchen muss, kann das Modul die Liste mitgeben:
+
+```json
+{ "ident": "Status", "role": "status",
+  "values": { "0": "Kein Fahrzeug", "1": "Bereit", "2": "Lädt", "3": "Störung" } }
+```
+
+- `values` ist freiwillig und passt zu `status` (nur gemeldet) und `mode` (bedienbare Auswahl).
+- connect2KNX zeigt die Liste im Zahnrad der Zeile zum Nachlesen und Abschreiben („0 = Kein Fahrzeug · 1 = Bereit …“). Sie kommt bei jedem Einlesen frisch vom Modul und stimmt deshalb auch nach einer Erweiterung.
+- Am besten liefert das Modul dieselbe Liste, aus der es auch die Darstellung der Variable baut – dann gibt es nur eine Quelle.
+- Unterschied `mode` / `status`: `mode` ist bedienbar (Auswahl mit Optionen, feste Werte vom Taster), `status` meldet nur.
+
+## 4. Welches connect2KNX-Gerät passt? (geplant)
+
+Aus den Rollen soll connect2KNX auch erkennen, **womit** ein Gerät am besten verbunden wird, und das passende vorschlagen. Das ist noch nicht gebaut:
+
+| Rollen des Geräts | Vorschlag |
+|---|---|
+| `switch` + `brightness` | **connect2KNX Switch Dim Actuator**: verhält sich am Bus wie ein echter Dimmaktor |
+| dazu `color` (und ggf. `white`) | **connect2KNX RGBW Actuator**: Farbe, Helligkeit und Dimmen wie ein KNX-RGBW-Aktor |
+| dazu `color_temperature` bzw. `white_cold` + `white_warm` | **connect2KNX Tunable White Actuator** |
+| alles andere | **connect2KNX Device**: Variable für Variable |
+
+Die Aktoren tragen die Variablen der Lampe (Schalten, Helligkeit, Farbe, Farbtemperatur) dabei selbst ein. So wird zum Beispiel jeder RGBW-Controller, der in Symcon ein Modul hat, am Bus zu einem vollwertigen KNX-RGBW-Aktor.
+
+## 5. Was connect2KNX daraus macht
+
+Umgesetzt in connect2KNX Device (ab Build 149):
+
+- **Datentyp-Vorschlag aus der Rolle** – für neue Zeilen und für Zeilen, die noch keinen Datentyp und keine Gruppenadresse haben. Ohne Rolle, bei unbekannter Rolle oder wenn der Datentyp der Rolle nicht zum Typ der Variable passt, gilt wie bisher der Vorschlag aus der Darstellung.
+- **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
+- **Werteliste im Zahnrad:** Bei `status` und `mode` mit `values` steht unter dem Datentyp, was die Zahlen bedeuten.
+- **Hinweis oben im Formular:** „Dieses Gerät beschreibt seine Variablen selbst (Wallbox): 28 erkannt …“ – mit der Geräteart aus `device`.
+- **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
+- **Gruppenadressen bleiben leer,** Zeilen werden nicht von selbst aktiviert. Alles ist nur ein Vorschlag und im Zahnrad änderbar.
+
+Noch nicht ausgewertet werden `name` und `channel`, das Dimmen per Taster nach Rolle und die Aufbereitung der Medien-Texte nach Rolle.
+
+## 6. Beispiel
+
+```php
+public function GetKNXDescription(): string
+{
+    $roles = ['Volume' => 'volume', 'Control' => 'playback', 'Title' => 'title', 'Artist' => 'artist', 'Mute' => 'switch'];
+    $variables = [];
+    foreach ($roles as $ident => $role) {
+        if (@IPS_GetObjectIDByIdent($ident, $this->InstanceID) !== false) {   // nur vorhandene Variablen
+            $variables[] = ['ident' => $ident, 'role' => $role];
+        }
+    }
+    return $variables === [] ? '' : json_encode(['version' => 1, 'device' => 'Musik-Player', 'variables' => $variables]);
+}
+```
+
+## Ohne Schnittstelle
+
+Auch ohne `GetKNXDescription` macht connect2KNX einen Vorschlag, und zwar anhand der **Darstellung** der Variable. Wer seinen Variablen eine passende Darstellung gibt (Schalter, Prozent, Suffix wie °C oder W, Auswahl mit Optionen), hilft also schon viel. Die Schnittstelle macht es eindeutig, etwa bei „Prozent“: Ist das Helligkeit, Lautstärke oder Akku?
+
+---
+
+## Offene Fragen (zur Abstimmung)
+
+1. **Name der Methode:** Passt `GetKNXDescription`? Sie ist bewusst nicht an connect2KNX gebunden.
+2. **Englische Fassung** für fremde Entwickler.
+3. **Rollen:** Fehlen welche? Licht und Farbe sind drin, seit 21.12.2026 auch `status`. An zwei Wallbox-Modulen geprüft: eigene Wallbox-Rollen sind nicht nötig – Freigabe ist `switch`, Soll-Leistung `power`, Soll-Strom `current`, Phasenwahl `mode`, Betriebszustand `status`. Offen ist noch etwa die Lüfterstufe; Zeitstempel und Dauer haben keine Rolle (Dauer in s derzeit `number`).
+6. **Zustand zusätzlich als Text** (Idee): Mit `values` könnte connect2KNX denselben Zustand auf einer zweiten Adresse als Text senden („Lädt“ statt 3) – dann braucht das Panel keine Zuordnung. Erst bauen, wenn jemand danach fragt.
+5. **Erste Module:** die eigenen (z. B. Cololight, das geplante Modul für die Shelly-Nolu-Reihe, die beiden Wallbox-Module), danach Entwickler bekannter Module ansprechen – am besten mit englischer Fassung und einem Prüfwerkzeug.
+4. **Prüfwerkzeug:** Ein Knopf „Beschreibung prüfen“ in connect2KNX für Entwickler.

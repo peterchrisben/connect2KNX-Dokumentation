@@ -2,6 +2,34 @@
 
 ## Version 1.5
 
+### Build 150 (21.12.2026)
+
+#### Behoben (alle Module)
+- **Glatte Kommazahlen wurden bei jeder Aktualisierung neu gesendet** (gemeldet im Forum) – Problem: Bei einem Gleitkomma-Datentyp (9.x, 14.x) ging ein Wert ohne Nachkommastelle – 46 °C, ein Zustand 6, 1200 W – jedes Mal neu auf den Bus, wenn das Gerät seine Variable aktualisierte, auch ohne Änderung. Aktualisiert ein Gerät alle 43 Sekunden, kam der Wert alle 43 Sekunden. Werte mit Nachkommastelle (45,8 °C) waren nicht betroffen. Ursache: Der zuletzt gesendete Wert wird gemerkt, dabei wird aus 46,0 eine 46 – und der Vergleich hielt beide für verschieden. Lösung: Zahlen werden als Zahl verglichen. Ein unveränderter Wert geht nur noch einmal raus; zyklisches Senden, Senden beim Start und „Jetzt senden“ bleiben, wie sie sind.
+- **Eigenes Telegramm bei glatten Kommazahlen** – Problem: Derselbe Vergleich steckte in der Erkennung des eigenen Telegramms, das über das Gateway zurückkommt. Lösung: Auch dort werden Zahlen als Zahl verglichen.
+
+#### Geändert (Diagnose der Sendeversuche)
+- **Meldung nur noch einmal je Vorfall** – Problem: Nach einer Zeitüberschreitung am Gateway beobachtet die Diagnose die Adresse und schreibt ins Meldungsfenster. Die Beobachtung lief weiter, solange derselbe Wert gesendet wurde. Bei zyklisch gesendeten Werten erschienen dadurch bei jedem Senden zwei Zeilen, und ein einziges doppeltes Telegramm wurde endlos als „DOPPELT“ gemeldet. Lösung: Sobald das Ergebnis feststeht (doppelt oder nicht), endet die Beobachtung. Die Diagnose selbst bleibt eingeschaltet.
+
+### Build 149 (21.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Geräte, die ihre Variablen selbst beschreiben (connect2KNX-Schnittstelle)** – Problem: Den Datentyp konnte das Device nur aus der Darstellung einer Variable ableiten. Bei Zuständen, die als Zahl gemeldet werden, oder Zahlen ohne Einheit stand „Bitte wählen“, und was die Zahlen eines Zustands bedeuten, musste man im Modul nachsehen. Lösung: Ein Modul kann die Methode `GetKNXDescription()` anbieten und sagen, was jede Variable ist (Rolle) und was die Zahlenwerte bedeuten. Das Device nutzt das so:
+  - **Datentyp-Vorschlag aus der Rolle** für neue Zeilen und für Zeilen ohne Datentyp und ohne Gruppenadresse.
+  - **Werteliste im Zahnrad** bei Zuständen und Auswahlen: „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“.
+  - **Hinweis unter der Geräte-Auswahl:** „Dieses Gerät beschreibt seine Variablen selbst (Wallbox): 28 erkannt – ihre Datentypen kommen vom Gerät.“
+  - Zeilen mit Gruppenadresse behalten ihren Datentyp. Adressen werden nicht eingetragen, Zeilen nicht von selbst aktiviert.
+  - Gefragt wird das Gerät nur, wenn ein Formular gebaut wird, nie im laufenden Betrieb. Liefert es nichts, Unbrauchbares oder einen Fehler, gilt es als Gerät ohne Schnittstelle.
+  - Für Geräte ohne Schnittstelle ändert sich nichts.
+
+#### Dokumentation
+- **SCHNITTSTELLE.md** neu im Repo: Beschreibung für Modul-Entwickler mit allen Rollen, der neuen Rolle `status` (Zustand als Zahl) und dem Feld `values` (Bedeutung der Zahlenwerte).
+- README: Abschnitt „Geräte, die ihre Variablen selbst beschreiben“ beim connect2KNX Device.
+- TODO: Notiz „Wallbox am Bus – übliche Objekte und Datentypen“.
+
+#### Intern
+- Neue Datei `libs/C2KRoles.php` (Beschreibung holen und prüfen, Rolle → Datentyp, Werteliste).
+
 ### Build 148 (20.12.2026)
 
 #### Geändert
