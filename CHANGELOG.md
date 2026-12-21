@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 152 (21.12.2026)
+
+#### Geändert (KNX-Adressbuch)
+- **„Wo verwendet?“: Text in der Spalte „Feld“ gekürzt** – Problem: Bei einer weiteren Rückmeldeadresse einer KNX-Instanz war der Text zu lang und wurde abgeschnitten („… – weitere Rück…“). Lösung: Dort steht jetzt kurz „KNX DPT 9 – weitere Rückmeldeadresse“. Die Zeile für die Gruppenadresse selbst bleibt „KNX-Instanz von Symcon (KNX DPT 9)“.
+
 ### Build 151 (21.12.2026)
 
 #### Behoben (KNX-Adressbuch)
