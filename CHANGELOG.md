@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 153 (21.12.2026)
+
+#### Geändert (KNX-Adressbuch)
+- **„Wo verwendet? …“ geht jetzt immer** – Problem: Der Knopf war grau, solange keine Zeile markiert war. Eine Adresse, die nicht im Adressbuch steht, hat aber keine Zeile – man kam nur über einen Umweg ins Fenster (erst eine bekannte Adresse öffnen, dann die gesuchte eintippen). Lösung: Der Knopf ist immer aktiv. Er öffnet das Fenster mit der markierten Zeile, sonst mit der vollständigen Adresse aus dem Suchfeld, sonst mit leerem Feld zum Eintippen. „Bearbeiten“ und „Löschen“ bleiben grau, bis eine Zeile markiert ist.
+- **Der Haken „Auch KNX-Instanzen von Symcon durchsuchen“ bleibt gesetzt,** solange das Formular offen ist – Problem: Er war bei jedem Öffnen des Fensters wieder aus. Lösung: Die zuletzt gewählte Stellung gilt weiter; ein neu geöffnetes Formular beginnt wieder ohne Haken.
+
 ### Build 152 (21.12.2026)
 
 #### Geändert (KNX-Adressbuch)
