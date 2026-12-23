@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 164 (23.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Liste im Formular in der Reihenfolge des Geräts** – Problem: Die Liste war alphabetisch, das Gerät und (seit Build 162) die Group Addresses im Objektbaum aber nach den Positionen des Geräts geordnet – drei Stellen, zwei Reihenfolgen. Lösung: Die Liste folgt den Positionen der Gerätevariablen (bei einem Gerät aus Links: der Links), bei gleicher Position entscheidet der Name. Ohne Positionen beim Gerät bleibt sie alphabetisch. Die Liste ordnet sich beim Öffnen des Formulars; an Adressen und Einstellungen ändert sich nichts.
+- **Spalte „Archiv“** (Bild „Entwurf_Archiv_in_der_Liste“, Variante B; nur direkt am Gateway) – Problem: Ob an einer Group Address ein Verlauf hängt, sah man erst an der Warnung beim Abhaken von „Anzeigen“. Lösung: Die Spalte nennt, von welcher Adresse der Zeile die Variable „Wert“ archiviert wird: „Wert-GA“, „Status-GA“ oder „beide“; leer heißt kein Archiv. Bewusst kein Haken: Die Archivierung stellt connect2KNX nie selbst ein, sie wird nur angezeigt.
+
 ### Build 163 (23.12.2026)
 
 #### Geändert (alle Module, Debug)
