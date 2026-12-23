@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 162)
+Aktuelle Version: 1.5 (Build 163)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -917,8 +917,8 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 
 - Ganz unten in jedem Instanz-Formular steht die **installierte Version** (z. B. „connect2KNX 1.5 (Build 65) vom 16.12.2026“). So sieht man sofort, ob ein Update angekommen ist.
 - **Überblick** im Formular (unten): Ist alles in Ordnung, ist er zugeklappt und heißt „Überblick – alles in Ordnung“. Passt etwas nicht, ist er offen, heißt „Überblick – ⚠ n Hinweise“ und zeigt die Hinweise rot ganz oben; fehlt noch etwas, heißt er „… – noch nicht fertig eingerichtet“. Darunter die kurzen Zeilen zum Stand (Adressen, Datentypen, Adressbuch).
-- **Debug-Fenster** der Instanz: Bei der Direktanbindung steht jedes empfangene und gesendete Telegramm mit Gruppenadresse und Rohdaten darin (`KNX ← 1/1/22` / `KNX → 1/4/22`).
-  - `KNX ✓ 1/4/22 … ist auf dem Bus`: Das Gateway hat den gesendeten Status bestätigt.
+- **Debug-Fenster** der Instanz: Bei der Direktanbindung steht jedes empfangene und gesendete Telegramm mit Gruppenadresse und Rohdaten darin (`Empfangen 1/1/22` / `Senden 1/4/22`).
+  - `Bestätigt 1/4/22 … ist auf dem Bus`: Das Gateway hat den gesendeten Status bestätigt.
   - `Status … kam von einem anderen Gerät`: Ein anderes Gerät (z. B. ein Panel) schreibt auf eine Status-Adresse – das bringt Taster und Aktor auseinander.
   - `Lampe … wurde außerhalb geändert`: Die Lampe hat einen anderen Wert gemeldet, der Aktor übernimmt ihn und sendet den Status.
 - **Taster schaltet „verkehrt herum“** (Licht ist an, Taster sendet Ein): Der Taster wechselt immer zum Gegenteil des Werts, den er zuletzt gesehen hat. Sein Schaltobjekt muss deshalb auch die Adresse *Status Ein/Aus* hören (in der ETS als zweite Adresse verknüpfen). Im Debug steht dann, welcher der drei Fälle oben zuletzt vorkam.

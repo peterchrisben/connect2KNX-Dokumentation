@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 163 (23.12.2026)
+
+#### Geändert (alle Module, Debug)
+- **Bus-Zeilen im Debug in Worten statt mit Pfeil** (Rückmeldung 23.12.2026: „KNX ← 31/1/4 – was soll das bedeuten?“) – Problem: Im Debug hieß „KNX ← 31/1/4“ „vom Bus empfangen“. In „Info“ und in den Namen bedeutet „← 31/1/4“ aber das Gegenteil: vom Gerät auf den Bus. Lösung: Vor einer Gruppenadresse steht im Debug kein Pfeil mehr.
+  - `Empfangen 31/1/4` (bisher `KNX ← 31/1/4`), über „Hört auch auf“: `Empfangen 31/1/9 (Hört auch auf)`
+  - `Senden 31/1/4` (bisher `KNX → 31/1/4`) – auch für Zeilen wie „Gateway antwortet nicht – erneuter Versuch“
+  - `Bestätigt 31/1/4` (bisher `KNX ✓ 31/1/4`) – das eigene Telegramm kam vom Gateway zurück
+  - Die Zeilen aus Build 161 („Gerät → KNX“, „Gerät“, „KNX → Gerät“) bleiben. Am Verhalten ändert sich nichts.
+
 ### Build 162 (23.12.2026)
 
 #### Neu (connect2KNX Device)
@@ -18,7 +27,7 @@
   - `Gerät` · „Lautstärke = 10: unverändert – nicht gesendet“
   - `Gerät` · „Lautstärke = 10: Änderung kleiner als die Mindeständerung – nicht gesendet“
   - `KNX → Gerät` · „Lautstärke = 10: vom Bus ans Gerät übergeben – nicht auf den Bus zurückgesendet“ (bisher unter „Gerät“: „Wert kam vom Bus – wird nicht zurückgesendet“)
-- **Verworfene Telegramme sind im Debug zu sehen** – Problem: Ein Telegramm mit falscher Länge (Build 159) wurde still übergangen. Lösung: „KNX ← 31/1/4 | Lautstärke: 14 Byte passen nicht zu 5.001 (1 Byte) – nicht ausgewertet“.
+- **Verworfene Telegramme sind im Debug zu sehen** – Problem: Ein Telegramm mit falscher Länge (Build 159) wurde still übergangen. Lösung: „Lautstärke: 14 Byte passen nicht zu 5.001 (1 Byte) – nicht ausgewertet“.
 
 ### Build 160 (23.12.2026)
 
