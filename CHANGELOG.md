@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 157 (23.12.2026)
+
+#### Neu (alle Module mit Adressfeldern)
+- **Neben dem Adressfeld steht, wo die Adresse sonst noch verwendet wird** (Bild „Entwurf_Adresse_auch_verwendet“) – Problem: Ob eine Gruppenadresse schon in einer anderen Instanz steckt, sah man erst im Adressbuch über „Wo verwendet? …“. Gerade bei Testadressen trägt man leicht eine ein, die schon belegt ist. Lösung: Hinter dem Namen aus dem Adressbuch (oder „nicht im Adressbuch“) steht jetzt „· auch in: Name (Instanz-Nummer)“, bei mehreren „… und 2 weiteren“. Gezählt werden die Instanzen dieser Bibliothek und die KNX-Instanzen von Symcon samt ihren weiteren Rückmeldeadressen; die eigene Instanz zählt nicht, Skripte werden nicht durchsucht. Es ist nur ein Hinweis – nichts wird gesperrt. Ohne Adressbuch-Instanz gibt es ihn nicht.
+
 ### Build 156 (23.12.2026)
 
 #### Behoben (connect2KNX Device)

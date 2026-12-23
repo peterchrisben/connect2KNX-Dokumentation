@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 156)
+Aktuelle Version: 1.5 (Build 157)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -868,6 +868,8 @@ Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben
 **Datentyp aus den Instanzen:** Benutzt eine Instanz eine Adresse, die im Adressbuch keinen Datentyp hat (oder nur den Haupttyp, z. B. „5“), trägt das Adressbuch beim Übernehmen der Instanz deren Datentyp ein. Ein vorhandener Datentyp wird nie überschrieben, und er bleibt, auch wenn die Instanz später gelöscht wird. Im Zahnrad-Fenster steht, woher er kommt („Typ 1.001 aus »Wandlampe« übernommen, 18.12.2026 …“).
 
 **Abweichend von der ETS:** Jede Änderung – von Hand oder aus einer Instanz – steht in der Liste mit der Quelle **ETS, geändert**, im Zahnrad-Fenster neutral als „Abweichend vom ETS-Import vom …: Datentyp (dort 1.011)“ und oben im Formular als Bericht „12 Adressen in Symcon geändert – abweichend vom ETS-Import vom …“ mit dem Knopf **Geänderte anzeigen** (setzt *Anzeigen* auf „in Symcon geändert, abweichend von ETS“). Beim **nächsten Import** verschwindet die Markierung bei allen Adressen, die die ETS inzwischen genauso hat; die übrigen behalten den Stand aus Symcon und stehen im Bericht des Imports als „abweichend von der ETS (Symcon bleibt)“ mit ETS- und Symcon-Stand. Übernimm die Änderungen also auch in der ETS, damit beide wieder übereinstimmen.
+
+**Schon woanders verwendet?** Neben jedem gefüllten Adressfeld steht der Name aus dem Adressbuch (oder „nicht im Adressbuch“) – und, wenn die Adresse schon in einer anderen Instanz steckt, dahinter **„· auch in: Name (Instanz-Nummer)“**, bei mehreren „… und 2 weiteren“ (ab Build 157). Gezählt werden die Instanzen dieser Bibliothek und die KNX-Instanzen von Symcon samt ihren weiteren Rückmeldeadressen, nicht Skripte. Das ist nur ein Hinweis – eine Adresse in mehreren Instanzen kann gewollt sein; die ganze Liste zeigt **Wo verwendet? …**. Ohne Adressbuch-Instanz gibt es den Hinweis nicht.
 
 **Ins Adressbuch übernehmen:** Überall, wo eine Adresse „nicht im Adressbuch“ ist, lässt sie sich übernehmen:
 - im Adressbuch unter *Anzeigen* → **verwendet, aber nicht im Adressbuch** (listet alle Adressen aus den Geräten, die noch fehlen) – Zeile markieren, **Ins Adressbuch übernehmen …**; das Fenster ist mit Gerät und Feld vorbelegt;
