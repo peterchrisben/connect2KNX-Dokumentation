@@ -2,6 +2,22 @@
 
 ## Version 1.5
 
+### Build 167 (23.12.2026)
+
+#### Geändert – bitte lesen (connect2KNX Device, Anbindung direkt am Gateway)
+- **Die Spalte „Anzeigen“ gibt es nicht mehr – es gibt nur noch den Haken „Aktiv“** (angekündigt im Forum am 23.12.2026, Bild „Entwurf_Nur_noch_Aktiv“) – Problem: Zwei Haken für fast dasselbe. „Aktiv“ ohne „Anzeigen“ ergab ein Device ohne Instanzen darunter, „Anzeigen“ ohne „Aktiv“ gab es nur als Ausnahme beim Archiv, und jede Regel brauchte einen Sonderfall. Lösung: Die Group Addresses gehören fest zum Device. **„Aktiv“ an = die Zeile wird benutzt, und ihre Group Address steht unter dem Device. „Aktiv“ aus = die Group Address ist weg** (wirksam mit „Änderungen übernehmen“); die Zeile bleibt mit ihren Einstellungen in der Liste, beim erneuten Setzen wird die Group Address neu angelegt.
+- **Was das beim Update bedeutet:** Aktive Zeilen, bei denen „Anzeigen“ bisher aus war, bekommen ihre Group Address unter dem Device – bei großen Devices entsprechend viele neue Instanzen. Zeilen, die nicht aktiv sind, aber noch eine archivierte Group Address haben, behalten sie; der Überblick meldet sie als nicht mehr benutzt.
+- **Archivierte Variablen löscht das Modul nie von selbst** – auch nicht mehr nach einer Warnung (bisher: Haken „Anzeigen“ raus, „OK“, „Übernehmen“ – Verlauf weg). Wird die Variable „Wert“ einer Group Address archiviert, springt der Haken „Aktiv“ beim Entfernen zurück, und eine im Zahnrad gelöschte Adresse bleibt eingetragen. Ein Fenster „Variable wird archiviert“ nennt die Variable mit Nummer, sagt warum und wie es weitergeht: zuerst in Symcon die Archivierung abschalten – der Knopf im Fenster öffnet die Variable –, danach lässt sich der Haken bzw. die Adresse entfernen. Eine Adresse nur zu ändern bleibt erlaubt.
+- **Dasselbe bei eigenen Objekten** unter einer Group Address (Ereignis, Skript): erst verschieben oder löschen; eigenes Fenster.
+- Der Knopf „Nicht mehr benutzte löschen …“ im Überblick bleibt für den Fall, dass eine archivierte Group Address ohne Zeile zurückbleibt (Variable beim Gerät verschwunden, oder Zeile schon vor diesem Build nicht mehr aktiv).
+
+#### Geändert
+- Debug: Was über die Variable „Wert“ einer Group Address bedient wird, steht unter „Bedient 31/1/4“ (bisher „Anzeigen → 31/1/4“ – kein Pfeil vor einer Adresse); Anlegen und Entfernen unter „Group Address“.
+- Die Zeile „connect2KNX 1.5 (Build …) vom …“ im Formular zeigt wieder das Datum des Builds (stand seit Build 149 auf dem 19.12.2026).
+
+#### Dokumentation
+- README und Schnittstellenbeschreibung: Energie in kWh geht nach KNX-Standard als ganze Zahl auf den Bus (13.013); wer Nachkommastellen braucht, wählt eine Kommazahl (14.x).
+
 ### Build 166 (23.12.2026)
 
 #### Geändert (connect2KNX KNX-Adressbuch)

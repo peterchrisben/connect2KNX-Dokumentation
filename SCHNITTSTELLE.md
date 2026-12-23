@@ -1,6 +1,6 @@
 # connect2KNX – Schnittstelle für Module
 
-*Stand 21.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+*Stand 23.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
 
 Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
 
@@ -105,6 +105,8 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | `number` | sonstige Zahl | 14.000 (Kommazahl) bzw. 13.001 (Ganzzahl) |
 | `state` | Zustand Wahr/Falsch, z. B. Kontakt, Bewegung, „Fahrzeug verbunden“ | 1.002 |
 | `status` | Zustand als Zahl, nur gemeldet – z. B. Betriebszustand „Bereit / Lädt / Störung“ | Zählwert (5.010); die Bedeutung der Zahlen kommt aus `values` |
+
+**Energie in kWh:** KNX kennt kWh nur als ganze Zahl (13.013) – so melden es auch KNX-Energiezähler. Aus 0,97 kWh wird auf dem Bus 0, ab 1,0 eine 1. Das ist kein Fehler des Moduls, und ein eigenes `dpt` braucht es dafür nicht. Wer Nachkommastellen auf dem Bus braucht, wählt in connect2KNX im Zahnrad statt 13.013 eine Kommazahl (14.x); die Einheit stellt man dann am Anzeigegerät ein.
 
 **Texte**
 
