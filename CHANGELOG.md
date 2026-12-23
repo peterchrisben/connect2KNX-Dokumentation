@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 160 (23.12.2026)
+
+#### Neu – Standard für alle Module: eine Gruppenadresse, ein Datentyp
+Grundlage ist das Verhalten der ETS: Ein Objekt mit anderem Datentyp lässt sich dort mit einer Gruppenadresse nicht verknüpfen; dieselbe Adresse an mehreren Objekten mit gleichem Datentyp ist erlaubt. Geprüft wird gegen andere Zeilen desselben connect2KNX Device, andere Instanzen dieser Bibliothek und die KNX-Instanzen von Symcon.
+
+- **Anderer Datentyp auf derselben Adresse: Fehler** (Bild „Entwurf_Eine_Adresse_ein_Datentyp_2“) – Problem: Eine Adresse, die schon als Text (16.000) benutzt wurde, ließ sich bei der Lautstärke (5.001) eintragen. Lösung: Unter dem Feld steht rot „Anderer Datentyp: … ist schon bei „Album“ als 16.000 – … eingetragen. Eine Gruppenadresse – ein Datentyp.“ Im connect2KNX Device wird die Adresse mit „OK“ im Zahnrad nicht übernommen; ein Fenster zeigt beide Variablen mit ihrem Datentyp in einer Liste und sagt, welche die Adresse behält. Wer zuerst da war, behält sie. Geleert wird nichts beim Tippen.
+- **Gleicher Datentyp: nur ein Hinweis, auffälliger** (Bild „Entwurf_Hinweis_als_Block“) – Problem: „· auch in: …“ aus Build 157/158 stand in derselben Zeile wie der Name aus dem Adressbuch und ging unter. Lösung: eigener Block unter dem Feld in Blau – fett „ⓘ 31/1/1 wird bereits verwendet:“, darunter je Stelle eine Zeile, zuletzt fett „Empfohlen ist eine eigene Gruppenadresse je Funktion.“ Höchstens zwei Stellen mit Namen, der Rest als Anzahl.
+
+#### Geändert (connect2KNX Device)
+- **Zeilen ruhen nur noch bei verschiedenen Datentypen** – Build 159 ließ beide Zeilen ruhen, sobald dieselbe Adresse zweimal stand, auch bei gleichem Datentyp. Das ist nach dem neuen Standard zu streng: Bei gleichem Datentyp arbeiten beide (wie in der ETS), der Überblick nennt es als Hinweis. Bei verschiedenen Datentypen bleibt es dabei: keine wird benutzt, Meldung „… ist mit verschiedenen Datentypen eingetragen: Album · Wert (16.000), Lautstärke · Wert (5.001) – wird nicht benutzt.“
+
 ### Build 159 (23.12.2026)
 
 #### Behoben – wichtig (alle Module)
