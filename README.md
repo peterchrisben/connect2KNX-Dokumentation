@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 154)
+Aktuelle Version: 1.5 (Build 155)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -103,7 +103,7 @@ Wichtig sind die Status-Adressen: Ohne sie weiß der Taster nicht, ob das Licht 
 
 ### 2. Symcon
 
-Alle Formulare sind gleich aufgebaut: ganz oben der Zustand und der Bereich *… und Anbindung* (Anbindung an den Bus, Gerät bzw. Variable bzw. Lampe, Name der Instanz); dann **nummerierte Abschnitte je Funktion** – die Überschrift sagt, was eingetragen ist, Unbenutztes steht als „nicht benutzt“ da und ist zugeklappt; zuletzt **Erweitert: …** (Zeiten, Sendeverhalten und alles Weitere, zugeklappt) und unten der *Überblick*.
+Alle Formulare sind gleich aufgebaut: ganz oben der Zustand und der Bereich *… und Anbindung* (Anbindung an den Bus, Gerät bzw. Variable bzw. Lampe, *Name dieser Instanz*); dann **nummerierte Abschnitte je Funktion** – die Überschrift sagt, was eingetragen ist, Unbenutztes steht als „nicht benutzt“ da und ist zugeklappt; zuletzt **Erweitert: …** (Zeiten, Sendeverhalten und alles Weitere, zugeklappt) und unten der *Überblick*.
 
 1. Für jede Gruppenadresse eine KNX-Instanz anlegen (oder importieren). Die Status-Instanzen müssen senden dürfen.
 2. **Instanz hinzufügen** → im Suchfeld „connect2KNX“ eingeben → **connect2KNX Switch Dim Actuator**.
@@ -558,7 +558,7 @@ Stehen schon Adressen da, wenn die Variable gewechselt wird, ändert sich der Da
 
 **Einrichten mit dem Adressbuch – zwei Wege:**
 
-- **Weg 1, alles aus dem Adressbuch:** Instanz anlegen (Variable wählen oder *Experte*), neben *Name der Instanz* auf **Aus Adressbuch wählen** klicken, die Gruppenadresse suchen und übernehmen. Damit sind in einem Schritt der Name der Instanz (er heißt dann wie die Gruppenadresse in der ETS), die Gruppenadresse sowie Datentyp und Einheit gesetzt. **Was dort schon eingetragen war, wird überschrieben.** Kennt die ETS zu der Adresse keinen Datentyp (oder einen, den der Connector nicht anbietet), bleibt der Datentyp stehen und ein Hinweis bittet darum, ihn zu wählen.
+- **Weg 1, alles aus dem Adressbuch:** Instanz anlegen (Variable wählen oder *Experte*), neben *Name dieser Instanz* auf **Aus Adressbuch wählen** klicken, die Gruppenadresse suchen und übernehmen. Damit sind in einem Schritt der Name der Instanz (er heißt dann wie die Gruppenadresse in der ETS), die Gruppenadresse sowie Datentyp und Einheit gesetzt. **Was dort schon eingetragen war, wird überschrieben.** Kennt die ETS zu der Adresse keinen Datentyp (oder einen, den der Connector nicht anbietet), bleibt der Datentyp stehen und ein Hinweis bittet darum, ihn zu wählen.
 - **Weg 2, eigener Name:** Soll die Instanz anders heißen als die Gruppenadresse, gibt man ihr beim Anlegen (oder oben im Formular) ihren Namen, wählt Datentyp und Einheit und übernimmt den Vorschlag neben der Gruppenadresse – siehe [KNX-Adressbuch](#connect2knx-address-book).
 
 Bei beiden Wegen gilt: Der Name wird sofort geändert, alles andere erst mit *Änderungen übernehmen* gespeichert.
@@ -663,6 +663,7 @@ Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – 
 - **Die Haken folgen den Adressen:** Bekommt eine Zeile im Zahnrad ihre erste Gruppenadresse, gehen „Aktiv“ und „Anzeigen“ an; werden alle Adressen geleert, gehen beide aus. Nur beim Wechsel – eine Zeile mit Adressen, bei der „Aktiv“ bewusst weggenommen wurde, bleibt pausiert, auch wenn eine weitere Adresse dazukommt. Von Hand lässt sich jeder Haken weiter setzen. Ein Satz oben sagt, was dazugekommen ist; in der Zeile steht „neu“, bis einmal übernommen wurde.
 - **Was nicht mehr zur Instanz gehört** (Variable gelöscht, Link weg), verschwindet **ohne Gruppenadressen** von selbst aus der Liste. **Mit Gruppenadressen** bleibt die Zeile gesperrt stehen – die ganze Zeile rot, „gesperrt – unter der Liste löschen“, der Überblick sagt dasselbe. So geht nie still eine benutzte Adresse verloren. Ist eine gesperrte Zeile markiert (und nur dann), steht unter der Liste nur noch **„Zeile löschen …“** – die anderen Knöpfe sind dann ausgeblendet; eine Rückfrage nennt die Gruppenadressen, die im Device verloren gehen (in der ETS und im Adressbuch bleibt alles). Das Zahnrad einer gesperrten Zeile zeigt nur noch, womit sie verknüpft war, die Adressen untereinander – die Adressen trägt man bei der richtigen Variable neu ein. Beispiel: Ein Gerätemodul legt eine verschobene Variable unter seiner Instanz neu an – die alte Zeile löschen, bei der neuen („neu“) die Adressen eintragen und „Aktiv“ setzen.
 - Gespeichert wird der Abgleich wie alles andere erst mit *Änderungen übernehmen*.
+- Neben *Name dieser Instanz* steht **Name vom Gerät übernehmen**: Ein Klick, und der Device heißt wie das gewählte Gerät (z. B. „Wohnzimmer“) – danach lässt sich der Name im Feld weiter ändern. Von selbst ändert er sich nie, auch nicht, wenn das Gerät später umbenannt wird.
 - Oben im Bereich *Gerät und Anbindung* steht neben der Auswahl des Geräts **Gerät öffnen** – der Knopf öffnet die Einstellungen der Mutter-Instanz. Ist das Gerät ein Dummy-Modul, gibt es ihn nicht: das hat keine Einstellungsseite, Links legt man im Objektbaum an, und das Device liest sie beim nächsten Öffnen ein. Einen Knopf zur einzelnen Variable gibt es nicht: Symcons Fenster einer Variable bietet über *Ort* den ganzen Objektbaum an. Wird eine Variable trotzdem verschoben (z. B. im Objektbaum), ist ihre Zeile gesperrt, bis sie wieder unter dem Gerät liegt.
 
 **Nur die Variablen der Eltern-Instanz:** Ein Device ist für die Variablen **einer** Instanz (das Gerät oben). Im Zahnrad steht die Variable fest – Variablen aus dem übrigen Objektbaum lassen sich nicht dazuholen. Zeilen aus früheren Builds mit einer Variable, die nicht zum Gerät gehört, werden **nicht benutzt**: ohne Gruppenadressen verschwinden sie, mit Gruppenadressen stehen sie gesperrt da („gehört nicht mehr zum Gerät“), bis sie mit „Zeile löschen …“ entfernt werden. Nichts geht auf den Bus, es gibt keine Group Address dafür.
@@ -878,7 +879,7 @@ Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben
 Bei **connect2KNX Variable** geht es noch kürzer: Der Knopf *Aus Adressbuch wählen* neben dem Namen holt Name, Gruppenadresse und Datentyp in einem Schritt (siehe [connect2KNX Variable](#connect2knx-variable)). Für alle anderen Geräte – und wenn die Instanz anders heißen soll als in der ETS – gilt der folgende Weg.
 
 **So nutzt man das Adressbuch am besten – die Reihenfolge macht den Unterschied:**
-1. **Instanz gleich beim Anlegen richtig benennen** – so, wie die Lampe, der Zähler oder der Messwert in der ETS heißt. Wer das vergessen hat oder den Namen ändern will, trägt ihn oben im Formular im Feld **Name der Instanz** ein: Die Instanz wird sofort umbenannt (ohne *Änderungen übernehmen*), und die Vorschläge suchen gleich nach dem neuen Namen.
+1. **Instanz gleich beim Anlegen richtig benennen** – so, wie die Lampe, der Zähler oder der Messwert in der ETS heißt. Wer das vergessen hat oder den Namen ändern will, trägt ihn oben im Formular im Feld **Name dieser Instanz** ein: Die Instanz wird sofort umbenannt (ohne *Änderungen übernehmen*), und die Vorschläge suchen gleich nach dem neuen Namen.
 2. **Anbindung *Direkt am KNX-Gateway*** – das ist bei neuen Instanzen schon eingestellt.
 3. **connect2KNX Variable: Datentyp und Einheit wählen.** Übernehmen muss man dafür nicht – Vorschlag, *Auswählen* und die Beschriftung der Adressfelder richten sich sofort nach dem gewählten Datentyp.
 4. **Vorschlag neben dem ersten Adressfeld übernehmen** (oder über *Auswählen* gehen, wenn mehrere passen).

@@ -2,11 +2,21 @@
 
 ## Version 1.5
 
+### Build 155 (23.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Knopf „Name vom Gerät übernehmen“** neben dem Namen der Instanz (Bild „Entwurf_Name_vom_Geraet“) – Problem: Ein neuer Device heißt „connect2KNX Device“; den Namen des Geräts musste man abtippen. Lösung: Ein Klick, und der Device heißt wie das gewählte Gerät, z. B. „Wohnzimmer“. Danach lässt sich der Name im Feld weiter ändern. Von selbst ändert er sich nie – auch nicht, wenn das Gerät später umbenannt wird. Ohne gewähltes Gerät ist der Knopf grau.
+
+#### Geändert (alle Module)
+- **„Name der Instanz“ heißt jetzt „Name dieser Instanz“** – Problem: Direkt darüber steht im Device „Gerät (Instanz)“; welcher Name gemeint ist, war nicht eindeutig. Lösung: „dieser“ – gemeint ist das Formular, in dem man gerade ist. In allen Modulen gleich.
+
+#### Berichtigt (Changelog)
+- Der Hinweis „Bitte nach dem Update prüfen“ bei Build 154 ist gestrichen: Eine Zeile mit Gruppenadresse, aber ohne Datentyp, kann nicht entstehen – ohne Datentyp sind die Adressfelder im Zahnrad gesperrt.
+
 ### Build 154 (23.12.2026)
 
 #### Behoben (connect2KNX Device, connect2KNX Variable)
 - **Kein Datentyp-Vorschlag bei Variablen mit klassischem Profil** – Problem: Bei einer Lautstärke in % oder einer Wiedergabesteuerung stand „hat keine Einheit – bitte wählen“, obwohl Symcon „22 %“ und „Stop“ anzeigt. Für Variablen mit einem klassischen Profil meldet Symcon eine Darstellung, die nur auf das Profil verweist; darin stehen weder Einheit noch Auswahlliste, und das Profil dahinter wurde nicht gelesen. Betroffen waren alle Module, die ihre Variablen mit Profilen anlegen. Lösung: Verweist die Darstellung auf ein Profil, kommen Einheit, Minimum, Maximum und Auswahlliste aus dem Profil. Lautstärke wird so 5.001, eine Wiedergabesteuerung 5.010 – und für Variablen mit Auswahlliste gibt es im Zahnrad jetzt auch „Feste Werte per Taster“.
-- **Bitte nach dem Update prüfen:** Zeilen, die schon eine Gruppenadresse hatten, aber noch keinen Datentyp („Datentyp noch nicht gewählt“), bekommen den Datentyp jetzt aus dem Profil und arbeiten dann. Im Zahnrad nachsehen, ob er zum Datentyp der Adresse in der ETS passt. Zeilen mit gewähltem Datentyp ändern sich nicht.
 
 #### Geändert
 - **Liste „Instanz hinzufügen“:** Bei der einzelnen Szene steht jetzt „connect2KNX Scene (legt der Scene Actuator an)“ – wie bei der Group Address. Der Modulname und bestehende Instanzen bleiben unverändert.
