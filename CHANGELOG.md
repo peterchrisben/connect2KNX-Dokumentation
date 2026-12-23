@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 166 (23.12.2026)
+
+#### Geändert (connect2KNX KNX-Adressbuch)
+- **Fenster „Mehrfach verwendete Gruppenadressen“ breiter** (Bild 23.12.2026, 16:45) – Problem: In der Spalte „Wofür“ war „KNX-Instanz von Symcon – weiter…“ abgeschnitten. Lösung: Fenster 1300 statt 1000 Pixel, „Datentyp“ 260, „Verwendet in“ 380 Pixel, „Wofür“ bekommt den Rest. Die Texte heißen dort jetzt kurz „Symcon KNX-Instanz“ und „Symcon KNX-Instanz – Rückmeldeadresse“.
+
 ### Build 165 (23.12.2026)
 
 #### Neu (connect2KNX KNX-Adressbuch)
