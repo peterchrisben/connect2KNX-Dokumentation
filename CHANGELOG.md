@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 156 (23.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **Zahnrad: „Aktueller Wert '' ist nicht verfügbar“ beim Datentyp** (Bild 23.12.2026) – Problem: Stand eine Variable schon vor Build 154 in der Liste, hatte ihre Zeile keinen Datentyp gespeichert. Das Zahnrad bot nach dem Update den neuen Vorschlag an (z. B. 5.001 für die Lautstärke), die Zeile selbst war aber noch leer – das Feld „Datentyp“ blieb leer mit roter Meldung. Lösung: Beim Öffnen des Formulars bekommen Zeilen ohne Datentyp und ohne Adresse den Vorschlag, genau wie neue Zeilen. Zeilen mit Adresse und Zeilen mit gewähltem Datentyp bleiben unberührt.
+
 ### Build 155 (23.12.2026)
 
 #### Neu (connect2KNX Device)
