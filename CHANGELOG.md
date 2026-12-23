@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 154 (23.12.2026)
+
+#### Behoben (connect2KNX Device, connect2KNX Variable)
+- **Kein Datentyp-Vorschlag bei Variablen mit klassischem Profil** – Problem: Bei einer Lautstärke in % oder einer Wiedergabesteuerung stand „hat keine Einheit – bitte wählen“, obwohl Symcon „22 %“ und „Stop“ anzeigt. Für Variablen mit einem klassischen Profil meldet Symcon eine Darstellung, die nur auf das Profil verweist; darin stehen weder Einheit noch Auswahlliste, und das Profil dahinter wurde nicht gelesen. Betroffen waren alle Module, die ihre Variablen mit Profilen anlegen. Lösung: Verweist die Darstellung auf ein Profil, kommen Einheit, Minimum, Maximum und Auswahlliste aus dem Profil. Lautstärke wird so 5.001, eine Wiedergabesteuerung 5.010 – und für Variablen mit Auswahlliste gibt es im Zahnrad jetzt auch „Feste Werte per Taster“.
+- **Bitte nach dem Update prüfen:** Zeilen, die schon eine Gruppenadresse hatten, aber noch keinen Datentyp („Datentyp noch nicht gewählt“), bekommen den Datentyp jetzt aus dem Profil und arbeiten dann. Im Zahnrad nachsehen, ob er zum Datentyp der Adresse in der ETS passt. Zeilen mit gewähltem Datentyp ändern sich nicht.
+
+#### Geändert
+- **Liste „Instanz hinzufügen“:** Bei der einzelnen Szene steht jetzt „connect2KNX Scene (legt der Scene Actuator an)“ – wie bei der Group Address. Der Modulname und bestehende Instanzen bleiben unverändert.
+
 ### Build 153 (21.12.2026)
 
 #### Geändert (KNX-Adressbuch)

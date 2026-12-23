@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 153)
+Aktuelle Version: 1.5 (Build 154)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -549,6 +549,8 @@ Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit
 - **1 · … als Wert (Datentyp)** – ganz oben **Datentyp** und **Bedeutung** (Nummer vorne wie in der ETS, z. B. „9.001 – Temperatur (°C)“) mit dem Satz zum Leeren, dann Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
 - **2 · Hört auch auf (Zentral, Gruppen)** – weitere Adressen mit gleichem Datentyp, nur hören (zugeklappt, Anzahl in der Überschrift) Bei *nur Gerät → KNX* ausgeblendet – dann wird nicht gehört.
 - **Erweitert: Umrechnung und Senden** (zugeklappt) – Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
+
+**Woher der Vorschlag für den Datentyp kommt:** aus der Darstellung der Variable – oder, bei Variablen mit einem klassischen Profil, aus dem Profil (ab Build 154): Einheit, Minimum, Maximum und Auswahlliste. Eine Lautstärke in % wird so 5.001, eine Wiedergabesteuerung mit Auswahlliste 5.010. Nach dem Namen der Variable wird nie entschieden.
 
 **Variable ohne Einheit** (z. B. ein Messwert „Value“ aus MQTT): Dann kommen mehrere Datentypen in Frage – geraten wird nicht. Oben steht **„Bitte wählen“**, ein Satz dazu und der Knopf **Datentyp-Helfer …**; die Adressfelder sind gesperrt, bis ein Datentyp gewählt ist. Wer den Datentyp kennt, wählt ihn direkt. Der Helfer fragt in Alltagssprache: *Was ist „Value“?* (Temperatur, Leistung, Energie/Zählerstand, Spannung, Prozent … oder *etwas anderes*), wo nötig *In welcher Einheit?* (z. B. W oder kW) – bei *etwas anderes* zählt, was in der ETS an der Gruppenadresse steht (2 Byte 9.xxx, 4 Byte 14.xxx …). Ein grüner Satz zeigt das Ergebnis, **Übernehmen** setzt den Datentyp. Angeboten wird nur, was zur Variable passt. Erkannt werden Einheiten großzügig (W, kW, kWh, Wh, V, A, Hz, lx/Lux, °C, m/s, km/h, ppm … – groß oder klein, mit oder ohne Leerzeichen).
 
