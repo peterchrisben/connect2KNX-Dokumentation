@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 162 (23.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Group Addresses stehen im Objektbaum wie die Variablen beim Gerät** (Wunsch 23.12.2026) – Problem: Die Instanzen unter „Anzeigen“ wurden alphabetisch angelegt. Bei einem Player standen Album, Interpret und Titel deshalb verstreut, beim Gerät selbst aber beieinander. Lösung: Beim Anlegen bekommt jede Group Address die Position ihrer Gerätevariable (bei einem Gerät aus Links: die des Links), also auch dieselbe Nummer. Eine Status-Adresse bekommt dieselbe Nummer und steht direkt darunter. Hat das Gerät keine Positionen vergeben (alle 0), bleibt es bei der Reihenfolge der Liste. Schon angelegte Instanzen werden nicht umsortiert – die Position gehört nach dem Anlegen dem Nutzer. Wer die neue Reihenfolge will: Haken „Anzeigen“ raus, übernehmen, Haken wieder rein. Die Liste im Formular bleibt, wie sie ist.
+
 ### Build 161 (23.12.2026)
 
 #### Behoben (connect2KNX Device)
