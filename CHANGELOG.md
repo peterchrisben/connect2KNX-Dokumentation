@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 165 (23.12.2026)
+
+#### Neu (connect2KNX KNX-Adressbuch)
+- **Knopf „Mehrfach verwendet? …“** (Idee 23.12.2026, Bild „Entwurf_Mehrfach_verwendet“) – Problem: Ob irgendwo im Projekt eine Gruppenadresse mit verschiedenen Datentypen verwendet wird, sah man nur, wenn man die Adresse zufällig eintrug oder einzeln über „Wo verwendet? …“ nachsah. Lösung: Der Knopf neben „Wo verwendet? …“ geht einmal durch alle Instanzen dieser Bibliothek und die KNX-Instanzen von Symcon (samt weiteren Rückmeldeadressen) und zeigt zwei Listen:
+  - **Verschiedene Datentypen** (rot, „das ist ein Fehler“): eine Gruppenadresse – ein Datentyp, wie in der ETS.
+  - **Gleicher Datentyp** („das ist erlaubt“): nur zur Übersicht.
+  - Je Fundstelle eine Zeile mit Gruppenadresse, Datentyp, Instanz (mit Nummer) und Zweck; Zeile markieren, dann öffnet der Knopf die Instanz. Gibt es in einer Gruppe nichts, steht dort nur „… keine.“
+  - Die Prüfung läuft nur auf Klick und ändert nichts. KNX-Instanzen von Symcon melden nur den Haupttyp – 5.001 und 5.010 lassen sich dort nicht unterscheiden. Skripte werden nicht durchsucht.
+
 ### Build 164 (23.12.2026)
 
 #### Neu (connect2KNX Device)
