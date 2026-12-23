@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 159 (23.12.2026)
+
+#### Behoben – wichtig (alle Module)
+- **Telegramme mit falscher Länge wurden ausgewertet** (Vorfall 23.12.2026) – Problem: Stand eine Gruppenadresse bei zwei Variablen mit verschiedenen Datentypen – ein Text (16.000) und die Lautstärke (5.001) –, ging der Text auf den Bus, und die zweite Zeile las sein erstes Zeichen als Prozentwert: Der Player sprang auf volle Lautstärke. Ein zu langes Telegramm wurde angenommen und vorne abgeschnitten. Lösung: Jeder Datenpunkttyp hat eine feste Länge. Ein Telegramm, das nicht genau passt, gehört zu einem anderen Typ und wird nicht mehr ausgewertet – in allen Modulen, auch wenn es von einem fremden KNX-Gerät kommt.
+
+#### Behoben (connect2KNX Device)
+- **Dieselbe Gruppenadresse in zwei Funktionen wurde trotz Meldung benutzt** – Problem: Der Überblick meldete „… ist mehrfach eingetragen“, beide Zeilen arbeiteten aber weiter: Die eine hörte, was die andere sendete. Lösung: Eine Adresse, die bei zwei Variablen (oder zwei Funktionen) dieses Device steht, wird bei keiner benutzt, bis jede ihre eigene hat – auch bei gleichem Datentyp, denn zwei Sender auf einer Adresse überschreiben sich. Die Meldung sagt das jetzt: „… wird nicht benutzt. Jede Funktion braucht eine eigene Gruppenadresse; zum Mithören gibt es „Hört auch auf“.“ Dieselbe Adresse unter „Hört auch auf“ bei mehreren Zeilen bleibt erlaubt.
+- **Bitte nach dem Update prüfen:** Wer in einem Device dieselbe Adresse bei zwei Variablen eingetragen hat, sieht dort jetzt die Meldung, und beide Zeilen ruhen.
+
 ### Build 158 (23.12.2026)
 
 #### Neu (connect2KNX Device)
