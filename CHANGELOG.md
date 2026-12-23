@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 161 (23.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **Wert vom Bus ging nach rund zehn Sekunden noch einmal hinaus** (Fund 23.12.2026 am echten Bus: Lautstärke 10 % um 13:15:27 und 13:15:40) – Problem: Kam ein Wert vom Bus oder über „Anzeigen“ auf eine Wert-Adresse ohne eigene Status-Adresse, blieb der Merker „zuletzt gesendet“ auf dem alten Wert stehen. Die nächste Aktualisierung des Geräts sah deshalb wie eine Änderung aus, und derselbe Wert wurde noch einmal gesendet. Lösung: Was vom Bus kommt oder als Befehl hinausgeht, gilt für diese Adresse als zuletzt gesendet – auch für Texte und für „Senden ab einer Änderung von“. Mit eigener Status-Adresse ändert sich nichts.
+
+#### Geändert (connect2KNX Device, Debug)
+- **Das Debug sagt eindeutig, was aus einer Aktualisierung wurde** – Problem: „Gerät → KNX | Lautstärke (Änderung)“ stand bei jeder Aktualisierung der Gerätevariable, auch wenn der Wert gleich blieb und nichts gesendet wurde. Lösung: Ein Pfeil steht nur noch, wenn wirklich etwas in diese Richtung lief, und der Wert steht dabei:
+  - `Gerät → KNX` · „Lautstärke = 10: gesendet (Änderung)“ – nur direkt vor einem Telegramm
+  - `Gerät` · „Lautstärke = 10: unverändert – nicht gesendet“
+  - `Gerät` · „Lautstärke = 10: Änderung kleiner als die Mindeständerung – nicht gesendet“
+  - `KNX → Gerät` · „Lautstärke = 10: vom Bus ans Gerät übergeben – nicht auf den Bus zurückgesendet“ (bisher unter „Gerät“: „Wert kam vom Bus – wird nicht zurückgesendet“)
+- **Verworfene Telegramme sind im Debug zu sehen** – Problem: Ein Telegramm mit falscher Länge (Build 159) wurde still übergangen. Lösung: „KNX ← 31/1/4 | Lautstärke: 14 Byte passen nicht zu 5.001 (1 Byte) – nicht ausgewertet“.
+
 ### Build 160 (23.12.2026)
 
 #### Neu – Standard für alle Module: eine Gruppenadresse, ein Datentyp
