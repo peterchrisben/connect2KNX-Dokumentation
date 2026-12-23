@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 168 (23.12.2026)
+
+#### Dokumentation
+- **Schnittstellenbeschreibung:** neuer Abschnitt „Module mit Schnittstelle“ (Easee Wallbox, Easee Equalizer, Alfen Wallbox – die ersten Module, die sich selbst beschreiben) und neuer Abschnitt „Änderungen an der Schnittstelle“ mit den Regeln (neue Rollen und freiwillige Felder brechen nichts; ändert sich eine Bedeutung, steigt die Version und connect2KNX versteht weiter die ältere) und der Liste der bisherigen Änderungen. Am Code ändert sich nichts.
+
 ### Build 167 (23.12.2026)
 
 #### Geändert – bitte lesen (connect2KNX Device, Anbindung direkt am Gateway)

@@ -173,6 +173,32 @@ public function GetKNXDescription(): string
 }
 ```
 
+## 7. Module mit Schnittstelle
+
+Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergänzt, das dazukommt.
+
+| Modul | Geräteart (`device`) | Schnittstelle | Rollen |
+|---|---|---|---|
+| Easee Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `mode`, `status`, `state`, `number` – Wertelisten bei Status, Phasenwahl, Strombegrenzung und Phasenmodus |
+| Easee Equalizer | Stromzähler | Version 1 | `power`, `energy` |
+| Alfen Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `temperature`, `mode`, `status`, `state`, `number`, `text` – Wertelisten bei Status, Phasenwahl und Phasen |
+
+Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 145230), dann kommt das Modul in die Liste – und erfährt, wenn sich an der Schnittstelle etwas ändert.
+
+## 8. Änderungen an der Schnittstelle
+
+**So wird geändert:**
+
+- **Neue Rollen und neue freiwillige Felder brechen nichts.** Die Version bleibt gleich. Ein Modul, das sie nicht kennt oder nicht liefert, arbeitet unverändert weiter; ein älteres connect2KNX übergeht, was es nicht kennt.
+- **Ändert sich die Bedeutung einer Rolle oder ein Pflichtfeld, wird die Version erhöht.** connect2KNX versteht dann weiter auch die ältere Version, bis alle Module aus der Liste in Abschnitt 7 nachgezogen sind.
+- Jede Änderung steht hier mit Datum, und die Module aus Abschnitt 7 werden einzeln angepasst, bevor die Änderung als abgeschlossen gilt.
+
+| Datum | Version | Änderung |
+|---|---|---|
+| 16.12.2026 | 1 | erster Entwurf: Methode `GetKNXDescription`, Rollen |
+| 21.12.2026 | 1 | Rolle `status` und Feld `values` (Bedeutung der Zahlenwerte); in connect2KNX Device ausgewertet ab Build 149 |
+| 23.12.2026 | 1 | Klarstellung zu `energy`: kWh gehen nach KNX-Standard als ganze Zahl auf den Bus (13.013). Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
+
 ## Ohne Schnittstelle
 
 Auch ohne `GetKNXDescription` macht connect2KNX einen Vorschlag, und zwar anhand der **Darstellung** der Variable. Wer seinen Variablen eine passende Darstellung gibt (Schalter, Prozent, Suffix wie °C oder W, Auswahl mit Optionen), hilft also schon viel. Die Schnittstelle macht es eindeutig, etwa bei „Prozent“: Ist das Helligkeit, Lautstärke oder Akku?
@@ -185,5 +211,5 @@ Auch ohne `GetKNXDescription` macht connect2KNX einen Vorschlag, und zwar anhand
 2. **Englische Fassung** für fremde Entwickler.
 3. **Rollen:** Fehlen welche? Licht und Farbe sind drin, seit 21.12.2026 auch `status`. An zwei Wallbox-Modulen geprüft: eigene Wallbox-Rollen sind nicht nötig – Freigabe ist `switch`, Soll-Leistung `power`, Soll-Strom `current`, Phasenwahl `mode`, Betriebszustand `status`. Offen ist noch etwa die Lüfterstufe; Zeitstempel und Dauer haben keine Rolle (Dauer in s derzeit `number`).
 6. **Zustand zusätzlich als Text** (Idee): Mit `values` könnte connect2KNX denselben Zustand auf einer zweiten Adresse als Text senden („Lädt“ statt 3) – dann braucht das Panel keine Zuordnung. Erst bauen, wenn jemand danach fragt.
-5. **Erste Module:** die eigenen (z. B. Cololight, das geplante Modul für die Shelly-Nolu-Reihe, die beiden Wallbox-Module), danach Entwickler bekannter Module ansprechen – am besten mit englischer Fassung und einem Prüfwerkzeug.
+5. **Weitere Module:** Die beiden Wallbox-Module sind umgesetzt (Abschnitt 7). Es folgen die übrigen eigenen (z. B. Cololight, das geplante Modul für die Shelly-Nolu-Reihe), danach Entwickler bekannter Module ansprechen – am besten mit englischer Fassung und einem Prüfwerkzeug.
 4. **Prüfwerkzeug:** Ein Knopf „Beschreibung prüfen“ in connect2KNX für Entwickler.
