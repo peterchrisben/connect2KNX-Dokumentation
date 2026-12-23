@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 158 (23.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Hinweis, wenn dieselbe Adresse in zwei Zeilen desselben Device steht** (Bild 23.12.2026: Album und Interpret auf 31/1/1) – Problem: Der Hinweis „auch in“ aus Build 157 zählt die eigene Instanz nicht mit. Trug man im Device dieselbe Gruppenadresse bei einer zweiten Variable ein, kam deshalb nichts – auch nicht nach „Änderungen übernehmen“. Gerade das ist aber der Fall, der schiefgeht: Zwei Zeilen, die auf dieselbe Adresse senden, überschreiben sich auf dem Bus. Lösung: Im Zahnrad steht neben dem Adressfeld jetzt „· auch in dieser Instanz: Album“ – mit dem Namen der anderen Variable. Es zählt der Stand des offenen Formulars, also auch, was noch nicht übernommen ist. Nur ein Hinweis, nichts wird gesperrt.
+
 ### Build 157 (23.12.2026)
 
 #### Neu (alle Module mit Adressfeldern)
