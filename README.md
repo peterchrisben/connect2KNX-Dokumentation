@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 182)
+Aktuelle Version: 1.5 (Build 183)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -888,7 +888,7 @@ Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben
 
 **Ins Adressbuch übernehmen:** Überall, wo eine Adresse „nicht im Adressbuch“ ist, lässt sie sich übernehmen:
 - im Adressbuch unter *Anzeigen* → **verwendet, aber nicht im Adressbuch** (listet alle Adressen aus den Geräten, die noch fehlen) – Zeile markieren, **Ins Adressbuch übernehmen …**; das Fenster ist mit Gerät und Feld vorbelegt;
-- alle auf einmal: Fehlen Adressen, steht unter der Liste **Alle verwendeten übernehmen … (Anzahl)**. Das Fenster zeigt je Adresse eine Zeile mit Haken, Name (nach deiner Namensvorgabe, in der Zeile änderbar), Datentyp aus der Verwendung, Haupt- und Mittelgruppe und wo sie verwendet wird. **Angehakte übernehmen** legt sie als „in Symcon angelegt“ an – ohne deinen Klick kommt nichts ins Adressbuch. Gelbe Zeilen liegen in einer Gruppe, die das Adressbuch noch nicht kennt: den Gruppennamen einmal je Gruppe in der Zeile eintragen. Rote Zeilen werden mit verschiedenen Datentypen verwendet und nicht übernommen;
+- alle auf einmal: Fehlen Adressen, steht unter der Liste **Alle verwendeten übernehmen … (Anzahl)**. Das Fenster zeigt je Adresse eine Zeile mit Haken, Name (nach deiner Namensvorgabe, im Zahnrad der Zeile änderbar), Datentyp aus der Verwendung, Haupt- und Mittelgruppe und wo sie verwendet wird. **Angehakte übernehmen** legt sie als „in Symcon angelegt“ an – ohne deinen Klick kommt nichts ins Adressbuch. Gelbe Zeilen liegen in einer Gruppe, die das Adressbuch noch nicht kennt: den Gruppennamen einmal je Gruppe im Zahnrad der Zeile eintragen. Rote Zeilen werden mit verschiedenen Datentypen verwendet und nicht übernommen;
 - im Fenster *Wo verwendet?* über den Knopf **Ins Adressbuch übernehmen …**;
 - in den Geräten im Auswahlfenster: Adresse ins Suchfeld tippen, **Ins Adressbuch übernehmen** – Name aus Gerät und Feld, Datentyp des Felds; nach einer Rückfrage gespeichert.
 

@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 183 (24.12.2026)
+
+#### Behoben (connect2KNX Address Book)
+- **Falsche Gruppennamen bei Hauptgruppen mit „ / “ im Namen** (gefunden am Bild vom 24.12.2026: 9/3/245 stand mit Hauptgruppe „Audio“ und Mittelgruppe „Video“ da, die Hauptgruppe heißt „Audio / Video“) – Problem: Bei Einträgen aus einem älteren Einlesen stehen Haupt- und Mittelgruppe nur als ein Text; der wurde am ersten „ / “ geteilt. Übernommen und exportiert hätte das die Gruppen in der ETS umbenannt. Lösung: Geteilt wird nur noch, wenn es eindeutig ist. Sonst bleibt der Gruppenname leer (gelbe Zeile, bzw. Pflichtfeld im Fenster „Neue Gruppenadresse“). Einmal neu aus der ETS einlesen, dann stehen beide Namen richtig da.
+- Texte im Fenster „Alle verwendeten übernehmen“: geändert wird im Zahnrad der Zeile, nicht in der Zeile selbst.
+
 ### Build 182 (24.12.2026)
 
 #### Neu (connect2KNX Address Book)
