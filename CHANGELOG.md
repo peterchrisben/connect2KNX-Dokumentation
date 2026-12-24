@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 178 (24.12.2026)
+
+#### Neu (connect2KNX Address Book, Export für die ETS)
+- **Vorschau vor dem Export** (Wunsch 24.12.2026) – Problem: Man sah nicht, was die Datei enthält, bevor sie geschrieben war. Lösung: Der Knopf „Vorschau …“ öffnet ein Fenster mit einer Tabelle aller Adressen, die mit den gerade gesetzten Einstellungen exportiert würden: Adresse, Name, Datentyp, Gruppe und die Beschreibung, wie sie in die Datei kommt. Geschrieben wird dabei nichts.
+- **Spalte „Ändert in der ETS“:** „neu“, „neu, ohne Datentyp“ – oder bei einer Adresse, die es in der ETS schon gibt, was der Import dort überschreibt („Name, bisher …“, „Datentyp, bisher 1.001“, „Beschreibung“). Diese Zeilen sind rot.
+- „Export erstellen“ steht auch im Vorschau-Fenster.
+
 ### Build 177 (24.12.2026)
 
 #### Behoben (connect2KNX Address Book, Export für die ETS)
