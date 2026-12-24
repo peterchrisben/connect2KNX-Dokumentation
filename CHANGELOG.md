@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 170 (24.12.2026)
+
+#### Geändert (connect2KNX Device)
+- **Gerät mit connect2KNX-Schnittstelle fällt jetzt auf** (Wunsch 24.12.2026) – Problem: Dass ein gewähltes Gerät die Schnittstelle mitbringt, stand nur als unauffälliger Satz unter der Auswahl, und das Wort „beschreibt“ las sich neben KNX missverständlich. Lösung: ein kleiner Block mit eigenem Symbol, dem Namen des Geräts in Fett und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ Er erscheint beim Auswählen des Geräts; bei einem Gerät ohne Schnittstelle fehlt er wie bisher.
+
 ### Build 169 (24.12.2026)
 
 #### Geändert (connect2KNX Device)
