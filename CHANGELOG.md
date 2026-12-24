@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 173 (24.12.2026)
+
+#### Behoben (alle Module mit direkter Anbindung am KNX-Gateway)
+- **Dimmen per Taster ruckelte, der Wert sprang vor und zurück** (Debug-Mitschnitt 24.12.2026, Lautstärke eines Players, 1 % alle 0,2 s) – Problem: Jedes gesendete Telegramm kommt über das Gateway als Echo zurück. Gemerkt war je Adresse nur das zuletzt gesendete; waren mehrere unterwegs, galten die Echos der älteren als Telegramme eines fremden Geräts, wurden ans Gerät übergeben und setzten den Wert zurück (z. B. 18 → 15) – und das ging wieder auf den Bus. Lösung: Alle Telegramme der letzten zwei Sekunden werden je Adresse gemerkt, jedes Echo wird dagegen geprüft und genau einmal abgehakt. Ein echtes fremdes Telegramm wird weiter übernommen, auch mit einem Wert, der eben selbst gesendet wurde.
+
+#### Geändert (connect2KNX Device)
+- **Dimmen: „Schritt je Wiederholung“, „Obergrenze“ und „Untergrenze“ ohne Nachkommastelle bei Ganzzahl-Variablen** (z. B. Lautstärke 0–100 %). Kommazahlen behalten eine Nachkommastelle.
+
 ### Build 172 (24.12.2026)
 
 #### Neu (connect2KNX Device)
