@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 186 (24.12.2026)
+
+#### Behoben (connect2KNX Device, connect2KNX Address Book)
+- **Adresse einer nicht aktiven Zeile stand ohne Datentyp im Adressbuch** (Rückmeldung 24.12.2026: 31/1/5, Variable „Wiedergabe“ ohne Haken „Aktiv“, erschien als „Variablen des Geräts, Zeile 1“ ohne Datentyp) – Problem: Das Device meldete dem Adressbuch nur aktive Zeilen. Die Adresse einer Zeile ohne Haken fand das Adressbuch trotzdem in den Einstellungen, kannte aber weder Variable noch Datentyp. Lösung: Das Device meldet auch die Adressen nicht aktiver Zeilen (Wert, Status, Dimmen, feste Werte, „Hört auch auf“) mit Variable und Datentyp; bei „Wo verwendet?“ steht der Zusatz „nicht aktiv“. Für den Betrieb ändert sich nichts: Eine nicht aktive Zeile empfängt und sendet nicht.
+- Adressen aus „Hört auch auf“ fehlten bei „Wo verwendet?“ und in der Spalte „Verwendet“, obwohl das Device sie meldet – sie zählen jetzt mit.
+
 ### Build 185 (24.12.2026)
 
 #### Geändert (connect2KNX Address Book, „Alle verwendeten übernehmen“)
