@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 181 (24.12.2026)
+
+#### Behoben (connect2KNX Address Book, Vorschau vor dem Export)
+- **Tabelle wirkte seit Build 179 enger** (Rückmeldung 24.12.2026) – Problem: Die breitere Spalte „Ändert in der ETS“ ging auf Kosten der Spalte „Beschreibung“, die bei 1300 px Fensterbreite nur noch den Rest bekam. Lösung: Das Fenster ist 1600 px breit, „Ändert in der ETS“ 380 px – die Beschreibung hat wieder Platz.
+
 ### Build 180 (24.12.2026)
 
 #### Neu (connect2KNX Address Book, alle Module)
