@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 177 (24.12.2026)
+
+#### Behoben (connect2KNX Address Book, Export für die ETS)
+- **„Datei öffnen“ führte ins Bearbeiten-Fenster des Medienobjekts statt zur Datei** (gefunden am 24.12.2026 am echten System) – und beim Speichern aus dem Objektbaum schlägt Symcon „media_<ID>“ als Namen vor, nicht den gewählten. Lösung: Der Knopf heißt jetzt **Datei herunterladen** und speichert den Export direkt unter dem Namen aus dem Feld „Dateiname“. Das Medienobjekt unter dem Adressbuch bleibt.
+
 ### Build 176 (24.12.2026)
 
 #### Neu (connect2KNX Address Book)
