@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 176 (24.12.2026)
+
+#### Neu (connect2KNX Address Book)
+- **Für die ETS exportieren** (lange geplant, Wunsch 24.12.2026) – Problem: Gruppenadressen, die in Symcon angelegt wurden, mussten in der ETS von Hand nachgetragen werden. Lösung: Ein neuer Bereich schreibt sie als XML-Datei im Format „Gruppenadressen importieren“ der ETS – mit Name, Datentyp, Beschreibung und ihrer Haupt- und Mittelgruppe. Die Datei liegt als Medienobjekt unter dem Adressbuch und wird bei jedem Export ersetzt.
+- **Dateiname frei wählbar**, vorbelegt mit „connect2KNX_GA_Export_“ und dem Datum von heute.
+- **Haken „Auch in Symcon geänderte ETS-Adressen“:** nimmt die Adressen mit, deren Name, Beschreibung oder Datentyp in Symcon geändert wurde – die ETS übernimmt sie beim Import.
+- **Beschreibung:** Der eigene Text bleibt. Ist sie leer, steht darin, wo die Adresse verwendet wird (höchstens drei Stellen).
+- Adressen ohne Datentyp werden nach dem Export genannt. Die Namen der Haupt- und Mittelgruppen kommen aus dem ETS-Import, damit der Import in der ETS nichts umbenennt.
+- Das Format ist an zwei echten ETS-Exporten abgeglichen; der Import in die ETS selbst ist noch nicht ausprobiert – bitte beim ersten Mal an einer Kopie des Projekts.
+
 ### Build 175 (24.12.2026)
 
 #### Geändert (connect2KNX Device, Zahnrad einer Variable)
