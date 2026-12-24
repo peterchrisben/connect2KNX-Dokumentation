@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 180 (24.12.2026)
+
+#### Neu (connect2KNX Address Book, alle Module)
+- **Namen für neue Gruppenadressen nach einer Vorgabe** (Wunsch 24.12.2026) – Problem: Kam eine Adresse neu ins Adressbuch, hieß sie „[ID] Instanz Feld“ oder nur wie die Instanz – in der ETS kaum zuzuordnen. Lösung: Im Adressbuch gibt es den Bereich „Namen für neue Gruppenadressen“: ein fester Text vorn und bis zu vier Bausteine in frei wählbarer Reihenfolge – Gerät, Variable, Funktion, Richtung, Instanz-ID. Ab Werk „Gerät · Variable · Funktion“, z. B. „Wohnzimmer Player Lautstärke dimmen“. Beispiele unter den Feldern rechnen mit.
+- **Richtung als Kürzel oder Wort, nie als Pfeil:** R · W · RW oder lesen · schreiben · beides. R = das Gerät meldet auf die Adresse, W = auf die Adresse wird geschrieben, RW = beides.
+- Alle Module liefern die Bausteine: Aktoren (Eingänge W, Status R), connect2KNX Device (Gerät, Variable, Wert/Status/dimmen/fester Wert), connect2KNX Variable, Szenenaktor und KNX-Szene.
+- Der Name bleibt ein Vorschlag und lässt sich beim Anlegen ändern. Vorhandene Namen werden nicht angefasst.
+
+### Build 179 (24.12.2026)
+
+#### Behoben (connect2KNX Address Book, Vorschau vor dem Export)
+- **Spalte „Ändert in der ETS“ war zu schmal** (Bild 24.12.2026: „Datentyp, bisher keiner · Bes…“) – sie ist jetzt doppelt so breit, die übrigen Spalten etwas schmaler.
+
 ### Build 178 (24.12.2026)
 
 #### Neu (connect2KNX Address Book, Export für die ETS)
