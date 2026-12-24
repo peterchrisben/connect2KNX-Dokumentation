@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 174 (24.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **Dimmen per Taster lief davon – viel schneller als eingestellt** (Debug- und Busmitschnitt 24.12.2026, Lautstärke 1 % alle 0,2 s) – Problem: Die ersten drei Schritte kamen im eingestellten Abstand, danach alle 20–40 ms einer: 23 Schritte in 1,5 s statt etwa 8. Das Tempo hing an der Zahl der Timer-Läufe, und die kamen am echten System gehäuft. Lösung: Das Tempo bestimmt jetzt die Uhr – ein Schritt kommt frühestens nach „Wiederholen alle“ seit dem letzten, Läufe dazwischen tun nichts. Der Timer wird außerdem nur noch beim Start, beim Stopp und an der Grenze gestellt, nicht mehr bei jedem Schritt.
+
 ### Build 173 (24.12.2026)
 
 #### Behoben (alle Module mit direkter Anbindung am KNX-Gateway)
