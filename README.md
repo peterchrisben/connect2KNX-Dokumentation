@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 174)
+Aktuelle Version: 1.5 (Build 175)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -718,7 +718,7 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in j
 | Abschnitt | Was passiert | Am Taster | Gibt es bei |
 |---|---|---|---|
 | **1 · Wert** | KNX setzt die Variable auf einen Wert, und der aktuelle Wert geht auf den Bus (Display, Visualisierung). Optional mit eigener Status-Adresse; Richtung KNX ↔ Symcon, nur Symcon → KNX oder nur KNX → Symcon | Wert-Objekt (z. B. 5.001) | jeder Variable; nur lesbare Variablen senden nur |
-| **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. Schrittweite, Ober- und Untergrenze einstellbar | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
+| **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. „Schritt je Wiederholung“ und „Wiederholen alle“ bestimmen zusammen das Tempo, eine Zeile darunter rechnet es aus („Ergibt 5 % je Sekunde – von 5 auf 100 % in 19 s“); dazu Unter- und Obergrenze. Vorgabe: 1 alle 0,2 s – für Lautstärke gleichmäßig und gut zu treffen, für Helligkeit darf der Schritt größer sein (z. B. 2) | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
 | **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion |
 
 Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ, gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten, nur „Ein“ zählt*, *1.017 – Auslöser, jedes Telegramm*. **Energie in kWh:** KNX kennt kWh nur als ganze Zahl (13.013) – aus 0,97 kWh wird auf dem Bus 0, ab 1,0 eine 1. Wer Nachkommastellen braucht, wählt statt 13.013 eine Kommazahl (14.x) und stellt die Einheit am Anzeigegerät ein.

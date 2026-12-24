@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 175 (24.12.2026)
+
+#### Geändert (connect2KNX Device, Zahnrad einer Variable)
+- **„Wiederholen alle“ steht jetzt beim Dimmen, nicht mehr unter „Erweitert“** (Wunsch 24.12.2026) – Problem: „Schritt je Wiederholung“ stand in Abschnitt 2, der Abstand dazu unter „Erweitert: Senden“; beide zusammen bestimmen das Tempo, man musste zwischen zwei Stellen springen. Lösung: Beide Felder stehen nebeneinander in Abschnitt 2, darunter Unter- und Obergrenze („von – bis“). Bei 1.007/1.008 (je Tastendruck ein Schritt) gibt es keine Wiederholung, das Feld fehlt dort.
+- **Eine Zeile rechnet das Tempo aus:** „Ergibt 5 % je Sekunde – von 5 auf 100 % in 19 s.“ Sie rechnet beim Ändern der Felder mit.
+- **Neue Voreinstellung für neue Zeilen: Schritt 1, alle 0,2 s** (bisher 5 alle 0,5 s – das ruckelte). Bestehende Zeilen behalten ihre Werte.
+
 ### Build 174 (24.12.2026)
 
 #### Behoben (connect2KNX Device)
