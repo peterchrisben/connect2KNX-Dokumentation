@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 185 (24.12.2026)
+
+#### Geändert (connect2KNX Address Book, „Alle verwendeten übernehmen“)
+- **Zahnrad der Zeile sagt, worum es geht** (Rückmeldung 24.12.2026) – Problem: Das Fenster „Listenelement bearbeiten“ zeigte nur „Name“, „Hauptgruppe“, „Mittelgruppe“ – ohne die Adresse war nicht zu sehen, welche Gruppe gemeint ist. Lösung: Oben steht „Gruppenadresse 31/4/1 · Datentyp 5.001“ und wo sie verwendet wird; die Felder heißen „Name der Gruppenadresse 31/4/1“, „Name der Hauptgruppe 31“, „Name der Mittelgruppe 31/4“. Gruppen, die das Adressbuch schon kennt, sind gesperrt.
+- **Gruppenname steht sofort bei allen Zeilen der Gruppe** – Problem: Nach dem Eintragen bei 31/4/1 blieb 31/4/49 leer und gelb; dass der Name trotzdem für beide gilt, stand nur im Text darunter. Lösung: Nach „OK“ wird die Liste neu gefüllt, der Name steht bei allen Zeilen der Gruppe, und sie sind nicht mehr gelb. Der Text darunter ist entsprechend kürzer.
+
+### Build 184 (24.12.2026)
+
+#### Behoben (connect2KNX Address Book)
+- **Bericht nach dem Import: Spalten schlecht aufgeteilt** (Rückmeldung 24.12.2026) – Problem: „Änderung“ war zu schmal („abweichend von der E…“), „Vorher“ und „Jetzt“ teilten sich den Rest nicht sinnvoll. Lösung: „Änderung“ 300 px, „Vorher“ 520 px, „Jetzt“ bekommt den Rest. Im Fenster „Instanznamen angleichen“ ebenso: „aktueller Name“ fest 280 px, „Neuer Name“ den Rest.
+
 ### Build 183 (24.12.2026)
 
 #### Behoben (connect2KNX Address Book)
