@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 170)
+Aktuelle Version: 1.5 (Build 171)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -694,7 +694,7 @@ Gearbeitet wird mit der Variable, auf die der Link zeigt; Name und Reihenfolge k
 
 #### Geräte, die ihre Variablen selbst beschreiben
 
-Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2KNX-Schnittstelle. Wählt man so ein Gerät, steht unter der Auswahl ein kleiner Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz **„connect2KNX-Schnittstelle erkannt und genutzt.“**
+Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2KNX-Schnittstelle. Wählt man so ein Gerät, steht unter der Auswahl ein kleiner Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz **„connect2KNX-Schnittstelle erkannt und genutzt.“** Dasselbe Symbol steht klein ganz vorn in der ersten Zeile des Formulars – so sieht man es auch bei zugeklapptem Bereich.
 
 - **Der Datentyp ist schon passend vorgeschlagen,** auch dort, wo sonst „Bitte wählen“ stünde – etwa bei einem Betriebszustand, der als Zahl gemeldet wird.
 - **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät.

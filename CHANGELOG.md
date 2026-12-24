@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 171 (24.12.2026)
+
+#### Geändert (connect2KNX Device)
+- **Symbol der Schnittstelle auch ganz oben** (Wunsch 24.12.2026) – Problem: Der Block aus Build 170 steht im Bereich „Gerät und Anbindung“ und ist weg, sobald der Bereich zugeklappt ist. Lösung: Das Symbol steht zusätzlich klein und ohne Text ganz vorn in der ersten Zeile des Formulars – nur bei einem Gerät mit Schnittstelle. Der Block im Bereich bleibt als Erklärung.
+
 ### Build 170 (24.12.2026)
 
 #### Geändert (connect2KNX Device)

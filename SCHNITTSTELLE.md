@@ -151,7 +151,7 @@ Umgesetzt in connect2KNX Device (ab Build 149):
 - **Datentyp-Vorschlag aus der Rolle** – für neue Zeilen und für Zeilen, die noch keinen Datentyp und keine Gruppenadresse haben. Ohne Rolle, bei unbekannter Rolle oder wenn der Datentyp der Rolle nicht zum Typ der Variable passt, gilt wie bisher der Vorschlag aus der Darstellung.
 - **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
 - **Werteliste im Zahnrad:** Bei `status` und `mode` mit `values` steht unter dem Datentyp, was die Zahlen bedeuten.
-- **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“
+- **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ – dazu das Symbol klein ganz vorn in der ersten Zeile des Formulars.
 - **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
 - **Gruppenadressen bleiben leer,** Zeilen werden nicht von selbst aktiviert. Alles ist nur ein Vorschlag und im Zahnrad änderbar.
 
