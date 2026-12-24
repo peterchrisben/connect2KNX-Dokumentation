@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 182 (24.12.2026)
+
+#### Neu (connect2KNX Address Book)
+- **Alle verwendeten übernehmen …** (Wunsch 24.12.2026) – Problem: Adressen, die im Zahnrad eines Geräts von Hand eingetragen wurden, stehen nicht im Adressbuch und ließen sich nur einzeln übernehmen (Anzeigen → „verwendet, aber nicht im Adressbuch“, Zeile markieren, Fenster ausfüllen). Lösung: Fehlen Adressen, steht unter der Liste der Knopf mit der Anzahl. Das Fenster zeigt je Adresse eine Zeile: Haken, Adresse, Name nach der Namensvorgabe (in der Zeile änderbar), Datentyp aus der Verwendung, Haupt- und Mittelgruppe, wo verwendet. „Angehakte übernehmen“ legt sie als „in Symcon angelegt“ an; sie stehen damit auch im Export für die ETS. Automatisch wird weiterhin nichts eingetragen.
+- Gruppennamen: Kennt das Adressbuch die Gruppe, gilt dessen Name. Für neue Gruppen (gelbe Zeilen) wird der Name in der Zeile eingetragen – einmal je Gruppe genügt. Ohne Gruppennamen wird die Zeile nicht übernommen, die Meldung nennt sie.
+- Adressen, die mit verschiedenen Datentypen verwendet werden (rote Zeilen), werden nicht übernommen.
+
 ### Build 181 (24.12.2026)
 
 #### Behoben (connect2KNX Address Book, Vorschau vor dem Export)
