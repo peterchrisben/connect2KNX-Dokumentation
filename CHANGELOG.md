@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 172 (24.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Hinweis, wenn ein Gerät mit Schnittstelle seine Angaben ändert** (Frage 24.12.2026) – Problem: Gab ein Gerät nach einem Update für eine Variable etwas anderes an (z. B. „Leistung“ statt „Energie“), merkte das niemand; die Zeile lief mit dem alten Datentyp weiter. Lösung: Jede Zeile merkt sich, was das Gerät beim Eintragen angab. Beim Öffnen des Formulars wird verglichen – nie im Betrieb. Für eine Zeile mit Gruppenadresse steht dann ein Hinweis im Überblick (oben mitgezählt) und im Zahnrad, mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; „OK“ im Zahnrad und „Änderungen übernehmen“ erledigen den Hinweis. Eine Zeile ohne Gruppenadresse übernimmt den neuen Vorschlag.
+- Zeilen aus früheren Builds haben noch nichts gemerkt: Beim ersten Öffnen wird der heutige Stand festgehalten, ohne Hinweis. Wer bewusst einen anderen Datentyp gewählt hat als vorgeschlagen, bekommt deshalb keinen Hinweis.
+- Antwortet das Gerät gerade nicht (Fehler, Update läuft), gibt es keinen Hinweis und es ändert sich nichts.
+
 ### Build 171 (24.12.2026)
 
 #### Geändert (connect2KNX Device)

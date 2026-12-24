@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 171)
+Aktuelle Version: 1.5 (Build 172)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -699,6 +699,7 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 - **Der Datentyp ist schon passend vorgeschlagen,** auch dort, wo sonst „Bitte wählen“ stünde – etwa bei einem Betriebszustand, der als Zahl gemeldet wird.
 - **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät.
 - **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
+- **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
 
 Für Geräte ohne Schnittstelle ändert sich nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.
 

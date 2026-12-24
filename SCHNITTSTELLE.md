@@ -184,6 +184,7 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 | Alfen Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `temperature`, `mode`, `status`, `state`, `number`, `text` – Wertelisten bei Status, Phasenwahl und Phasen |
 
 Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 145230), dann kommt das Modul in die Liste – und erfährt, wenn sich an der Schnittstelle etwas ändert.
+- **Ändert ein Modul später seine Angaben** (andere Rolle, anderer eigener Datentyp, Variable nicht mehr genannt), bemerkt connect2KNX Device das beim Öffnen seines Formulars (ab Build 172): Zeilen mit Gruppenadresse bleiben, wie sie sind, und bekommen einen Hinweis im Überblick und im Zahnrad; Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag. Für Modul-Autoren heißt das: Eine geänderte Rolle bricht beim Nutzer nichts, gehört aber ins Changelog des Moduls.
 
 ## 8. Änderungen an der Schnittstelle
 
@@ -197,6 +198,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 |---|---|---|
 | 16.12.2026 | 1 | erster Entwurf: Methode `GetKNXDescription`, Rollen |
 | 21.12.2026 | 1 | Rolle `status` und Feld `values` (Bedeutung der Zahlenwerte); in connect2KNX Device ausgewertet ab Build 149 |
+| 24.12.2026 | 1 | connect2KNX Device (Build 172) merkt sich je Zeile die Angabe des Geräts und weist darauf hin, wenn sie sich ändert. Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 | 23.12.2026 | 1 | Klarstellung zu `energy`: kWh gehen nach KNX-Standard als ganze Zahl auf den Bus (13.013). Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
