@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 169 (24.12.2026)
+
+#### Geändert (connect2KNX Device)
+- **Werteliste im Zahnrad bricht nur noch zwischen zwei Einträgen um** (Bild 24.12.2026, Easee „Strombegrenzung“ mit 34 Werten) – Problem: Bei langen Listen stand die Zahl am Ende der einen Zeile und „= Text“ am Anfang der nächsten. Lösung: Zahl, „=“ und Text eines Eintrags bleiben zusammen, die Zeile bricht nur hinter dem Punkt zwischen zwei Einträgen um. Am Inhalt ändert sich nichts.
+
 ### Build 168 (23.12.2026)
 
 #### Dokumentation
