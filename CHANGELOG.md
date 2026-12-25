@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 197 (25.12.2026)
+
+#### Behoben (alle Module)
+- **Fehlermeldung beim Aktualisieren des Moduls** (im Log von Chris, 25.12.2026 16:49: „InstanceInterface is not available“ und „Fatal error … json_decode()“ im connect2KNX Device) – Problem: Während Symcon ein Modul aktualisiert, sind die Instanzen einen Moment nicht ansprechbar. Kam genau dann eine Wertänderung, las das Modul statt seiner Einstellungen „false“ und stürzte ab; im Log stand ein roter Fehler. Lösung: Jedes Modul prüft bei einer Wertänderung, einem Telegramm und einem Timer zuerst, ob seine Instanz ansprechbar ist – wenn nicht, tut es nichts und meldet nichts. Dazu verträgt das Lesen der Listen-Einstellungen überall auch „nichts gelesen“. Nach dem Update startet Symcon die Instanzen ohnehin neu.
+
 ### Build 196 (25.12.2026)
 
 #### Behoben (connect2KNX Appliance Actuator)
