@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 198 (25.12.2026)
+
+#### Neu (connect2KNX Appliance Actuator)
+- **Auswahl „Fortschritt nach dem Programmende“** (aufgefallen beim ersten Waschgang am Bus: letzter Wert 98 %, bei „Fertig“ dann 0 %) – 100 %, solange das Gerät „Fertig“ meldet (Vorgabe), oder 0 %. Ausgeschaltet oder bereit bleibt es bei 0 %.
+
+#### Dokumentation
+- Programmende als Uhrzeit: Es ist eine Prognose des Geräts und rückt nach, wenn eine Maschine am Schluss länger auf „1 Minute“ steht.
+
+#### Am echten Gerät geprüft (25.12.2026, Build 196/197, Waschmaschine, ein Waschgang „powerSpeed 59'“ von 17:05 bis 18:07)
+- Am Bus mitgelesen: Ein/Aus, Betriebszustand als Zahl und Text, Läuft, Fertig, Tür offen und verriegelt, Restzeit in Minuten und als Text (jede Minute genau ein Telegramm), Programmende, Fortschritt, Programm mit Nummer und Name, Waschtemperatur (40 und 30 °C) und Schleuderdrehzahl (1400, 1200, 1000) als Zahl, „Fertig in“. Kein doppeltes Telegramm im ganzen Lauf.
+
 ### Build 197 (25.12.2026)
 
 #### Behoben (alle Module)

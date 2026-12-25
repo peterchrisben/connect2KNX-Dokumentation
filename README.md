@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 197)
+Aktuelle Version: 1.5 (Build 198)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -525,7 +525,9 @@ Alle Objekte gehen vom Gerät auf den Bus. Leer lassen, was nicht gebraucht wird
 
 **Restzeit:** Die Geräte melden sie in Sekunden und teils im Sekundentakt. Auf den Bus geht sie in Minuten und nur, wenn sich die Minute ändert. Nach dem Programmende steht sie auf 0, auch wenn das Gerät den letzten Wert stehen lässt.
 
-**Programmende:** Die Prognose der Geräte schwankt. Die einmal gesendete Uhrzeit bleibt deshalb stehen, bis sie um mehr als zwei Minuten abweicht.
+**Programmende:** Die Prognose der Geräte schwankt. Die einmal gesendete Uhrzeit bleibt deshalb stehen, bis sie um mehr als zwei Minuten abweicht. Sie ist eine Prognose des Geräts: Niemand weiß vorher, wann es sich wirklich fertig meldet. Steht eine Maschine am Schluss länger auf „1 Minute“ (bei Waschmaschinen üblich, das kann bis zu zehn Minuten dauern), rückt die Uhrzeit alle paar Minuten ein Stück nach.
+
+**Fortschritt nach dem Programmende:** Die Geräte lassen den letzten Wert stehen, auch ausgeschaltet. Der Aktor sendet deshalb während des Laufs den Wert des Geräts und danach – nach Wahl – 100 %, solange das Gerät „Fertig“ meldet (Vorgabe), oder gleich 0 %. Ausgeschaltet oder bereit ist der Fortschritt immer 0 %.
 
 **Nummern der Programme:** Jedes Programm bekommt eine feste Nummer, die im Formular unter *Programm* in einer Tabelle steht. Meldet das Gerät später ein weiteres Programm, bekommt es die nächste freie Nummer – vergebene Nummern ändern sich nie.
 
