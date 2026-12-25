@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 192 (25.12.2026)
+
+#### Geändert (connect2KNX Clock, Lesbarkeit)
+- **Debug zeigt die Zeit lesbar** (aufgefallen am Debug-Bild vom 25.12.2026) – Problem: „Schreiben 10.001 = 1798194634 (80 AB 1E 22)“ nannte die Uhrzeit als internen Zähler. Lösung: „Schreiben 10.001 = Fr 11:30:34 (…)“, bei 11.001 „25.12.2026“, bei 19.001 „Fr 25.12.2026 11:30:34“. Dieselbe Anzeige gilt für die Zeile „gesendet“ ganz oben im Formular.
+- **„Zeit anfordern = 1 (81)“** statt „request = true (81)“ im Debug.
+- **Zeile unter „Jetzt senden“** nennt die Uhrzeit nur noch einmal.
+
+#### Am echten Bus geprüft (25.12.2026, Build 191)
+- connect2KNX Clock direkt am Gateway: Leseanfragen auf Uhrzeit, Datum sowie Datum und Uhrzeit werden beantwortet, „Zeit anfordern“ und „Jetzt senden“ senden alle drei; die Telegramme 10.001, 11.001 und 19.001 Byte für Byte mit der Uhr verglichen (Wochentag, Winterzeit, „Arbeitstag nicht angegeben“).
+
 ### Build 191 (25.12.2026)
 
 #### Geändert (connect2KNX Scene Actuator)
