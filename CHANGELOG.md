@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 200 (25.12.2026)
+
+#### Geändert (connect2KNX Appliance Actuator)
+- **Felder nur für das, was das Gerät meldet.** Bisher zeigte der Aktor alles, was Home Connect für den Gerätetyp kennt (Waschmaschine: 37 Felder im Bereich 3, die meisten für immer leer). Jetzt erscheint ein Feld, wenn die Home-Connect-Instanz die Variable dazu hat. Der Rest steht zugeklappt am Ende im neuen Bereich „5 · Von diesem Gerät bisher nicht gemeldet“ und bleibt dort eintragbar. Gilt auch für „Zustand“ und „Programm“.
+- Ein Feld mit eingetragener Gruppenadresse bleibt an seinem Platz; fehlt die Variable, steht daneben „vom Gerät nicht gemeldet“. Eingetragene Adressen bleiben erhalten.
+- Die Überschriften zählen nur noch die gezeigten Felder („4 von 12 eingetragen“).
+
+#### Behoben
+- **Eine Gruppenadresse – ein Datentyp galt nicht innerhalb einer Instanz** (aufgefallen 25.12.2026: „Betriebszustand als Text“ und „Läuft“ auf derselben Adresse wurden ohne Hinweis angenommen, Text und Bit wären auf eine Adresse gegangen). Hausgeräte-Aktor: rote Meldung unter beiden Feldern, bei gleichem Datentyp der blaue Hinweis „wird bereits verwendet: in diesem Aktor bei …“. RGBW-, Tunable-White- und Szenenaktor, Variable, Wetterstation, Uhrzeitgeber und Hausgeräte-Aktor: Beim Übernehmen steht der Fehler im Überblick, das zweite Feld benutzt die Adresse nicht.
+
 ### Build 199 (25.12.2026)
 
 #### Behoben (alle Geräte mit Adressfeldern)

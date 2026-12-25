@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 199)
+Aktuelle Version: 1.5 (Build 200)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -533,7 +533,11 @@ Alle Objekte gehen vom Gerät auf den Bus. Leer lassen, was nicht gebraucht wird
 
 ### Optionen und Einstellungen
 
-Der Bereich *Optionen und Einstellungen* zeigt, was der erkannte Gerätetyp zusätzlich hat. Auch diese Objekte gehen nur vom Gerät auf den Bus.
+Der Bereich *Optionen und Einstellungen* zeigt, was das gewählte Gerät zusätzlich meldet. Auch diese Objekte gehen nur vom Gerät auf den Bus.
+
+**Nur was das Gerät meldet (ab Build 200).** Ein Feld erscheint, wenn die Home-Connect-Instanz die Variable dazu hat – auch wenn das Gerät gerade aus ist oder die Option nicht zum gewählten Programm gehört (dann fehlt neben dem Feld nur „jetzt: …“). Alles andere, was Home Connect für den Gerätetyp kennt, steht zugeklappt am Ende im Bereich *Von diesem Gerät bisher nicht gemeldet* und lässt sich dort genauso eintragen. Das gilt auch für *Zustand* und *Programm*: Ein Gerät ohne Tür hat dort keine Felder für die Tür. Meldet das Gerät einen Wert später, rückt sein Feld von selbst nach oben. Ein Feld mit eingetragener Gruppenadresse bleibt immer an seinem Platz; fehlt die Variable, steht daneben „vom Gerät nicht gemeldet“.
+
+**Eine Gruppenadresse – ein Datentyp** gilt auch zwischen den Feldern des Aktors: Steht dieselbe Adresse in zwei Feldern mit verschiedenem Datentyp (etwa *Betriebszustand als Text* und *Läuft*), steht es rot unter beiden Feldern, die Instanz meldet den Fehler im Überblick und das zweite Feld benutzt die Adresse nicht. Bei gleichem Datentyp bleibt es beim blauen Hinweis „wird bereits verwendet“.
 
 | Gerät | Objekte | Datentyp |
 |---|---|---|
