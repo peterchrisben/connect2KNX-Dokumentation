@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 194 (25.12.2026)
+
+#### Neu (connect2KNX Address Book, Export für die ETS)
+- **Erzeugte Beschreibung abwählbar** (Wunsch aus dem Forum, Bambam, Beitrag 87) – Problem: Der Export füllt eine leere Beschreibung mit dem Ort, an dem die Adresse verwendet wird („connect2KNX: Wohnen TV – Value · Wert“). Das ließ sich nicht abschalten, und im Adressbuch stand nirgends, dass es geschieht. Lösung: Schalter **Verwendung als Beschreibung mitgeben, wenn keine eingetragen ist** im Bereich *Für die ETS exportieren* (Standard an, wie bisher). Aus: Leere Beschreibungen bleiben in der ETS leer. Vorschau und Datei richten sich beide danach.
+- **Satz unter dem Feld „Beschreibung“** im Fenster einer Adresse: was beim Export in einem leeren Feld stehen wird – mit dem genauen Text, oder dass es leer bleibt (kein Gerät verwendet die Adresse bzw. Schalter aus).
+
+#### Am echten Gerät geprüft (25.12.2026, Build 193, Waschmaschine)
+- Hausgeräte-Aktor: Gerätetyp erkannt, 20 Programme mit Namen, „jetzt“-Werte stimmen mit Home Connect überein. Am Bus mitgelesen: Senden beim Übernehmen, Ein/Aus, Betriebszustand als Zahl und Text, Verbunden – jedes Telegramm einmal und bestätigt.
+
 ### Build 193 (25.12.2026)
 
 #### Neu (connect2KNX Appliance Actuator, Stufe 1: anzeigen)
