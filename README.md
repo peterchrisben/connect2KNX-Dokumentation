@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 194)
+Aktuelle Version: 1.5 (Build 195)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance Actuator** (Hausgeräte-Aktor) bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* als KNX-Teilnehmer auf den Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel; der Aktor macht daraus, was ein Taster mit Anzeige oder eine Logik braucht.
 
-**Stand Build 193: Der Aktor zeigt nur an.** Er sendet und beantwortet Leseanfragen, vom Bus nimmt er nichts an. Steuern (Ein/Aus, Programm wählen, Start, Stopp, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+**Stand Build 195: Der Aktor zeigt nur an.** Er sendet und beantwortet Leseanfragen, vom Bus nimmt er nichts an. Steuern (Ein/Aus, Programm wählen, Start, Stopp, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
 
 ### Einrichten
 
@@ -526,9 +526,44 @@ Alle Objekte gehen vom Gerät auf den Bus. Leer lassen, was nicht gebraucht wird
 
 **Nummern der Programme:** Jedes Programm bekommt eine feste Nummer, die im Formular unter *Programm* in einer Tabelle steht. Meldet das Gerät später ein weiteres Programm, bekommt es die nächste freie Nummer – vergebene Nummern ändern sich nie.
 
+### Optionen und Einstellungen
+
+Der Bereich *Optionen und Einstellungen* zeigt, was der erkannte Gerätetyp zusätzlich hat. Auch diese Objekte gehen nur vom Gerät auf den Bus.
+
+| Gerät | Objekte | Datentyp |
+|---|---|---|
+| Alle | Kindersicherung, Fernstart erlaubt, Fernbedienung aktiv, Bedienung am Gerät | 1.001 |
+| Alle | Wecker | 7.006 (Minuten) |
+| Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit, Dauer | 7.006 (Minuten) |
+| Waschmaschine | Waschtemperatur | 9.001 (°C) und als Text |
+| | Schleuderdrehzahl | 7.001 (Umdrehungen) und als Text |
+| | Vorwäsche, Leiser waschen, varioSpeed, Bügelleicht, Intensiv Plus, Wasser Plus, Spülstopp, Einweichen, Miniload, Bedampfen, i-Dos 1 und 2 aktiv | 1.001 |
+| | Extra Spülen, Antiflecken, Prozessphase | 5.010 (feste Nummer) und als Text |
+| | Energieprognose, Wasserprognose | 5.001 |
+| | Beladungsempfehlung | 14.051 (kg) |
+| | i-Dos 1 und 2 Grundmenge | 7.001 (ml) |
+| Trockner | Trockenziel, Feinanpassung, Knitterschutz | 5.010 und als Text |
+| | Schontrocknen | 1.001 |
+| Kaffeevollautomat | Stärke, Kaffeetemperatur | 5.010 und als Text |
+| | Füllmenge | 7.001 (ml) |
+| | Doppelbezug | 1.001 |
+| | Getränkezähler, Heißwasser in ml | 12.001 |
+| Backofen | Garraumtemperatur, Solltemperatur | 9.001 |
+| | Nachgardauer | 7.006 (Minuten) |
+| | Schnellaufheizen, Sabbat-Modus, Innenbeleuchtung | 1.001 |
+| Geschirrspüler | Intensivzone, Glanztrocknen, VarioSpeed Plus, Leise auf Abruf, Halbe Beladung, Extra trocken, Hygiene Plus, Eco-Trocknen, Zeolith-Trocknen | 1.001 |
+
+Ein Waschtrockner bekommt die Objekte von Waschmaschine und Trockner.
+
+**Optionen gehören zum Programm:** Hat das gewählte Programm eine Option nicht, blendet Home Connect ihre Variable aus. Der Aktor sendet dann nichts dafür und beantwortet keine Leseanfrage – neben dem Feld fehlt „jetzt“.
+
+**Listen mit fester Nummer:** Unter dem Feld steht, welche Nummer was bedeutet („Nummern: 0 Aus · 1 +1 Spülgang · …“). Gezählt wird ab 0 in der Reihenfolge des Geräts; vergebene Nummern ändern sich nie.
+
+**Ein/Aus als Text:** Ältere Fassungen des Home-Connect-Moduls haben manche Schalter als Text „True“/„False“ angelegt. Der Aktor liest beide Formen und sendet immer 1 Bit.
+
 ### Gerät nicht verbunden
 
-Manche Geräte trennen sich vom WLAN, wenn sie ausgeschaltet sind. Für den Aktor ist das ein normaler Zustand und kein Fehler: Die Instanz bleibt aktiv, es gibt keine Meldung. *Verbunden* und *Ein/Aus* gehen auf 0, der Betriebszustand auf 0 „Inaktiv“, Restzeit und Fortschritt auf 0. Ist das Gerät wieder da, laufen die Werte weiter.
+Manche Geräte trennen sich vom WLAN, wenn sie ausgeschaltet sind. Für den Aktor ist das ein normaler Zustand und kein Fehler: Die Instanz bleibt aktiv, es gibt keine Meldung. *Verbunden* und *Ein/Aus* gehen auf 0, der Betriebszustand auf 0 „Inaktiv“, Restzeit und Fortschritt auf 0; Optionen und Einstellungen ruhen. Ist das Gerät wieder da, laufen die Werte weiter.
 
 ### Gut zu wissen
 

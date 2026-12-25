@@ -2,6 +2,18 @@
 
 ## Version 1.5
 
+### Build 195 (25.12.2026)
+
+#### Neu (connect2KNX Appliance Actuator, Stufe 2: Optionen und Einstellungen)
+- **Neuer Bereich „Optionen und Einstellungen“** mit den Objekten des erkannten Gerätetyps – Waschmaschine, Trockner, Waschtrockner, Kaffeevollautomat, Backofen, Geschirrspüler. Weiterhin nur anzeigen.
+- **Waschtemperatur als °C (9.001) und Schleuderdrehzahl als Zahl (7.001)** statt als Listennummer, jeweils auch als Text.
+- **Ein/Aus-Optionen immer als 1 Bit** – Problem: Ältere Fassungen des Home-Connect-Moduls haben Schalter als Text „True“/„False“ angelegt (an Chris' Waschmaschine und Kaffeevollautomat gesehen). Lösung: Der Aktor liest beide Formen.
+- **Zeiten in Minuten:** Fertig in, Start in, Gesamtlaufzeit, Dauer, Nachgardauer, abgelaufene Zeit, Wecker.
+- **Listen mit fester Nummer und als Text** (Extra Spülen, Trockenziel, Stärke …); unter dem Feld steht, welche Nummer was bedeutet.
+- **Getränkezähler** des Kaffeevollautomaten (12.001), Beladungsempfehlung in kg, Prognosen, i-Dos-Grundmengen, Garraum- und Solltemperatur.
+- **Optionen, die das gewählte Programm nicht hat,** blendet Home Connect aus – der Aktor sendet dafür nichts und beantwortet keine Leseanfrage.
+- „Steuern vom Bus“ ist jetzt Bereich 4.
+
 ### Build 194 (25.12.2026)
 
 #### Neu (connect2KNX Address Book, Export für die ETS)
