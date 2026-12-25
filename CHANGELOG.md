@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 191 (25.12.2026)
+
+#### Geändert (connect2KNX Scene Actuator)
+- **Hinweis zu „Tabelle aktualisieren“** (Rückmeldung 25.12.2026) – Problem: Nach dem Knopf meldet Symcon „Die Instanz hat noch ungespeicherte Änderungen“, obwohl am Aktor nichts geändert wurde; die Anzeige-Spalten gehören zur Liste der Einstellungen. Lösung: Der Satz unter der Tabelle sagt es – übernehmen oder verwerfen, beides ist in Ordnung. Am Verhalten ändert sich nichts.
+
 ### Build 190 (25.12.2026)
 
 #### Neu (connect2KNX Scene, Assistent „Schritt hinzufügen“)

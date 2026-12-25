@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 190)
+Aktuelle Version: 1.5 (Build 191)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -815,7 +815,7 @@ Die Überschriften zeigen den Stand, z. B. „1 · Szenen-Adresse – 1/5/0 · W
 | Bereich | Inhalt |
 |---|---|
 | 1 · Szenen-Adresse | *Szenen-Adresse* (DPT 17.001 Szenennummer oder 18.001 Szenensteuerung) und der Schalter **In Symcon ausgelöste Szenen auf den Bus senden** (Standard an) |
-| 2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte und was bei *erneutem Auslösen* passiert (Ignorieren, Von vorn beginnen, Abbrechen) – beides nur zur Anzeige, frisch aus der Szene; geändert wird es in der Szene selbst. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen**, **Im Objektbaum nach Nummer ordnen** und **Tabelle aktualisieren** (holt Schritte und Verhalten frisch aus den Szenen, ohne das Formular zu schließen). |
+| 2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte und was bei *erneutem Auslösen* passiert (Ignorieren, Von vorn beginnen, Abbrechen) – beides nur zur Anzeige, frisch aus der Szene; geändert wird es in der Szene selbst. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen**, **Im Objektbaum nach Nummer ordnen** und **Tabelle aktualisieren** (holt Schritte und Verhalten frisch aus den Szenen, ohne das Formular zu schließen; Symcon zeigt danach den Balken „ungespeicherte Änderungen“, weil sich Werte in der Liste geändert haben – übernehmen oder verwerfen, beides ist in Ordnung). |
 
 So verhält er sich:
 
