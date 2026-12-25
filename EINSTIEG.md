@@ -19,6 +19,7 @@ In zehn Minuten zur ersten Lampe am KNX-Taster. Alles Weitere steht im [README](
 | genau einen Wert verbinden (Sollwert, Messwert, Hilfsvariable) | **connect2KNX Variable** |
 | Szenen vom Bus in Symcon ausführen | **connect2KNX Scene** und **Scene Actuator** |
 | Uhrzeit und Datum auf den Bus senden | **connect2KNX Clock** |
+| Ein Hausgerät aus Home Connect anzeigen (läuft, fertig, Restzeit, Programm) | **connect2KNX Appliance Actuator** |
 | Wetterdaten auf den Bus senden | **connect2KNX Weather Station** |
 
 Alle stehen unter *Instanz hinzufügen* – einfach „connect2KNX“ ins Suchfeld tippen.

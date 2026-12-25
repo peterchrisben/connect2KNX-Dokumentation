@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 192)
+Aktuelle Version: 1.5 (Build 193)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -10,6 +10,7 @@ connect2KNX macht Geräte aus Symcon zu Teilnehmern am KNX-Bus. Die Bibliothek e
 - **[connect2KNX RGBW Actuator](#connect2knx-rgbw-actuator)** – RGB(W)-Aktor: der RGB/RGBW-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Tunable White Actuator](#connect2knx-tunable-white-actuator)** – ein Tunable-White-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Clock](#connect2knx-clock)** – Uhrzeitgeber: Uhrzeit und Datum auf den Bus
+- **[connect2KNX Appliance Actuator](#connect2knx-appliance-actuator)** – Hausgeräte-Aktor: Waschmaschine, Trockner, Backofen, Kaffeevollautomat … aus Home Connect als KNX-Teilnehmer
 - **[connect2KNX Weather Station](#connect2knx-weather-station)** – Wetterstation: Messwerte aus beliebigen Quellen, Dämmerung und Schwellwerte
 - **[connect2KNX Variable](#connect2knx-variable)** – eine beliebige Variable mit einer Gruppenadresse verbinden
 - **[connect2KNX Device](#connect2knx-device)** – ein ganzes Gerät in Symcon (Player, Wallbox, Zähler …) mit dem Bus verbinden
@@ -49,6 +50,7 @@ Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dim
 - [Sendeversatz bei zyklischem Senden](#sendeversatz-bei-zyklischem-senden-alle-geräte)
 - [Wenn das Gateway nicht antwortet](#wenn-das-gateway-nicht-antwortet-alle-geräte-direkt-am-gateway)
 - [connect2KNX Clock](#connect2knx-clock)
+- [connect2KNX Appliance Actuator](#connect2knx-appliance-actuator)
 - [connect2KNX Weather Station](#connect2knx-weather-station)
 - [connect2KNX Variable](#connect2knx-variable)
 - [connect2KNX Device](#connect2knx-device)
@@ -480,6 +482,59 @@ Unter *Überblick* steht der nächste Abgleich, die Variable *Zuletzt gesendet* 
 ### Über KNX-Instanzen
 
 Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzeitgeber schreibt in eine Zahl-Variable den Zeitstempel und in eine Text-Variable die Zeit lesbar (`14:35:20`, `07.12.2026`). Kommt auf dem Bus nicht das Richtige an, die Anbindung *Direkt am KNX-Gateway* nehmen – dort baut der Uhrzeitgeber die Telegramme selbst.
+
+## connect2KNX Appliance Actuator
+
+Die Instanz **connect2KNX Appliance Actuator** (Hausgeräte-Aktor) bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* als KNX-Teilnehmer auf den Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel; der Aktor macht daraus, was ein Taster mit Anzeige oder eine Logik braucht.
+
+**Stand Build 193: Der Aktor zeigt nur an.** Er sendet und beantwortet Leseanfragen, vom Bus nimmt er nichts an. Steuern (Ein/Aus, Programm wählen, Start, Stopp, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+
+### Einrichten
+
+1. Instanz *connect2KNX Appliance Actuator* anlegen.
+2. Unter *Gerät und Anbindung* das **Home-Connect-Gerät** wählen. Der Aktor erkennt den Gerätetyp („Erkannt: Waschmaschine · verbunden · 8 Programme“) und zeigt nur, was dieses Gerät hat – ein Kühlgerät zum Beispiel hat weder Programm noch Restzeit.
+3. Bei den Objekten, die gebraucht werden, die Gruppenadresse eintragen oder über *Auswählen* aus dem Adressbuch holen. Rechts neben jedem Feld steht der aktuelle Wert („jetzt: Läuft“).
+
+### Objekte
+
+Alle Objekte gehen vom Gerät auf den Bus. Leer lassen, was nicht gebraucht wird.
+
+| Objekt | Datentyp | Wert |
+|---|---|---|
+| Ein/Aus | 1.001 | 1 = eingeschaltet; Standby und Aus = 0 |
+| Betriebszustand als Zahl | 5.010 | 0 Inaktiv, 1 Bereit, 2 Startet später, 3 Läuft, 4 Pause, 5 Eingriff nötig, 6 Fertig, 7 Fehler, 8 Bricht ab |
+| Betriebszustand als Text | 16.001 | derselbe Zustand als Wort |
+| Läuft | 1.001 | 1 bei Läuft, Pause und Eingriff nötig – die Maschine ist belegt |
+| Fertig | 1.001 | 1, solange das Gerät „Fertig“ meldet |
+| Fehler | 1.005 | 1 bei Fehler |
+| Tür offen | 1.009 | 1 = offen; zu und verriegelt = 0 |
+| Tür verriegelt | 1.001 | 1 = verriegelt |
+| Restzeit in Minuten | 7.006 | aufgerundet auf volle Minuten |
+| Restzeit als Text | 16.001 | „1:17 h“, „77 min“ oder „noch 1:17 h“ – einstellbar unter *Form des Textes für Zeiten* |
+| Programmende als Uhrzeit | 10.001 | aus der Restzeit gerechnet |
+| Fortschritt | 5.001 | 0–100 % |
+| Start möglich | 1.001 | 1, wenn das Gerät verbunden und bereit ist, Fernstart erlaubt ist und niemand am Gerät bedient |
+| Verbunden | 1.001 | 1 = das Gerät ist erreichbar |
+| Aktives Programm als Zahl | 5.010 | feste Nummer des Programms, 0 = keines |
+| Aktives Programm als Text | 16.001 | Name des Programms (ein KNX-Text fasst 14 Zeichen) |
+
+**Zahl, Text oder beides:** Betriebszustand, Restzeit und Programm gibt es je als Zahl und als Text. Eingetragen wird nur, was gebraucht wird.
+
+**Restzeit:** Die Geräte melden sie in Sekunden und teils im Sekundentakt. Auf den Bus geht sie in Minuten und nur, wenn sich die Minute ändert. Nach dem Programmende steht sie auf 0, auch wenn das Gerät den letzten Wert stehen lässt.
+
+**Programmende:** Die Prognose der Geräte schwankt. Die einmal gesendete Uhrzeit bleibt deshalb stehen, bis sie um mehr als zwei Minuten abweicht.
+
+**Nummern der Programme:** Jedes Programm bekommt eine feste Nummer, die im Formular unter *Programm* in einer Tabelle steht. Meldet das Gerät später ein weiteres Programm, bekommt es die nächste freie Nummer – vergebene Nummern ändern sich nie.
+
+### Gerät nicht verbunden
+
+Manche Geräte trennen sich vom WLAN, wenn sie ausgeschaltet sind. Für den Aktor ist das ein normaler Zustand und kein Fehler: Die Instanz bleibt aktiv, es gibt keine Meldung. *Verbunden* und *Ein/Aus* gehen auf 0, der Betriebszustand auf 0 „Inaktiv“, Restzeit und Fortschritt auf 0. Ist das Gerät wieder da, laufen die Werte weiter.
+
+### Gut zu wissen
+
+- Nach „Änderungen übernehmen“ und nach dem Start von Symcon sendet der Aktor jeden eingetragenen Wert einmal, danach nur noch bei Änderung. *Alle Werte jetzt senden* unten im Formular schickt alles noch einmal.
+- Über KNX-Instanzen: Der Aktor schreibt in die Variable der gewählten KNX-Instanz – Ein/Aus-Objekte brauchen eine Boolean-Variable, Texte eine Text-Variable, Zahlen eine Zahl.
+- Home Connect ist eine Marke ihres jeweiligen Inhabers. connect2KNX ist ein privates Projekt und steht in keiner Verbindung zum Hersteller.
 
 ## connect2KNX Weather Station
 

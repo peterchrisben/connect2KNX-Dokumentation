@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 193 (25.12.2026)
+
+#### Neu (connect2KNX Appliance Actuator, Stufe 1: anzeigen)
+- **Neues Gerät „connect2KNX Appliance Actuator“ (Hausgeräte-Aktor)** – Problem: Das Home-Connect-Modul führt Zustand, Tür und Programm als Text mit langem Schlüssel („BSH.Common.EnumType.OperationState.Run“); am Bus kam davon nur der Anfang des Schlüssels an. Lösung: ein eigener Aktor, der das Gerät kennt. Home-Connect-Instanz wählen, der Gerätetyp wird erkannt.
+- **Objekte:** Ein/Aus, Betriebszustand als Zahl (feste Nummern 0–8) und als Text, Läuft, Fertig, Fehler, Tür offen, Tür verriegelt, Restzeit in Minuten und als Text, Programmende als Uhrzeit, Fortschritt, Start möglich, Verbunden, aktives Programm als feste Nummer und als Name.
+- **Restzeit lesbar:** Minuten statt Sekunden (aufgerundet), als Text „1:17 h“, „77 min“ oder „noch 1:17 h“. Gesendet wird nur, wenn sich die Minute ändert.
+- **Feste Nummern für Programme**, im Formular als Tabelle zum Ablesen. Vergebene Nummern ändern sich nie.
+- **Nicht verbunden ist kein Fehler:** Ein Gerät, das sich ausgeschaltet vom WLAN trennt, setzt „Verbunden“ und Ein/Aus auf 0 und den Zustand auf „Inaktiv“. Die Instanz bleibt aktiv, keine Meldung im Log.
+- Beide Anbindungen (direkt am KNX-Gateway, über KNX-Instanzen), Adressbuch mit „Auswählen“, Leseanfragen werden beantwortet.
+- **Noch nicht enthalten:** Steuern vom Bus (kommt hinter einem eigenen Schalter), Optionen je Gerätetyp, Meldungen.
+
 ### Build 192 (25.12.2026)
 
 #### Geändert (connect2KNX Clock, Lesbarkeit)
