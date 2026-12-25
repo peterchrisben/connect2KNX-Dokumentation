@@ -2,6 +2,22 @@
 
 ## Version 1.5
 
+### Build 190 (25.12.2026)
+
+#### Neu (connect2KNX Scene, Assistent „Schritt hinzufügen“)
+- **Treffer als Tabelle statt Klappliste** (Wunsch 25.12.2026, Bild vorab) – Problem: Bei „KNX-Wert senden“ standen bis zu 100 Treffer in einem Auswahlfeld. Lösung: Tabelle wie im Fenster „Gruppenadresse wählen“ der anderen Geräte (Adresse, Typ, Verwendet, Name, Gruppe, Beschreibung), Zeile anklicken, darunter „Gewählt: …“. Das Fenster ist dafür 1100 px breit, auf allen Seiten gleich. Eine oben getippte Adresse, die nicht im Adressbuch steht, geht weiterhin; ein einzelner Treffer gilt ohne Klick.
+- **Filter „Anzeigen“:** alle Datentypen oder eine Art – Schalten (DPT 1), Prozent/Wert (DPT 5), Messwerte (DPT 9, 14), Zähler (DPT 7, 8, 12, 13), Text (DPT 16), Szenen (DPT 17, 18), ohne Datentyp. Immer genau einer aktiv; angeboten wird nur, was eine Szene senden kann.
+- **„Pause danach“ im Assistenten:** Feld auf der letzten Eingabeseite jeder Art (Variable, Skript, Szene, KNX-Wert). Leer heißt: Es gilt die Standard-Pause der Szene.
+
+#### Geändert (connect2KNX Scene)
+- **Eine Bezeichnung: „Standard-Pause“** – das Feld hieß „Pause zwischen Schritten“. Schritte ohne eigene Pause zeigen in der Liste „Standard (0,5 s)“ und ziehen mit, wenn die Standard-Pause geändert wird; bisher bekam jeder neue Schritt die Zahl fest mit. Vorhandene Schritte behalten ihre Zahl. Im Zahnrad der Zeile lässt sich die Pause leeren – dann gilt wieder die Standard-Pause.
+
+#### Neu (connect2KNX Scene Actuator)
+- **Knopf „Tabelle aktualisieren“** (Wunsch 25.12.2026): füllt Schritte und „Erneutes Auslösen“ frisch aus den Szenen, ohne das Formular zu schließen; ungespeicherte Zeilen bleiben.
+
+#### Geändert (Dokumentation)
+- **Neuer Titel „connect2KNX – Symcon-Geräte als KNX-Teilnehmer“** statt „Symcon spielt KNX-Geräte“ (Wunsch 25.12.2026) – in README, EINSTIEG und im Einstiegsbild; die Sätze dazu entsprechend umformuliert.
+
 ### Build 189 (25.12.2026)
 
 #### Behoben (connect2KNX Scene Actuator, connect2KNX Variable)

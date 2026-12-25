@@ -1,10 +1,10 @@
-# connect2KNX – Symcon spielt KNX-Geräte
+# connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 189)
+Aktuelle Version: 1.5 (Build 190)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
-Symcon spielt KNX-Geräte. Die Bibliothek enthält:
+connect2KNX macht Geräte aus Symcon zu Teilnehmern am KNX-Bus. Die Bibliothek enthält:
 
 - **[connect2KNX Switch Dim Actuator](#connect2knx-switch-dim-actuator)** – Schalt-/Dimmaktor: ein Kanal eines Schalt- oder Dimmaktors
 - **[connect2KNX RGBW Actuator](#connect2knx-rgbw-actuator)** – RGB(W)-Aktor: der RGB/RGBW-Kanal eines KNX-LED-Controllers
@@ -26,7 +26,7 @@ connect2KNX ist ein privates Projekt für Symcon. Es ist kein KNX-Gateway zum Ka
 
 ## connect2KNX Switch Dim Actuator
 
-Symcon spielt einen KNX-Schalt- oder Dimmaktor. Ein KNX-Taster sendet wie gewohnt *Schalten*, *Dimmen relativ* und *Dimmen absolut* – das Modul rechnet daraus Ein/Aus und eine Helligkeit von 0–100 %, meldet *Status Ein/Aus* und *Status Dimmwert* an den Bus zurück und steuert auf Wunsch eine beliebige Lampe in Symcon (Hue, Shelly, DALI, …).
+Das Modul verhält sich am Bus wie ein KNX-Schalt- oder Dimmaktor. Ein KNX-Taster sendet wie gewohnt *Schalten*, *Dimmen relativ* und *Dimmen absolut* – das Modul rechnet daraus Ein/Aus und eine Helligkeit von 0–100 %, meldet *Status Ein/Aus* und *Status Dimmwert* an den Bus zurück und steuert auf Wunsch eine beliebige Lampe in Symcon (Hue, Shelly, DALI, …).
 
 Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dimmkanal bedienen – inklusive Start-Stopp-Dimmen per langem Tastendruck.
 
@@ -779,7 +779,7 @@ Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4
 
 | Bereich | Inhalt |
 |---|---|
-| 1 · Ablauf | *Pause zwischen Schritten* (Vorgabe für neue Schritte, Standard 0,5 s), die Liste der Schritte und **Schritt hinzufügen** |
+| 1 · Ablauf | *Standard-Pause* (gilt nach jedem Schritt, der keine eigene *Pause danach* hat; ab Werk 0,5 s), die Liste der Schritte und **Schritt hinzufügen** |
 | Erweitert: Verhalten (zugeklappt) | *Erneutes Auslösen während des Ablaufs*: **Ignorieren** (der Ablauf läuft zu Ende), **Von vorn beginnen** oder **Abbrechen** (nochmal auslösen hält an – auch mit derselben Szenennummer vom Taster). **„Ausführen“ ausschalten** hält eine laufende Szene immer an. Angehalten wird nach dem aktuellen Schritt; schon Ausgeführtes bleibt, *Status* zeigt „Abgebrochen nach Schritt n von m“. Darunter steht, in welchem Szenen-Aktor und unter welcher Nummer die Szene verwendet wird. |
 
 **Schritt hinzufügen** öffnet einen Assistenten. Er fragt, was passieren soll und an welcher Stelle der Schritt eingefügt wird:
@@ -787,11 +787,11 @@ Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4
 - **Variable ändern** – Boolean: umschalten, einschalten, ausschalten. Zahl: Wert setzen oder um eine Schrittweite erhöhen/verringern, mit Unter- und Obergrenze. Text: Text setzen. Hat die Variable eine Aktion (z. B. ein Licht), schaltet das Gerät wirklich.
 - **Skript starten** – das Skript bekommt in `$_IPS` den Namen der Szene (`SCENE`) und ihre ID (`INSTANCE`).
 - **Andere KNX-Szene starten** – Szenen, die diese Szene selbst wieder starten würden, stehen nicht zur Auswahl.
-- **KNX-Wert auf eine Gruppenadresse senden** – zwei Seiten: oben das Suchfeld fürs Adressbuch (oder die Adresse direkt, z. B. `1/1/33`), darunter erscheinen beim Tippen sofort die Treffer zur Auswahl. Kennt das Adressbuch den Datentyp der Adresse, steht er fest („Datentyp aus dem Adressbuch: …“) und lässt sich nicht ändern; das Feld „Datentyp“ erscheint nur, wenn die gewählte Adresse im Adressbuch fehlt oder dort keinen sendbaren Datentyp hat (Nummer vorne, z. B. „5.001 – Prozent (0–100 %)“); auf der zweiten Seite der Wert – passend zum Datentyp: Aus/Ein bzw. Auf/Ab, Prozent, Zahl, Szenennummer oder Text. Gesendet wird über den Szenen-Aktor, zu dem die Szene gehört; er muss *Direkt am KNX-Gateway* angebunden sein. Gehört die Szene zu keinem Aktor, meldet der Überblick das, und der Schritt wird beim Ablauf mit einer Warnung übersprungen. Sendbar sind 1.x, 5.x, 7.x, 8.x, 9.x, 12.x, 13.x, 14.x, 16.x und 17.x. Eine ungültige Adresse (Hauptgruppe über 31, Mittelgruppe über 7, Untergruppe über 255) wird gleich als solche gemeldet. Steht eine eingetippte Adresse nicht im Adressbuch (in der Liste: „nicht im Adressbuch“), ist kein Datentyp vorbelegt („– Datentyp wählen –“), und darunter lässt sie sich gleich **ins Adressbuch übernehmen**: Name eintragen (Pflicht, ohne Vorbelegung, rot markiert solange leer), bei einer neuen Haupt- oder Mittelgruppe auch deren Namen. Die Zeile darunter zeigt, wo die Adresse landet, z. B. „Hauptgruppe 31: „Test-Bereich“ · Mittelgruppe 31/4 ist neu“. Angelegt wird der Eintrag mit „Weiter“.
+- **KNX-Wert auf eine Gruppenadresse senden** – zwei Seiten: oben das Suchfeld fürs Adressbuch (oder die Adresse direkt, z. B. `1/1/33`) und die Auswahl *Anzeigen* (alle Datentypen oder eine Art, z. B. „Schalten, Auf/Ab … (DPT 1)“); darunter erscheinen die Treffer sofort als Tabelle wie im Fenster „Gruppenadresse wählen“ der anderen Geräte – Adresse, Typ, Verwendet, Name, Gruppe, Beschreibung. Zeile anklicken, darunter steht „Gewählt: …“; ein einzelner Treffer gilt ohne Klick. Kennt das Adressbuch den Datentyp der Adresse, steht er fest („Datentyp aus dem Adressbuch: …“) und lässt sich nicht ändern; das Feld „Datentyp“ erscheint nur, wenn die gewählte Adresse im Adressbuch fehlt oder dort keinen sendbaren Datentyp hat (Nummer vorne, z. B. „5.001 – Prozent (0–100 %)“); auf der zweiten Seite der Wert – passend zum Datentyp: Aus/Ein bzw. Auf/Ab, Prozent, Zahl, Szenennummer oder Text. Gesendet wird über den Szenen-Aktor, zu dem die Szene gehört; er muss *Direkt am KNX-Gateway* angebunden sein. Gehört die Szene zu keinem Aktor, meldet der Überblick das, und der Schritt wird beim Ablauf mit einer Warnung übersprungen. Sendbar sind 1.x, 5.x, 7.x, 8.x, 9.x, 12.x, 13.x, 14.x, 16.x und 17.x. Eine ungültige Adresse (Hauptgruppe über 31, Mittelgruppe über 7, Untergruppe über 255) wird gleich als solche gemeldet. Steht eine eingetippte Adresse nicht im Adressbuch (in der Liste: „nicht im Adressbuch“), ist kein Datentyp vorbelegt („– Datentyp wählen –“), und darunter lässt sie sich gleich **ins Adressbuch übernehmen**: Name eintragen (Pflicht, ohne Vorbelegung, rot markiert solange leer), bei einer neuen Haupt- oder Mittelgruppe auch deren Namen. Die Zeile darunter zeigt, wo die Adresse landet, z. B. „Hauptgruppe 31: „Test-Bereich“ · Mittelgruppe 31/4 ist neu“. Angelegt wird der Eintrag mit „Weiter“.
 
 Die Überschrift jeder Seite zeigt, wo man steht („2 von 4 · Variable“ – Variable und KNX-Wert haben 4 Seiten, Skript und Szene 3); das Fenster bleibt dabei gleich breit. Die letzte Seite **„✓ Schritt hinzugefügt“** sagt ganz oben, dass die Szene erst mit *Änderungen übernehmen* gespeichert ist, und zeigt darunter alle Schritte als Tabelle mit Pause – der neue Schritt grün hinterlegt. **Weiter** fügt noch einen Schritt hinzu – er beginnt leer –, **Fertig** schließt das Fenster. Auf den Seiten davor heißt der Knopf **Abbrechen**: Bis dahin ist noch nichts angelegt. „Zurück“ ist dort ausgegraut: Der Schritt ist schon angelegt; ändern lässt er sich in der Liste mit dem Stift.
 
-In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Zahnrad bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
+In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Zahnrad bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. **Pause danach:** Der Assistent fragt auf der letzten Eingabeseite danach. Bleibt das Feld leer, gilt die *Standard-Pause* der Szene – die Liste zeigt dann „Standard (0,5 s)“, und der Schritt zieht mit, wenn die Standard-Pause geändert wird. Eine eingetragene Zahl gilt nur für diesen Schritt. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
 
 Die Schritte laufen im Hintergrund ab, Symcon wartet nicht darauf. Schlägt ein Schritt fehl (z. B. Ziel gelöscht), steht eine Warnung im Meldungsfenster, und der nächste Schritt läuft trotzdem. Eine Szene ohne Schritte ist ein reiner Auslöser: Sie läuft nicht ab, lässt aber verknüpfte Szenen-Aktoren ihre Nummer senden.
 
@@ -815,7 +815,7 @@ Die Überschriften zeigen den Stand, z. B. „1 · Szenen-Adresse – 1/5/0 · W
 | Bereich | Inhalt |
 |---|---|
 | 1 · Szenen-Adresse | *Szenen-Adresse* (DPT 17.001 Szenennummer oder 18.001 Szenensteuerung) und der Schalter **In Symcon ausgelöste Szenen auf den Bus senden** (Standard an) |
-| 2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte und was bei *erneutem Auslösen* passiert (Ignorieren, Von vorn beginnen, Abbrechen) – beides nur zur Anzeige, frisch aus der Szene; geändert wird es in der Szene selbst. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen** und **Im Objektbaum nach Nummer ordnen**. |
+| 2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte und was bei *erneutem Auslösen* passiert (Ignorieren, Von vorn beginnen, Abbrechen) – beides nur zur Anzeige, frisch aus der Szene; geändert wird es in der Szene selbst. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen**, **Im Objektbaum nach Nummer ordnen** und **Tabelle aktualisieren** (holt Schritte und Verhalten frisch aus den Szenen, ohne das Formular zu schließen). |
 
 So verhält er sich:
 

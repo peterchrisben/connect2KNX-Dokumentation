@@ -2,9 +2,9 @@
 
 In zehn Minuten zur ersten Lampe am KNX-Taster. Alles Weitere steht im [README](README.md), wer mittestet, liest zusätzlich [TESTEN.md](TESTEN.md).
 
-**Die Idee:** Symcon spielt KNX-Geräte. Eine Lampe, ein Player oder ein Messwert aus Symcon bekommt Gruppenadressen und verhält sich am Bus wie ein echter Aktor oder Sensor. Taster, Panels und Visualisierungen bedienen ihn wie gewohnt, ohne Skripte.
+**Die Idee:** Geräte aus Symcon werden zu KNX-Teilnehmern. Eine Lampe, ein Player oder ein Messwert aus Symcon bekommt Gruppenadressen und verhält sich am Bus wie ein echter Aktor oder Sensor. Taster, Panels und Visualisierungen bedienen ihn wie gewohnt, ohne Skripte.
 
-![Die Idee: Symcon spielt ein KNX-Gerät](docs/einstieg-idee.svg)
+![Die Idee: ein Gerät aus Symcon als KNX-Teilnehmer](docs/einstieg-idee.svg)
 
 ---
 
