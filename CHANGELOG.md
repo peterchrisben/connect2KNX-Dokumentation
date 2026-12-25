@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 196 (25.12.2026)
+
+#### Behoben (connect2KNX Appliance Actuator)
+- **Nummern der Listen waren zufällig** (aufgefallen am Bild von Chris' Waschmaschine: „0 +3 Spülgänge · 1 Aus“) – Problem: Nummeriert wurde in der Reihenfolge, in der das Gerät die Werte zum ersten Mal gemeldet hat; die war bei jedem anders. Lösung: „Aus“ ist in jeder Liste die 0. Extra Spülen, Feinanpassung, Trockenziel und Stärke haben feste Tabellen; in den übrigen Listen bekommt ein neuer Wert die nächste freie Nummer und behält sie. Die mit Build 195 gelernten Nummern gelten nicht mehr.
+
+#### Geändert (connect2KNX Appliance Actuator)
+- **Bereich „Gerät und Anbindung“ wie im connect2KNX Device:** Das Gerät steht fest, sobald Gruppenadressen eingetragen sind – mit dem Knopf **Alle Gruppenadressen löschen …**. Neu: **Name dieser Instanz** mit **Name vom Gerät übernehmen**.
+
 ### Build 195 (25.12.2026)
 
 #### Neu (connect2KNX Appliance Actuator, Stufe 2: Optionen und Einstellungen)

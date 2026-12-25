@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 195)
+Aktuelle Version: 1.5 (Build 196)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -493,7 +493,10 @@ Die Instanz **connect2KNX Appliance Actuator** (Hausgeräte-Aktor) bringt ein Ha
 
 1. Instanz *connect2KNX Appliance Actuator* anlegen.
 2. Unter *Gerät und Anbindung* das **Home-Connect-Gerät** wählen. Der Aktor erkennt den Gerätetyp („Erkannt: Waschmaschine · verbunden · 8 Programme“) und zeigt nur, was dieses Gerät hat – ein Kühlgerät zum Beispiel hat weder Programm noch Restzeit.
-3. Bei den Objekten, die gebraucht werden, die Gruppenadresse eintragen oder über *Auswählen* aus dem Adressbuch holen. Rechts neben jedem Feld steht der aktuelle Wert („jetzt: Läuft“).
+3. Auf Wunsch den Aktor benennen: **Name dieser Instanz**, daneben **Name vom Gerät übernehmen**.
+4. Bei den Objekten, die gebraucht werden, die Gruppenadresse eintragen oder über *Auswählen* aus dem Adressbuch holen. Rechts neben jedem Feld steht der aktuelle Wert („jetzt: Läuft“).
+
+Sind Gruppenadressen eingetragen, stehen Gerät und Anbindung fest – wie beim connect2KNX Device. Für ein anderes Gerät einen neuen Aktor anlegen oder mit **Alle Gruppenadressen löschen …** die Felder leeren.
 
 ### Objekte
 
@@ -557,7 +560,7 @@ Ein Waschtrockner bekommt die Objekte von Waschmaschine und Trockner.
 
 **Optionen gehören zum Programm:** Hat das gewählte Programm eine Option nicht, blendet Home Connect ihre Variable aus. Der Aktor sendet dann nichts dafür und beantwortet keine Leseanfrage – neben dem Feld fehlt „jetzt“.
 
-**Listen mit fester Nummer:** Unter dem Feld steht, welche Nummer was bedeutet („Nummern: 0 Aus · 1 +1 Spülgang · …“). Gezählt wird ab 0 in der Reihenfolge des Geräts; vergebene Nummern ändern sich nie.
+**Listen mit fester Nummer:** Unter dem Feld steht, welche Nummer was bedeutet („Nummern: 0 Aus · 1 +1 Spülgang · …“). „Aus“ ist in jeder Liste die 0. Extra Spülen, Feinanpassung, Trockenziel und Stärke haben feste Nummern, die bei jedem gleich sind; bei den übrigen Listen bekommt ein Wert die nächste freie Nummer, sobald das Gerät ihn zum ersten Mal meldet, und behält sie.
 
 **Ein/Aus als Text:** Ältere Fassungen des Home-Connect-Moduls haben manche Schalter als Text „True“/„False“ angelegt. Der Aktor liest beide Formen und sendet immer 1 Bit.
 
