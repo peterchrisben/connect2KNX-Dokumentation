@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 201 (25.12.2026)
+
+#### Geändert (alle Aktoren)
+- **Debug „Empfangen“ nennt den Eingang wie im Formular** statt des internen Schlüssels: „Empfangen 31/1/1: Schalten = 1 (81)“ statt „switch = true (81)“, „Dimmen absolut = 50 (80 80)“ statt „value = 50“. Ein Bit steht als 1 oder 0. Gilt für Schalt-/Dimm-, RGBW- und Tunable-White-Aktor, Wetterstation sowie Sperren und Tag/Nacht. Auch die Zeile zu einem fremden Status-Telegramm nennt den Namen („Status Ein/Aus = 0 (80) – kam von einem anderen Gerät“).
+
+#### Behoben
+- **Dieselbe Gruppenadresse in zwei Feldern einer Instanz mit verschiedenem Datentyp** steht jetzt in allen Modulen mit Adressfeldern rot unter beiden Feldern („Anderer Datentyp: 31/3/1 ist schon bei „Schalten“ als 1.001 eingetragen“), auch schon beim Eintippen. Bei gleichem Datentyp der blaue Hinweis „wird bereits verwendet: in dieser Instanz bei …“. In Build 200 gab es das nur im Hausgeräte-Aktor.
+- Schalt-/Dimmaktor: Status Ein/Aus und Status Dimmwert auf derselben Adresse war ohne Meldung möglich – jetzt Fehler im Überblick, die Adresse wird für den zweiten Status nicht benutzt.
+
 ### Build 200 (25.12.2026)
 
 #### Geändert (connect2KNX Appliance Actuator)
