@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 199 (25.12.2026)
+
+#### Behoben (alle Geräte mit Adressfeldern)
+- **Formulare öffneten sehr langsam** (gemessen am 25.12.2026: Hausgeräte-Aktor mit 19 eingetragenen Adressen 77 Sekunden, Schalt-/Dimmaktor 2 Sekunden). Jedes gefüllte Adressfeld fragte das Adressbuch zweimal einzeln, ob die Adresse schon woanders verwendet wird, und das Adressbuch durchsuchte dafür jedes Mal alle Instanzen. Jetzt holt ein Formular die Verwendung aller Adressen in einem einzigen Aufruf (neue Funktion `C2KAB_UsedIndex` im Adressbuch). Die Hinweise „wird bereits verwendet“ und „Anderer Datentyp“ erscheinen unverändert.
+- Das Adressbuch schreibt die Dauer der Suche ins Debug: „Verwendung: Alle Instanzen durchsucht – n Adressen in x ms“.
+
 ### Build 198 (25.12.2026)
 
 #### Neu (connect2KNX Appliance Actuator)
