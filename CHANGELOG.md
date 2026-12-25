@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 188 (25.12.2026)
+
+#### Neu (connect2KNX Scene, connect2KNX Scene Actuator)
+- **Debug zeigt das Ende der Szene** (Wunsch 25.12.2026) – Problem: Im Debug standen der Start, jeder Schritt und ein Abbruch, das normale Ende fehlte; ob alles durchlief, war nicht zu erkennen. Lösung: Zeile „Ende – alle Schritte ausgeführt (6 von 6), Dauer 9,3 s“. Schlägt ein Schritt fehl (bisher nur eine Warnung im Meldungsfenster), steht das jetzt beim Schritt („fehlgeschlagen: …“) und am Ende („5 von 6 Schritten ausgeführt, fehlgeschlagen: Schritt 3“). Eine Szene ohne Schritte meldet „ohne Schritte – reiner Auslöser“.
+- **Debug zeigt, woher der Start kam** – statt „vom Bus“ jetzt „vom Bus – Szene 1 auf 31/7/250“, statt „von einer anderen Szene“ jetzt „von der Szene „Abend““. Dafür gibt der Szenen-Aktor Nummer und Adresse mit (neue Funktion `C2KSZ_RunFromBusBy`; `C2KSZ_RunFromBus` bleibt).
+
+#### Geändert (Texte)
+- **connect2KNX Address Book: „Importieren“ statt „Einlesen“** (Wunsch 24.12.2026) – Bereich „Aus der ETS importieren – 3327 Adressen, importiert am …“, Knöpfe „Importieren“ / „Neu importieren“, Meldungen und Stand-Zeile; ebenso die Hinweise der anderen Geräte auf ein leeres Adressbuch. Passt zum Gegenstück „Für die ETS exportieren“.
+- **connect2KNX Scene: „Zahnrad“ statt „Stift“** in den Hinweisen zur Schrittliste – Symcon zeigt dort ein Zahnrad.
+
+#### Am echten Bus geprüft (25.12.2026, Build 187)
+- KNX-Szene mit sechs Schritten: einmal vom Bus, dreimal schnell hintereinander („Ignorieren“), „Von vorn beginnen“, „Abbrechen“ und Start in Symcon – jeder Schritt genau einmal, Pausen wie eingestellt, vom Bus Ausgelöstes geht nicht zurück auf den Bus.
+
 ### Build 187 (25.12.2026)
 
 #### Abgesichert (connect2KNX Scene)

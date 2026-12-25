@@ -26,7 +26,7 @@ Alle stehen unter *Instanz hinzufügen* – einfach „connect2KNX“ ins Suchfe
 ## 2. Vorbereiten
 
 1. **Backup von Symcon machen.**
-2. **Adressbuch anlegen:** Instanz **connect2KNX Address Book** hinzufügen. In der ETS: Rechtsklick auf *Gruppenadressen* → *Gruppenadressen exportieren* → Format **XML**. Die Datei im Adressbuch auswählen und **Einlesen** klicken.
+2. **Adressbuch anlegen:** Instanz **connect2KNX Address Book** hinzufügen. In der ETS: Rechtsklick auf *Gruppenadressen* → *Gruppenadressen exportieren* → Format **XML**. Die Datei im Adressbuch auswählen und **Importieren** klicken.
 
 Das Adressbuch ist keine Pflicht, spart aber viel Tipparbeit: Überall, wo eine Gruppenadresse gefragt ist, holt der Knopf **Auswählen** sie mit Namen und Datentyp aus der Liste.
 

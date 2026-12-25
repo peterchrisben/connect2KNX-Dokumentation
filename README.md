@@ -1,6 +1,6 @@
 # connect2KNX – Symcon spielt KNX-Geräte
 
-Aktuelle Version: 1.5 (Build 187)
+Aktuelle Version: 1.5 (Build 188)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -791,7 +791,7 @@ Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4
 
 Die Überschrift jeder Seite zeigt, wo man steht („2 von 4 · Variable“ – Variable und KNX-Wert haben 4 Seiten, Skript und Szene 3); das Fenster bleibt dabei gleich breit. Die letzte Seite **„✓ Schritt hinzugefügt“** sagt ganz oben, dass die Szene erst mit *Änderungen übernehmen* gespeichert ist, und zeigt darunter alle Schritte als Tabelle mit Pause – der neue Schritt grün hinterlegt. **Weiter** fügt noch einen Schritt hinzu – er beginnt leer –, **Fertig** schließt das Fenster. Auf den Seiten davor heißt der Knopf **Abbrechen**: Bis dahin ist noch nichts angelegt. „Zurück“ ist dort ausgegraut: Der Schritt ist schon angelegt; ändern lässt er sich in der Liste mit dem Stift.
 
-In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Stift bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
+In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Zahnrad bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
 
 Die Schritte laufen im Hintergrund ab, Symcon wartet nicht darauf. Schlägt ein Schritt fehl (z. B. Ziel gelöscht), steht eine Warnung im Meldungsfenster, und der nächste Schritt läuft trotzdem. Eine Szene ohne Schritte ist ein reiner Auslöser: Sie läuft nicht ab, lässt aber verknüpfte Szenen-Aktoren ihre Nummer senden.
 
@@ -803,6 +803,8 @@ Variablen:
 |---|---|
 | Ausführen | Schalter – einschalten startet die Szene. Er bleibt an, solange die Szene läuft, und geht danach von selbst aus. So eignet er sich auch als Schalter für eine Sprachsteuerung. |
 | Status | laufender Schritt bzw. wann die Szene zuletzt lief |
+
+Im **Debug** der Szene steht der ganze Ablauf: *Start* mit der Herkunft („in Symcon“, „vom Bus – Szene 1 auf 31/7/250“, „von der Szene „Abend““), jeder *Schritt*, und am Schluss *Ende* – „alle Schritte ausgeführt (6 von 6), Dauer 9,3 s“ bzw. „5 von 6 Schritten ausgeführt, fehlgeschlagen: Schritt 3“ – oder *Stop* bei einem Abbruch. „Ausgeführt“ heißt: Die Szene hat ihren Teil getan; ob das Gerät reagiert hat, weiß sie nicht.
 
 Funktionen für Skripte: `C2KSZ_Run(int $SzenenID): bool` – startet die Szene wie die Variable *Ausführen* (false, wenn sie schon läuft und *Ignorieren* oder *Abbrechen* eingestellt ist). `C2KSZ_Stop(int $SzenenID): bool` – hält einen laufenden Ablauf an (false, wenn nichts lief).
 
@@ -850,12 +852,12 @@ Eine eigene Instanz **connect2KNX Address Book** (KNX-Adressbuch) hält die Grup
 
 **Einlesen:**
 1. In der ETS: Rechtsklick auf *Gruppenadressen* → *Gruppenadressen exportieren* → Format **XML**. Das ist dieselbe Datei, die auch der KNX-Konfigurator von Symcon nimmt.
-2. Instanz *KNX-Adressbuch* anlegen, unter *Aus der ETS einlesen* die Datei auswählen und **Einlesen** klicken.
-3. Unter Feld und Knöpfen steht der Stand: „Im Adressbuch: 3327 Gruppenadressen, davon 2344 mit Datentyp · eingelesen am … aus einem XML-Export (299,98 kB)“. Die Liste lässt sich durchsuchen (Adresse wie `10/4/8` oder `10 4 8`, Name, Gruppe) und auf Adressen mit Datentyp einschränken.
+2. Instanz *KNX-Adressbuch* anlegen, unter *Aus der ETS importieren* die Datei auswählen und **Importieren** klicken.
+3. Unter Feld und Knöpfen steht der Stand: „Im Adressbuch: 3327 Gruppenadressen, davon 2344 mit Datentyp · importiert am … aus einem XML-Export (299,98 kB)“. Die Liste lässt sich durchsuchen (Adresse wie `10/4/8` oder `10 4 8`, Name, Gruppe) und auf Adressen mit Datentyp einschränken.
 
-Ist schon etwas eingelesen, ist der Bereich *Aus der ETS einlesen* beim Öffnen **zugeklappt** – seine Überschrift zeigt den Stand („… – 3327 Adressen, eingelesen am 06.12.2026“) und, falls der letzte Import Probleme gebracht hat, „⚠ 2 Änderungen prüfen“. Aufgeklappt heißen Feld und Knopf dann **„Neuen XML-Export auswählen“** und **„Neu einlesen“**. Das Feld selbst zeigt nach dem Öffnen „0 B“ – die Datei wird nicht gespeichert, nur die Liste; ihre Größe steht deshalb in der Zeile darunter.
+Ist schon etwas importiert, ist der Bereich *Aus der ETS importieren* beim Öffnen **zugeklappt** – seine Überschrift zeigt den Stand („… – 3327 Adressen, importiert am 06.12.2026“) und, falls der letzte Import Probleme gebracht hat, „⚠ 2 Änderungen prüfen“. Aufgeklappt heißen Feld und Knopf dann **„Neuen XML-Export auswählen“** und **„Neu importieren“**. Das Feld selbst zeigt nach dem Öffnen „0 B“ – die Datei wird nicht gespeichert, nur die Liste; ihre Größe steht deshalb in der Zeile darunter.
 
-Projektdateien (.knxproj) werden nicht eingelesen – sie sind oft zig MB groß und überfordern Symcon beim Hochladen. Der XML-Export enthält alles Nötige.
+Projektdateien (.knxproj) werden nicht importiert – sie sind oft zig MB groß und überfordern Symcon beim Hochladen. Der XML-Export enthält alles Nötige.
 
 Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben erhalten** (siehe unten). Gespeichert wird nur die Liste, nicht die Datei.
 
@@ -916,7 +918,7 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 
 **Wie neue Adressen heißen:** Im Bereich **Namen für neue Gruppenadressen** legst du einmal fest, wie connect2KNX Namen vorschlägt, wenn eine Adresse neu ins Adressbuch kommt – aus dem Zahnrad eines Device heraus oder über „Ins Adressbuch übernehmen …“. Ein fester Text vorn („Vorangestellt“, optional) und bis zu vier Bausteine in der Reihenfolge deiner Wahl: Gerät, Variable, Funktion, Richtung, Instanz-ID. Ab Werk: Gerät · Variable · Funktion, z. B. „Wohnzimmer Player Lautstärke dimmen“. Die Richtung steht als Kürzel (R · W · RW) oder als Wort (lesen · schreiben · beides) da, nie als Pfeil: R = das Gerät meldet auf die Adresse (Status), W = auf die Adresse wird geschrieben (Befehl ans Gerät), RW = beides auf einer Adresse. Beispiele unter den Feldern rechnen mit. Der Name bleibt ein Vorschlag und lässt sich beim Anlegen ändern; vorhandene Namen werden nicht angefasst.
 
-**In Symcon angelegte Adressen in die ETS bringen:** Der Bereich **Für die ETS exportieren** schreibt alle Gruppenadressen mit Quelle „Symcon“ als XML-Datei im Format der ETS – mit Name, Datentyp, Beschreibung und ihrer Haupt- und Mittelgruppe. Ist die Beschreibung leer, steht darin, wo die Adresse verwendet wird („connect2KNX: Licht Flur – Schalten“). Der Dateiname ist frei, vorbelegt mit dem Datum von heute. Mit dem Haken **Auch in Symcon geänderte ETS-Adressen** kommen die Adressen dazu, deren Name, Beschreibung oder Datentyp in Symcon geändert wurde. **Vorschau …** zeigt vorher in einer Tabelle, was in die Datei kommt – Adresse, Name, Datentyp, Gruppe, Beschreibung – und in der Spalte „Ändert in der ETS“, was beim Import passiert: „neu“ oder was überschrieben wird (diese Zeilen sind rot). **Export erstellen** legt die Datei als Medienobjekt unter dem Adressbuch ab und ersetzt sie bei jedem weiteren Export; **Datei herunterladen** speichert sie unter dem gewählten Namen auf dem eigenen Rechner. In der ETS: Ansicht „Gruppenadressen“, Rechtsklick, „Gruppenadressen importieren“. Die ETS gleicht dabei nicht ab – die Datei gewinnt: Was in ihr steht, wird angelegt oder ersetzt. Die Namen der Haupt- und Mittelgruppen schreibt connect2KNX deshalb so, wie sie aus der ETS eingelesen wurden. Beim ersten Mal bitte an einer Kopie des Projekts ausprobieren. Adressen, die nur aus der ETS stammen und unverändert sind, werden nicht exportiert.
+**In Symcon angelegte Adressen in die ETS bringen:** Der Bereich **Für die ETS exportieren** schreibt alle Gruppenadressen mit Quelle „Symcon“ als XML-Datei im Format der ETS – mit Name, Datentyp, Beschreibung und ihrer Haupt- und Mittelgruppe. Ist die Beschreibung leer, steht darin, wo die Adresse verwendet wird („connect2KNX: Licht Flur – Schalten“). Der Dateiname ist frei, vorbelegt mit dem Datum von heute. Mit dem Haken **Auch in Symcon geänderte ETS-Adressen** kommen die Adressen dazu, deren Name, Beschreibung oder Datentyp in Symcon geändert wurde. **Vorschau …** zeigt vorher in einer Tabelle, was in die Datei kommt – Adresse, Name, Datentyp, Gruppe, Beschreibung – und in der Spalte „Ändert in der ETS“, was beim Import passiert: „neu“ oder was überschrieben wird (diese Zeilen sind rot). **Export erstellen** legt die Datei als Medienobjekt unter dem Adressbuch ab und ersetzt sie bei jedem weiteren Export; **Datei herunterladen** speichert sie unter dem gewählten Namen auf dem eigenen Rechner. In der ETS: Ansicht „Gruppenadressen“, Rechtsklick, „Gruppenadressen importieren“. Die ETS gleicht dabei nicht ab – die Datei gewinnt: Was in ihr steht, wird angelegt oder ersetzt. Die Namen der Haupt- und Mittelgruppen schreibt connect2KNX deshalb so, wie sie aus der ETS importiert wurden. Beim ersten Mal bitte an einer Kopie des Projekts ausprobieren. Adressen, die nur aus der ETS stammen und unverändert sind, werden nicht exportiert.
 
 **Vorschläge:** Rechts neben einem leeren Adressfeld erscheint, wenn das Adressbuch etwas Passendes kennt, ein Vorschlag mit Adresse, Name und Beschreibung und dem Knopf **Übernehmen**. Von selbst wird nichts eingetragen.
 - Steht schon eine Adresse im Formular, zählt deren Name: Vorgeschlagen wird die Adresse mit den meisten gemeinsamen Wörtern (aus *X30 Wohnb. Ph. 2 schalten* wird für *Dimmen relativ* *X30 Wohnb. Ph. 2 Dim-Relativ*). Wie die Gruppenadressen aufgebaut sind, spielt dabei keine Rolle.

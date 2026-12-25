@@ -26,7 +26,7 @@ Ganz unten in jedem Formular steht die installierte Version, z. B. „connect2KN
 
 ## Einstieg (Vorschlag, keine Pflicht)
 
-1. **connect2KNX Address Book** anlegen und den XML-Export der ETS einlesen. In der ETS: Gruppenadressen → Rechtsklick → *Gruppenadressen exportieren* → Format XML.
+1. **connect2KNX Address Book** anlegen und den XML-Export der ETS importieren. In der ETS: Gruppenadressen → Rechtsklick → *Gruppenadressen exportieren* → Format XML.
 2. **Ein Gerät verbinden:**
    - **connect2KNX Device**: ein ganzes Gerät (Player, Wallbox, Steckdose …), Variable für Variable
    - **connect2KNX Variable**: genau eine Variable, z. B. einen Sollwert oder eine Hilfsvariable
