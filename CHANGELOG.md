@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 189 (25.12.2026)
+
+#### Behoben (connect2KNX Scene Actuator, connect2KNX Variable)
+- **Szenen-Aktor zeigte eine veraltete Anzahl Schritte** (gefunden am Bild vom 25.12.2026: „Heim“ mit 1 Schritt, die Szene hat 6) – Problem: Die Anzahl wird bei jedem Öffnen frisch gezählt, sie war aber in den Einstellungen des Aktors mitgespeichert, und Symcon zeigt in einer Liste zuerst den gespeicherten Wert. Lösung: Die Liste nimmt ihre Zeilen jetzt immer aus dem Formular; die Anzeige-Spalten stimmen damit bei jedem Öffnen.
+- **connect2KNX Variable, „Hört auch auf“:** derselbe Fehler konnte die Spalte „Name im Adressbuch“ treffen (alter Name nach einer Umbenennung im Adressbuch) – gleiche Lösung.
+
+#### Neu (connect2KNX Scene Actuator)
+- **Spalte „Erneutes Auslösen“** in der Tabelle der Szenen (Wunsch 25.12.2026): zeigt je Szene „Ignorieren“, „Von vorn beginnen“ oder „Abbrechen“. Nur Anzeige – die Einstellung gehört der Szene und wird dort geändert („Szene öffnen“).
+
 ### Build 188 (25.12.2026)
 
 #### Neu (connect2KNX Scene, connect2KNX Scene Actuator)
