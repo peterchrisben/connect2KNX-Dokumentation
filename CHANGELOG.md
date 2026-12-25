@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 187 (25.12.2026)
+
+#### Abgesichert (connect2KNX Scene)
+- **Ein Schritt konnte doppelt laufen oder eine Pause übersprungen werden** (gefunden beim Gegenlesen am 25.12.2026, nach dem Davonlaufen beim Dimmen im Device aus Build 174; bei den Testern nicht beobachtet) – Problem: Die Szene arbeitet ihre Schritte über einen Timer ab. Feuerte er zweimal, bevor der erste Durchlauf ihn abgestellt hatte (der Start-Timer hat 10 ms), liefen zwei Durchläufe nebeneinander: Beide lasen denselben Schritt und führten ihn doppelt aus – bei „Umschalten“ oder einem KNX-Befehl fällt das auf –, oder der zweite übersprang die Pause. Lösung: Es arbeitet immer nur ein Durchlauf (Sperre); ein zweiter sieht nach 0,1 s wieder nach, damit ein Neustart mitten im Lauf nicht verloren geht. Und die Szene merkt sich, ab wann der nächste Schritt dran ist – ein Timer-Lauf, der zu früh kommt, führt nichts aus. Am Formular und an der Bedienung ändert sich nichts.
+- Die Dimmrampen der drei Aktoren wurden mitgeprüft: Sie rechnen die Helligkeit aus der Uhr, ein zusätzlicher Timer-Lauf ändert dort nichts.
+
 ### Build 186 (24.12.2026)
 
 #### Behoben (connect2KNX Device, connect2KNX Address Book)
