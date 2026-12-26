@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 211 (26.12.2026)
+
+#### Behoben (connect2KNX Appliance)
+- Problem: Wurde eine Status-Adresse eingetragen, wechselte die vorhandene Group Address im Objektbaum auf diese Adresse, und die Wert-Adresse stand als „… (Befehl)“ weiter hinten. Lösung: Wie beim connect2KNX Device behält die Wert-Adresse ihre Instanz und ihre Variable, der Status kommt als „… (Status-GA)“ direkt darunter dazu.
+
 ### Build 210 (26.12.2026)
 
 #### Geändert (connect2KNX Appliance)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 210)
+Aktuelle Version: 1.5 (Build 211)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -498,7 +498,7 @@ Die Instanz sendet die Werte bei jeder Änderung. Auf Wunsch beantwortet sie auc
 3. Im Zahnrad einer Zeile die **Gruppenadresse** eintragen oder mit *Auswählen* aus dem Adressbuch holen und einstellen, wie der Wert auf den Bus geht. Mit der ersten Adresse wird die Zeile *Aktiv*.
 4. *Änderungen übernehmen*. **Werte senden** schickt zum Testen alles einmal auf den Bus.
 
-Je benutzter Gruppenadresse liegt eine *connect2KNX Group Address* unter der Instanz und zeigt, was zuletzt auf dem Bus war – wie beim connect2KNX Device. Die Anbindung geht direkt über das KNX-Gateway, nicht über KNX-Instanzen.
+Je benutzter Gruppenadresse liegt eine *connect2KNX Group Address* unter der Instanz und zeigt, was zuletzt auf dem Bus war – wie beim connect2KNX Device. Eine Status-Adresse steht als eigene Instanz „… (Status-GA)“ direkt darunter. Die Anbindung geht direkt über das KNX-Gateway, nicht über KNX-Instanzen.
 
 ### Werte
 
