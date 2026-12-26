@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 209 (26.12.2026)
+
+#### Geändert (connect2KNX Appliance)
+- **„Leseanfragen beantworten“ und „Steuern vom Bus erlauben“ gelten je Wert** statt für das ganze Gerät. Problem: Die Schalter saßen in Bereich 1, zugeklappt fand sie niemand. Lösung: Beide sind Haken in der Tabelle und stehen auch im Zahnrad. Ab Werk ist Antworten ein und Steuern aus. Wer das Steuern schon benutzt hat, setzt die Haken neu.
+- Neue Spalte „steuerbar“ direkt nach dem Wert: „ja“, wenn Home Connect ihn ändern lässt, sonst „–“.
+- Eine Adresse, die gerade ohne Funktion ist, steht ohne Pfeil da statt mit „ruht“.
+
 ### Build 208 (26.12.2026)
 
 #### Neu (connect2KNX Appliance)

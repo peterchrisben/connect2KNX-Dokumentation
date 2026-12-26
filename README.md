@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 208)
+Aktuelle Version: 1.5 (Build 209)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-Die Instanz sendet die Werte und beantwortet Leseanfragen. Auf Wunsch nimmt sie auch Befehle vom Bus an, siehe [Steuern vom Bus](#steuern-vom-bus); ab Werk ist das ausgeschaltet.
+Die Instanz sendet die Werte und beantwortet Leseanfragen; das lässt sich je Wert mit dem Haken *Leseanfragen* abschalten. Auf Wunsch nimmt sie auch Befehle vom Bus an, siehe [Steuern vom Bus](#steuern-vom-bus); ab Werk ist das ausgeschaltet.
 
 ### Einrichten
 
@@ -559,6 +559,7 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Gewähltes Programm | vom Bus gewähltes Programm sofort starten |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 | Fertig | mindestens so lange auf Ein (Sekunden), 0 = aus |
+| alle | Leseanfragen beantworten, bei steuerbaren Werten auch Steuern vom Bus erlauben |
 | alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
 | Fortschritt, Zeiten, Temperaturen | Filter „Mindeständerung“, 0 = aus |
 
@@ -570,12 +571,12 @@ Das Zahnrad hat je Aufgabe einen Rahmen: oben Übergabe und Gruppenadresse, daru
 
 ### Steuern vom Bus
 
-Ab Werk werden nur Werte gesendet. Mit dem Schalter *Steuern vom Bus erlauben* unter *Gerät und Anbindung* nimmt die Instanz auch Befehle an. Er gilt für das ganze Gerät und ändert keine Adresse. Steuern lässt sich alles, was Home Connect bei diesem Gerät ändern lässt; die Spalte *Steuern* zeigt es mit „ja“.
+Ab Werk werden nur Werte gesendet. Die Spalte *steuerbar* zeigt mit „ja“, was Home Connect bei diesem Gerät ändern lässt. Bei diesen Werten nimmt die Instanz mit dem Haken *Steuern* auch Befehle an. Der Haken gilt je Wert, steht auch im Zahnrad (*Steuern vom Bus erlauben*) und ändert keine Adresse.
 
 | Eingetragen | Steuern aus | Steuern erlaubt |
 |---|---|---|
 | Wert | ← sendet und antwortet | ⇄ schaltet, sendet und antwortet |
-| Wert und Status | Status ← sendet und antwortet, die Wert-Adresse ruht | Wert → schaltet, Status ← sendet und antwortet |
+| Wert und Status | Status ← sendet und antwortet, die Wert-Adresse ist ohne Funktion und steht ohne Pfeil da | Wert → schaltet, Status ← sendet und antwortet |
 
 Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befehle:
 
