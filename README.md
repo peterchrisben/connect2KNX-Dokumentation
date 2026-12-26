@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 211)
+Aktuelle Version: 1.5 (Build 212)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,9 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-Die Instanz sendet die Werte bei jeder Änderung. Auf Wunsch beantwortet sie auch Leseanfragen und nimmt Befehle vom Bus an, siehe [Steuern vom Bus](#steuern-vom-bus). Beides wird je Wert mit einem Haken eingeschaltet, ab Werk ist es aus.
-
-**Leseanfragen:** Fragt ein Display oder eine Visualisierung nach einem Neustart die Werte ab, muss der Haken *Leseanfragen* bei diesen Werten gesetzt sein, sonst kommt keine Antwort.
+Die Instanz sendet die Werte bei jeder Änderung und beantwortet Leseanfragen; das lässt sich je Wert mit dem Haken *Leseanfragen* abschalten. Was Home Connect ändern lässt, lässt sich auch vom Bus steuern, siehe [Steuern vom Bus](#steuern-vom-bus).
 
 ### Einrichten
 
@@ -561,7 +559,7 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Gewähltes Programm | vom Bus gewähltes Programm sofort starten |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 | Fertig | mindestens so lange auf Ein (Sekunden), 0 = aus |
-| alle | Leseanfragen beantworten, bei steuerbaren Werten auch Steuern vom Bus erlauben |
+| alle | Leseanfragen beantworten, bei steuerbaren Werten auch die Richtung |
 | alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
 | Fortschritt, Zeiten, Temperaturen | Filter „Mindeständerung“, 0 = aus |
 
@@ -573,9 +571,9 @@ Das Zahnrad hat je Aufgabe einen Rahmen: oben Übergabe und Gruppenadresse, daru
 
 ### Steuern vom Bus
 
-Ab Werk werden nur Werte gesendet. Die Spalte *steuerbar* zeigt mit „ja“, was Home Connect bei diesem Gerät ändern lässt. Bei diesen Werten nimmt die Instanz mit dem Haken *Steuern* auch Befehle an. Der Haken gilt je Wert, steht auch im Zahnrad (*Steuern vom Bus erlauben*) und ändert keine Adresse.
+Die Spalte *steuerbar* zeigt mit „ja“, was Home Connect bei diesem Gerät ändern lässt. Mit einer Gruppenadresse lassen sich diese Werte vom Bus schalten. Soll ein Wert nur angezeigt werden, stellt man im Zahnrad die *Richtung* auf „Symcon → KNX“ – wie beim connect2KNX Device. Die Adressen ändern sich dadurch nicht.
 
-| Eingetragen | Steuern aus | Steuern erlaubt |
+| Eingetragen | Symcon → KNX | KNX ↔ Symcon (Vorgabe) |
 |---|---|---|
 | Wert | ← sendet | ⇄ schaltet und sendet |
 | Wert und Status | Status ← sendet, die Wert-Adresse ist ohne Funktion und steht ohne Pfeil da | Wert → schaltet, Status ← sendet |

@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 212 (26.12.2026)
+
+#### Geändert (connect2KNX Appliance)
+- **„Richtung“ statt Haken „Steuern“**, gleich wie im connect2KNX Device: „KNX ↔ Symcon“ ist die Vorgabe, „Symcon → KNX“ sendet nur. Die Auswahl steht im Zahnrad steuerbarer Werte, in der Tabelle zeigt der Pfeil, was gilt. **Achtung:** Steuerbare Werte mit Gruppenadresse lassen sich nach dem Update sofort vom Bus schalten. Wer nur anzeigen will, stellt „Symcon → KNX“ ein.
+- Start/Stopp und Pause/Weiter wirken, sobald eine Gruppenadresse eingetragen und die Zeile aktiv ist.
+- **Leseanfragen beantworten ist ab Werk wieder ein**, auch bei vorhandenen Instanzen – wie in allen anderen Modulen.
+
 ### Build 211 (26.12.2026)
 
 #### Behoben (connect2KNX Appliance)
