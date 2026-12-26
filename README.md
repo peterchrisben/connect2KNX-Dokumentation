@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 207)
+Aktuelle Version: 1.5 (Build 208)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -500,7 +500,7 @@ Je benutzter Gruppenadresse liegt eine *connect2KNX Group Address* unter der Ins
 
 ### Werte
 
-Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das Gerät gerade aus ist.
+Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das Gerät gerade aus ist. Bereich 2 zeigt die Werte von Home Connect. Läuft, Fertig, Fehler, Start möglich, Programmende und Laufzeit bildet das Modul selbst, sie stehen in Bereich 3.
 
 | Wert | Datentyp | Bedeutung |
 |---|---|---|
@@ -518,6 +518,7 @@ Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das G
 | Start möglich | 1.001 | 1, wenn das Gerät verbunden und bereit ist, Fernstart erlaubt ist und niemand am Gerät bedient |
 | Verbunden | 1.001 | 1 = das Gerät ist erreichbar |
 | Aktives Programm | 5.010 / 16.001 | feste Nummer, 0 = keines, oder Name |
+| Gewähltes Programm | 5.010 / 16.001 | das am Gerät gewählte Programm, gleiche Nummern |
 
 Optionen und Einstellungen je Gerät:
 
@@ -555,6 +556,7 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Zeiten | Minuten, Sekunden, Text oder Zahl und Text zusammen; Form des Textes: „1:17 h“, „77 min“, „noch 1:17 h“ |
 | Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern (höchstens 14 Zeichen), die Spalte *So geht er auf den Bus* zeigt, was ankommt |
 | Ein/Aus | umkehren |
+| Gewähltes Programm | vom Bus gewähltes Programm sofort starten |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 | Fertig | mindestens so lange auf Ein (Sekunden), 0 = aus |
 | alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
@@ -568,20 +570,25 @@ Das Zahnrad hat je Aufgabe einen Rahmen: oben Übergabe und Gruppenadresse, daru
 
 ### Steuern vom Bus
 
-Erst mit dem Schalter *Steuern vom Bus erlauben* nimmt die Instanz Befehle an. Angeboten wird nur, was das Gerät in Home Connect kann.
+Ab Werk werden nur Werte gesendet. Mit dem Schalter *Steuern vom Bus erlauben* unter *Gerät und Anbindung* nimmt die Instanz auch Befehle an. Er gilt für das ganze Gerät und ändert keine Adresse. Steuern lässt sich alles, was Home Connect bei diesem Gerät ändern lässt; die Spalte *Steuern* zeigt es mit „ja“.
+
+| Eingetragen | Steuern aus | Steuern erlaubt |
+|---|---|---|
+| Wert | ← sendet und antwortet | ⇄ schaltet, sendet und antwortet |
+| Wert und Status | Status ← sendet und antwortet, die Wert-Adresse ruht | Wert → schaltet, Status ← sendet und antwortet |
+
+Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befehle:
 
 | Befehl | Datentyp | Verhalten |
 |---|---|---|
 | Start/Stopp | 1.017 oder 1.010 | getrennte Adressen: nur eine 1 löst aus; eine Adresse: 1 = Start, 0 = Stopp |
 | Pause/Weiter | 1.017 oder 1.001 | getrennte Adressen: nur eine 1 löst aus; eine Adresse: 1 = Pause, 0 = Weiter |
-| Programm wählen | 5.010 | gleiche Nummern wie „Aktives Programm“; auf Wunsch startet es sofort |
-| Ein/Aus | 1.001 | nur, wenn Home Connect das Gerät schalten lässt; Aus ist je nach Gerät Aus oder Standby |
 
-- **Voraussetzungen von Home Connect:** Am Gerät muss der Fernstart erlaubt sein, und es darf gerade niemand daran bedienen. Die Spalte *möglich* sagt, ob ein Befehl gerade geht und woran es sonst liegt.
-- **Geht ein Befehl nicht, wird er verworfen** und nicht später nachgeholt. Unter der Tabelle steht, was aus dem letzten Befehl geworden ist; auf Wunsch kommen nicht ausgeführte Befehle auch ins Log von Symcon.
-- **Nur Schreib-Telegramme zählen.** Antworten auf Leseanfragen lösen nichts aus. Derselbe Befehl innerhalb von 3 Sekunden zählt einmal, denn Home Connect erlaubt nur 1000 Anfragen am Tag.
-- **Befehle brauchen eigene Gruppenadressen.** Ob das Gerät reagiert hat, zeigen wie bei einem Aktor die Statusadressen.
-- **Sofort starten:** Das Gerät beginnt ohne Rückfrage – beim Kaffeevollautomaten auch ohne Tasse.
+- **Voraussetzungen von Home Connect:** Am Gerät muss der Fernstart erlaubt sein, und es darf gerade niemand daran bedienen. Optionen lassen sich nur ändern, wenn das gewählte Programm sie hat.
+- **Geht ein Befehl nicht, wird er verworfen** und nicht später nachgeholt. Danach geht der echte Wert auf den Bus, damit eine Anzeige nicht falsch stehen bleibt. Unter der Tabelle steht, was aus dem letzten Befehl geworden ist; auf Wunsch kommen nicht ausgeführte Befehle auch ins Log von Symcon.
+- **Nur Schreib-Telegramme zählen.** Antworten auf Leseanfragen lösen nichts aus. Derselbe Befehl innerhalb von 3 Sekunden zählt einmal, bei mehreren Werten schnell hintereinander zählt der letzte, denn Home Connect erlaubt nur 1000 Anfragen am Tag.
+- **Ein/Aus:** Aus ist je nach Gerät Aus oder Standby. Manche Geräte lassen sich über Home Connect nicht schalten.
+- **Gewähltes Programm:** gleiche Nummern wie „Aktives Programm“. Mit *sofort starten* im Zahnrad beginnt das Gerät ohne Rückfrage – beim Kaffeevollautomaten auch ohne Tasse.
 
 ### Gut zu wissen
 

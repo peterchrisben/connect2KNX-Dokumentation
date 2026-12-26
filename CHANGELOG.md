@@ -2,6 +2,21 @@
 
 ## Version 1.5
 
+### Build 208 (26.12.2026)
+
+#### Neu (connect2KNX Appliance)
+- **Alles steuern, was Home Connect ändern lässt**, nicht nur Ein/Aus und Programm: zum Beispiel Kindersicherung, Temperatur, Drehzahl, Stärke oder Füllmenge. Die Spalte „Steuern“ zeigt je Wert, ob es geht (ja / –).
+- **Gewähltes Programm** als eigener Wert, Nummer oder Name. Es ersetzt „Programm wählen“ und bringt die Rückmeldung mit; „sofort starten“ steht im Zahnrad.
+
+#### Geändert (connect2KNX Appliance)
+- **Eine Gruppenadresse genügt zum Senden, Antworten und Schalten**, wie beim connect2KNX Device. Problem: Build 207 verlangte für Befehle eigene Adressen. Lösung: Wer trennen will, trägt zusätzlich eine Status-Adresse ein, dann sendet und antwortet nur diese. Die Adressen aus „Steuern vom Bus“ in Build 207 bitte neu eintragen.
+- **Neue Aufteilung:** Bereich 2 zeigt alle Werte von Home Connect, Bereich 3 die Werte, die das Modul selbst bildet. Eingetragene Adressen und Einstellungen bleiben erhalten.
+- „Leseanfragen beantworten“ und „Steuern vom Bus erlauben“ stehen zusammen in Bereich 1. War das Steuern schon erlaubt, sind nach dem Update auch die vorhandenen Adressen steuerbarer Werte scharf.
+- Wird ein Befehl nicht ausgeführt, geht sofort der echte Wert auf den Bus. Kommen mehrere Werte schnell hintereinander, zählt der letzte.
+
+#### Behoben (connect2KNX Appliance)
+- Problem: Meldete ein Gerät kurz „Unknown“ als Programm, bekam das eine Nummer und stand in der Liste. Lösung: Es gilt als kein Programm (0).
+
 ### Build 207 (26.12.2026)
 
 #### Neu (connect2KNX Appliance)
