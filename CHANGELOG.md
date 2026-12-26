@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 213 (26.12.2026)
+
+#### Geändert (connect2KNX Address Book)
+- **Formular klarer gegliedert:** je Aufgabe ein Rahmen. Export: Inhalt, Datei, Anleitung für die ETS. Import: Datei einlesen, Änderungen, Anleitung, Liste leeren. Problem: Lange Texte und Knöpfe standen durcheinander, auf den ersten Blick war nichts zu erkennen. Lösung: Erklärungen sind kürzer und zugeklappt, was wichtig ist, bleibt sichtbar.
+- Fehlende Adressen (verwendet, aber nicht im Adressbuch) haben einen eigenen Rahmen, der nur erscheint, wenn welche fehlen.
+- „Namen für neue Gruppenadressen“ zeigt ein Beispiel in der Überschrift, „Gruppenadressen“ die Anzahl.
+
+#### Behoben (connect2KNX Address Book)
+- Problem: Im Zahnrad einer Adresse ohne Datentyp stand rot „Aktueller Wert „–“ ist nicht verfügbar“, und nach der Auswahl „ohne Datentyp“ fehlte der Strich in der Liste. Lösung: Im Zahnrad ist gleich „ohne Datentyp“ ausgewählt, der Strich in der Liste bleibt.
+
 ### Build 212 (26.12.2026)
 
 #### Geändert (connect2KNX Appliance)
@@ -384,12 +394,12 @@
 
 ### Build 166 (23.12.2026)
 
-#### Geändert (connect2KNX KNX-Adressbuch)
+#### Geändert (connect2KNX Address Book)
 - **Fenster „Mehrfach verwendete Gruppenadressen“ breiter** (Bild 23.12.2026, 16:45) – Problem: In der Spalte „Wofür“ war „KNX-Instanz von Symcon – weiter…“ abgeschnitten. Lösung: Fenster 1300 statt 1000 Pixel, „Datentyp“ 260, „Verwendet in“ 380 Pixel, „Wofür“ bekommt den Rest. Die Texte heißen dort jetzt kurz „Symcon KNX-Instanz“ und „Symcon KNX-Instanz – Rückmeldeadresse“.
 
 ### Build 165 (23.12.2026)
 
-#### Neu (connect2KNX KNX-Adressbuch)
+#### Neu (connect2KNX Address Book)
 - **Knopf „Mehrfach verwendet? …“** (Idee 23.12.2026, Bild „Entwurf_Mehrfach_verwendet“) – Problem: Ob irgendwo im Projekt eine Gruppenadresse mit verschiedenen Datentypen verwendet wird, sah man nur, wenn man die Adresse zufällig eintrug oder einzeln über „Wo verwendet? …“ nachsah. Lösung: Der Knopf neben „Wo verwendet? …“ geht einmal durch alle Instanzen dieser Bibliothek und die KNX-Instanzen von Symcon (samt weiteren Rückmeldeadressen) und zeigt zwei Listen:
   - **Verschiedene Datentypen** (rot, „das ist ein Fehler“): eine Gruppenadresse – ein Datentyp, wie in der ETS.
   - **Gleicher Datentyp** („das ist erlaubt“): nur zur Übersicht.
