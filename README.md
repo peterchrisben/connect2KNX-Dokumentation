@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 202)
+Aktuelle Version: 1.5 (Build 203)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -10,7 +10,7 @@ connect2KNX macht Geräte aus Symcon zu Teilnehmern am KNX-Bus. Die Bibliothek e
 - **[connect2KNX RGBW Actuator](#connect2knx-rgbw-actuator)** – RGB(W)-Aktor: der RGB/RGBW-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Tunable White Actuator](#connect2knx-tunable-white-actuator)** – ein Tunable-White-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Clock](#connect2knx-clock)** – Uhrzeitgeber: Uhrzeit und Datum auf den Bus
-- **[connect2KNX Appliance Connector](#connect2knx-appliance-connector)** – Hausgeräte aus Home Connect (Waschmaschine, Trockner, Backofen, Kaffeevollautomat …) für das connect2KNX Device übersetzen
+- **[connect2KNX Appliance](#connect2knx-appliance)** – Hausgeräte aus Home Connect: Waschmaschine, Trockner, Backofen, Kaffeevollautomat …
 - **[connect2KNX Weather Station](#connect2knx-weather-station)** – Wetterstation: Messwerte aus beliebigen Quellen, Dämmerung und Schwellwerte
 - **[connect2KNX Variable](#connect2knx-variable)** – eine beliebige Variable mit einer Gruppenadresse verbinden
 - **[connect2KNX Device](#connect2knx-device)** – ein ganzes Gerät in Symcon (Player, Wallbox, Zähler …) mit dem Bus verbinden
@@ -50,7 +50,7 @@ Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dim
 - [Sendeversatz bei zyklischem Senden](#sendeversatz-bei-zyklischem-senden-alle-geräte)
 - [Wenn das Gateway nicht antwortet](#wenn-das-gateway-nicht-antwortet-alle-geräte-direkt-am-gateway)
 - [connect2KNX Clock](#connect2knx-clock)
-- [connect2KNX Appliance Connector](#connect2knx-appliance-connector)
+- [connect2KNX Appliance](#connect2knx-appliance)
 - [connect2KNX Weather Station](#connect2knx-weather-station)
 - [connect2KNX Variable](#connect2knx-variable)
 - [connect2KNX Device](#connect2knx-device)
@@ -483,32 +483,20 @@ Unter *Überblick* steht der nächste Abgleich, die Variable *Zuletzt gesendet* 
 
 Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzeitgeber schreibt in eine Zahl-Variable den Zeitstempel und in eine Text-Variable die Zeit lesbar (`14:35:20`, `07.12.2026`). Kommt auf dem Bus nicht das Richtige an, die Anbindung *Direkt am KNX-Gateway* nehmen – dort baut der Uhrzeitgeber die Telegramme selbst.
 
-## connect2KNX Appliance Connector
+## connect2KNX Appliance
 
-Die Instanz **connect2KNX Appliance Connector** macht ein Hausgerät aus dem Symcon-Modul *Home Connect* bereit für KNX – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Der Connector übersetzt sie in saubere Werte. Verbunden werden sie wie jedes andere Gerät mit einem [connect2KNX Device](#connect2knx-device); nur dort stehen Gruppenadressen.
+Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-**Stand Build 202: nur anzeigen.** Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+**Stand Build 203: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
 
 ### Einrichten
 
-1. Instanz *connect2KNX Appliance Connector* anlegen und unter *Gerät* das **Home-Connect-Gerät** wählen. Der Gerätetyp wird erkannt.
-2. In *Zustand und Programm* und *Optionen des Geräts* die Haken bei den Werten setzen, die gebraucht werden. Daneben steht, was das Gerät gerade meldet. Im Zahnrad der Zeile einstellen, wie der Wert übergeben wird.
-3. *Änderungen übernehmen*. Unter *Übergabe an das Device* steht jetzt, was ankommt.
-4. **Device anlegen**, danach **Device öffnen**.
-5. Im Device **Connector übernehmen**, bei den Zeilen die Gruppenadressen eintragen und *Änderungen übernehmen*.
+1. Instanz *connect2KNX Appliance* anlegen und das KNX-Gateway wählen.
+2. Unter *Gerät und Anbindung* das **Home-Connect-Gerät** wählen. Der Gerätetyp wird erkannt, die Tabellen zeigen die Werte dieses Geräts und was es gerade meldet.
+3. Im Zahnrad einer Zeile die **Gruppenadresse** eintragen oder mit *Auswählen* aus dem Adressbuch holen und einstellen, wie der Wert auf den Bus geht. Mit der ersten Adresse wird die Zeile *Aktiv*.
+4. *Änderungen übernehmen*. **Werte senden** schickt zum Testen alles einmal auf den Bus.
 
-Im Objektbaum steht danach ein normales Device mit seinen Group Address, ganz unten darin der Connector:
-
-```
-Waschmaschine (connect2KNX Device)
-├─ Ein/Aus
-├─ Betriebszustand
-├─ Restzeit
-└─ connect2KNX Appliance Connector
-   └─ Variablen der genutzten Werte
-```
-
-Die Variablen unter dem Connector sind die Quelle für das Device. Sie werden ausgeblendet angelegt und erscheinen deshalb nicht in der Visualisierung. Der Connector darf im Objektbaum auch woanders liegen, die Verbindung bleibt bestehen.
+Je benutzter Gruppenadresse liegt eine *connect2KNX Group Address* unter der Instanz und zeigt, was zuletzt auf dem Bus war – wie beim connect2KNX Device. Die Anbindung geht direkt über das KNX-Gateway, nicht über KNX-Instanzen.
 
 ### Werte
 
@@ -557,7 +545,7 @@ Optionen und Einstellungen je Gerät:
 
 Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 
-### Zahnrad: wie ein Wert übergeben wird
+### Zahnrad: wie ein Wert auf den Bus geht
 
 | Art | Einstellungen |
 |---|---|
@@ -566,17 +554,17 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Ein/Aus | umkehren |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 
-Zahl und Text sind getrennte Variablen, Minuten und Sekunden auch. Der Datentyp einer Variable ändert sich dadurch nie, wenn im Device schon eine Gruppenadresse eingetragen ist.
+Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. Der Datentyp einer eingetragenen Adresse ändert sich dadurch nie.
 
 **Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. „Aus“ ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
 
 ### Gut zu wissen
 
-- **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann steht *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
-- **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Filter und ohne Verzögerung. Gehört eine Option nicht zum gewählten Programm, bleibt ihr letzter Wert stehen.
+- **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann stehen *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
+- **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Filter und ohne Verzögerung. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
 - **Programmende** ist eine Prognose des Geräts. Kleine Sprünge bis zwei Minuten ändern die Uhrzeit nicht. Steht eine Maschine am Schluss länger auf „1 Minute“, rückt die Uhrzeit nach.
-- **Haken wieder entfernt:** Die Variable bleibt erst stehen, damit im Device nichts plötzlich fehlt. **Nicht mehr genutzte löschen …** entfernt sie nach Rückfrage. Archivierte Variablen bleiben immer.
-- **Device gelöscht:** Liegt der Connector darunter, wird er mit gelöscht. Liegt er woanders, meldet er sich mit einem Fehler und einmal im Log, dass sein Device fehlt. Dann *Neu anlegen* oder *Wird nicht mehr gebraucht* wählen.
+- **Haken „Aktiv“ entfernt:** Die Adresse bleibt eingetragen, gesendet wird nichts mehr, und die Group Address darunter verschwindet. Ist ihr Wert archiviert oder liegen eigene Objekte darunter, bleibt sie stehen; der Überblick weist darauf hin.
+- **Dieselbe Adresse in zwei Zeilen:** Bei verschiedenem Datentyp steht es rot im Zahnrad, und die zweite Zeile benutzt die Adresse nicht. Bei gleichem Datentyp bleibt es beim blauen Hinweis.
 
 ## connect2KNX Weather Station
 

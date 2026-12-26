@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 203 (26.12.2026)
+
+#### Neu
+- **connect2KNX Appliance** – ein Hausgerät aus Home Connect auf dem Bus, mit einer Instanz je Gerät. Tabelle mit „Aktiv“, aktuellem Wert und Gruppenadresse; im Zahnrad Adresse, Minuten/Sekunden/Text, Zahl oder Text, eigene Texte und Umkehren. Je benutzter Adresse eine Group Address darunter. Direkt am KNX-Gateway, nicht über KNX-Instanzen. Dieser Stand zeigt nur an, Steuern folgt.
+- connect2KNX Group Address: zeigt bei Zuständen eines Hausgeräts den Klartext statt der Zahl.
+
+#### Entfallen
+- **connect2KNX Appliance Connector** (Build 202) – Problem: Er brauchte ein zusätzliches Device und eigene Variablen, jeder Wert stand doppelt im Objektbaum. Bestehende Instanzen löschen.
+- „Connector übernehmen“ im connect2KNX Device – das Device ist wieder auf dem Stand von Build 201.
+
 ### Build 202 (26.12.2026)
 
 #### Neu

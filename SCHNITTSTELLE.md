@@ -182,7 +182,6 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 | Easee Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `mode`, `status`, `state`, `number` – Wertelisten bei Status, Phasenwahl, Strombegrenzung und Phasenmodus |
 | Easee Equalizer | Stromzähler | Version 1 | `power`, `energy` |
 | Alfen Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `temperature`, `mode`, `status`, `state`, `number`, `text` – Wertelisten bei Status, Phasenwahl und Phasen |
-| connect2KNX Appliance Connector | Hausgerät (Waschmaschine, Trockner …) | Version 1 | `state`, `status`, `text`, `number`, `temperature`, `level`, `counter`, meist mit eigenem `dpt` – Wertelisten bei Zustand, Programm und Listen |
 
 Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 145230), dann kommt das Modul in die Liste – und erfährt, wenn sich an der Schnittstelle etwas ändert.
 - **Ändert ein Modul später seine Angaben** (andere Rolle, anderer eigener Datentyp, Variable nicht mehr genannt), bemerkt connect2KNX Device das beim Öffnen seines Formulars (ab Build 172): Zeilen mit Gruppenadresse bleiben, wie sie sind, und bekommen einen Hinweis im Überblick und im Zahnrad; Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag. Für Modul-Autoren heißt das: Eine geänderte Rolle bricht beim Nutzer nichts, gehört aber ins Changelog des Moduls.
