@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 209)
+Aktuelle Version: 1.5 (Build 210)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,9 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-Die Instanz sendet die Werte und beantwortet Leseanfragen; das lässt sich je Wert mit dem Haken *Leseanfragen* abschalten. Auf Wunsch nimmt sie auch Befehle vom Bus an, siehe [Steuern vom Bus](#steuern-vom-bus); ab Werk ist das ausgeschaltet.
+Die Instanz sendet die Werte bei jeder Änderung. Auf Wunsch beantwortet sie auch Leseanfragen und nimmt Befehle vom Bus an, siehe [Steuern vom Bus](#steuern-vom-bus). Beides wird je Wert mit einem Haken eingeschaltet, ab Werk ist es aus.
+
+**Leseanfragen:** Fragt ein Display oder eine Visualisierung nach einem Neustart die Werte ab, muss der Haken *Leseanfragen* bei diesen Werten gesetzt sein, sonst kommt keine Antwort.
 
 ### Einrichten
 
@@ -575,8 +577,10 @@ Ab Werk werden nur Werte gesendet. Die Spalte *steuerbar* zeigt mit „ja“, wa
 
 | Eingetragen | Steuern aus | Steuern erlaubt |
 |---|---|---|
-| Wert | ← sendet und antwortet | ⇄ schaltet, sendet und antwortet |
-| Wert und Status | Status ← sendet und antwortet, die Wert-Adresse ist ohne Funktion und steht ohne Pfeil da | Wert → schaltet, Status ← sendet und antwortet |
+| Wert | ← sendet | ⇄ schaltet und sendet |
+| Wert und Status | Status ← sendet, die Wert-Adresse ist ohne Funktion und steht ohne Pfeil da | Wert → schaltet, Status ← sendet |
+
+Wer sendet, beantwortet auch die Leseanfragen, wenn der Haken *Leseanfragen* gesetzt ist.
 
 Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befehle:
 
@@ -595,7 +599,7 @@ Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befe
 
 - **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann stehen *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
 - **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Verzögerung – außer im Zahnrad ist ein Filter eingestellt. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
-- **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange gleich geblieben ist. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
+- **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange unverändert geblieben ist. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
 - **Mindeständerung:** Manche Geräte melden den Fortschritt jede Sekunde. Mit 10 % geht nur noch jeder zehnte Schritt auf den Bus. 0 % und 100 %, bei Zeiten die 0 und der Endwert der Laufzeit gehen immer raus.
 - **„Fertig“ nur kurz:** Ein Kaffeevollautomat meldet „Fertig“ oft nur für einen Augenblick. Mit *Mindestens auf Ein* bleibt es so lange stehen, dass eine Anzeige es zeigt; startet vorher ein neues Programm, geht es sofort auf Aus.
 - **Von Home Connect noch nicht übernommen:** Meldet das Gerät Variablen, die dieses Modul nicht kennt, stehen sie im Formular in einem eigenen Bereich. Ein Bild davon im Forum hilft, sie zu ergänzen.

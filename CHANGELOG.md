@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 210 (26.12.2026)
+
+#### Geändert (connect2KNX Appliance)
+- **Leseanfragen beantworten ist ab Werk aus**, auch bei vorhandenen Instanzen. Wer Werte vom Bus abfragt, setzt den Haken *Leseanfragen* beim jeweiligen Wert. Gesendet wird weiter bei jeder Änderung.
+- Zahnrad: Die beiden Schalter stehen untereinander, der Text zum Filter „Unverändert seit“ ist klarer.
+
 ### Build 209 (26.12.2026)
 
 #### Geändert (connect2KNX Appliance)
