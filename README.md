@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 205)
+Aktuelle Version: 1.5 (Build 206)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-**Stand Build 205: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+**Stand Build 206: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
 
 ### Einrichten
 
@@ -554,11 +554,13 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern (höchstens 14 Zeichen), die Spalte *So geht er auf den Bus* zeigt, was ankommt |
 | Ein/Aus | umkehren |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
+| Fertig | mindestens so lange auf Ein (Sekunden), 0 = aus |
 | alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
+| Fortschritt, Zeiten, Temperaturen | Filter „Mindeständerung“, 0 = aus |
 
 Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. Der Datentyp einer eingetragenen Adresse ändert sich dadurch nie. Wird *Übergeben als* umgestellt, wird die Adresse des Felds geleert, das nicht mehr dazugehört.
 
-Unten im Zahnrad steht bei den meisten Werten eine kurze **Erklärung**, was der Wert bedeutet.
+Das Zahnrad hat je Aufgabe einen Rahmen: oben Übergabe und Gruppenadresse, darunter *Optionen*, *Nummern und Texte*, *Filter* und die *Erklärung*, was der Wert bedeutet. Der Stand steht in der Überschrift („Filter – ab 10 %“); wo nichts eingestellt ist, bleibt der Rahmen zu.
 
 **Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. „Aus“ ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
 
@@ -567,6 +569,9 @@ Unten im Zahnrad steht bei den meisten Werten eine kurze **Erklärung**, was der
 - **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann stehen *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
 - **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Verzögerung – außer im Zahnrad ist ein Filter eingestellt. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
 - **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange gleich geblieben ist. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
+- **Mindeständerung:** Manche Geräte melden den Fortschritt jede Sekunde. Mit 10 % geht nur noch jeder zehnte Schritt auf den Bus. 0 % und 100 %, bei Zeiten die 0 und der Endwert der Laufzeit gehen immer raus.
+- **„Fertig“ nur kurz:** Ein Kaffeevollautomat meldet „Fertig“ oft nur für einen Augenblick. Mit *Mindestens auf Ein* bleibt es so lange stehen, dass eine Anzeige es zeigt; startet vorher ein neues Programm, geht es sofort auf Aus.
+- **Von Home Connect noch nicht übernommen:** Meldet das Gerät Variablen, die dieses Modul nicht kennt, stehen sie im Formular in einem eigenen Bereich. Ein Bild davon im Forum hilft, sie zu ergänzen.
 - **Laufzeit** beginnt bei 0, wenn „Läuft“ auf Ein geht, und bleibt nach „Fertig“ oder einem Abbruch bis zum nächsten Start stehen. Pausen zählen mit. Ist das Gerät zwischendurch nicht verbunden, bleibt sie stehen und zählt danach vom alten Start weiter; nach mehr als einer Stunde gilt es als neues Programm. *Gesamtlaufzeit (geschätzt)* kommt dagegen vom Gerät und zählt bei manchen herunter wie die Restzeit.
 - **„Fertig“** kann ein Gerät auch nach einem Abbruch melden.
 - **Programmende** ist eine Prognose des Geräts. Kleine Sprünge bis zwei Minuten ändern die Uhrzeit nicht. Steht eine Maschine am Schluss länger auf „1 Minute“, rückt die Uhrzeit nach.

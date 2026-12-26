@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 206 (26.12.2026)
+
+#### Neu (connect2KNX Appliance)
+- **Filter „Mindeständerung“** bei Fortschritt, Zeiten und Temperaturen, Vorgabe 0 = aus. Problem: Ein Kaffeevollautomat meldet den Fortschritt fast jede Sekunde, rund 65 Telegramme je Kaffee. Anfang und Ende gehen immer raus.
+- **Mindestdauer für „Fertig“**, Vorgabe 0 = aus. Problem: Manche Geräte melden „Fertig“ nur für einen Augenblick, auf einer Anzeige war es nicht zu sehen.
+- **Bereich „Von Home Connect noch nicht übernommen“:** zeigt Variablen des Geräts, die dieses Modul nicht kennt. Er fehlt, wenn nichts übrig ist.
+
+#### Geändert (connect2KNX Appliance)
+- **Zahnrad mit einem Rahmen je Aufgabe:** Adresse, Optionen, Nummern und Texte, Filter, Erklärung. Der Stand steht in der Überschrift, zugeklappt ist, wo nichts eingestellt ist.
+
 ### Build 205 (26.12.2026)
 
 #### Geändert (connect2KNX Appliance)
