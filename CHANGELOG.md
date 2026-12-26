@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 202 (26.12.2026)
+
+#### Neu
+- **connect2KNX Appliance Connector** – übersetzt ein Hausgerät aus Home Connect in saubere Werte und übergibt sie über die connect2KNX-Schnittstelle an ein connect2KNX Device. Werte werden in Tabellen angehakt, Einheit, Zahl oder Text, eigene Texte und Umkehren stehen im Zahnrad. Unten zeigt eine Liste, was im Device ankommt. „Device anlegen“ erstellt das Device, der Connector rückt darunter. Fehlt das verbundene Device später, meldet er sich. Dieser Stand zeigt nur an, Steuern folgt.
+- **connect2KNX Device:** Liegt ein Appliance Connector darunter und ist noch kein Gerät gewählt, bietet das Formular „Connector übernehmen“ an.
+
+#### Entfallen
+- **connect2KNX Appliance Actuator** (Build 193 bis 201) – ersetzt durch den Appliance Connector. Problem: Mit einem Adressfeld je Wert war das Formular überladen (Waschmaschine über 40 Felder), Zahl und Text standen doppelt. Bestehende Instanzen vor dem Update löschen, Einstellungen werden nicht übernommen.
+
+#### Geändert gegenüber dem Appliance Actuator
+- „Tür offen“ hat den Datentyp 1.019 (Fenster/Tür, 1 = offen) statt 1.009, dort bedeutet 1 „geschlossen“.
+- Das Programmende wird als Text übergeben („18:07“), nicht mehr als Uhrzeit (10.001).
+
 ### Build 201 (25.12.2026)
 
 #### Geändert (alle Aktoren)

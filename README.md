@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 201)
+Aktuelle Version: 1.5 (Build 202)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -10,7 +10,7 @@ connect2KNX macht Geräte aus Symcon zu Teilnehmern am KNX-Bus. Die Bibliothek e
 - **[connect2KNX RGBW Actuator](#connect2knx-rgbw-actuator)** – RGB(W)-Aktor: der RGB/RGBW-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Tunable White Actuator](#connect2knx-tunable-white-actuator)** – ein Tunable-White-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Clock](#connect2knx-clock)** – Uhrzeitgeber: Uhrzeit und Datum auf den Bus
-- **[connect2KNX Appliance Actuator](#connect2knx-appliance-actuator)** – Hausgeräte-Aktor: Waschmaschine, Trockner, Backofen, Kaffeevollautomat … aus Home Connect als KNX-Teilnehmer
+- **[connect2KNX Appliance Connector](#connect2knx-appliance-connector)** – Hausgeräte aus Home Connect (Waschmaschine, Trockner, Backofen, Kaffeevollautomat …) für das connect2KNX Device übersetzen
 - **[connect2KNX Weather Station](#connect2knx-weather-station)** – Wetterstation: Messwerte aus beliebigen Quellen, Dämmerung und Schwellwerte
 - **[connect2KNX Variable](#connect2knx-variable)** – eine beliebige Variable mit einer Gruppenadresse verbinden
 - **[connect2KNX Device](#connect2knx-device)** – ein ganzes Gerät in Symcon (Player, Wallbox, Zähler …) mit dem Bus verbinden
@@ -50,7 +50,7 @@ Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dim
 - [Sendeversatz bei zyklischem Senden](#sendeversatz-bei-zyklischem-senden-alle-geräte)
 - [Wenn das Gateway nicht antwortet](#wenn-das-gateway-nicht-antwortet-alle-geräte-direkt-am-gateway)
 - [connect2KNX Clock](#connect2knx-clock)
-- [connect2KNX Appliance Actuator](#connect2knx-appliance-actuator)
+- [connect2KNX Appliance Connector](#connect2knx-appliance-connector)
 - [connect2KNX Weather Station](#connect2knx-weather-station)
 - [connect2KNX Variable](#connect2knx-variable)
 - [connect2KNX Device](#connect2knx-device)
@@ -483,102 +483,100 @@ Unter *Überblick* steht der nächste Abgleich, die Variable *Zuletzt gesendet* 
 
 Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzeitgeber schreibt in eine Zahl-Variable den Zeitstempel und in eine Text-Variable die Zeit lesbar (`14:35:20`, `07.12.2026`). Kommt auf dem Bus nicht das Richtige an, die Anbindung *Direkt am KNX-Gateway* nehmen – dort baut der Uhrzeitgeber die Telegramme selbst.
 
-## connect2KNX Appliance Actuator
+## connect2KNX Appliance Connector
 
-Die Instanz **connect2KNX Appliance Actuator** (Hausgeräte-Aktor) bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* als KNX-Teilnehmer auf den Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel; der Aktor macht daraus, was ein Taster mit Anzeige oder eine Logik braucht.
+Die Instanz **connect2KNX Appliance Connector** macht ein Hausgerät aus dem Symcon-Modul *Home Connect* bereit für KNX – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Der Connector übersetzt sie in saubere Werte. Verbunden werden sie wie jedes andere Gerät mit einem [connect2KNX Device](#connect2knx-device); nur dort stehen Gruppenadressen.
 
-**Stand Build 195: Der Aktor zeigt nur an.** Er sendet und beantwortet Leseanfragen, vom Bus nimmt er nichts an. Steuern (Ein/Aus, Programm wählen, Start, Stopp, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+**Stand Build 202: nur anzeigen.** Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
 
 ### Einrichten
 
-1. Instanz *connect2KNX Appliance Actuator* anlegen.
-2. Unter *Gerät und Anbindung* das **Home-Connect-Gerät** wählen. Der Aktor erkennt den Gerätetyp („Erkannt: Waschmaschine · verbunden · 8 Programme“) und zeigt nur, was dieses Gerät hat – ein Kühlgerät zum Beispiel hat weder Programm noch Restzeit.
-3. Auf Wunsch den Aktor benennen: **Name dieser Instanz**, daneben **Name vom Gerät übernehmen**.
-4. Bei den Objekten, die gebraucht werden, die Gruppenadresse eintragen oder über *Auswählen* aus dem Adressbuch holen. Rechts neben jedem Feld steht der aktuelle Wert („jetzt: Läuft“).
+1. Instanz *connect2KNX Appliance Connector* anlegen und unter *Gerät* das **Home-Connect-Gerät** wählen. Der Gerätetyp wird erkannt.
+2. In *Zustand und Programm* und *Optionen des Geräts* die Haken bei den Werten setzen, die gebraucht werden. Daneben steht, was das Gerät gerade meldet. Im Zahnrad der Zeile einstellen, wie der Wert übergeben wird.
+3. *Änderungen übernehmen*. Unter *Übergabe an das Device* steht jetzt, was ankommt.
+4. **Device anlegen**, danach **Device öffnen**.
+5. Im Device **Connector übernehmen**, bei den Zeilen die Gruppenadressen eintragen und *Änderungen übernehmen*.
 
-Sind Gruppenadressen eingetragen, stehen Gerät und Anbindung fest – wie beim connect2KNX Device. Für ein anderes Gerät einen neuen Aktor anlegen oder mit **Alle Gruppenadressen löschen …** die Felder leeren.
+Im Objektbaum steht danach ein normales Device mit seinen Group Address, ganz unten darin der Connector:
 
-### Objekte
+```
+Waschmaschine (connect2KNX Device)
+├─ Ein/Aus
+├─ Betriebszustand
+├─ Restzeit
+└─ connect2KNX Appliance Connector
+   └─ Variablen der genutzten Werte
+```
 
-Alle Objekte gehen vom Gerät auf den Bus. Leer lassen, was nicht gebraucht wird.
+Die Variablen unter dem Connector sind die Quelle für das Device. Sie werden ausgeblendet angelegt und erscheinen deshalb nicht in der Visualisierung. Der Connector darf im Objektbaum auch woanders liegen, die Verbindung bleibt bestehen.
 
-| Objekt | Datentyp | Wert |
+### Werte
+
+Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das Gerät gerade aus ist.
+
+| Wert | Datentyp | Bedeutung |
 |---|---|---|
 | Ein/Aus | 1.001 | 1 = eingeschaltet; Standby und Aus = 0 |
-| Betriebszustand als Zahl | 5.010 | 0 Inaktiv, 1 Bereit, 2 Startet später, 3 Läuft, 4 Pause, 5 Eingriff nötig, 6 Fertig, 7 Fehler, 8 Bricht ab |
-| Betriebszustand als Text | 16.001 | derselbe Zustand als Wort |
+| Betriebszustand | 5.010 / 16.001 | 0 Inaktiv, 1 Bereit, 2 Startet später, 3 Läuft, 4 Pause, 5 Eingriff nötig, 6 Fertig, 7 Fehler, 8 Bricht ab |
 | Läuft | 1.001 | 1 bei Läuft, Pause und Eingriff nötig – die Maschine ist belegt |
 | Fertig | 1.001 | 1, solange das Gerät „Fertig“ meldet |
 | Fehler | 1.005 | 1 bei Fehler |
-| Tür offen | 1.009 | 1 = offen; zu und verriegelt = 0 |
+| Tür offen | 1.019 | 1 = offen; zu und verriegelt = 0 |
 | Tür verriegelt | 1.001 | 1 = verriegelt |
-| Restzeit in Minuten | 7.006 | aufgerundet auf volle Minuten |
-| Restzeit als Text | 16.001 | „1:17 h“, „77 min“ oder „noch 1:17 h“ – einstellbar unter *Form des Textes für Zeiten* |
-| Programmende als Uhrzeit | 10.001 | aus der Restzeit gerechnet |
+| Restzeit | 7.006 / 7.005 / 16.001 | Minuten (aufgerundet), Sekunden oder Text |
+| Programmende | 16.001 | Uhrzeit als Text, z. B. „18:07“ |
 | Fortschritt | 5.001 | 0–100 % |
 | Start möglich | 1.001 | 1, wenn das Gerät verbunden und bereit ist, Fernstart erlaubt ist und niemand am Gerät bedient |
 | Verbunden | 1.001 | 1 = das Gerät ist erreichbar |
-| Aktives Programm als Zahl | 5.010 | feste Nummer des Programms, 0 = keines |
-| Aktives Programm als Text | 16.001 | Name des Programms (ein KNX-Text fasst 14 Zeichen) |
+| Aktives Programm | 5.010 / 16.001 | feste Nummer, 0 = keines, oder Name |
 
-**Zahl, Text oder beides:** Betriebszustand, Restzeit und Programm gibt es je als Zahl und als Text. Eingetragen wird nur, was gebraucht wird.
+Optionen und Einstellungen je Gerät:
 
-**Restzeit:** Die Geräte melden sie in Sekunden und teils im Sekundentakt. Auf den Bus geht sie in Minuten und nur, wenn sich die Minute ändert. Nach dem Programmende steht sie auf 0, auch wenn das Gerät den letzten Wert stehen lässt.
-
-**Programmende:** Die Prognose der Geräte schwankt. Die einmal gesendete Uhrzeit bleibt deshalb stehen, bis sie um mehr als zwei Minuten abweicht. Sie ist eine Prognose des Geräts: Niemand weiß vorher, wann es sich wirklich fertig meldet. Steht eine Maschine am Schluss länger auf „1 Minute“ (bei Waschmaschinen üblich, das kann bis zu zehn Minuten dauern), rückt die Uhrzeit alle paar Minuten ein Stück nach.
-
-**Fortschritt nach dem Programmende:** Die Geräte lassen den letzten Wert stehen, auch ausgeschaltet. Der Aktor sendet deshalb während des Laufs den Wert des Geräts und danach – nach Wahl – 100 %, solange das Gerät „Fertig“ meldet (Vorgabe), oder gleich 0 %. Ausgeschaltet oder bereit ist der Fortschritt immer 0 %.
-
-**Nummern der Programme:** Jedes Programm bekommt eine feste Nummer, die im Formular unter *Programm* in einer Tabelle steht. Meldet das Gerät später ein weiteres Programm, bekommt es die nächste freie Nummer – vergebene Nummern ändern sich nie.
-
-### Optionen und Einstellungen
-
-Der Bereich *Optionen und Einstellungen* zeigt, was das gewählte Gerät zusätzlich meldet. Auch diese Objekte gehen nur vom Gerät auf den Bus.
-
-**Nur was das Gerät meldet (ab Build 200).** Ein Feld erscheint, wenn die Home-Connect-Instanz die Variable dazu hat – auch wenn das Gerät gerade aus ist oder die Option nicht zum gewählten Programm gehört (dann fehlt neben dem Feld nur „jetzt: …“). Alles andere, was Home Connect für den Gerätetyp kennt, steht zugeklappt am Ende im Bereich *Von diesem Gerät bisher nicht gemeldet* und lässt sich dort genauso eintragen. Das gilt auch für *Zustand* und *Programm*: Ein Gerät ohne Tür hat dort keine Felder für die Tür. Meldet das Gerät einen Wert später, rückt sein Feld von selbst nach oben. Ein Feld mit eingetragener Gruppenadresse bleibt immer an seinem Platz; fehlt die Variable, steht daneben „vom Gerät nicht gemeldet“.
-
-**Eine Gruppenadresse – ein Datentyp** gilt auch zwischen den Feldern des Aktors: Steht dieselbe Adresse in zwei Feldern mit verschiedenem Datentyp (etwa *Betriebszustand als Text* und *Läuft*), steht es rot unter beiden Feldern, die Instanz meldet den Fehler im Überblick und das zweite Feld benutzt die Adresse nicht. Bei gleichem Datentyp bleibt es beim blauen Hinweis „wird bereits verwendet“.
-
-| Gerät | Objekte | Datentyp |
+| Gerät | Werte | Datentyp |
 |---|---|---|
 | Alle | Kindersicherung, Fernstart erlaubt, Fernbedienung aktiv, Bedienung am Gerät | 1.001 |
-| Alle | Wecker | 7.006 (Minuten) |
-| Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit, Dauer | 7.006 (Minuten) |
-| Waschmaschine | Waschtemperatur | 9.001 (°C) und als Text |
-| | Schleuderdrehzahl | 7.001 (Umdrehungen) und als Text |
+| Alle | Wecker | wie Restzeit |
+| Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit, Dauer | wie Restzeit |
+| Waschmaschine | Waschtemperatur | 9.001 (°C) / 16.001 |
+| | Schleuderdrehzahl | 7.001 / 16.001 |
 | | Vorwäsche, Leiser waschen, varioSpeed, Bügelleicht, Intensiv Plus, Wasser Plus, Spülstopp, Einweichen, Miniload, Bedampfen, i-Dos 1 und 2 aktiv | 1.001 |
-| | Extra Spülen, Antiflecken, Prozessphase | 5.010 (feste Nummer) und als Text |
+| | Extra Spülen, Antiflecken, Prozessphase | 5.010 / 16.001 |
 | | Energieprognose, Wasserprognose | 5.001 |
 | | Beladungsempfehlung | 14.051 (kg) |
 | | i-Dos 1 und 2 Grundmenge | 7.001 (ml) |
-| Trockner | Trockenziel, Feinanpassung, Knitterschutz | 5.010 und als Text |
+| Trockner | Trockenziel, Feinanpassung, Knitterschutz | 5.010 / 16.001 |
 | | Schontrocknen | 1.001 |
-| Kaffeevollautomat | Stärke, Kaffeetemperatur | 5.010 und als Text |
+| Kaffeevollautomat | Stärke, Kaffeetemperatur | 5.010 / 16.001 |
 | | Füllmenge | 7.001 (ml) |
 | | Doppelbezug | 1.001 |
-| | Getränkezähler, Heißwasser in ml | 12.001 |
+| | Getränkezähler, Heißwasser | 12.001 |
 | Backofen | Garraumtemperatur, Solltemperatur | 9.001 |
-| | Nachgardauer | 7.006 (Minuten) |
+| | Nachgardauer | wie Restzeit |
 | | Schnellaufheizen, Sabbat-Modus, Innenbeleuchtung | 1.001 |
 | Geschirrspüler | Intensivzone, Glanztrocknen, VarioSpeed Plus, Leise auf Abruf, Halbe Beladung, Extra trocken, Hygiene Plus, Eco-Trocknen, Zeolith-Trocknen | 1.001 |
 
-Ein Waschtrockner bekommt die Objekte von Waschmaschine und Trockner.
+Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 
-**Optionen gehören zum Programm:** Hat das gewählte Programm eine Option nicht, blendet Home Connect ihre Variable aus. Der Aktor sendet dann nichts dafür und beantwortet keine Leseanfrage – neben dem Feld fehlt „jetzt“.
+### Zahnrad: wie ein Wert übergeben wird
 
-**Listen mit fester Nummer:** Unter dem Feld steht, welche Nummer was bedeutet („Nummern: 0 Aus · 1 +1 Spülgang · …“). „Aus“ ist in jeder Liste die 0. Extra Spülen, Feinanpassung, Trockenziel und Stärke haben feste Nummern, die bei jedem gleich sind; bei den übrigen Listen bekommt ein Wert die nächste freie Nummer, sobald das Gerät ihn zum ersten Mal meldet, und behält sie.
+| Art | Einstellungen |
+|---|---|
+| Zeiten | Minuten, Sekunden, Text oder Zahl und Text zusammen; Form des Textes: „1:17 h“, „77 min“, „noch 1:17 h“ |
+| Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern, ein KNX-Text fasst 14 Zeichen |
+| Ein/Aus | umkehren |
+| Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 
-**Ein/Aus als Text:** Ältere Fassungen des Home-Connect-Moduls haben manche Schalter als Text „True“/„False“ angelegt. Der Aktor liest beide Formen und sendet immer 1 Bit.
+Zahl und Text sind getrennte Variablen, Minuten und Sekunden auch. Der Datentyp einer Variable ändert sich dadurch nie, wenn im Device schon eine Gruppenadresse eingetragen ist.
 
-### Gerät nicht verbunden
-
-Manche Geräte trennen sich vom WLAN, wenn sie ausgeschaltet sind. Für den Aktor ist das ein normaler Zustand und kein Fehler: Die Instanz bleibt aktiv, es gibt keine Meldung. *Verbunden* und *Ein/Aus* gehen auf 0, der Betriebszustand auf 0 „Inaktiv“, Restzeit und Fortschritt auf 0; Optionen und Einstellungen ruhen. Ist das Gerät wieder da, laufen die Werte weiter.
+**Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. „Aus“ ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
 
 ### Gut zu wissen
 
-- Nach „Änderungen übernehmen“ und nach dem Start von Symcon sendet der Aktor jeden eingetragenen Wert einmal, danach nur noch bei Änderung. *Alle Werte jetzt senden* unten im Formular schickt alles noch einmal.
-- Über KNX-Instanzen: Der Aktor schreibt in die Variable der gewählten KNX-Instanz – Ein/Aus-Objekte brauchen eine Boolean-Variable, Texte eine Text-Variable, Zahlen eine Zahl.
-- Home Connect ist eine Marke ihres jeweiligen Inhabers. connect2KNX ist ein privates Projekt und steht in keiner Verbindung zum Hersteller.
+- **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann steht *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
+- **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Filter und ohne Verzögerung. Gehört eine Option nicht zum gewählten Programm, bleibt ihr letzter Wert stehen.
+- **Programmende** ist eine Prognose des Geräts. Kleine Sprünge bis zwei Minuten ändern die Uhrzeit nicht. Steht eine Maschine am Schluss länger auf „1 Minute“, rückt die Uhrzeit nach.
+- **Haken wieder entfernt:** Die Variable bleibt erst stehen, damit im Device nichts plötzlich fehlt. **Nicht mehr genutzte löschen …** entfernt sie nach Rückfrage. Archivierte Variablen bleiben immer.
+- **Device gelöscht:** Liegt der Connector darunter, wird er mit gelöscht. Liegt er woanders, meldet er sich mit einem Fehler und einmal im Log, dass sein Device fehlt. Dann *Neu anlegen* oder *Wird nicht mehr gebraucht* wählen.
 
 ## connect2KNX Weather Station
 
