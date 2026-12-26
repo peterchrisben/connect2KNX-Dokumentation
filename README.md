@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 206)
+Aktuelle Version: 1.5 (Build 207)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-**Stand Build 206: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+Die Instanz sendet die Werte und beantwortet Leseanfragen. Auf Wunsch nimmt sie auch Befehle vom Bus an, siehe [Steuern vom Bus](#steuern-vom-bus); ab Werk ist das ausgeschaltet.
 
 ### Einrichten
 
@@ -523,7 +523,7 @@ Optionen und Einstellungen je Gerät:
 
 | Gerät | Werte | Datentyp |
 |---|---|---|
-| Alle | Kindersicherung, Fernstart erlaubt, Fernbedienung aktiv, Bedienung am Gerät | 1.001 |
+| Alle | Kindersicherung, Fernstart erlaubt, Fernbedienung aktiv, Bedienung am Gerät, Innenbeleuchtung | 1.001 |
 | Alle | Wecker | wie Restzeit |
 | Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit (geschätzt), Dauer | wie Restzeit |
 | Waschmaschine | Waschtemperatur | 9.001 (°C) / 16.001 |
@@ -536,12 +536,14 @@ Optionen und Einstellungen je Gerät:
 | Trockner | Trockenziel, Feinanpassung, Knitterschutz | 5.010 / 16.001 |
 | | Schontrocknen | 1.001 |
 | Kaffeevollautomat | Stärke, Kaffeetemperatur | 5.010 / 16.001 |
+| | Heißwassertemperatur | 9.001 (°C) / 16.001 |
+| | Name des eigenen Getränks | 16.001 |
 | | Füllmenge | 7.001 (ml) |
 | | Doppelbezug | 1.001 |
 | | Getränkezähler, Heißwasser | 12.001 |
 | Backofen | Garraumtemperatur, Solltemperatur | 9.001 |
 | | Nachgardauer | wie Restzeit |
-| | Schnellaufheizen, Sabbat-Modus, Innenbeleuchtung | 1.001 |
+| | Schnellaufheizen, Sabbat-Modus | 1.001 |
 | Geschirrspüler | Intensivzone, Glanztrocknen, VarioSpeed Plus, Leise auf Abruf, Halbe Beladung, Extra trocken, Hygiene Plus, Eco-Trocknen, Zeolith-Trocknen | 1.001 |
 
 Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
@@ -563,6 +565,23 @@ Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. De
 Das Zahnrad hat je Aufgabe einen Rahmen: oben Übergabe und Gruppenadresse, darunter *Optionen*, *Nummern und Texte*, *Filter* und die *Erklärung*, was der Wert bedeutet. Der Stand steht in der Überschrift („Filter – ab 10 %“); wo nichts eingestellt ist, bleibt der Rahmen zu.
 
 **Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. „Aus“ ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
+
+### Steuern vom Bus
+
+Erst mit dem Schalter *Steuern vom Bus erlauben* nimmt die Instanz Befehle an. Angeboten wird nur, was das Gerät in Home Connect kann.
+
+| Befehl | Datentyp | Verhalten |
+|---|---|---|
+| Start/Stopp | 1.017 oder 1.010 | getrennte Adressen: nur eine 1 löst aus; eine Adresse: 1 = Start, 0 = Stopp |
+| Pause/Weiter | 1.017 oder 1.001 | getrennte Adressen: nur eine 1 löst aus; eine Adresse: 1 = Pause, 0 = Weiter |
+| Programm wählen | 5.010 | gleiche Nummern wie „Aktives Programm“; auf Wunsch startet es sofort |
+| Ein/Aus | 1.001 | nur, wenn Home Connect das Gerät schalten lässt; Aus ist je nach Gerät Aus oder Standby |
+
+- **Voraussetzungen von Home Connect:** Am Gerät muss der Fernstart erlaubt sein, und es darf gerade niemand daran bedienen. Die Spalte *möglich* sagt, ob ein Befehl gerade geht und woran es sonst liegt.
+- **Geht ein Befehl nicht, wird er verworfen** und nicht später nachgeholt. Unter der Tabelle steht, was aus dem letzten Befehl geworden ist; auf Wunsch kommen nicht ausgeführte Befehle auch ins Log von Symcon.
+- **Nur Schreib-Telegramme zählen.** Antworten auf Leseanfragen lösen nichts aus. Derselbe Befehl innerhalb von 3 Sekunden zählt einmal, denn Home Connect erlaubt nur 1000 Anfragen am Tag.
+- **Befehle brauchen eigene Gruppenadressen.** Ob das Gerät reagiert hat, zeigen wie bei einem Aktor die Statusadressen.
+- **Sofort starten:** Das Gerät beginnt ohne Rückfrage – beim Kaffeevollautomaten auch ohne Tasse.
 
 ### Gut zu wissen
 

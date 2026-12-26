@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 207 (26.12.2026)
+
+#### Neu (connect2KNX Appliance)
+- **Steuern vom Bus:** Start/Stopp und Pause/Weiter (eine Adresse oder zwei getrennte), Programm wählen (auf Wunsch mit sofortigem Start) und Ein/Aus, wo Home Connect es schalten lässt. Ab Werk aus, der Schalter „Steuern vom Bus erlauben“ gibt es frei.
+- Die Tabelle sagt, ob ein Befehl gerade möglich ist und woran es sonst liegt, darunter steht das Ergebnis des letzten Befehls. Nicht ausgeführte Befehle kommen auf Wunsch ins Log von Symcon.
+- Neue Werte: Innenbeleuchtung bei allen Geräten, beim Kaffeevollautomaten Heißwassertemperatur und Name des eigenen Getränks.
+
+#### Geändert (connect2KNX Appliance)
+- Bereich „Von Home Connect noch nicht übernommen“: OptionSlotUsed, OptionBaseBeverage, OptionBaseProgram und OptionProgramName stehen dort nicht mehr, sie sind bewusst weggelassen.
+
 ### Build 206 (26.12.2026)
 
 #### Neu (connect2KNX Appliance)
