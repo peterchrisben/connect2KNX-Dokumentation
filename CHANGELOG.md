@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 205 (26.12.2026)
+
+#### Geändert (connect2KNX Appliance)
+- **Nummern und Texte:** neue Spalte „So geht er auf den Bus“, die bisherige heißt „Eigener Text“. Problem: Ein KNX-Text fasst 14 Zeichen, was darüber hinausging, wurde ohne Hinweis abgeschnitten – auch bei langen Namen vom Gerät. Ein eigener Text mit mehr als 14 Zeichen wird rot.
+
+#### Behoben
+- Problem: Beim Modul-Update konnte „Fatal error … json_decode()“ aus connect2KNX Group Address im Log stehen, wenn die Instanz darüber schneller geladen war; das Hausgerät lief dann erst nach einer Minute weiter. Lösung: Die Group Address prüft, ob sie schon bereit ist, das Hausgerät holt das Einrichten nach.
+
 ### Build 204 (26.12.2026)
 
 #### Neu (connect2KNX Appliance)

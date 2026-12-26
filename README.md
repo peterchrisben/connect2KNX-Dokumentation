@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 204)
+Aktuelle Version: 1.5 (Build 205)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-**Stand Build 204: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+**Stand Build 205: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
 
 ### Einrichten
 
@@ -551,7 +551,7 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Art | Einstellungen |
 |---|---|
 | Zeiten | Minuten, Sekunden, Text oder Zahl und Text zusammen; Form des Textes: „1:17 h“, „77 min“, „noch 1:17 h“ |
-| Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern, ein KNX-Text fasst 14 Zeichen |
+| Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern (höchstens 14 Zeichen), die Spalte *So geht er auf den Bus* zeigt, was ankommt |
 | Ein/Aus | umkehren |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 | alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
