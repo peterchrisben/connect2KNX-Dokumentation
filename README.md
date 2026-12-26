@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 203)
+Aktuelle Version: 1.5 (Build 204)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -487,7 +487,7 @@ Symcon bildet die Zeit-Datentypen je nach Version unterschiedlich ab. Der Uhrzei
 
 Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul *Home Connect* auf den KNX-Bus – Waschmaschine, Trockner, Geschirrspüler, Backofen, Kaffeevollautomat und andere. Das Home-Connect-Modul führt die meisten Werte als Text mit einem langen Schlüssel und Zeiten in Sekunden. Hier wird daraus, was am Bus gebraucht wird. Eine Instanz je Gerät genügt.
 
-**Stand Build 203: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
+**Stand Build 204: nur anzeigen.** Die Instanz sendet und beantwortet Leseanfragen. Steuern vom Bus (Ein/Aus, Programm wählen, Start, Pause) folgt und wird dann erst mit einem eigenen Schalter erlaubt.
 
 ### Einrichten
 
@@ -513,6 +513,7 @@ Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das G
 | Tür verriegelt | 1.001 | 1 = verriegelt |
 | Restzeit | 7.006 / 7.005 / 16.001 | Minuten (aufgerundet), Sekunden oder Text |
 | Programmende | 16.001 | Uhrzeit als Text, z. B. „18:07“ |
+| Laufzeit | 7.006 / 7.005 / 16.001 | tatsächliche Dauer von „Läuft“ bis „Fertig“ oder Abbruch, vom Modul gezählt |
 | Fortschritt | 5.001 | 0–100 % |
 | Start möglich | 1.001 | 1, wenn das Gerät verbunden und bereit ist, Fernstart erlaubt ist und niemand am Gerät bedient |
 | Verbunden | 1.001 | 1 = das Gerät ist erreichbar |
@@ -524,7 +525,7 @@ Optionen und Einstellungen je Gerät:
 |---|---|---|
 | Alle | Kindersicherung, Fernstart erlaubt, Fernbedienung aktiv, Bedienung am Gerät | 1.001 |
 | Alle | Wecker | wie Restzeit |
-| Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit, Dauer | wie Restzeit |
+| Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit (geschätzt), Dauer | wie Restzeit |
 | Waschmaschine | Waschtemperatur | 9.001 (°C) / 16.001 |
 | | Schleuderdrehzahl | 7.001 / 16.001 |
 | | Vorwäsche, Leiser waschen, varioSpeed, Bügelleicht, Intensiv Plus, Wasser Plus, Spülstopp, Einweichen, Miniload, Bedampfen, i-Dos 1 und 2 aktiv | 1.001 |
@@ -553,15 +554,21 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern, ein KNX-Text fasst 14 Zeichen |
 | Ein/Aus | umkehren |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
+| alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
 
-Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. Der Datentyp einer eingetragenen Adresse ändert sich dadurch nie.
+Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. Der Datentyp einer eingetragenen Adresse ändert sich dadurch nie. Wird *Übergeben als* umgestellt, wird die Adresse des Felds geleert, das nicht mehr dazugehört.
+
+Unten im Zahnrad steht bei den meisten Werten eine kurze **Erklärung**, was der Wert bedeutet.
 
 **Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. „Aus“ ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
 
 ### Gut zu wissen
 
 - **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann stehen *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
-- **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Filter und ohne Verzögerung. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
+- **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Verzögerung – außer im Zahnrad ist ein Filter eingestellt. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
+- **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange gleich geblieben ist. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
+- **Laufzeit** beginnt bei 0, wenn „Läuft“ auf Ein geht, und bleibt nach „Fertig“ oder einem Abbruch bis zum nächsten Start stehen. Pausen zählen mit. Ist das Gerät zwischendurch nicht verbunden, bleibt sie stehen und zählt danach vom alten Start weiter; nach mehr als einer Stunde gilt es als neues Programm. *Gesamtlaufzeit (geschätzt)* kommt dagegen vom Gerät und zählt bei manchen herunter wie die Restzeit.
+- **„Fertig“** kann ein Gerät auch nach einem Abbruch melden.
 - **Programmende** ist eine Prognose des Geräts. Kleine Sprünge bis zwei Minuten ändern die Uhrzeit nicht. Steht eine Maschine am Schluss länger auf „1 Minute“, rückt die Uhrzeit nach.
 - **Haken „Aktiv“ entfernt:** Die Adresse bleibt eingetragen, gesendet wird nichts mehr, und die Group Address darunter verschwindet. Ist ihr Wert archiviert oder liegen eigene Objekte darunter, bleibt sie stehen; der Überblick weist darauf hin.
 - **Dieselbe Adresse in zwei Zeilen:** Bei verschiedenem Datentyp steht es rot im Zahnrad, und die zweite Zeile benutzt die Adresse nicht. Bei gleichem Datentyp bleibt es beim blauen Hinweis.

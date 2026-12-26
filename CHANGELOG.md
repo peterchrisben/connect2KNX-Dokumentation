@@ -2,6 +2,22 @@
 
 ## Version 1.5
 
+### Build 204 (26.12.2026)
+
+#### Neu (connect2KNX Appliance)
+- **Laufzeit:** tatsächliche Dauer von „Läuft“ bis „Fertig“ oder Abbruch, bleibt bis zum nächsten Start stehen. Problem: Die Gesamtlaufzeit von Home Connect ist nur eine Schätzung und zählt bei manchen Geräten herunter; sie heißt jetzt „Gesamtlaufzeit (geschätzt)“.
+- **Filter je Wert, „Unverändert seit (Sekunden)“**, Vorgabe 0 = aus. Problem: Beim Start ging kurz der Fortschritt vom letzten Programm (100 %) auf den Bus. Mit 3 Sekunden kommt er nicht mehr durch.
+- **Erklärung** unten im Zahnrad: kurz, was der Wert bedeutet und worin er sich von ähnlichen unterscheidet.
+
+#### Geändert (connect2KNX Appliance)
+- Zahnrad: Name und aktueller Wert groß als Überschrift; „Gruppenadresse“ in der Einzahl, wenn es nur ein Feld gibt; „Form des Textes“ nur bei Übergabe als Text.
+- Tabellen ohne eigenen Scrollbalken, sie sind so hoch wie ihr Inhalt.
+- Schleuderdrehzahl und Waschtemperatur stehen einmal da („1400 U/min“ statt „1400 · 1400 U/min“).
+
+#### Behoben (connect2KNX Appliance)
+- Problem: „Übergeben als“ von Zahl auf Text und zurück ließ die alte Adresse im anderen Feld stehen. Lösung: Das Feld, das nicht mehr dazugehört, wird geleert.
+- Problem: Dieselbe Adresse in zwei Feldern eines Zahnrads wurde erst nach dem Übernehmen gemeldet. Lösung: Sie steht sofort rot darunter.
+
 ### Build 203 (26.12.2026)
 
 #### Neu
