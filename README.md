@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 215)
+Aktuelle Version: 1.5 (Build 216)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -910,6 +910,7 @@ Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4
 | Bereich | Inhalt |
 |---|---|
 | 1 · Ablauf | *Standard-Pause* (gilt nach jedem Schritt, der keine eigene *Pause danach* hat; ab Werk 0,5 s), die Liste der Schritte und **Schritt hinzufügen** |
+| 2 · Speichern per Taster (zugeklappt) | Schalter **Speichern vom Bus erlauben** (ab Werk aus), siehe [Szene speichern](#szene-speichern). Die Überschrift nennt, wann zuletzt gespeichert wurde. |
 | Erweitert: Verhalten (zugeklappt) | *Erneutes Auslösen während des Ablaufs*: **Ignorieren** (der Ablauf läuft zu Ende), **Von vorn beginnen** oder **Abbrechen** (nochmal auslösen hält an – auch mit derselben Szenennummer vom Taster). **„Ausführen“ ausschalten** hält eine laufende Szene immer an. Angehalten wird nach dem aktuellen Schritt; schon Ausgeführtes bleibt, *Status* zeigt „Abgebrochen nach Schritt n von m“. Darunter steht, in welchem Szenen-Aktor und unter welcher Nummer die Szene verwendet wird. |
 
 **Schritt hinzufügen** öffnet einen Assistenten. Er fragt, was passieren soll und an welcher Stelle der Schritt eingefügt wird:
@@ -932,11 +933,30 @@ Variablen:
 | Variable | Bedeutung |
 |---|---|
 | Ausführen | Schalter – einschalten startet die Szene. Er bleibt an, solange die Szene läuft, und geht danach von selbst aus. So eignet er sich auch als Schalter für eine Sprachsteuerung. |
-| Status | laufender Schritt bzw. wann die Szene zuletzt lief |
+| Status | laufender Schritt, wann die Szene zuletzt lief oder „Per Bus gespeichert am … um …“ |
 
 Im **Debug** der Szene steht der ganze Ablauf: *Start* mit der Herkunft („in Symcon“, „vom Bus – Szene 1 auf 31/7/250“, „von der Szene „Abend““), jeder *Schritt*, und am Schluss *Ende* – „alle Schritte ausgeführt (6 von 6), Dauer 9,3 s“ bzw. „5 von 6 Schritten ausgeführt, fehlgeschlagen: Schritt 3“ – oder *Stop* bei einem Abbruch. „Ausgeführt“ heißt: Die Szene hat ihren Teil getan; ob das Gerät reagiert hat, weiß sie nicht.
 
 Funktionen für Skripte: `C2KSZ_Run(int $SzenenID): bool` – startet die Szene wie die Variable *Ausführen* (false, wenn sie schon läuft und *Ignorieren* oder *Abbrechen* eingestellt ist). `C2KSZ_Stop(int $SzenenID): bool` – hält einen laufenden Ablauf an (false, wenn nichts lief).
+
+#### Szene speichern
+
+Wie bei einem echten KNX-Aktor: Licht einstellen, Szenen-Taster lange drücken, fertig. Beim nächsten kurzen Druck stellt die Szene genau diesen Zustand wieder ein.
+
+**Voraussetzungen:** Der Schalter *Speichern vom Bus erlauben* ist in der Szene an, die Szenen-Adresse hat DPT 18.001, der Taster ist in der ETS als Szenen-Taster mit Speicherfunktion eingestellt, und der Szenen-Aktor ist *Direkt am KNX-Gateway* angebunden.
+
+| Schritt | Was beim Speichern passiert |
+|---|---|
+| Variable auf einen Wert setzen, ein- oder ausschalten, Text setzen | übernimmt den aktuellen Wert der Variable |
+| KNX-Wert senden | übernimmt den aktuellen Wert der Gruppenadresse, siehe unten |
+| umschalten, erhöhen, verringern, Skript, andere Szene, Auslöser, Szenennummer | bleibt |
+
+- **Kommt ein Ziel mehrmals vor,** ändert sich nur der letzte Schritt, denn der bestimmt, wie es am Ende steht. Pausen und Reihenfolge bleiben immer. Die Spalte *Beim Speichern übernehmen* zeigt es je Schritt.
+- **KNX-Werte:** Zuerst sieht die Szene in Symcon nach (connect2KNX Group Address und KNX-Instanzen von Symcon). Kennt dort niemand den Wert, geht eine Leseanfrage auf den Bus. Kommt in zwei Sekunden keine Antwort, bleibt der alte Wert.
+- **Status-Adresse eines KNX-Schritts (optional):** Auf der Schalt-Adresse antworten viele Aktoren nicht, auf der Status-Adresse schon. Eingetragen wird sie im Assistenten oder mit dem Zahnrad. Nur zum Speichern, gesendet wird dorthin nie.
+- **Während die Szene läuft,** wird nicht gespeichert.
+- **Knopf *Aktuellen Zustand speichern*** im Formular: geht auch ohne Taster und mit ausgeschaltetem Schalter. Ein Fenster zeigt Alt, Neu und die Herkunft jedes Werts, Änderungen sind grün. Gespeichert wird genau das, was dort steht, und erst mit *Speichern*.
+- **Von Hand ändern** geht danach wie immer mit dem Zahnrad. Es gibt je Schritt nur einen Wert, der zuletzt gesetzte gilt.
 
 ### connect2KNX Scene Actuator
 
@@ -951,7 +971,7 @@ So verhält er sich:
 
 - **Szenennummer vom Bus:** Die zugeordnete KNX-Szene läuft ab. Gesendet wird dabei nichts – auch nicht von anderen Szenen-Aktoren und nicht für Szenen, die sie als Schritt startet. Was vom Bus kommt, geht nie zurück auf den Bus.
 - **KNX-Szene in Symcon ausgelöst** (Variable *Ausführen*, `C2KSZ_Run`, Visualisierung, Sprachsteuerung, Schritt einer anderen Szene): Jeder Szenen-Aktor, der sie in seiner Liste hat, sendet ihre Nummer. Steht sie in einem Aktor unter mehreren Nummern, geht die kleinste raus. Das eigene Telegramm, das vom Gateway zurückkommt, startet die Szene nicht noch einmal.
-- **Szene speichern** (DPT 18.001 mit gesetztem obersten Bit) wird nicht unterstützt und nur im Debug vermerkt. Leseanfragen auf die Szenen-Adresse werden nicht beantwortet – Szenen haben keinen Zustand.
+- **Szene speichern** (DPT 18.001 mit gesetztem obersten Bit, langer Druck am Taster) geht an die zugeordnete KNX-Szene, siehe [Szene speichern](#szene-speichern). Über KNX-Instanzen geht das noch nicht: Dort sieht der Aktor nur die Nummer, ein langer Druck kann die Szene deshalb starten. Leseanfragen auf die Szenen-Adresse werden nicht beantwortet – Szenen haben keinen Zustand.
 - Nummern, die in der Liste nicht belegt sind, werden ignoriert.
 
 **Eine Szene gehört zu genau einem Szenen-Aktor.** Auch beim echten KNX hat eine Zentral-Szene ihre eigene Nummer auf ihrer eigenen Adresse – dafür legt man einen eigenen Szenen-Aktor mit eigenen Szenen an, statt eine Raum-Szene doppelt zu verknüpfen. Die Auswahl bietet deshalb nur Szenen an, die keinem anderen Aktor gehören; steht eine Szene trotzdem in zwei Aktoren, meldet die Prüfung das.

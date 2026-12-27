@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 216 (27.12.2026)
+
+#### Neu (connect2KNX Scene, connect2KNX Scene Actuator)
+- **Szene speichern mit dem Taster.** Ein langer Druck am Szenen-Taster (DPT 18.001) nimmt den aktuellen Zustand in die Schritte der Szene auf. Dafür in der Szene unter „2 · Speichern per Taster“ den Schalter „Speichern vom Bus erlauben“ einschalten, ab Werk ist er aus. Geht direkt am KNX-Gateway.
+- **Knopf „Aktuellen Zustand speichern“:** Ein Fenster zeigt je Schritt Alt und Neu und woher der neue Wert kommt. Gespeichert wird erst dort.
+- **KNX-Werte:** Kennt Symcon die Gruppenadresse, kommt der Wert von dort, sonst per Leseanfrage. Ohne Antwort bleibt der alte Wert. Neu ist je KNX-Schritt eine freiwillige Status-Adresse.
+- Die Liste der Schritte zeigt, was beim Speichern übernommen wird. „Status“ meldet „Per Bus gespeichert am … um …“.
+
 ### Build 215 (27.12.2026)
 
 #### Geändert (connect2KNX Device)
