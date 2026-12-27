@@ -2,6 +2,23 @@
 
 ## Version 1.5
 
+### Build 218 (28.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **Feste Werte per Taster.** Problem: Ändert ein Gerät seine Auswahl, etwa Voreinstellungen je nach Betriebsart, standen im Zahnrad Gruppenadressen unter dem falschen Namen, und eine neue Adresse konnte den falschen Wert auslösen. Lösung: Zugeordnet wird nach dem Wert, nicht mehr nach der Reihenfolge. Ein Wert mit Adresse bleibt immer sichtbar, auch wenn das Gerät ihn gerade nicht anbietet. Schon eingerichtete Taster lösen weiter dasselbe aus.
+- **Gelöschte und neu angelegte Variablen.** Problem: Legt ein Gerät eine Variable neu an, war die Zeile gesperrt und die Gruppenadressen mussten neu eingetragen werden. Lösung: Beim Öffnen des Formulars findet das Device die Variable wieder, gespeichert wird mit „Änderungen übernehmen“.
+
+#### Geändert (connect2KNX Device, nur für Module mit connect2KNX-Schnittstelle)
+- **Einheiten:** Schreibweisen wie „Minuten“ oder „Std.“ werden erkannt, dazu MWh, ms und °F. Eine unbekannte Einheit wird nicht mehr geraten, dann wählt man den Datentyp selbst.
+- **Betriebszeiten,** die immer weiter zählen, bekommen einen Zähler mit 4 Byte (12.100 s, 12.101 min, 12.102 h).
+- **Auswahl und Zustand:** Eine Zahl, die der Datentyp nicht kann (z. B. −1 bei 5.010), wird nicht mehr gesendet. Bisher kam eine falsche Zahl an. Das Zahnrad sagt, welche Werte es betrifft.
+- **Dauer mit festen Werten:** Das Zahnrad zeigt, welche Werte das Gerät kennt.
+- **Hinweis „Das Gerät gibt jetzt … an“** kommt nur noch, wenn der eingetragene Datentyp nicht mehr passt, dafür jetzt auch bei geänderter Einheit (kW → W).
+- Prozentwerte über 100 brauchen vom Modul nur noch die Obergrenze.
+
+#### Dokumentation
+- SCHNITTSTELLE.md: Rollentabelle nach Variablentyp, Schreibweise der Einheiten, Prüfliste für Module, Rückfragen der ersten Module eingearbeitet. EMS-ESP Gateway ist in der Liste ergänzt.
+
 ### Build 217 (27.12.2026)
 
 #### Neu (connect2KNX Device, nur für Module mit connect2KNX-Schnittstelle)

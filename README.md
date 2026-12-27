@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 217)
+Aktuelle Version: 1.5 (Build 218)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -826,12 +826,15 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 - **Der Datentyp ist schon passend vorgeschlagen,** auch dort, wo sonst „Bitte wählen“ stünde – etwa bei einem Betriebszustand, der als Zahl gemeldet wird.
 - **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät. Links steht immer die Zahl, die beim gewählten Datentyp auf den Bus geht.
 - **Betriebsart einer Klimaanlage:** Zur Wahl stehen zwei Datentypen. **20.105** ist der KNX-Standard und bei jeder Klimaanlage gleich (0 Auto, 1 Heizen, 3 Kühlen, 9 Nur Lüfter, 14 Trocknen), das Device übersetzt in beide Richtungen. Mit **5.010** gehen die Zahlen des Geräts unverändert auf den Bus. Umstellen leert die Gruppenadressen der Zeile. Kommt mit 20.105 eine Betriebsart vom Bus, die das Gerät nicht hat (z. B. 6 = Aus), passiert nichts, das Debug vermerkt es. Ein- und Ausschalten hat eine eigene Variable.
-- **Werte, die der Datentyp nicht kann:** Zählt ein Gerät mit −1, steht auf dem Bus eine freie Zahl, die das Modul nennt. Das Zahnrad sagt, welche.
+- **Werte, die der Datentyp nicht kann:** Zählt ein Gerät mit −1, steht auf dem Bus eine freie Zahl, die das Modul nennt. Nennt es keine, wird der Wert nicht gesendet. Das Zahnrad sagt, welche Werte es betrifft.
+- **Einheiten:** Kennt connect2KNX die Einheit nicht, wird nichts geraten. Dann steht im Zahnrad „Bitte wählen“, und der Helfer hilft bei der Auswahl.
 - **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
 - **Bekommt ein Modul die Schnittstelle erst später,** übernehmen Zeilen ohne Gruppenadresse beim nächsten Öffnen den passenden Datentyp. Selbst gewählte Datentypen bleiben, gespeichert wird mit „Änderungen übernehmen“.
-- **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
+- **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt und deren Datentyp dadurch nicht mehr passt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
 
-Für Geräte ohne Schnittstelle ändert sich nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.
+**Variable neu angelegt:** Löscht ein Gerät eine Variable und legt sie später neu an, findet das Device sie beim Öffnen des Formulars wieder, mit oder ohne Schnittstelle. Oben steht dann „Wiedergefunden …“. Erst mit „Änderungen übernehmen“ arbeitet die Zeile wieder.
+
+Für Geräte ohne Schnittstelle ändert sich sonst nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.
 
 ### Testen: Werte senden, Werte vom Bus lesen
 
@@ -849,7 +852,7 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in j
 |---|---|---|---|
 | **1 · Wert** | KNX setzt die Variable auf einen Wert, und der aktuelle Wert geht auf den Bus (Display, Visualisierung). Optional mit eigener Status-Adresse; Richtung KNX ↔ Symcon, nur Symcon → KNX oder nur KNX → Symcon | Wert-Objekt (z. B. 5.001) | jeder Variable; nur lesbare Variablen senden nur |
 | **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. „Schritt je Wiederholung“ und „Wiederholen alle“ bestimmen zusammen das Tempo, eine Zeile darunter rechnet es aus („Ergibt 5 % je Sekunde – von 5 auf 100 % in 19 s“); dazu Unter- und Obergrenze. Vorgabe: 1 alle 0,2 s – für Lautstärke gleichmäßig und gut zu treffen, für Helligkeit darf der Schritt größer sein (z. B. 2) | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
-| **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion |
+| **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion. Ein Wert mit Adresse bleibt sichtbar, auch wenn das Gerät ihn gerade nicht anbietet |
 
 Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ, gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten, nur „Ein“ zählt*, *1.017 – Auslöser, jedes Telegramm*. **Energie in kWh:** KNX kennt kWh nur als ganze Zahl (13.013) – aus 0,97 kWh wird auf dem Bus 0, ab 1,0 eine 1. Wer Nachkommastellen braucht, wählt statt 13.013 eine Kommazahl (14.x) und stellt die Einheit am Anzeigegerät ein.
 

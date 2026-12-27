@@ -29,7 +29,7 @@ Symcon macht daraus `<Präfix>_GetKNXDescription($InstanceID)`. Daran erkennt co
 - Hat die Instanz noch nichts anzubieten, gibt sie `''` zurück. Das gilt auch kurz nach einem Symcon-Neustart, wenn dem Modul noch Angaben fehlen: lieber `''` als eine unvollständige Liste. Bei `''` bleibt in connect2KNX alles, wie es war, und es erscheint kein Hinweis.
 - Die Methode gehört in **jede Instanz mit eigenen Variablen**, auch in ein Gateway, das z. B. Störung oder Verbindung anzeigt. Reine Konfiguratoren brauchen sie nicht.
 
-**Variablen behalten, nicht löschen:** Sperrt man im Modul die Steuerung, bleibt die Variable am besten stehen und verliert nur ihre Aktion. Wird sie gelöscht und später neu angelegt, hat sie eine neue ID. Die Gruppenadressen muss der Nutzer dann in connect2KNX neu eintragen.
+**Variablen behalten, nicht löschen:** Sperrt man im Modul die Steuerung, bleibt die Variable am besten stehen und verliert nur ihre Aktion. Wird sie gelöscht und später neu angelegt, hat sie eine neue ID. connect2KNX Device findet sie ab Build 218 über den Ident wieder, aber erst, wenn der Nutzer das Formular öffnet und übernimmt. Bis dahin geht nichts auf den Bus.
 
 connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen des Device, bei der Wahl des Geräts und im Dialog beim Zahnrad. Nie zyklisch, nie beim Start, nie im laufenden Betrieb. Liefert sie nichts, etwas Unbrauchbares oder einen Fehler, behandelt connect2KNX das Gerät wie eines ohne Schnittstelle.
 
@@ -60,7 +60,7 @@ connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen de
 | `name` | Bezeichnung, wenn sie vom Variablennamen abweichen soll (wird noch nicht ausgewertet) |
 | `channel` | Kanal bei Geräten mit mehreren Kanälen, z. B. „Kanal 1“ (wird noch nicht ausgewertet) |
 | `unit`, `max` | Einheit und Obergrenze, falls sie nicht in der Darstellung der Variable stehen, siehe [Welche Rolle nehme ich?](#welche-rolle-nehme-ich) (ab Build 217) |
-| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status`, `mode` und `climate_mode`, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
+| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status`, `mode`, `climate_mode` und `duration`, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
 | `modes` | nur bei `climate_mode`: was die Zahlen für eine Klimaanlage heißen, siehe [Betriebsart einer Klimaanlage](#betriebsart-einer-klimaanlage) |
 | `bus` | Ersatzzahl für Werte, die nicht auf den Bus passen, z. B. `{"-1": 6}`, siehe [Werte, die nicht auf den Bus passen](#werte-die-nicht-auf-den-bus-passen) |
 
@@ -69,7 +69,7 @@ connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen de
 Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 
 - **Richtung:** Hat die Variable eine Aktion, ist sie vom Bus aus bedienbar, und ihr Zustand geht als Status zurück. Ohne Aktion wird sie nur gemeldet.
-- **Feste Werte (Play, Pause …):** Die kommen aus den Optionen der Darstellung der Variable.
+- **Feste Werte per Taster (Play, Pause …):** Die kommen aus `values`, bei Variablen ohne `values` aus den Optionen der Darstellung. `values` nennt immer alle Werte, auch wenn die Darstellung gerade weniger anbietet, z. B. je nach Betriebsart (ab Build 218).
 - **Einheit:** Die steht im Suffix der Darstellung, z. B. W oder kW, Wh oder kWh. Sonst nennt das Modul sie in `unit`, siehe [Einheit und Obergrenze](#einheit-und-obergrenze).
 
 ### Welche Rolle nehme ich?
@@ -108,7 +108,7 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | Farbe (Integer, 0xRRGGBB) | `color` |
 | Farbtemperatur von Licht | `color_temperature` |
 | Zähler, der nur hochzählt: Starts, Tassen, **auch Betriebszeiten**; auch, wenn er jeden Tag wieder bei 0 beginnt | `counter`, bei Zeiten mit `unit` |
-| Dauer oder Timer, bei dem die Zahl selbst die Zeit ist, auch mit festen Auswahlwerten (30 = „30 min“, 60 = „1 h“) | `duration` mit `unit` |
+| Dauer oder Timer, bei dem die Zahl selbst die Zeit ist, auch mit festen Auswahlwerten (30 = „30 min“, 60 = „1 h“) | `duration` mit `unit`; nimmt das Gerät nur bestimmte Werte an, auch mit `values` |
 | andere Auswahl aus einer festen Liste, die man grundsätzlich ändern kann, auch wenn im Text Zeiten stehen (2 = „3 × 3 min“) | `mode` mit `values` |
 | Zustand, der nur gemeldet wird und bei dem das Modul die Bedeutung der Zahlen kennt | `status` mit `values` |
 | °C, das man grundsätzlich vorgeben kann | `setpoint` |
@@ -138,9 +138,9 @@ connect2KNX liest beides aus der Darstellung der Variable (Suffix und Maximum). 
 | `unit` | bei `duration` und bei `counter` für Betriebszeiten immer angeben; sonst, wenn die Darstellung keine Einheit hat. Bei `number` weglassen, auch bei Uhrzeiten | `{ "ident": "OffTimer", "role": "duration", "unit": "min" }` |
 | `max` | ein Prozentwert geht über 100, höchstens bis 255 | `{ "ident": "PowerLimit", "role": "level", "unit": "%", "max": 254 }` |
 
-**Die Einheit muss genau so geschrieben sein:** `s`, `min`, `h`, `W`, `kW`, `Wh`, `kWh`, `A`, `mA`, `V`, `mV`, `%`. Schreibweisen wie „Minuten“, „minutes“ oder „Std.“ rechnet das Modul in `unit` um, sonst nimmt connect2KNX die falsche Einheit an.
+**Die Einheit muss genau so geschrieben sein:** `s`, `min`, `h`, `W`, `kW`, `Wh`, `kWh`, `A`, `mA`, `V`, `mV`, `%`. Dazu kennt connect2KNX ab Build 218 `ms`, `MWh`, `°C`, `°F` und übliche deutsche und englische Schreibweisen wie „Minuten“ oder „hours“. Andere Sprachen rechnet das Modul in `unit` um. Eine unbekannte Einheit wird nicht geraten, dann wählt der Nutzer den Datentyp.
 
-**Zeiten:** Bei `duration` gehen höchstens 65535 auf den Bus, in Minuten sind das 45 Tage. Was immer weiter zählt, z. B. die Betriebszeit einer Heizung, ist deshalb ein `counter`. Auf den Bus geht jeweils die ganze Zahl.
+**Zeiten:** Bei `duration` gehen höchstens 65535 auf den Bus, in Minuten sind das 45 Tage. Was immer weiter zählt, z. B. die Betriebszeit einer Heizung, ist deshalb ein `counter` mit 4 Byte. Auf den Bus geht jeweils die ganze Zahl.
 
 **Schalten und Bedienen**
 
@@ -178,8 +178,8 @@ connect2KNX liest beides aus der Darstellung der Variable (Suffix und Maximum). 
 | `energy` | Energie, Zählerstand | 13.010 (Wh) bzw. 13.013 (kWh), je nach Suffix |
 | `current` / `voltage` | Strom / Spannung | 14.019 / 14.027 |
 | `battery` | Akku in % | Prozent (5.001) |
-| `counter` | Zähler, nur positiv, auch fortlaufende Betriebszeiten | 12.001 |
-| `duration` | Dauer, Timer (ab Build 217) | 7.005 (s), 7.006 (min) bzw. 7.007 (h) |
+| `counter` | Zähler, nur positiv, auch fortlaufende Betriebszeiten | 12.001; mit Zeit 12.100 (s), 12.101 (min), 12.102 (h), ab Build 218 |
+| `duration` | Dauer, Timer (ab Build 217) | 7.002 (ms), 7.005 (s), 7.006 (min) bzw. 7.007 (h) |
 | `number` | sonstige Zahl | nach der Einheit, z. B. Hz oder K (9.002), sonst 14.000 (Kommazahl) bzw. 13.001 (Ganzzahl) |
 | `state` | Zustand Wahr/Falsch, z. B. Kontakt, Bewegung, „Fahrzeug verbunden“ | 1.002 |
 | `status` | Zustand als Zahl, nur gemeldet – z. B. Betriebszustand „Bereit / Lädt / Störung“ | Zählwert (5.010); die Bedeutung der Zahlen kommt aus `values` |
@@ -204,7 +204,7 @@ Ein Zustand wie „Lädt“ oder „Störung“ geht als Zahl auf den Bus. Was d
   "values": { "0": "Kein Fahrzeug", "1": "Bereit", "2": "Lädt", "3": "Störung" } }
 ```
 
-- `values` gehört zu `status`, `mode` und `climate_mode`. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
+- `values` gehört zu `status`, `mode` und `climate_mode`, bei `duration` nur, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
 - connect2KNX zeigt die Liste im Zahnrad der Zeile zum Nachlesen und Abschreiben („0 = Kein Fahrzeug · 1 = Bereit …“). Sie kommt bei jedem Einlesen frisch vom Modul und stimmt deshalb auch nach einer Erweiterung.
 - Am besten liefert das Modul dieselbe Liste, aus der es auch die Darstellung der Variable baut – dann gibt es nur eine Quelle.
 - Unterschied `mode` / `status`: `mode` kann man am Gerät grundsätzlich ändern, auch wenn die Steuerung im Modul gerade nicht freigegeben ist. `status` meldet immer nur.
@@ -236,7 +236,7 @@ Jedes Modul zählt seine Betriebsarten anders, KNX hat dafür feste Zahlen. Mit 
 
 ### Werte, die nicht auf den Bus passen
 
-Eine Auswahl geht als Zahl von 0 bis 255 auf den Bus (5.010). Zählt ein Modul mit einer −1 oder über 255, **muss** es in `bus` eine freie Zahl dafür nennen, sonst kommt auf dem Bus ein falscher Wert an. Am Modul selbst ändert sich nichts:
+Eine Auswahl geht als Zahl von 0 bis 255 auf den Bus (5.010). Zählt ein Modul mit einer −1 oder über 255, **muss** es in `bus` eine freie Zahl dafür nennen, sonst wird dieser Wert nicht gesendet (bis Build 217 kam eine falsche Zahl an). Am Modul selbst ändert sich nichts:
 
 ```json
 { "ident": "Fan", "role": "mode",
@@ -314,12 +314,13 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 | Easee Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `mode`, `status`, `state`, `number` – Wertelisten bei Status, Phasenwahl, Strombegrenzung und Phasenmodus |
 | Easee Equalizer | Stromzähler | Version 1 | `power`, `energy` |
 | Alfen Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `temperature`, `mode`, `status`, `state`, `number`, `text` – Wertelisten bei Status, Phasenwahl und Phasen |
-| EMS-ESP (Bereiche) | Wärmepumpe, Heizkessel, Heizkreis, Warmwasser, Solaranlage … | Version 1, ab Build 26 | `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `level`, `counter`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsarten und Zuständen |
-| Samsung Klima | Klimaanlage | Version 1, ab Build 4 | `climate_mode`, `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsart, Auswahlen und Zuständen |
+| EMS-ESP Gateway | Heizungs-Gateway | Version 1, ab Build 27 | `state`, `text`, `counter` |
+| EMS-ESP (Bereiche) | Wärmepumpe, Heizkessel, Heizkreis, Warmwasser, Solaranlage … | Version 1, ab Build 26, `duration` ab Build 27 | `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `level`, `counter`, `duration`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsarten und Zuständen |
+| Samsung Klima | Klimaanlage | Version 1, ab Build 4, `duration` ab Build 6 | `climate_mode`, `switch`, `mode`, `duration`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsart, Auswahlen und Zuständen |
 
 Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 145230), dann kommt das Modul in die Liste – und erfährt, wenn sich an der Schnittstelle etwas ändert.
 
-**Ändert ein Modul später seine Angaben** (andere Rolle, Variable nicht mehr genannt), bemerkt connect2KNX Device das beim Öffnen seines Formulars (ab Build 172). Zeilen mit Gruppenadresse bleiben, wie sie sind, und bekommen einen Hinweis im Überblick und im Zahnrad. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag. Eine geänderte Rolle bricht beim Nutzer also nichts, gehört aber ins Changelog des Moduls.
+**Ändert ein Modul später seine Angaben** (andere Rolle, andere Einheit, Variable nicht mehr genannt), bemerkt connect2KNX Device das beim Öffnen seines Formulars (ab Build 172). Zeilen mit Gruppenadresse bleiben, wie sie sind, und bekommen einen Hinweis im Überblick und im Zahnrad, wenn der eingetragene Datentyp nicht mehr passt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag. Eine geänderte Rolle bricht beim Nutzer also nichts, gehört aber ins Changelog des Moduls.
 
 ## 8. Änderungen an der Schnittstelle
 
@@ -339,6 +340,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 27.12.2026 | 1 | Neuer Abschnitt „Welche Rolle nehme ich?“ mit Regeln und Tabelle. Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 | 27.12.2026 | 1 | Neue Rolle `duration`, neue Felder `unit` und `max`, `level` auch über 100 %, ab Build 217. Das Feld `dpt` ist nicht mehr nötig und steht nicht mehr in der Beschreibung. Module, die es schon angeben, laufen unverändert weiter. |
 | 27.12.2026 | 1 | Beschreibung vervollständigt: Rollentabelle nach Variablentyp, Schreibweise der Einheiten, fortlaufende Betriebszeiten als `counter`, neue Prüfliste, Rückfragen aus den ersten Prüfungen eingearbeitet. Keine Änderung an der Schnittstelle. Vorhandene Module bitte einmal mit der Prüfliste durchgehen. |
+| 28.12.2026 | 1 | connect2KNX Build 218: `values` auch bei `duration` und als Quelle der festen Werte per Taster, mehr Schreibweisen bei `unit`, `counter` mit Zeit-Einheit wird 12.100 bis 12.102, `max` reicht bei `level` ohne `unit`. Kein vorhandenes Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
 
