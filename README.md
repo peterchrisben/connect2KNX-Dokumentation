@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 214)
+Aktuelle Version: 1.5 (Build 215)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -828,6 +828,7 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 - **Betriebsart einer Klimaanlage:** Zur Wahl stehen zwei Datentypen. **20.105** ist der KNX-Standard und bei jeder Klimaanlage gleich (0 Auto, 1 Heizen, 3 Kühlen, 9 Nur Lüfter, 14 Trocknen), das Device übersetzt in beide Richtungen. Mit **5.010** gehen die Zahlen des Geräts unverändert auf den Bus. Umstellen leert die Gruppenadressen der Zeile. Kommt mit 20.105 eine Betriebsart vom Bus, die das Gerät nicht hat (z. B. 6 = Aus), passiert nichts, das Debug vermerkt es. Ein- und Ausschalten hat eine eigene Variable.
 - **Werte, die der Datentyp nicht kann:** Zählt ein Gerät mit −1, steht auf dem Bus eine freie Zahl, die das Modul nennt. Das Zahnrad sagt, welche.
 - **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
+- **Bekommt ein Modul die Schnittstelle erst später,** übernehmen Zeilen ohne Gruppenadresse beim nächsten Öffnen den passenden Datentyp. Selbst gewählte Datentypen bleiben, gespeichert wird mit „Änderungen übernehmen“.
 - **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
 
 Für Geräte ohne Schnittstelle ändert sich nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.

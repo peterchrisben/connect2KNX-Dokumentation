@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 215 (27.12.2026)
+
+#### Geändert (connect2KNX Device)
+- Problem: Bekam ein Modul die connect2KNX-Schnittstelle erst nach dem Einrichten, behielten auch Zeilen ohne Gruppenadresse ihren alten Datentyp. Lösung: Sie übernehmen beim nächsten Öffnen des Formulars den Vorschlag des Geräts. Zeilen mit Gruppenadresse und selbst gewählte Datentypen bleiben, wie sie sind.
+
+#### Behoben (connect2KNX Device)
+- Zahnrad: Leerzeile unter der Werteliste entfernt.
+
+#### Dokumentation
+- SCHNITTSTELLE.md: Abschnitt „Welche Rolle nehme ich?“, EMS-ESP als weiteres Modul mit Schnittstelle.
+
 ### Build 214 (27.12.2026)
 
 #### Neu
