@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 213)
+Aktuelle Version: 1.5 (Build 214)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -701,6 +701,7 @@ Gewählt wird in zwei Stufen: erst der Haupttyp, dann die Bedeutung – Nummer v
 | 9, 14 – Gleitkomma | Temperatur, Lux, Leistung, Spannung | Zahl |
 | 16 – Text | 14 Zeichen je Telegramm, längere Texte siehe unten | Text |
 | 17 – Szene | 17.001 Szenennummer, 18.001 Szene abrufen | Zahl 1–64 |
+| 20 – Betriebsart | 20.105 Klima/Heizung: 0 Auto, 1 Heizen, 3 Kühlen, 9 Nur Lüfter, 14 Trocknen | Zahl |
 | 232 – Farbe | 232.600 RGB | Zahl (Farbwert) |
 
 Passt der Typ der Variable nicht zum Datentyp, steht das unter *Überblick*.
@@ -823,7 +824,9 @@ Gearbeitet wird mit der Variable, auf die der Link zeigt; Name und Reihenfolge k
 Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2KNX-Schnittstelle. Wählt man so ein Gerät, steht unter der Auswahl ein kleiner Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz **„connect2KNX-Schnittstelle erkannt und genutzt.“** Dasselbe Symbol steht klein ganz vorn in der ersten Zeile des Formulars – so sieht man es auch bei zugeklapptem Bereich.
 
 - **Der Datentyp ist schon passend vorgeschlagen,** auch dort, wo sonst „Bitte wählen“ stünde – etwa bei einem Betriebszustand, der als Zahl gemeldet wird.
-- **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät.
+- **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät. Links steht immer die Zahl, die beim gewählten Datentyp auf den Bus geht.
+- **Betriebsart einer Klimaanlage:** Zur Wahl stehen zwei Datentypen. **20.105** ist der KNX-Standard und bei jeder Klimaanlage gleich (0 Auto, 1 Heizen, 3 Kühlen, 9 Nur Lüfter, 14 Trocknen), das Device übersetzt in beide Richtungen. Mit **5.010** gehen die Zahlen des Geräts unverändert auf den Bus. Umstellen leert die Gruppenadressen der Zeile. Kommt mit 20.105 eine Betriebsart vom Bus, die das Gerät nicht hat (z. B. 6 = Aus), passiert nichts, das Debug vermerkt es. Ein- und Ausschalten hat eine eigene Variable.
+- **Werte, die der Datentyp nicht kann:** Zählt ein Gerät mit −1, steht auf dem Bus eine freie Zahl, die das Modul nennt. Das Zahnrad sagt, welche.
 - **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
 - **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
 
@@ -1010,7 +1013,7 @@ Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben
 
 - **Anderer Datentyp:** Fehler. Unter dem Feld steht rot „Anderer Datentyp: 31/1/1 ist schon bei „Album“ als 16.000 – … eingetragen. Eine Gruppenadresse – ein Datentyp.“ Im connect2KNX Device wird die Adresse mit „OK“ im Zahnrad **nicht übernommen**; ein Fenster zeigt beide Variablen mit ihrem Datentyp und sagt, welche die Adresse behält. Wer zuerst da war, behält sie.
 - **Gleicher Datentyp:** erlaubt, wie in der ETS. Unter dem Feld steht blau „ⓘ 31/1/1 wird bereits verwendet:“, darunter je Stelle eine Zeile („in diesem Device bei „Album““, „in „…“ (Instanz-Nummer)“) und die Empfehlung, je Funktion eine eigene Gruppenadresse zu nehmen. Nichts wird gesperrt. Bei mehr als zwei Stellen zeigt **Wo verwendet? …** im Adressbuch die ganze Liste.
-- **„Gleich“ heißt:** gleicher Haupttyp, bei den 1-Byte-Werten zusätzlich gleiche Skalierung – 5.001 (Prozent) und 5.010 (Zahl 0–255) gelten als verschieden. Bei KNX-Instanzen von Symcon ist nur der Haupttyp bekannt.
+- **„Gleich“ heißt:** gleicher Haupttyp, bei den 1-Byte-Werten zusätzlich gleiche Skalierung – 5.001 (Prozent) und 5.010 (Zahl 0–255) gelten als verschieden, ebenso 20.102 und 20.105. Bei KNX-Instanzen von Symcon ist nur der Haupttyp bekannt.
 - **Im Betrieb:** Steht in einem connect2KNX Device dieselbe Adresse doch mit verschiedenen Datentypen (ältere Einstellungen), wird sie bei keiner der Zeilen benutzt, und der Überblick meldet es. Außerdem wertet kein Modul ein Telegramm aus, dessen Länge nicht zum Datentyp passt.
 - Skripte werden nicht durchsucht; ohne Adressbuch-Instanz sieht ein Modul nur seine eigenen Zeilen.
 

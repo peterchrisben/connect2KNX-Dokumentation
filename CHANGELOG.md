@@ -2,6 +2,22 @@
 
 ## Version 1.5
 
+### Build 214 (27.12.2026)
+
+#### Neu
+- **Datentyp 20.105 (Betriebsart Klima/Heizung)** in connect2KNX Device, connect2KNX Variable und im Address Book.
+
+#### Neu (connect2KNX Device, nur für Module mit connect2KNX-Schnittstelle)
+- **Betriebsart von Klimaanlagen nach KNX-Standard.** Problem: Jedes Modul zählt anders, eine 1 vom Bedienpanel heißt bei einem Gerät Heizen, beim anderen Kühlen. Lösung: Sagt das Modul, was seine Zahlen bedeuten, übersetzt das Device in beide Richtungen auf 20.105. Im Zahnrad lässt sich auf 5.010 umstellen, dann gehen die Zahlen des Geräts unverändert auf den Bus.
+- **Werte, die der Datentyp nicht kann.** Problem: 5.010 kennt nur 0 bis 255, eine −1 kam als 0 an. Lösung: Das Modul kann dafür eine freie Zahl nennen, das Device setzt sie in beide Richtungen um.
+- Die Group Address einer Betriebsart mit 20.105 zeigt Namen statt Zahlen und ist eine Auswahl.
+
+#### Geändert (connect2KNX Device)
+- Die Werteliste im Zahnrad zeigt immer die Zahlen, die beim gewählten Datentyp auf den Bus gehen, und wechselt sofort mit. Der Satz darüber heißt jetzt „Auf dem Bus die Zahlen des Geräts:“.
+
+#### Dokumentation
+- SCHNITTSTELLE.md: neue Rolle `climate_mode` mit dem Feld `modes`, neues Feld `bus`. Vorhandene Module müssen nichts anpassen.
+
 ### Build 213 (26.12.2026)
 
 #### Geändert (connect2KNX Address Book)
