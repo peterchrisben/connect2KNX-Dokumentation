@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 220 (28.12.2026)
+
+#### Geändert (connect2KNX Scene)
+- **Liste der Schritte übersichtlicher.** Problem: Adresse, Name und Wert standen zusammen in einem Satz. Lösung: eigene Spalten für **Art** (KNX, Variable, Skript, KNX-Szene), **Ziel**, **Gruppenadresse** (mit Status-Adresse, wenn eingetragen) und **Wert**. Bei Variablen steht das Gerät davor, z. B. „Sonos › Lautstärke (15027)“.
+- „Beim Speichern übernehmen“ heißt kurz **„Speichern“**: „ja“ oder „–“ mit dem Grund.
+- Die Standard-Pause steht als „0,5 s (Standard)“ in der Liste.
+
 ### Build 219 (28.12.2026)
 
 #### Geändert (connect2KNX Device)

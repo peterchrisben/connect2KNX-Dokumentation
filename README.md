@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 219)
+Aktuelle Version: 1.5 (Build 220)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -931,7 +931,9 @@ Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4
 
 Die Überschrift jeder Seite zeigt, wo man steht („2 von 4 · Variable“ – Variable und KNX-Wert haben 4 Seiten, Skript und Szene 3); das Fenster bleibt dabei gleich breit. Die letzte Seite **„✓ Schritt hinzugefügt“** sagt ganz oben, dass die Szene erst mit *Änderungen übernehmen* gespeichert ist, und zeigt darunter alle Schritte als Tabelle mit Pause – der neue Schritt grün hinterlegt. **Weiter** fügt noch einen Schritt hinzu – er beginnt leer –, **Fertig** schließt das Fenster. Auf den Seiten davor heißt der Knopf **Abbrechen**: Bis dahin ist noch nichts angelegt. „Zurück“ ist dort ausgegraut: Der Schritt ist schon angelegt; ändern lässt er sich in der Liste mit dem Stift.
 
-In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Zahnrad bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. **Pause danach:** Der Assistent fragt auf der letzten Eingabeseite danach. Bleibt das Feld leer, gilt die *Standard-Pause* der Szene – die Liste zeigt dann „Standard (0,5 s)“, und der Schritt zieht mit, wenn die Standard-Pause geändert wird. Eine eingetragene Zahl gilt nur für diesen Schritt. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
+**Die Liste** zeigt je Schritt *Art* (KNX, Variable, Skript, KNX-Szene), *Ziel*, *Gruppenadresse* (mit Status-Adresse, wenn eingetragen), *Wert*, *Pause danach* und *Speichern* (siehe unten beim Speichern der Szene). Nach dem Speichern per Taster steht unter *Wert* gleich der gespeicherte.
+
+In der Liste lässt sich die Reihenfolge per Drag-and-drop ändern, ein Schritt mit dem Zahnrad bearbeiten (auch seine *Pause danach*) und mit dem Papierkorb entfernen. **Pause danach:** Der Assistent fragt auf der letzten Eingabeseite danach. Bleibt das Feld leer, gilt die *Standard-Pause* der Szene – die Liste zeigt dann „0,5 s (Standard)“, und der Schritt zieht mit, wenn die Standard-Pause geändert wird. Eine eingetragene Zahl gilt nur für diesen Schritt. Wie alle Einstellungen gilt das erst mit *Änderungen übernehmen*. Nach dem Verschieben erst übernehmen, dann weitere Schritte hinzufügen.
 
 Die Schritte laufen im Hintergrund ab, Symcon wartet nicht darauf. Schlägt ein Schritt fehl (z. B. Ziel gelöscht), steht eine Warnung im Meldungsfenster, und der nächste Schritt läuft trotzdem. Eine Szene ohne Schritte ist ein reiner Auslöser: Sie läuft nicht ab, lässt aber verknüpfte Szenen-Aktoren ihre Nummer senden.
 
@@ -960,7 +962,7 @@ Wie bei einem echten KNX-Aktor: Licht einstellen, Szenen-Taster lange drücken, 
 | KNX-Wert senden | übernimmt den aktuellen Wert der Gruppenadresse, siehe unten |
 | umschalten, erhöhen, verringern, Skript, andere Szene, Auslöser, Szenennummer | bleibt |
 
-- **Kommt ein Ziel mehrmals vor,** ändert sich nur der letzte Schritt, denn der bestimmt, wie es am Ende steht. Pausen und Reihenfolge bleiben immer. Die Spalte *Beim Speichern übernehmen* zeigt es je Schritt.
+- **Kommt ein Ziel mehrmals vor,** ändert sich nur der letzte Schritt, denn der bestimmt, wie es am Ende steht. Pausen und Reihenfolge bleiben immer. Die Spalte *Speichern* zeigt es je Schritt: „ja“ oder „–“ mit dem Grund.
 - **KNX-Werte:** Zuerst sieht die Szene in Symcon nach (connect2KNX Group Address und KNX-Instanzen von Symcon). Kennt dort niemand den Wert, geht eine Leseanfrage auf den Bus. Kommt in zwei Sekunden keine Antwort, bleibt der alte Wert.
 - **Status-Adresse eines KNX-Schritts (optional):** Auf der Schalt-Adresse antworten viele Aktoren nicht, auf der Status-Adresse schon. Eingetragen wird sie im Assistenten oder mit dem Zahnrad. Nur zum Speichern, gesendet wird dorthin nie.
 - **Während die Szene läuft,** wird nicht gespeichert.
