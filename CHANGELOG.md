@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 217 (27.12.2026)
+
+#### Neu (connect2KNX Device, nur für Module mit connect2KNX-Schnittstelle)
+- Module müssen keinen KNX-Datentyp mehr nennen. connect2KNX erkennt jetzt selbst: Dauer in Sekunden, Minuten oder Stunden (neue Rolle `duration`), Prozentwerte über 100 und Temperaturdifferenzen in K. Steht Einheit oder Obergrenze nicht in der Darstellung der Variable, kann das Modul sie mit `unit` und `max` angeben.
+
+#### Dokumentation
+- SCHNITTSTELLE.md: „Welche Rolle nehme ich?“ gibt für jede Art von Variable genau eine Angabe vor. Samsung Klima ist als weiteres Modul mit Schnittstelle eingetragen.
+
 ### Build 216 (27.12.2026)
 
 #### Neu (connect2KNX Scene, connect2KNX Scene Actuator)
