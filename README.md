@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 218)
+Aktuelle Version: 1.5 (Build 219)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -779,9 +779,15 @@ Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Aus
 2. Bei den Variablen, die genutzt werden sollen, beim **Zahnrad** die Gruppenadressen eintragen – **eine leere Adresse heißt: wird nicht benutzt**. Mit der ersten Adresse geht **„Aktiv“** von selbst an.
 3. *Änderungen übernehmen*.
 
-Die Spalte **„Mit KNX verbunden“** zeigt in Worten, was eingetragen ist – direkt am Gateway mit Pfeil wie in der Spalte „Info“ (→ vom Bus zum Gerät, ← vom Gerät auf den Bus, ⇄ beides), z. B. „Wert-GA → 15/3/104 · Status-GA ← 15/3/204“, „Wert-GA ⇄ 31/4/1 · Dimmen → 31/4/3 · Pause → 31/4/11“. So sieht man gleich, welche Adressen nur vom Bus kommen. **„Wert-GA“ / „Status-GA“** sind die Kurzform von „Gruppenadresse Wert“ / „Gruppenadresse Status“ im Zahnrad – „Status“ wie in der ETS, „-GA“ trennt die Adresse von einer Gerätevariable, die selbst „Status“ heißt. Der **Haken vorne** schaltet eine Variable ab, ohne ihre Adressen zu verlieren – das geht nur dort, nicht im Zahnrad-Fenster. Am Ende der Spalte steht **„zuletzt …“**: was zuletzt auf einer Adresse der Zeile auf dem Bus war, gesendet oder empfangen (seit dem Start von Symcon).
+**Spalten der Liste:**
+- **Aktiv:** schaltet eine Variable ab, ohne ihre Adressen zu verlieren. Das geht nur hier, nicht im Zahnrad.
+- **steuerbar:** „ja“ = lässt sich vom Bus aus ändern, „–“ = nur lesbar.
+- **jetzt:** der Wert beim Öffnen des Formulars. Bei Auswahl und Zustand steht die Zahl davor, z. B. „3 · Lädt“.
+- **Gruppenadresse:** was eingetragen ist, mit Pfeil wie in der Spalte „Info“ (→ vom Bus zum Gerät, ← vom Gerät auf den Bus, ⇄ beides), z. B. „→ 15/3/104 · Status ← 15/3/204“ oder „⇄ 31/4/1 · Dimmen → 31/4/3 · Pause → 31/4/11“. Die Adresse ohne Namen ist die für den Wert. Passt nicht alles in die Spalte, steht es vollständig im Zahnrad. Bei Anbindung über KNX-Instanzen heißt die Spalte „KNX-Instanz“.
+- **Leseanfragen:** Haken an = das Device beantwortet Leseanfragen zu dieser Zeile. Dieselbe Einstellung steht im Zahnrad. Bei „KNX → Symcon“ hat sie keine Wirkung, dort besitzt das KNX-Gerät den Wert. Nur direkt am Gateway.
+- **Archiv:** siehe unten bei den archivierten Variablen. Nur direkt am Gateway.
 
-Die Spalte **„Archiv“** (direkt am Gateway) zeigt, ob bei einer Group Address dieser Zeile die Variable „Wert“ archiviert wird: „Wert-GA“, „Status-GA“ oder „beide“; leer heißt kein Archiv. Sie ist nur eine Anzeige – ein- und ausgeschaltet wird die Archivierung wie immer in Symcon an der Variable, connect2KNX tut das nie selbst. Sie zeigt vorab, bei welchen Zeilen sich der Haken „Aktiv“ nicht einfach entfernen lässt (siehe unten).
+Die Spalte **„Archiv“** (direkt am Gateway) zeigt, ob bei einer Group Address dieser Zeile die Variable „Wert“ archiviert wird: „Wert“, „Status“ oder „beide“; leer heißt kein Archiv. Sie ist nur eine Anzeige – ein- und ausgeschaltet wird die Archivierung wie immer in Symcon an der Variable, connect2KNX tut das nie selbst. Sie zeigt vorab, bei welchen Zeilen sich der Haken „Aktiv“ nicht einfach entfernen lässt (siehe unten).
 
 **Reihenfolge der Liste:** wie beim Gerät – nach der Position, die das Gerät seinen Variablen gegeben hat (bei einem Gerät aus Links: die der Links), bei gleicher Position nach Namen. Hat das Gerät keine Positionen vergeben, alphabetisch.
 

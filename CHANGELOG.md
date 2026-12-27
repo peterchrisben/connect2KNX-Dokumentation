@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 219 (28.12.2026)
+
+#### Geändert (connect2KNX Device)
+- **Liste der Variablen übersichtlicher,** aufgebaut wie im connect2KNX Appliance. Problem: „nur lesbar“ ging hinter dem Namen unter, und die Adressen standen mit viel Text in einer Spalte.
+  - **steuerbar:** „ja“ oder „–“ (nur lesbar). Der Zusatz hinter dem Namen entfällt.
+  - **jetzt:** der Wert beim Öffnen des Formulars, bei Auswahl und Zustand mit der Zahl davor („3 · Lädt“).
+  - **Gruppenadresse** (bisher „Mit KNX verbunden“): kurz mit Pfeil, z. B. „⇄ 31/1/4 · Dimmen → 9/3/245“. Die Adresse ohne Namen ist der Wert, ohne Adresse bleibt das Feld leer. „zuletzt …“ entfällt.
+  - **Leseanfragen:** lässt sich direkt in der Liste an- und abhaken, nur direkt am Gateway.
+
 ### Build 218 (28.12.2026)
 
 #### Behoben (connect2KNX Device)
