@@ -317,6 +317,7 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 | EMS-ESP Gateway | Heizungs-Gateway | Version 1, ab Build 27 | `state`, `text`, `counter` |
 | EMS-ESP (Bereiche) | Wärmepumpe, Heizkessel, Heizkreis, Warmwasser, Solaranlage … | Version 1, ab Build 26, `duration` ab Build 27 | `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `level`, `counter`, `duration`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsarten und Zuständen |
 | Samsung Klima | Klimaanlage | Version 1, ab Build 4, `duration` ab Build 6 | `climate_mode`, `switch`, `mode`, `duration`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsart, Auswahlen und Zuständen |
+| BluConnector Zone | Musik-Player | Version 1, ab Build 1, `duration` ab Build 2 | `playback`, `volume`, `switch`, `mode`, `title`, `artist`, `album`, `text`, `duration`, `state` – Wertelisten bei Wiedergabe, Preset, Eingang und Wiederholen |
 
 Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 145230), dann kommt das Modul in die Liste – und erfährt, wenn sich an der Schnittstelle etwas ändert.
 
