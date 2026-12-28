@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 223 (28.12.2026)
+
+#### Neu (connect2KNX Address Book)
+- **„Wo verwendet? …“ zeigt den Pfad im Objektbaum.** Problem: Die Instanz ließ sich öffnen, aber man sah nicht, wo sie liegt. Lösung: Unter der Liste steht der Pfad der markierten Zeile, bei nur einer Stelle sofort. Aufgeklappt steht dort die Objekt-ID zum Kopieren, für die Suche „ID“ oben im Objektbaum.
+
 ### Build 222 (28.12.2026)
 
 #### Geändert (connect2KNX Scene)
