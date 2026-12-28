@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 225 (28.12.2026)
+
+#### Geändert (connect2KNX Appliance)
+- **Wecker als Text:** Problem: „1:17 h“ passt nicht zu einem Wecker, aus 3 Minuten wurde „0:03 h“. Lösung: „Wecker Restzeit“ bietet „3 min“, „noch 3 min“ und „2:30 min“ (alle 10 Sekunden neu), „Wecker“ bietet „3 min“ und „2:30 min“. Wer den Wecker schon als Text nutzt, bekommt jetzt „3 min“.
+- Das Feld heißt „Form des Textes (Beispiel)“. „noch 1:17 h“ gibt es nur noch bei Zeiten, die herunterzählen, nicht mehr bei Dauer, Gesamtlaufzeit und Nachgardauer.
+- Die Texte im Filter sind eindeutiger.
+
+#### Behoben (connect2KNX Appliance)
+- **Filter „Unverändert seit“ konnte einen Wert ganz blockieren.** Problem: Die Wartezeit begann bei jeder Änderung von vorn. Zählte ein Wert schneller, z. B. die Restzeit in Sekunden, ging nie etwas auf den Bus. Lösung: Bei Zeiten, Prozent und Temperaturen heißt der Filter jetzt „Wartezeit“, danach geht der aktuelle Wert raus. Springt er vorher zurück, wird nichts gesendet. Bei Zuständen und Ein/Aus bleibt es wie bisher.
+
+#### Geändert (connect2KNX Device)
+- Musik-Player: Nennt das Modul zu Play, Pause usw. eigene Texte (`values`), nimmt das Device diese, auch wenn die Steuerung im Modul gerade gesperrt ist.
+
 ### Build 224 (28.12.2026)
 
 #### Neu (connect2KNX Appliance)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 224)
+Aktuelle Version: 1.5 (Build 225)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -555,14 +555,15 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 
 | Art | Einstellungen |
 |---|---|
-| Zeiten | Minuten, Sekunden, Text oder Zahl und Text zusammen; Form des Textes: „1:17 h“, „77 min“, „noch 1:17 h“ |
+| Zeiten | Minuten, Sekunden, Text oder Zahl und Text zusammen; Form des Textes, je nach Wert: „1:17 h“, „77 min“, „noch 1:17 h“, beim Wecker „3 min“, „noch 3 min“, „2:30 min“ |
 | Zustand, Programm, Listen | Zahl, Text oder beides; der Text lässt sich je Eintrag ändern (höchstens 14 Zeichen), die Spalte *So geht er auf den Bus* zeigt, was ankommt |
 | Ein/Aus | umkehren |
 | Gewähltes Programm | vom Bus gewähltes Programm sofort starten |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
 | Fertig | mindestens so lange auf Ein (Sekunden), 0 = aus |
 | alle | Leseanfragen beantworten, bei steuerbaren Werten auch die Richtung |
-| alle | Filter „Unverändert seit (Sekunden)“, 0 = aus |
+| Fortschritt, Zeiten, Temperaturen | Filter „Wartezeit (Sekunden)“, 0 = aus |
+| alle übrigen | Filter „Unverändert seit (Sekunden)“, 0 = aus |
 | Fortschritt, Zeiten, Temperaturen | Filter „Mindeständerung“, 0 = aus |
 
 Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. Der Datentyp einer eingetragenen Adresse ändert sich dadurch nie. Wird *Übergeben als* umgestellt, wird die Adresse des Felds geleert, das nicht mehr dazugehört.
@@ -599,7 +600,7 @@ Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befe
 
 - **Nicht verbunden ist kein Fehler.** Manche Geräte trennen sich ausgeschaltet vom WLAN. Dann stehen *Verbunden* und *Ein/Aus* auf 0, der Zustand auf „Inaktiv“.
 - **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Verzögerung – außer im Zahnrad ist ein Filter eingestellt. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
-- **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange unverändert geblieben ist. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
+- **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange unverändert geblieben ist. Bei Werten, die laufend zählen (Fortschritt, Zeiten, Temperaturen), heißt er „Wartezeit“: Danach geht der aktuelle Wert raus, und springt er vorher zurück, gar nichts. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
 - **Mindeständerung:** Manche Geräte melden den Fortschritt jede Sekunde. Mit 10 % geht nur noch jeder zehnte Schritt auf den Bus. 0 % und 100 %, bei Zeiten die 0 und der Endwert der Laufzeit gehen immer raus.
 - **„Fertig“ nur kurz:** Ein Kaffeevollautomat meldet „Fertig“ oft nur für einen Augenblick. Mit *Mindestens auf Ein* bleibt es so lange stehen, dass eine Anzeige es zeigt; startet vorher ein neues Programm, geht es sofort auf Aus.
 - **Von Home Connect noch nicht übernommen:** Meldet das Gerät Variablen, die dieses Modul nicht kennt, stehen sie im Formular in einem eigenen Bereich. Ein Bild davon im Forum hilft, sie zu ergänzen.

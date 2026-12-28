@@ -1,6 +1,6 @@
 # connect2KNX – Schnittstelle für Module
 
-*Stand 27.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+*Stand 28.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
 
 Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
 
@@ -60,7 +60,7 @@ connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen de
 | `name` | Bezeichnung, wenn sie vom Variablennamen abweichen soll (wird noch nicht ausgewertet) |
 | `channel` | Kanal bei Geräten mit mehreren Kanälen, z. B. „Kanal 1“ (wird noch nicht ausgewertet) |
 | `unit`, `max` | Einheit und Obergrenze, falls sie nicht in der Darstellung der Variable stehen, siehe [Welche Rolle nehme ich?](#welche-rolle-nehme-ich) (ab Build 217) |
-| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status`, `mode`, `climate_mode` und `duration`, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
+| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status`, `mode`, `playback`, `climate_mode` und `duration`, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
 | `modes` | nur bei `climate_mode`: was die Zahlen für eine Klimaanlage heißen, siehe [Betriebsart einer Klimaanlage](#betriebsart-einer-klimaanlage) |
 | `bus` | Ersatzzahl für Werte, die nicht auf den Bus passen, z. B. `{"-1": 6}`, siehe [Werte, die nicht auf den Bus passen](#werte-die-nicht-auf-den-bus-passen) |
 
@@ -103,7 +103,7 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | Die Variable ist … | Angabe im Modul |
 |---|---|
 | Betriebsart einer Klimaanlage (Integer) | `climate_mode` mit `values` und `modes` |
-| Play/Pause/Stopp | `playback` |
+| Play/Pause/Stopp | `playback`, möglichst mit `values` |
 | Szenennummer (Integer) | `scene` |
 | Farbe (Integer, 0xRRGGBB) | `color` |
 | Farbtemperatur von Licht | `color_temperature` |
@@ -204,7 +204,7 @@ Ein Zustand wie „Lädt“ oder „Störung“ geht als Zahl auf den Bus. Was d
   "values": { "0": "Kein Fahrzeug", "1": "Bereit", "2": "Lädt", "3": "Störung" } }
 ```
 
-- `values` gehört zu `status`, `mode` und `climate_mode`, bei `duration` nur, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
+- `values` gehört zu `status`, `mode` und `climate_mode`, bei `playback` ist es freiwillig (ab Build 225), bei `duration` nur nötig, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
 - connect2KNX zeigt die Liste im Zahnrad der Zeile zum Nachlesen und Abschreiben („0 = Kein Fahrzeug · 1 = Bereit …“). Sie kommt bei jedem Einlesen frisch vom Modul und stimmt deshalb auch nach einer Erweiterung.
 - Am besten liefert das Modul dieselbe Liste, aus der es auch die Darstellung der Variable baut – dann gibt es nur eine Quelle.
 - Unterschied `mode` / `status`: `mode` kann man am Gerät grundsätzlich ändern, auch wenn die Steuerung im Modul gerade nicht freigegeben ist. `status` meldet immer nur.
@@ -267,7 +267,7 @@ Umgesetzt in connect2KNX Device (ab Build 149):
 
 - **Datentyp-Vorschlag aus der Rolle** – für neue Zeilen und für Zeilen, die noch keinen Datentyp und keine Gruppenadresse haben. Ohne Rolle, bei unbekannter Rolle oder wenn der Datentyp der Rolle nicht zum Typ der Variable passt, gilt wie bisher der Vorschlag aus der Darstellung.
 - **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
-- **Werteliste im Zahnrad:** Bei `status`, `mode` und `climate_mode` mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
+- **Werteliste im Zahnrad:** Bei `status`, `mode`, `playback` und `climate_mode` mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
 - **Übersetzen (ab Build 214):** `modes` und `bus` merkt sich das Device je Zeile, sobald das Formular geöffnet und übernommen wird. Im laufenden Betrieb wird das Modul nicht gefragt.
 - **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ – dazu das Symbol klein ganz vorn in der ersten Zeile des Formulars.
 - **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
@@ -342,6 +342,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 27.12.2026 | 1 | Neue Rolle `duration`, neue Felder `unit` und `max`, `level` auch über 100 %, ab Build 217. Das Feld `dpt` ist nicht mehr nötig und steht nicht mehr in der Beschreibung. Module, die es schon angeben, laufen unverändert weiter. |
 | 27.12.2026 | 1 | Beschreibung vervollständigt: Rollentabelle nach Variablentyp, Schreibweise der Einheiten, fortlaufende Betriebszeiten als `counter`, neue Prüfliste, Rückfragen aus den ersten Prüfungen eingearbeitet. Keine Änderung an der Schnittstelle. Vorhandene Module bitte einmal mit der Prüfliste durchgehen. |
 | 28.12.2026 | 1 | connect2KNX Build 218: `values` auch bei `duration` und als Quelle der festen Werte per Taster, mehr Schreibweisen bei `unit`, `counter` mit Zeit-Einheit wird 12.100 bis 12.102, `max` reicht bei `level` ohne `unit`. Kein vorhandenes Modul muss etwas anpassen. |
+| 28.12.2026 | 1 | connect2KNX Build 225: `values` auch bei `playback`. Kein vorhandenes Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
 
