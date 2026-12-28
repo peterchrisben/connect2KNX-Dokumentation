@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 223)
+Aktuelle Version: 1.5 (Build 224)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -500,7 +500,7 @@ Je benutzter Gruppenadresse liegt eine *connect2KNX Group Address* unter der Ins
 
 ### Werte
 
-Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das Gerät gerade aus ist. Bereich 2 zeigt die Werte von Home Connect. Läuft, Fertig, Fehler, Start möglich, Programmende und Laufzeit bildet das Modul selbst, sie stehen in Bereich 3.
+Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das Gerät gerade aus ist. Bereich 2 zeigt die Werte von Home Connect. Läuft, Fertig, Fehler, Start möglich, Programmende, Laufzeit, Wecker Restzeit und Wecker abgelaufen bildet das Modul selbst, sie stehen in Bereich 3 „Zusätzliche Werte (optional)“.
 
 | Wert | Datentyp | Bedeutung |
 |---|---|---|
@@ -515,6 +515,8 @@ Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das G
 | Programmende | 16.001 | Uhrzeit als Text, z. B. „18:07“ |
 | Laufzeit | 7.006 / 7.005 / 16.001 | tatsächliche Dauer von „Läuft“ bis „Fertig“ oder Abbruch, vom Modul gezählt |
 | Fortschritt | 5.001 | 0–100 % |
+| Wecker Restzeit | 7.006 / 7.005 / 16.001 | so lange dauert es noch, bis der Wecker am Gerät klingelt, vom Modul gezählt; Sekunden gehen alle 10 Sekunden weiter |
+| Wecker abgelaufen | 1.001 | 1, solange der Wecker klingelt; 0 nach dem Quittieren, bei Löschen von Hand kommt keine 1 |
 | Start möglich | 1.001 | 1, wenn das Gerät verbunden und bereit ist, Fernstart erlaubt ist und niemand am Gerät bedient |
 | Verbunden | 1.001 | 1 = das Gerät ist erreichbar |
 | Aktives Programm | 5.010 / 16.001 | feste Nummer, 0 = keines, oder Name |
@@ -525,7 +527,7 @@ Optionen und Einstellungen je Gerät:
 | Gerät | Werte | Datentyp |
 |---|---|---|
 | Alle | Kindersicherung, Fernstart erlaubt, Fernbedienung aktiv, Bedienung am Gerät, Innenbeleuchtung | 1.001 |
-| Alle | Wecker | wie Restzeit |
+| Alle | Wecker (eingestellte Zeit, zählt nicht herunter) | wie Restzeit |
 | Alle mit Programmen | Abgelaufene Zeit, Fertig in, Start in, Gesamtlaufzeit (geschätzt), Dauer | wie Restzeit |
 | Waschmaschine | Waschtemperatur | 9.001 (°C) / 16.001 |
 | | Schleuderdrehzahl | 7.001 / 16.001 |

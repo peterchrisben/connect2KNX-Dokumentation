@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 224 (28.12.2026)
+
+#### Neu (connect2KNX Appliance)
+- **Wecker am Gerät** (z. B. Backofen), im Bereich „3 · Zusätzliche Werte“. Problem: Home Connect liefert nur die eingestellte Zeit, sie zählt nicht herunter, und beim Ablauf steht dort nur eine 0. Lösung, beides einzeln wählbar:
+  - **Wecker Restzeit:** zählt herunter, als Minuten, Sekunden oder Text. Wird der Wecker verstellt, beginnt er mit der neuen Zeit.
+  - **Wecker abgelaufen:** Ein, solange er klingelt, Aus nach dem Quittieren. Wird er von Hand gelöscht, kommt nichts. Mit „Mindestens auf Ein“ bleibt das Ein auf Wunsch länger stehen.
+
+#### Geändert (connect2KNX Appliance)
+- „Wecker“ hat jetzt eine Erklärung im Zahnrad.
+- Bereich 3 heißt „Zusätzliche Werte (optional)“ und sagt, dass man dort anhakt, was gebraucht wird.
+
 ### Build 223 (28.12.2026)
 
 #### Neu (connect2KNX Address Book)
