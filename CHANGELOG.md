@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 222 (28.12.2026)
+
+#### Geändert (connect2KNX Scene)
+- **Status-Adresse als eigene Seite im Assistenten.** Problem: Wert, Status-Adresse und Pause standen zusammen auf einer Seite, die gewählte Gruppenadresse nur klein darüber. Lösung: Seite 3 fragt nur, was gesendet wird. Seite 4 „Status-Adresse (optional)“ erklärt, wofür sie da ist. Wird sie nicht gebraucht: Feld leer lassen und „Weiter“.
+- Die gewählte Gruppenadresse steht auf beiden Seiten als eigenes Feld mit Name und Datentyp.
+- Bei Szenennummern und Auslösern entfällt die Seite, dort gibt es keinen Zustand zum Speichern.
+
 ### Build 221 (28.12.2026)
 
 #### Neu (connect2KNX Scene)
