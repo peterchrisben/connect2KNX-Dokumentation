@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 221 (28.12.2026)
+
+#### Neu (connect2KNX Scene)
+- **Adressbuch bei den KNX-Schritten.** Im Zahnrad steht neben Gruppenadresse und Status-Adresse **„Auswählen“**, im Assistenten neben der Status-Adresse. Es öffnet das gleiche Fenster wie bei den anderen Geräten und bietet nur an, was zum Datentyp des Schritts passt. Bei der Status-Adresse sucht es mit dem Namen der Gruppenadresse vor. Eingetragen wird nur, was man auswählt.
+- **Spalte „Speichern“:** „Status-Adresse fehlt“, wenn ein KNX-Schritt keine hat und Symcon den Wert der Gruppenadresse auch sonst nicht kennt. Beim Speichern bliebe dort meist der alte Wert, weil auf einer Schaltadresse normalerweise niemand antwortet.
+
+#### Geändert (connect2KNX Scene)
+- Hat eine Adresse im Adressbuch einen anderen Datentyp als der Schritt, steht das rot daneben, und sie wird mit „OK“ nicht übernommen.
+
 ### Build 220 (28.12.2026)
 
 #### Geändert (connect2KNX Scene)

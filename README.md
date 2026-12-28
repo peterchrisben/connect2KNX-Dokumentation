@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 220)
+Aktuelle Version: 1.5 (Build 221)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -964,7 +964,7 @@ Wie bei einem echten KNX-Aktor: Licht einstellen, Szenen-Taster lange drücken, 
 
 - **Kommt ein Ziel mehrmals vor,** ändert sich nur der letzte Schritt, denn der bestimmt, wie es am Ende steht. Pausen und Reihenfolge bleiben immer. Die Spalte *Speichern* zeigt es je Schritt: „ja“ oder „–“ mit dem Grund.
 - **KNX-Werte:** Zuerst sieht die Szene in Symcon nach (connect2KNX Group Address und KNX-Instanzen von Symcon). Kennt dort niemand den Wert, geht eine Leseanfrage auf den Bus. Kommt in zwei Sekunden keine Antwort, bleibt der alte Wert.
-- **Status-Adresse eines KNX-Schritts (optional):** Auf der Schalt-Adresse antworten viele Aktoren nicht, auf der Status-Adresse schon. Eingetragen wird sie im Assistenten oder mit dem Zahnrad. Nur zum Speichern, gesendet wird dorthin nie.
+- **Status-Adresse eines KNX-Schritts (optional):** Auf der Schalt-Adresse antworten viele Aktoren nicht, auf der Status-Adresse schon. Eingetragen wird sie im Assistenten oder mit dem Zahnrad, von Hand oder mit „Auswählen“ aus dem Adressbuch. Nur zum Speichern, gesendet wird dorthin nie. Steht in der Spalte *Speichern* „Status-Adresse fehlt“, kennt Symcon den Wert auch sonst nicht. Dann bleibt beim Speichern meist der alte Wert.
 - **Während die Szene läuft,** wird nicht gespeichert.
 - **Knopf *Aktuellen Zustand speichern*** im Formular: geht auch ohne Taster und mit ausgeschaltetem Schalter. Ein Fenster zeigt Alt, Neu und die Herkunft jedes Werts, Änderungen sind grün. Gespeichert wird genau das, was dort steht, und erst mit *Speichern*.
 - **Von Hand ändern** geht danach wie immer mit dem Zahnrad. Es gibt je Schritt nur einen Wert, der zuletzt gesetzte gilt.
