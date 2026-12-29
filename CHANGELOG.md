@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 233 (29.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Von Hand erkennen:** „gar nicht“ (Vorgabe), „über einen Taster-Eingang“ mit eigener Adresse oder „über den Status der Leuchten“ (wie bisher).
+- **Leuchten, die schon an sind:** Was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung, wird nicht mehr angefasst (einstellbar).
+- **Später alles ausschalten** (optional): nach längerer Zeit ohne Bewegung auch andere Leuchten ausschalten.
+
+#### Geändert (connect2KNX Presence)
+- „Von Hand ausgeschaltet“: Statt sofort bei der nächsten Bewegung schaltet das Licht jetzt nach einer kurzen Pause wieder automatisch, Vorgabe 10 Sekunden.
+
+#### Behoben (connect2KNX Presence)
+- Leuchten, die eine Zeitschaltung oder Szene eingeschaltet hatte, gingen nach dem Nachlauf aus, weil jede Änderung am Status als „von Hand“ galt.
+
 ### Build 232 (29.12.2026)
 
 #### Neu (connect2KNX Presence)
