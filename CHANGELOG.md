@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 227 (29.12.2026)
+
+#### Geändert (connect2KNX Device, connect2KNX Appliance)
+- **„Aktiv“ geht nur noch mit Gruppenadresse.** Problem: Der Haken ließ sich auch ohne Adresse setzen, dann passten die Haken nicht zu den Group Addresses darunter. Lösung: Ohne Adresse springt er sofort zurück. Mit der ersten Adresse geht er wie bisher von selbst an, ohne Adresse geht er aus, jetzt auch im Appliance. Beim Öffnen steht eine Zeile ohne Adresse ohne Haken da, gespeichert wird das mit „Änderungen übernehmen“.
+
 ### Build 226 (29.12.2026)
 
 #### Behoben (alle Module direkt am KNX-Gateway)
