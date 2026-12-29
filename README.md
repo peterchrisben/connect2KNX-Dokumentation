@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 234)
+Aktuelle Version: 1.5 (Build 235)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -629,9 +629,11 @@ Ein Melder und eine Leuchte reichen. Alles andere ist optional.
 | 3 · [Was passiert](#presence-was-passiert) | Bei Bewegung und nach dem Nachlauf, dazu die Nachlaufzeit |
 | 4 · [Helligkeit](#presence-helligkeit) (optional) | Nur einschalten, wenn es dunkel ist |
 | 5 · [Nicht einschalten, solange …](#presence-nicht-einschalten) (optional) | Zum Beispiel, wenn der Fernseher läuft |
-| 6 · [Licht von Hand geschaltet](#presence-licht-von-hand-geschaltet) | Woran das zu erkennen ist und was dann gilt |
+| 6 · [Licht von Hand geschaltet](#presence-licht-von-hand-geschaltet) (optional) | Woran das zu erkennen ist und was dann gilt |
 | 7 · [Später alles ausschalten](#presence-später-alles-ausschalten) (optional) | Nach längerer Zeit ohne Bewegung auch andere Leuchten |
 | 8 · [Zu bestimmten Zeiten anders](#presence-zu-bestimmten-zeiten-anders) (optional) | Zum Beispiel nachts nur die Stufen |
+
+Im Formular erscheint nur, was mit der aktuellen Auswahl auch wirkt. Fehlt noch etwas, trägt der Abschnitt ein ⚠, und im Überblick steht, was. Überall, wo eine Gruppenadresse *oder* eine Variable möglich ist, verschwindet das andere Feld, sobald eines ausgefüllt ist.
 
 Am Ende jedes Abschnitts im Formular steht **Hilfe zu diesem Abschnitt** mit einer kurzen Erklärung je Feld. Der Knopf **In der Doku lesen** springt an die passende Stelle hier.
 
@@ -673,6 +675,7 @@ Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf �
 - **Dimmwert** gibt es bei Leuchten mit einer Dimmwert-Adresse (5.001) oder einer Helligkeits-Variable.
 - **„Ein“ bei einer dimmbaren KNX-Leuchte** schaltet nur ein, wie hell, entscheidet der Aktor. War sie vorher durch Presence gedimmt, gehen 100 % hinaus, sonst bliebe sie so dunkel.
 - **KNX-Szene statt Leuchten:** getrennt wählbar für „Bei Bewegung“ und „Nach dem Nachlauf“. Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#szenen) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
+- **Leuchten, die schon an sind:** Mit *nicht anfassen* (Vorgabe) bleibt an, was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung. Das gilt auch, wenn sie erst dazukommt, während Presence die Leuchte schon an hat, sofern das Ein auf der Schalt-Adresse der Leuchte kommt. Mit *mit übernehmen* geht nach dem Nachlauf alles aus. Dafür braucht die Leuchte ihre Status-Adresse. Wird „von Hand“ über den Status erkannt (Abschnitt 6), entfällt diese Einstellung.
 - **Nachlaufzeit:** Voreinstellung in Sekunden (daneben steht, wie viele Minuten das sind) und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird.
 
 <a id="presence-helligkeit"></a>
@@ -699,15 +702,14 @@ Am Status einer Leuchte ist nur zu sehen, dass sie an ist, nicht wer sie eingesc
 
 | Von Hand erkennen | Wirkung |
 |---|---|
-| gar nicht (Vorgabe) | Presence kümmert sich nur um das, was es selbst eingeschaltet hat |
+| nicht benutzt (Vorgabe) | Presence kümmert sich nur um das, was es selbst eingeschaltet hat |
 | über einen Taster-Eingang | Der Taster sendet auf eine **eigene Adresse** (1.001, nicht die der Leuchte) oder schreibt eine Variable, und Presence schaltet die Leuchten: Ein wie bei Bewegung, Aus alles aus. |
 | über den Status der Leuchten | Jede Änderung zählt als von Hand, auch durch eine Zeitschaltung oder Szene |
 
-Der Schalter **Licht** in der App zählt immer als von Hand.
+Der Schalter **Licht** in der App geht immer. Ist dieser Abschnitt nicht benutzt, wirkt Ein wie eine Bewegung, und nach Aus bleibt es aus, solange jemand im Raum ist. Sonst gelten die beiden folgenden Einstellungen auch für ihn.
 
 - **Von Hand eingeschaltet:** *nach dem Nachlauf ausschalten* oder *bleibt an, bis jemand ausschaltet*.
 - **Von Hand ausgeschaltet:** *bleibt aus, solange jemand im Raum ist* (z. B. zum Fernsehen; als leer gilt der Raum, wenn eine ganze Nachlaufzeit lang keine Bewegung war) oder *nach kurzer Pause wieder automatisch*. Die Pause reicht, um den Raum zu verlassen, ohne dass das Licht gleich wieder angeht.
-- **Leuchten, die schon an sind:** Mit *nicht anfassen* (Vorgabe) bleibt an, was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung. Das gilt auch, wenn sie erst dazukommt, während Presence die Leuchte schon an hat, sofern das Ein auf der Schalt-Adresse der Leuchte kommt. Mit *mit übernehmen* geht nach dem Nachlauf alles aus. Dafür braucht die Leuchte ihre Status-Adresse.
 - **Wird eine Leuchte am Taster ausgeschaltet,** den Presence nicht kennt, bleibt sie aus, bis niemand mehr da ist.
 
 <a id="presence-später-alles-ausschalten"></a>

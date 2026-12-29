@@ -2,6 +2,20 @@
 
 ## Version 1.5
 
+### Build 235 (29.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Gruppenadresse oder Variable:** Ist eines gültig ausgefüllt, verschwindet das andere Feld. Gespeichert wird nur eins von beiden.
+- **Hinweise nennen den Abschnitt,** in dem etwas fehlt, und der Abschnitt trägt ein ⚠.
+
+#### Geändert (connect2KNX Presence)
+- Eingeblendet wird nur noch, was mit der aktuellen Auswahl auch wirkt. Abgeschaltete Funktionen heißen überall „nicht benutzt“, und ausgeblendete Werte wirken nicht im Hintergrund weiter.
+- „Leuchten, die schon an sind“ steht jetzt in Abschnitt 3.
+- Beim Taster-Eingang steht der Hinweis zur eigenen Adresse direkt unter dem Adressfeld.
+
+#### Behoben (connect2KNX Presence)
+- Wiederholt ein anderes System kurz nach dem Einschalten dasselbe Ein auf der Schalt-Adresse, galt die Leuchte als von anderer Stelle eingeschaltet und blieb nach dem Nachlauf an.
+
 ### Build 234 (29.12.2026)
 
 #### Neu (connect2KNX Presence)
