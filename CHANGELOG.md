@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 228 (29.12.2026)
+
+#### Neu (connect2KNX Device, Schnittstelle für Module)
+- **Fenster, Rollläden und Markisen:** Module können jetzt sagen, dass eine Variable eine Öffnung, ein Fahrbefehl oder ein Stopp ist (Rollen `opening`, `up_down`, `stop`).
+  - **Öffnung:** Problem: Ein Fenster zählt meist 0 % = zu, ein Rollladen auf dem KNX-Bus 0 % = offen. Lösung: Im Zahnrad gibt es das Feld „Zählweise auf dem Bus“. Vorgabe ist wie beim Rollladen, aus 30 % Öffnung werden 70 %. Wer den Wert unverändert möchte, stellt um.
+  - **Fahrbefehl:** Vorschlag 1.008, 0 = auf / öffnen, 1 = ab / schließen.
+  - **Stopp:** Vorschlag 1.007, jedes Telegramm hält an. Er geht nur vom Bus zum Gerät (umstellbar) und wird nie abgefragt, sonst könnte eine Antwort den Antrieb anhalten.
+- Für bestehende Zeilen mit Gruppenadresse ändert sich nichts.
+
 ### Build 227 (29.12.2026)
 
 #### Geändert (connect2KNX Device, connect2KNX Appliance)

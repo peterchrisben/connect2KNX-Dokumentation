@@ -1,6 +1,6 @@
 # connect2KNX – Schnittstelle für Module
 
-*Stand 28.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+*Stand 29.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
 
 Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
 
@@ -87,6 +87,8 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 
 | Die Variable ist … | Angabe im Modul |
 |---|---|
+| Stopp eines Antriebs (Fenster, Rollladen, Markise), bei dem jeder Wert anhält | `stop` |
+| Fahrbefehl eines Antriebs: Aus = auf / öffnen / einfahren, Ein = ab / schließen / ausfahren | `up_down` |
 | Auslöser ohne eigenen Zustand, z. B. „nächster Titel“ | `trigger` |
 | Ein/Aus, das man grundsätzlich schalten kann | `switch` |
 | Ja/Nein, das nur gemeldet wird | `state` |
@@ -123,11 +125,26 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | % Helligkeit einer Lampe | `brightness` |
 | % Weißkanal einer Lampe | `white`, `white_cold`, `white_warm` |
 | % Lautstärke | `volume` |
-| % Position eines Rollladens oder einer Jalousie | `position` |
+| % Position eines Antriebs, bei dem 0 % = offen (oben, eingefahren) und 100 % = zu (unten, ausgefahren) ist | `position` |
+| % Öffnung eines Antriebs, bei dem 0 % = zu und 100 % = ganz offen ist, z. B. ein Dachfenster | `opening` |
 | jeder andere Prozentwert, auch bis 255 % | `level`, über 100 % mit `max` |
 | jede andere Zahl oder Einheit: K, bar, Hz, Drehzahl, dBm, Fehlercode, Kosten, auch MWh oder °F, Uhrzeiten als Zahl und Zustände, deren Bedeutung das Modul nicht kennt | `number` |
 
-**Position:** connect2KNX gibt den Wert unverändert weiter. Bei KNX heißt 0 % offen und 100 % geschlossen.
+### Fenster, Rollläden und Markisen
+
+Bei KNX zählt die Position eines Rollladens 0 % = offen und 100 % = geschlossen. Module zählen mal so, mal umgekehrt. Das Modul rechnet nichts um, es nennt nur die Rolle, die zu seiner Zählweise passt:
+
+- **`position`:** 0 % = offen. Der Wert geht unverändert auf den Bus.
+- **`opening`** (ab Build 228): 0 % = zu. connect2KNX dreht den Wert auf dem Bus um, aus 30 % Öffnung werden 70 %, damit er zum Auf/Ab-Taster passt. Der Nutzer kann im Zahnrad auf „unverändert“ umstellen. Die Rolle passt auch für einen Rollladen, der im Modul so zählt.
+- **`up_down`** (ab Build 228): Fahrbefehl als Boolean. **Aus = auf, Ein = ab**, beim Fenster Aus = öffnen, Ein = schließen. Meldet die Variable auch Fahrten, die woanders ausgelöst wurden, geht das als Status auf den Bus.
+- **`stop`** (ab Build 228): Stopp als Boolean. **Jeder Wert hält an**, auch Aus und auch derselbe Wert noch einmal. connect2KNX schlägt vor, dass er nur vom Bus zum Gerät geht, damit ein Halt an diesem Antrieb keine anderen anhält. Er wird nie abgefragt und beim Start nie gesendet.
+- **Eine Variable für alles**, z. B. 0 = Auf, 1 = Stopp, 2 = Ab, ist ein `mode` mit `values`.
+
+```json
+{ "ident": "Opening", "role": "opening" },
+{ "ident": "Drive",   "role": "up_down" },
+{ "ident": "Stop",    "role": "stop" }
+```
 
 ### Einheit und Obergrenze
 
@@ -151,6 +168,9 @@ connect2KNX liest beides aus der Darstellung der Variable (Suffix und Maximum). 
 | `brightness` | Helligkeit in % | Prozent (5.001), per Taster dimmbar |
 | `volume` | Lautstärke in % | Prozent (5.001), per Taster lauter/leiser |
 | `position` | Position in %, z. B. Rollladen (100 % = geschlossen) | Prozent (5.001) |
+| `opening` | Öffnung in %, z. B. Dachfenster (100 % = ganz offen), ab Build 228 | Prozent (5.001), auf dem Bus umgedreht (0 % = offen), umstellbar |
+| `up_down` | Fahrbefehl: Aus = auf, Ein = ab, ab Build 228 | Auf/Ab (1.008) |
+| `stop` | Stopp, jeder Wert hält an, ab Build 228 | Schritt (1.007), nur vom Bus zum Gerät |
 | `level` | sonstiger Prozentwert | Prozent (5.001), über 100 % (5.004) |
 | `setpoint` | Solltemperatur | Temperatur (9.001) |
 | `playback` | Play/Pause/Stopp | feste Werte je Option, Status als Zählwert |
@@ -257,7 +277,7 @@ Aus den Rollen soll connect2KNX auch erkennen, **womit** ein Gerät am besten ve
 | `switch` + `brightness` | **connect2KNX Switch Dim Actuator**: verhält sich am Bus wie ein echter Dimmaktor |
 | dazu `color` (und ggf. `white`) | **connect2KNX RGBW Actuator**: Farbe, Helligkeit und Dimmen wie ein KNX-RGBW-Aktor |
 | dazu `color_temperature` bzw. `white_cold` + `white_warm` | **connect2KNX Tunable White Actuator** |
-| alles andere | **connect2KNX Device**: Variable für Variable |
+| alles andere, auch Fenster, Rollläden und Markisen | **connect2KNX Device**: Variable für Variable |
 
 Die Aktoren tragen die Variablen der Lampe (Schalten, Helligkeit, Farbe, Farbtemperatur) dabei selbst ein. So wird zum Beispiel jeder RGBW-Controller, der in Symcon ein Modul hat, am Bus zu einem vollwertigen KNX-RGBW-Aktor.
 
@@ -303,7 +323,8 @@ Damit lässt sich jedes Modul prüfen, ein neues genauso wie eines, das die Schn
 6. Liegen alle Zahlen bei `mode` und `status` zwischen 0 und 255, oder steht eine Ersatzzahl in `bus`?
 7. Haben alle Dauern und Betriebszeiten ein `unit` in der richtigen Schreibweise, und sind fortlaufende Betriebszeiten ein `counter`?
 8. Haben Prozentwerte über 100 ein `max`?
-9. Liegen die Variablen direkt unter der Instanz, und fehlen in der Ausgabe alle, die es gerade nicht gibt?
+9. Passt bei Antrieben die Zählweise: `position` nur bei 0 % = offen, `opening` nur bei 0 % = zu, `up_down` nur bei Ein = ab / schließen?
+10. Liegen die Variablen direkt unter der Instanz, und fehlen in der Ausgabe alle, die es gerade nicht gibt?
 
 ## 7. Module mit Schnittstelle
 
@@ -343,6 +364,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 27.12.2026 | 1 | Beschreibung vervollständigt: Rollentabelle nach Variablentyp, Schreibweise der Einheiten, fortlaufende Betriebszeiten als `counter`, neue Prüfliste, Rückfragen aus den ersten Prüfungen eingearbeitet. Keine Änderung an der Schnittstelle. Vorhandene Module bitte einmal mit der Prüfliste durchgehen. |
 | 28.12.2026 | 1 | connect2KNX Build 218: `values` auch bei `duration` und als Quelle der festen Werte per Taster, mehr Schreibweisen bei `unit`, `counter` mit Zeit-Einheit wird 12.100 bis 12.102, `max` reicht bei `level` ohne `unit`. Kein vorhandenes Modul muss etwas anpassen. |
 | 28.12.2026 | 1 | connect2KNX Build 225: `values` auch bei `playback`. Kein vorhandenes Modul muss etwas anpassen. |
+| 29.12.2026 | 1 | Neue Rollen `opening`, `up_down` und `stop` für Fenster, Rollläden und Markisen, ab Build 228. Kein vorhandenes Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
 

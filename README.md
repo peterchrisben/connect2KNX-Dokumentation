@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 227)
+Aktuelle Version: 1.5 (Build 228)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -839,6 +839,10 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 - **Werte, die der Datentyp nicht kann:** Zählt ein Gerät mit −1, steht auf dem Bus eine freie Zahl, die das Modul nennt. Nennt es keine, wird der Wert nicht gesendet. Das Zahnrad sagt, welche Werte es betrifft.
 - **Einheiten:** Kennt connect2KNX die Einheit nicht, wird nichts geraten. Dann steht im Zahnrad „Bitte wählen“, und der Helfer hilft bei der Auswahl.
 - **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
+- **Fenster, Rollläden und Markisen:**
+  - **Öffnung** (Gerät zählt 0 % = zu): Im Zahnrad steht das Feld **Zählweise auf dem Bus**. Vorgabe ist *0 % = offen, 100 % = zu (wie Rollladen)*, passend zum Auf/Ab-Taster. Aus 30 % Öffnung werden auf dem Bus 70 %, umgerechnet wird in beide Richtungen, auch bei Status, Leseanfragen und „Hört auch auf“. Mit *0 % = zu, 100 % = offen (wie das Gerät)* geht der Wert unverändert auf den Bus. „Wert“ der Group Address darunter zeigt immer, was auf dem Bus ist.
+  - **Fahrbefehl:** 1.008, 0 = auf / öffnen, 1 = ab / schließen.
+  - **Stopp:** 1.007, jedes Telegramm hält an, egal ob 0 oder 1. Vorgabe ist *KNX → Symcon*, damit ein Halt an diesem Antrieb keine anderen auf derselben Adresse anhält. Er wird nie abgefragt und nach einem Neustart nie gesendet, auch die Test-Knöpfe lassen ihn aus.
 - **Bekommt ein Modul die Schnittstelle erst später,** übernehmen Zeilen ohne Gruppenadresse beim nächsten Öffnen den passenden Datentyp. Selbst gewählte Datentypen bleiben, gespeichert wird mit „Änderungen übernehmen“.
 - **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt und deren Datentyp dadurch nicht mehr passt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
 
