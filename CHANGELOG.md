@@ -2,6 +2,18 @@
 
 ## Version 1.5
 
+### Build 231 (29.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Eigener Abschnitt „Was passiert“:** Je Leuchte steht dort, was bei Bewegung und nach dem Nachlauf geschieht (ein, aus, Dimmwert, bleibt), ganz ohne Tageszeiten. Auch eine KNX-Szene lässt sich hier wählen. Die Nachlaufzeit steht jetzt ebenfalls dort.
+
+#### Geändert (connect2KNX Presence)
+- Bei den Leuchten wird nur noch eingetragen, womit geschaltet wird.
+- Aus „Tageszeiten“ wird **„Zu bestimmten Zeiten anders (optional)“**: Ausnahmen mit „von … bis …“ oder „solange Nacht bzw. Tag gemeldet ist“. Danach gilt von selbst wieder „Was passiert“. Treffen mehrere zu, gilt die obere.
+
+#### Achtung
+- Tageszeiten aus Build 230 einmal neu eintragen. Melder und Leuchten bleiben erhalten.
+
 ### Build 230 (29.12.2026)
 
 #### Neu (connect2KNX Presence)

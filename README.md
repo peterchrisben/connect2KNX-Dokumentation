@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 230)
+Aktuelle Version: 1.5 (Build 231)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -627,42 +627,56 @@ Ein Melder und eine Leuchte reichen. Alles andere ist optional.
 | Abschnitt | Was |
 |---|---|
 | 1 · Melder | Liste, je Zeile eine Variable in Symcon oder eine Gruppenadresse (1.001). **Nachlauf beginnt** *mit dem Aus des Melders* (solange einer auf Ein steht, bleibt das Licht an) oder *bei jedem Ein neu*, für Melder, die nur Ein senden. |
-| 2 · Leuchten | **Leuchte hinzufügen**, dann im Zahnrad ausfüllen: *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (Ein/Aus oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft. |
-| 3 · Nachlaufzeit | Voreinstellung in Minuten und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird. |
-| 4 · Tageszeiten (optional) | siehe unten |
-| 5 · Helligkeit (optional) | In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit. **Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. |
-| 6 · Nicht einschalten, solange … (optional) | Einträge wie „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal. |
-| 7 · Licht von Hand geschaltet | *Eingeschaltet:* nach dem Nachlauf ausschalten oder anlassen. *Ausgeschaltet:* aus lassen, bis eine ganze Nachlaufzeit lang keine Bewegung war, oder bei der nächsten Bewegung wieder einschalten. |
+| 2 · Leuchten | Nur, *womit* geschaltet wird: **Leuchte hinzufügen**, dann im Zahnrad ausfüllen, *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (Ein/Aus oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft. |
+| 3 · Was passiert | Was bei Bewegung und nach dem Nachlauf geschieht, dazu die Nachlaufzeit, siehe unten |
+| 4 · Helligkeit (optional) | In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit. **Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. |
+| 5 · Nicht einschalten, solange … (optional) | Einträge wie „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal. |
+| 6 · Licht von Hand geschaltet | *Eingeschaltet:* nach dem Nachlauf ausschalten oder anlassen. *Ausgeschaltet:* aus lassen, bis eine ganze Nachlaufzeit lang keine Bewegung war, oder bei der nächsten Bewegung wieder einschalten. |
+| 7 · Zu bestimmten Zeiten anders (optional) | Ausnahmen, z. B. nachts nur die Stufen, siehe unten |
 
-### Tageszeiten
+### Was passiert
 
-Ohne Tageszeiten gilt immer dasselbe: bei Bewegung alle Leuchten ein, nach dem Nachlauf alle aus. Mit Tageszeiten passiert je nach Uhrzeit etwas anderes, z. B.:
+Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf „ein“ und „aus“. Wer nichts Besonderes will, muss nichts ändern. Im Zahnrad lässt sich je Leuchte wählen: *ein*, *aus*, *Dimmwert* oder *bleibt, wie sie ist*. Beispiel:
 
-| Beginnt | Bei Bewegung | Nach dem Nachlauf |
+| Leuchte | Bei Bewegung | Nach dem Nachlauf |
 |---|---|---|
-| 06:00 | Spots ein | alles aus |
-| 18:00 | Spots 40 % · Wandlampe ein | Spots aus · Wandlampe 10 % (Orientierungslicht) |
-| sobald Nacht gemeldet wird | Stufen-LED ein | alles aus, eigene Nachlaufzeit 1 min |
+| Spots | Dimmwert 40 % | aus |
+| Wandlampe | ein | Dimmwert 10 % (Orientierungslicht) |
+| Stufen-LED | bleibt, wie sie ist | aus |
 
-- **Beginn:** eine feste Uhrzeit, *sobald Nacht gemeldet wird* oder *sobald Tag gemeldet wird*. Tag/Nacht kommt von KNX oder aus einer Variable, z. B. von der [Wetterstation](#connect2knx-weather-station), selbst erkennt Presence das nicht. Es gilt immer die Tageszeit, die zuletzt begonnen hat.
-- **Was passiert:** je Leuchte *bleibt, wie sie ist*, *aus*, *ein* oder ein *Dimmwert*. Statt der Leuchten geht auch eine **KNX-Szene**: Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#szenen) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
+- **Dimmwert** gibt es bei Leuchten mit einer Dimmwert-Adresse (5.001) oder einer Helligkeits-Variable.
 - **„Ein“ bei einer dimmbaren KNX-Leuchte** schaltet nur ein, wie hell, entscheidet der Aktor. War sie vorher durch Presence gedimmt, gehen 100 % hinaus, sonst bliebe sie so dunkel.
-- **Wechselt die Tageszeit, während Licht an ist:** *bei der nächsten Bewegung umstellen*, *sofort umstellen* oder *erst, wenn niemand mehr da war*. Ist niemand da und noch ein Orientierungslicht an, wird es sofort angepasst.
-- **Neue Leuchten** stehen in vorhandenen Tageszeiten auf *bleibt, wie sie ist*.
+- **KNX-Szene statt Leuchten:** getrennt wählbar für „Bei Bewegung“ und „Nach dem Nachlauf“. Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#szenen) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
+- **Nachlaufzeit:** Voreinstellung in Minuten und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird.
+
+### Zu bestimmten Zeiten anders
+
+Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme gilt er von selbst wieder. Beispiel:
+
+| Gilt | Bei Bewegung | Nach dem Nachlauf | Nachlaufzeit |
+|---|---|---|---|
+| 22:00 bis 06:00 | Stufen-LED ein | alles aus | 1 min |
+| solange Nacht gemeldet ist | Spots 70 % · Wandlampe ein | wie immer | wie immer |
+
+- **Gilt:** *von … bis …* (auch über Mitternacht, zweimal dieselbe Uhrzeit heißt den ganzen Tag), *solange Nacht gemeldet ist* oder *solange Tag gemeldet ist*. Tag/Nacht kommt von KNX oder aus einer Variable, z. B. von der [Wetterstation](#connect2knx-weather-station), selbst erkennt Presence das nicht.
+- **Treffen mehrere Zeilen zu,** gilt die obere.
+- **Nur eintragen, was anders ist:** Alles andere bleibt auf „wie immer“ und folgt Abschnitt 3.
+- **Eine Leuchte, die nur in der Ausnahme angeht** (hier die Stufen-LED), steht in Abschnitt 3 am besten auf *bleibt, wie sie ist* und nach dem Nachlauf auf *aus*. Sonst bliebe sie an, wenn die Ausnahme endet, während sie noch leuchtet.
+- **Wechsel, während Licht an ist:** *bei der nächsten Bewegung umstellen*, *sofort umstellen* oder *erst, wenn niemand mehr da war*. Ist niemand da und noch ein Orientierungslicht an, wird es sofort angepasst.
 
 ### Variablen für die App
 
 | Variable | Bedeutung |
 |---|---|
 | Automatik | aus = die Melder schalten weder ein noch aus, das Licht bleibt, wie es ist |
-| Nachlaufzeit | in Minuten, gilt sofort, auch für einen laufenden Nachlauf; nicht für Tageszeiten mit eigener Zeit |
+| Nachlaufzeit | in Minuten, gilt sofort, auch für einen laufenden Nachlauf; nicht für Ausnahmen mit eigener Zeit |
 | Einschalten unter | Schwelle in Lux, nur mit einer Quelle in Lux |
 | Licht | an, solange eine der Leuchten an ist; zugleich Schalter, wirkt wie von Hand geschaltet |
 | Letzter Grund | warum zuletzt geschaltet wurde oder nicht, z. B. „Bewegung, nicht eingeschaltet: zu hell (120 lx)“ |
 
 ### Verhalten
 
-- **Zu hell oder ein Eintrag aus Abschnitt 6 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht aus.
+- **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht aus.
 - Steht ein Melder noch auf Ein und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
 - **Von Hand** gilt, sobald in Ruhe eine Leuchte angeht oder die letzte ausgeht, ohne dass Presence es war. Wird nur eine von mehreren umgeschaltet, läuft alles weiter.
 - Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen.
