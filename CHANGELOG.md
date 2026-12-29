@@ -2,6 +2,29 @@
 
 ## Version 1.5
 
+### Build 242 (29.12.2026)
+
+#### Neu (connect2KNX Weather Station)
+- **„Eigene Messwerte“ und „Schwellwerte“ mit Zahnrad:** Jede Zeile hat ihr eigenes Fenster, in dem alle Felder untereinander stehen. Gruppenadressen lassen sich dort aus dem Adressbuch auswählen, mit Name daneben, Prüfung des Datentyps und ✕ zum Leeren.
+- Ein eigener Messwert steht gleich bei den Schwellwerten zur Wahl, ohne vorher zu übernehmen. Wird er umbenannt, folgen die Schwellwerte, die ihn benutzen.
+
+#### Geändert (connect2KNX Weather Station)
+- Ein anderer Datentyp bei einem eigenen Messwert leert die Gruppenadresse, wenn der Wert damit anders auf den Bus käme.
+- Vorhandene Einträge bleiben erhalten.
+
+### Build 241 (29.12.2026)
+
+#### Neu (connect2KNX Weather Station)
+- **Hilfe zu diesem Abschnitt:** Am Ende jedes Abschnitts steht ein zugeklappter Kasten mit einer kurzen Erklärung je Feld, mit Knopf zur passenden Stelle der Doku.
+- Jedes Adressfeld hat ein ✕ zum Leeren.
+
+#### Geändert (connect2KNX Weather Station)
+- Die langen Erklärungen zwischen den Feldern entfallen.
+- Eingeblendet wird nur, was wirkt: der Abstand für „In Betrieb“ erst mit einer Adresse dafür, „Quelle liefert“ erst mit einer Quelle, die Grenzen für Tag/Nacht erst mit einer Adresse dafür. Eingestellte Werte bleiben gemerkt.
+
+#### Dokumentation
+- Weather Station: gleiche Überschriften wie im Formular.
+
 ### Build 240 (29.12.2026)
 
 #### Behoben (alle Module direkt am KNX-Gateway)

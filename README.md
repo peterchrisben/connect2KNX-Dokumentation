@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 240)
+Aktuelle Version: 1.5 (Build 242)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -764,9 +764,11 @@ Die Instanz **connect2KNX Weather Station** gibt Wetterdaten aus Symcon als KNX-
 
 Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Auswahl und Vorschlägen aus dem [KNX-Adressbuch](#connect2knx-address-book)) oder *Über KNX-Instanzen*.
 
-**Aufbau des Formulars:** *1 · Messwerte*, *2 · Helligkeit*, *3 · Dämmerung und Tag/Nacht*, *4 · Eigene Messwerte*, *5 · Schwellwerte* und *Erweitert: Senden und Überwachung*. Jede Überschrift zählt auf, was benutzt wird („1 · Messwerte – 6 von 10: …“, „5 · Schwellwerte – 2: Windalarm, Frost“, „nicht benutzt“). Ist schon ein Messwert eingerichtet, ist beim Öffnen alles zugeklappt; neu ist *1 · Messwerte* offen.
+**Aufbau des Formulars:** *1 · Messwerte*, *2 · Helligkeit*, *3 · Dämmerung und Tag/Nacht*, *4 · Eigene Messwerte*, *5 · Schwellwerte* und *Erweitert: Senden und Überwachung*. Jede Überschrift zählt auf, was benutzt wird („1 · Messwerte – 6 von 10: …“, „5 · Schwellwerte – 2: Windalarm, Frost“, „nicht benutzt“). Ist schon ein Messwert eingerichtet, ist beim Öffnen alles zugeklappt; neu ist *1 · Messwerte* offen. Am Ende jedes Abschnitts steht zugeklappt **Hilfe zu diesem Abschnitt**, der Knopf darin öffnet die passende Stelle hier.
 
-### Messwerte
+<a id="wetter-messwerte"></a>
+
+### Weather Station 1 · Messwerte
 
 | Messwert | Datentyp | Hinweis |
 |---|---|---|
@@ -784,26 +786,46 @@ Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Aus
 | Tag/Nacht | 1.024 | aus der Dämmerung |
 | In Betrieb | 1.011 | Lebenszeichen in festem Abstand |
 
-**Helligkeit:** Fühler 1 ist immer da; mit dem Haken *Weiteren Fühler hinzufügen* kommen bis zu drei dazu. Jeder bekommt einen eigenen Namen (*Terrasse*, *Süd* …), der im Überblick und bei den Schwellwerten erscheint.
-
-**Tag/Nacht:** Sinkt der Dämmerungswert auf *Nacht bei höchstens* (Standard 10 Lux), wird Nacht gemeldet, ab *Tag bei mindestens* (30 Lux) wieder Tag – jeweils erst, wenn der Wert so lange ansteht wie eingestellt (60 s). Gesendet wird Nacht = 1, auf Wunsch umgekehrt.
-
-**Eigene Messwerte:** Für alles Weitere (CO₂, Taupunkt, Bodenfeuchte …) gibt es eine Liste mit Name, Quelle, Datentyp und Ziel. Zur Wahl stehen 1 Bit, Prozent, Zähler, Ganzzahlen mit 2 und 4 Byte sowie Gleitkomma mit 2 und 4 Byte; der Wert wird unverändert gesendet.
-
 Eine Quelle ohne Ziel auf dem Bus ist erlaubt – der Wert dient dann nur den Schwellwerten.
 
-### Schwellwerte
+*Quelle liefert* erscheint erst mit einer Quelle, der Abstand für *In Betrieb* erst mit einer Adresse dafür.
 
-Jede Zeile der Liste macht aus einem Messwert eine 1-Bit-Meldung, etwa *Windalarm*, *Frost* oder *Regenmeldung*. Es gibt beliebig viele, auch mehrere zum selben Messwert.
+<a id="wetter-helligkeit"></a>
+
+### Weather Station 2 · Helligkeit
+
+Fühler 1 ist immer da; mit dem Haken *Weiteren Fühler hinzufügen* kommen bis zu drei dazu. Jeder bekommt einen eigenen Namen (*Terrasse*, *Süd* …), der im Überblick und bei den Schwellwerten erscheint.
+
+<a id="wetter-daemmerung"></a>
+
+### Weather Station 3 · Dämmerung und Tag/Nacht
+
+Sinkt der Dämmerungswert auf *Nacht bei höchstens* (Standard 10 Lux), wird Nacht gemeldet, ab *Tag bei mindestens* (30 Lux) wieder Tag – jeweils erst, wenn der Wert so lange ansteht wie eingestellt (60 s). Gesendet wird Nacht = 1, auf Wunsch umgekehrt.
+
+Die Felder für die Grenzen erscheinen, sobald Tag/Nacht eine Adresse hat.
+
+<a id="wetter-eigene"></a>
+
+### Weather Station 4 · Eigene Messwerte
+
+Für alles Weitere (CO₂, Taupunkt, Bodenfeuchte …) gibt es eine Liste. **Messwert hinzufügen** legt eine Zeile an, das Zahnrad daran öffnet Name, Quelle, Datentyp und Gruppenadresse mit Auswahl aus dem Adressbuch. Zur Wahl stehen 1 Bit, Prozent, Zähler, Ganzzahlen mit 2 und 4 Byte sowie Gleitkomma mit 2 und 4 Byte; der Wert wird unverändert gesendet. Ein anderer Datentyp leert die Gruppenadresse, wenn der Wert damit anders auf den Bus käme.
+
+Jeder eigene Messwert steht gleich bei den Schwellwerten zur Wahl. Wird er umbenannt, folgen die Schwellwerte.
+
+<a id="wetter-schwellwerte"></a>
+
+### Weather Station 5 · Schwellwerte
+
+Jede Zeile der Liste macht aus einem Messwert eine 1-Bit-Meldung, etwa *Windalarm*, *Frost* oder *Regenmeldung*. Es gibt beliebig viele, auch mehrere zum selben Messwert. Bearbeitet wird jede Zeile über ihr Zahnrad.
 
 - **EIN ab / AUS bis:** Ab der oberen Grenze geht die Meldung an, erst bei der unteren wieder aus. Dazwischen bleibt sie, wie sie ist. Die Grenzen gelten in der Einheit der Quell-Variable (Wind in km/h, wenn die Quelle km/h liefert). Bei Regen ja/nein: oben 1, unten 0.
 - **EIN nach / AUS nach:** So viele Sekunden muss der Wert ununterbrochen über bzw. unter der Grenze liegen. Für eine Windböe, die keinen Alarm auslösen soll, oder damit eine Markise nach dem Wind nicht sofort wieder ausfährt.
 - **Bei EIN senden:** 1 oder 0 – je nachdem, was der Empfänger erwartet.
 - **Sperren:** optionaler 1-Bit-Eingang. Solange dort eine 1 anliegt, sendet der Schwellwert nichts; nach der Freigabe kommt der aktuelle Zustand.
 
-In den Listen wird die Gruppenadresse eingetippt; die Auswahl aus dem Adressbuch gibt es dort (noch) nicht.
+<a id="wetter-senden"></a>
 
-### Sendeverhalten
+### Weather Station · Erweitert: Senden und Überwachung
 
 - **Messwerte bei Änderung:** schon bei kleinen, bei mittleren oder nur bei großen Änderungen – gemessen am zuletzt gesendeten Wert. Das bedeutet z. B. bei der Temperatur 0,2 / 0,5 / 1 °C, bei der Feuchte 1 / 2 / 5 %, beim Luftdruck 0,5 / 1 / 2 hPa, beim Wind 0,5 / 1 / 2 m/s, bei der Windrichtung 10 / 20 / 45°, bei Helligkeit, Strahlung und eigenen Messwerten 5 / 10 / 20 %.
 - **Messwerte regelmäßig:** alle 1 bis 60 Minuten, unabhängig von Änderungen. Steht beides auf *nein*, gibt es die Werte nur auf Abfrage.
@@ -811,7 +833,7 @@ In den Listen wird die Gruppenadresse eingetippt; die Auswahl aus dem Adressbuch
 - **Leseanfragen** werden direkt am Gateway mit dem aktuellen Wert beantwortet (abschaltbar).
 - Nach *Änderungen übernehmen* und nach dem Start von Symcon wird alles einmal gesendet; der Knopf **Alles jetzt senden** tut das von Hand.
 
-### Wenn eine Quelle ausfällt
+#### Wenn eine Quelle ausfällt
 
 Liefert eine Quelle nichts mehr (Batterie leer, Internet-Dienst gestört), bleibt ihr letzter Wert stehen – auf dem Bus sieht das aus wie gleichbleibendes Wetter. Die Wetterstation meldet das unter *Überblick* und im Meldungsfenster, sobald eine Quelle länger als eingestellt (Standard 1 Stunde) keinen neuen Wert geschrieben hat. **Gesendet wird unverändert weiter.** Wer mit einem Schwellwert etwas schützt (Markise, Dachfenster), sollte das bei der Wahl der Quelle bedenken.
 
