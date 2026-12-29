@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 237)
+Aktuelle Version: 1.5 (Build 238)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -28,7 +28,7 @@ connect2KNX ist ein privates Projekt für Symcon. Es ist kein KNX-Gateway zum Ka
 
 ## connect2KNX Switch Dim Actuator
 
-Das Modul verhält sich am Bus wie ein KNX-Schalt- oder Dimmaktor. Ein KNX-Taster sendet wie gewohnt *Schalten*, *Dimmen relativ* und *Dimmen absolut* – das Modul rechnet daraus Ein/Aus und eine Helligkeit von 0–100 %, meldet *Status Ein/Aus* und *Status Dimmwert* an den Bus zurück und steuert auf Wunsch eine beliebige Lampe in Symcon (Hue, Shelly, DALI, …).
+Das Modul verhält sich am Bus wie ein KNX-Schalt- oder Dimmaktor. Ein KNX-Taster sendet wie gewohnt *Schalten*, *Dimmen relativ* und *Dimmen absolut* – das Modul rechnet daraus EIN/AUS und eine Helligkeit von 0–100 %, meldet *Status EIN/AUS* und *Status Dimmwert* an den Bus zurück und steuert auf Wunsch eine beliebige Lampe in Symcon (Hue, Shelly, DALI, …).
 
 Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dimmkanal bedienen – inklusive Start-Stopp-Dimmen per langem Tastendruck.
 
@@ -69,18 +69,18 @@ Die Kommunikationsobjekte entsprechen denen eines Dimmkanals eines KNX-Dimmaktor
 | Schalten | 1.001 | Bus → Modul |
 | Dimmen relativ | 3.007 | Bus → Modul |
 | Dimmen absolut | 5.001 | Bus → Modul |
-| Status Ein/Aus | 1.001 | Modul → Bus |
+| Status EIN/AUS | 1.001 | Modul → Bus |
 | Status Dimmwert | 5.001 | Modul → Bus |
 
 - **Start-Stopp-Dimmen**: Langer Druck dimmt zeitbasiert (einstellbare Dimmzeit 0 → 100 %), Loslassen stoppt.
 - **Stufendimmen / Telegrammwiederholung**: Schrittweiten 50 % … 1,6 % werden wie beim echten Aktor umgesetzt.
 - **Einschaltverhalten**: letzter Helligkeitswert oder fester Wert.
 - **Mindesthelligkeit**, optional **Ausschalten beim Dunklerdimmen**.
-- **Übergangszeit** für Ein/Aus und absolute Werte (Soft-Ein/Aus).
-- **Lampe verknüpfen**: Ein/Aus-Variable und/oder Helligkeits-Variable, Wertebereich frei (100, 254, 255, 1 …).
+- **Übergangszeit** für EIN/AUS und absolute Werte (Soft-EIN/AUS).
+- **Lampe verknüpfen**: EIN/AUS-Variable und/oder Helligkeits-Variable, Wertebereich frei (100, 254, 255, 1 …).
 - **Rückmeldung der Lampe**: Wird die Lampe außerhalb geändert (z. B. Hue-App), übernimmt das Modul den Wert und meldet ihn an den Bus.
 - **Weitere Eingänge**: beliebig viele zusätzliche Gruppenadressen wie Zentral-Aus, Raum-Aus oder eine zweite Taste – wie mehrere Gruppenadressen am Schaltobjekt eines echten Aktors.
-- **Schaltaktor-Modus**: nur Ein/Aus.
+- **Schaltaktor-Modus**: nur EIN/AUS.
 
 ## Voraussetzungen
 
@@ -112,7 +112,7 @@ Alle Formulare sind gleich aufgebaut: ganz oben der Zustand und der Bereich *…
 1. Für jede Gruppenadresse eine KNX-Instanz anlegen (oder importieren). Die Status-Instanzen müssen senden dürfen.
 2. **Instanz hinzufügen** → im Suchfeld „connect2KNX“ eingeben → **connect2KNX Switch Dim Actuator**.
 3. Unter *Anbindung an den KNX-Bus* wählen: **Direkt am KNX-Gateway** (Standard – dann die Gruppenadressen eintragen, siehe [Direkt am KNX-Gateway](#direkt-am-knx-gateway)) oder **Über KNX-Instanzen** (dann in den Abschnitten *1 · Schalten*, *2 · Dimmen* usw. die KNX-Instanzen auswählen).
-4. Oben im Bereich *Lampe und Anbindung* die echte Lampe auswählen: beim Dimmaktor *Lampe Helligkeit* (dazu *Lampe Ein/Aus* nur, wenn die Lampe dafür eine eigene Variable hat), beim Schaltaktor *Lampe Ein/Aus*; den Höchstwert ihrer Helligkeit unter *Erweitert* eintragen. Ohne Lampe arbeitet der Kanal nur mit seinen eigenen Variablen. Zum Testen reicht als „Lampe“ auch eine einfache Integer-Variable (0–100) – der Aktor schreibt seinen Wert hinein.
+4. Oben im Bereich *Lampe und Anbindung* die echte Lampe auswählen: beim Dimmaktor *Lampe Helligkeit* (dazu *Lampe EIN/AUS* nur, wenn die Lampe dafür eine eigene Variable hat), beim Schaltaktor *Lampe EIN/AUS*; den Höchstwert ihrer Helligkeit unter *Erweitert* eintragen. Ohne Lampe arbeitet der Kanal nur mit seinen eigenen Variablen. Zum Testen reicht als „Lampe“ auch eine einfache Integer-Variable (0–100) – der Aktor schreibt seinen Wert hinein.
 
 Das Formular ist nach Funktionen gegliedert wie die Objekte eines Kanals in der ETS: *1 · Schalten*, *2 · Dimmen* (nur Dimmaktor), *3 · Treppenlicht*, *4 · Hört auch auf*, *5 · Sperre*, *6 · Nachtbetrieb*, *7 · Störmeldung*, *8 · Zähler* – je Abschnitt Eingang und Status zusammen. Was nicht benutzt wird, bleibt zugeklappt, die Überschrift sagt „nicht benutzt“. Zeiten, Sendeverhalten und Lampen-Feinheiten stehen zugeklappt unter *Erweitert: Verhalten und Senden*.
 5. **Änderungen übernehmen**, Formular schließen und neu öffnen. Unter *Überblick* steht, was gefunden wurde.
@@ -125,11 +125,11 @@ Bei einem echten Aktor hängen am Objekt „Schalten“ oft mehrere Gruppenadres
 
 | Funktion | Wirkung | Beispiel |
 |---|---|---|
-| Schalten (Ein/Aus) | 1 = ein, 0 = aus | zweite Taste, Präsenzmelder |
+| Schalten (EIN/AUS) | 1 = ein, 0 = aus | zweite Taste, Präsenzmelder |
 | Nur Ausschalten (bei 0) | 0 = aus, 1 wird ignoriert | Zentral-Aus, Raum-Aus |
 | Nur Einschalten (bei 1) | 1 = ein, 0 wird ignoriert | Panik/Alarm-Ein |
 | Ausschalten bei jedem Telegramm | jeder Wert schaltet aus | Raum-Aus-Taste, die 0 und 1 im Wechsel sendet |
-| Umschalten bei jedem Telegramm | jeder Wert wechselt Ein ↔ Aus | einfacher Taster ohne Statusobjekt |
+| Umschalten bei jedem Telegramm | jeder Wert wechselt EIN ↔ AUS | einfacher Taster ohne Statusobjekt |
 | Dimmen absolut | Wert 0–100 % | Szene, Zentral-Wert |
 | Dimmen relativ | wie die Hauptadresse | zweite Dimmtaste |
 
@@ -145,37 +145,37 @@ Dieselbe Zentral-Instanz darf in beliebig vielen virtuellen Aktoren stehen. Der 
 | Anbindung an den KNX-Bus | über KNX-Instanzen oder direkt am KNX-Gateway |
 | Leseanfragen auf die Status-Adressen beantworten | nur direkt am Gateway: Antwort auf Leseanfragen wie ein echter Aktor |
 | Dimmwert melden | erst nach dem Dimmen oder schon beim Dimmen alle 1 / 5 / 10 / 20 % |
-| Status regelmäßig wiederholen | nein oder alle 1 min bis stündlich: Status Ein/Aus und Dimmwert erneut senden, auch wenn sich nichts geändert hat |
+| Status regelmäßig wiederholen | nein oder alle 1 min bis stündlich: Status EIN/AUS und Dimmwert erneut senden, auch wenn sich nichts geändert hat |
 | Höchstwert Lampe | 100 bei Prozent, 254 bei Hue/DALI, 255 bei 0–255, 1 bei 0–1 |
 | Beim Einschalten / Einschaltwert (%) | letzter Helligkeitswert oder fester Wert |
 | Mindesthelligkeit (%) | tiefster Wert beim Dunklerdimmen |
 | Dimmzeit 0–100 % (Sek.) | Geschwindigkeit beim relativen Dimmen |
 | Beim Dunklerdimmen am Minimum ausschalten | Licht geht am Minimum aus |
-| Übergangszeit (Sek.) | sanftes Ein/Aus und sanfte absolute Werte, 0 = sofort |
+| Übergangszeit (Sek.) | sanftes EIN/AUS und sanfte absolute Werte, 0 = sofort |
 | Erweitert: Aktualisieren alle (ms) | wie oft Anzeige und Lampe beim Dimmen nachgeführt werden |
 
-Änderungen an der Lampe (z. B. aus der Hue-App) übernimmt der Aktor immer und meldet sie an den Bus – dafür die Variablen verknüpfen, die den echten Zustand der Lampe zeigen (Ein/Aus und Helligkeit), keine Szenen- oder Effektvariablen. (Bis Build 80 ließ sich das abschalten; der Schalter ist weg.)
+Änderungen an der Lampe (z. B. aus der Hue-App) übernimmt der Aktor immer und meldet sie an den Bus – dafür die Variablen verknüpfen, die den echten Zustand der Lampe zeigen (EIN/AUS und Helligkeit), keine Szenen- oder Effektvariablen. (Bis Build 80 ließ sich das abschalten; der Schalter ist weg.)
 
 ## Sperre, Nachtbetrieb, Störmeldung, Zähler
 
 Jede dieser Funktionen hat oben in ihrem Abschnitt einen eigenen Schalter („… benutzen“ bzw. „Zähler führen“). Ist er aus, ist nur der Schalter zu sehen und der Abschnitt bleibt beim nächsten Öffnen zu.
 
-**Sperre und Tag/Nacht auch aus Symcon:** Statt einer Gruppenadresse (bzw. KNX-Instanz) kann der Eingang eine Boolean-Variable aus Symcon sein – Knopf **„Symcon-Variable …“** neben „Auswählen“. Es gilt entweder – oder: Mit der Variable wird die Adresse geleert, mit **„Gruppenadresse statt Variable“** die Variable. Die Variable wirkt wie ein Telegramm bei jeder Änderung; beim Übernehmen und nach dem Start gilt sofort ihr Stand. Beispiel: „Ist es Tag?“ aus dem Standort-Modul mit „Nacht ist: 0 (Aus)“.
+**Sperre und Tag/Nacht auch aus Symcon:** Statt einer Gruppenadresse (bzw. KNX-Instanz) kann der Eingang eine Boolean-Variable aus Symcon sein – Knopf **„Symcon-Variable …“** neben „Auswählen“. Es gilt entweder – oder: Mit der Variable wird die Adresse geleert, mit **„Gruppenadresse statt Variable“** die Variable. Die Variable wirkt wie ein Telegramm bei jeder Änderung; beim Übernehmen und nach dem Start gilt sofort ihr Stand. Beispiel: „Ist es Tag?“ aus dem Standort-Modul mit „Nacht ist: 0 (AUS)“.
 
 **Sperre** (Eingang „Sperren“ 1.001, optional „Status Sperre“ 1.001)
 - *Gesperrt bei* 1 oder 0. Gesperrt werden Taster, Zentral und die weiteren Eingänge nicht ausgeführt; mit **„Sperrt auch Visu und Skripte“** (Standard) auch die Variablen in Symcon, die Knöpfe im Formular und `C2KSD_SetState`/`C2KSD_SetBrightness`. Die Lampe selbst bleibt in Symcon bedienbar – der Status folgt ihr.
 - Beim Sperren halten Treppenlicht, Verzögerungen, Dimmen und „Nachts aus nach“ an.
-- *Beim Sperren*: nichts ändern, Ein, Aus oder eine Helligkeit (z. B. 100 % als Putzlicht).
-- *Beim Entsperren*: nichts ändern, Ein, Aus, Helligkeit, **Zustand von vorher** (wie vor dem Sperren) oder **Zustand, der zuletzt kam** (der letzte Befehl während der Sperre; kam keiner, bleibt es, wie es ist).
+- *Beim Sperren*: nichts ändern, EIN, AUS oder eine Helligkeit (z. B. 100 % als Putzlicht).
+- *Beim Entsperren*: nichts ändern, EIN, AUS, Helligkeit, **Zustand von vorher** (wie vor dem Sperren) oder **Zustand, der zuletzt kam** (der letzte Befehl während der Sperre; kam keiner, bleibt es, wie es ist).
 - „Helligkeit“ gibt es nur beim Dimmaktor. Die Sperre bleibt über einen Neustart von Symcon erhalten.
 
 **Nachtbetrieb** (Eingang „Tag/Nacht“ 1.001, z. B. von der Wetterstation)
 - *Nacht ist* 1 oder 0.
-- Nachts schaltet „Ein“ (auch Umschalten, Treppenlicht und Visu) mit **„Nachts einschalten mit“** ein (nur Dimmaktor). Ein fester Wert oder Dimmen gilt wie gewohnt. Der Nachtwert wird nicht als „letzter Helligkeitswert“ gemerkt.
-- **„Nachts aus nach“**: Nachts geht das Licht nach so vielen Minuten von selbst aus; jedes neue Ein startet die Zeit neu. 0 = nie. Wird es Tag, endet die Zeit.
+- Nachts schaltet EIN (auch Umschalten, Treppenlicht und Visu) mit **„Nachts einschalten mit“** ein (nur Dimmaktor). Ein fester Wert oder Dimmen gilt wie gewohnt. Der Nachtwert wird nicht als „letzter Helligkeitswert“ gemerkt.
+- **„Nachts aus nach“**: Nachts geht das Licht nach so vielen Minuten von selbst aus; jedes neue EIN startet die Zeit neu. 0 = nie. Wird es Tag, endet die Zeit.
 
 **Störmeldung** (Rückmeldung „Störung“ 1.005, nur mit Lampe)
-- Störung, wenn die Instanz der Lampe nicht aktiv ist, die optionale Variable **„Lampe erreichbar“** auf Aus steht oder das Schalten der Lampe fehlschlägt. Viele Lampen-Instanzen bleiben aktiv, auch wenn die Lampe selbst nicht erreichbar ist – dann hilft „Lampe erreichbar“.
+- Störung, wenn die Instanz der Lampe nicht aktiv ist, die optionale Variable **„Lampe erreichbar“** auf AUS steht oder das Schalten der Lampe fehlschlägt. Viele Lampen-Instanzen bleiben aktiv, auch wenn die Lampe selbst nicht erreichbar ist – dann hilft „Lampe erreichbar“.
 - Gemeldet wird jede Änderung, auch als Variable *Störung*.
 
 **Zähler** (optional „Betriebsstunden“ 7.007 und „Schaltungen“ 12.001)
@@ -189,7 +189,7 @@ Oben in der Zustandszeile steht „gesperrt“, „Nacht“ oder „Störung“,
 
 | Name | Typ | Bedeutung |
 |---|---|---|
-| Status | Boolean | Ein/Aus, schaltbar |
+| Status | Boolean | EIN/AUS, schaltbar |
 | Helligkeit | Integer 0–100 % | nur beim Dimmaktor, Schieberegler |
 | Störung | Boolean | nur mit „Störmeldung benutzen“ |
 | Betriebsstunden | Float (h) | nur mit „Zähler führen“ |
@@ -217,35 +217,35 @@ Statt für jede Gruppenadresse eine KNX-Instanz anzulegen und zu verknüpfen, h�
 **Wie ein echter Aktor:**
 - Ausgewertet werden nur **Schreib-Telegramme**. Antworten auf Leseanfragen (z. B. beim Symcon-Start) schalten nichts – auch nicht bei „… bei jedem Telegramm“.
 - **Leseanfragen** auf die Status-Adressen werden beantwortet (abschaltbar).
-- Der Status wird bei Änderung gesendet: Ein/Aus sofort, der Dimmwert je nach Einstellung nach dem Dimmen oder schon unterwegs.
+- Der Status wird bei Änderung gesendet: EIN/AUS sofort, der Dimmwert je nach Einstellung nach dem Dimmen oder schon unterwegs.
 - Eigene Telegramme kommen über das Gateway zurück und werden erkannt; KNX-Instanzen von Symcon auf denselben Adressen bekommen den Status trotzdem mit.
 - Jeder Aktor lässt nur seine eigenen Gruppenadressen durch (Empfangsfilter) – auch bei viel Verkehr auf dem Bus.
 
-**Datenpunkttypen:** Schalten, Treppenlicht und Status Ein/Aus 1.001 · Dimmen relativ 3.007 · Dimmen absolut und Status Dimmwert 5.001.
+**Datenpunkttypen:** Schalten, Treppenlicht und Status EIN/AUS 1.001 · Dimmen relativ 3.007 · Dimmen absolut und Status Dimmwert 5.001.
 
 **Hinweis:** Das Format zwischen Gateway und Geräten ist von Symcon nicht offiziell dokumentiert. Es wurde am echten Gateway nachvollzogen; ändert Symcon es in einem Update, muss das Modul angepasst werden. Die Anbindung über KNX-Instanzen bleibt deshalb weiter möglich.
 
-## Lampe mit Ein/Aus und Helligkeit
+## Lampe mit EIN/AUS und Helligkeit
 
 Sind beide Variablen verknüpft, gilt:
 
 **Aktor → Lampe**
-- Einschalten/Dimmen: zuerst *Ein/Aus* auf Ein, dann die *Helligkeit*.
-- Ausschalten: nur *Ein/Aus* auf Aus. Die Helligkeit der Lampe bleibt stehen.
+- Einschalten/Dimmen: zuerst *EIN/AUS* auf EIN, dann die *Helligkeit*.
+- Ausschalten: nur *EIN/AUS* auf AUS. Die Helligkeit der Lampe bleibt stehen.
 - Geschrieben wird nur, was sich ändert.
 
 **Lampe → Aktor** (Rückmeldung)
-- *Ein/Aus* hat Vorrang: Steht es auf Aus, ist der Aktor aus – egal, welche Helligkeit die Lampe zeigt.
-- Steht es auf Ein, gilt die *Helligkeit* der Lampe (mindestens 1 %).
+- *EIN/AUS* hat Vorrang: Steht es auf AUS, ist der Aktor aus – egal, welche Helligkeit die Lampe zeigt.
+- Steht es auf EIN, gilt die *Helligkeit* der Lampe (mindestens 1 %).
 - Kurz nach eigenem Schreiben (3 s) und während des Dimmens wartet der Aktor und prüft die Lampe direkt danach.
-- Beim Übernehmen der Einstellungen und nach einem Symcon-Start gleichen die Aktoren einmal mit der Lampe ab. Beim RGB(W)- und TW-Aktor nur, wenn sich ablesen lässt, ob die Lampe an ist (über *Ein/Aus* oder eine Helligkeit).
+- Beim Übernehmen der Einstellungen und nach einem Symcon-Start gleichen die Aktoren einmal mit der Lampe ab. Beim RGB(W)- und TW-Aktor nur, wenn sich ablesen lässt, ob die Lampe an ist (über *EIN/AUS* oder eine Helligkeit).
 - Von Hand geht das mit dem Knopf **„Mit Lampe abgleichen“** unten im Formular (alle drei Aktoren). Er zeigt auch an, welche Werte er an der Lampe gelesen hat – praktisch, wenn Aktor und Lampe nicht zusammenpassen.
 
-**Aktor → Bus**: Der Status folgt immer dem Stand des Aktors, also *Status Ein/Aus* = Helligkeit über 0 und *Status Dimmwert* = Helligkeit. Woher die Änderung kam (Bus, Visu oder Lampe), spielt keine Rolle.
+**Aktor → Bus**: Der Status folgt immer dem Stand des Aktors, also *Status EIN/AUS* = Helligkeit über 0 und *Status Dimmwert* = Helligkeit. Woher die Änderung kam (Bus, Visu oder Lampe), spielt keine Rolle.
 
 ## Gut zu wissen
 
-- Der Status wird an den Bus gesendet, wenn sich der Wert ändert. Status Ein/Aus sofort, sobald der Aktor ein- oder ausschaltet (auch beim Dimmen aus dem Aus), den Dimmwert je nach Einstellung nach dem Dimmen oder schon unterwegs.
+- Der Status wird an den Bus gesendet, wenn sich der Wert ändert. Status EIN/AUS sofort, sobald der Aktor ein- oder ausschaltet (auch beim Hochdimmen, wenn er vorher AUS war), den Dimmwert je nach Einstellung nach dem Dimmen oder schon unterwegs.
 - Über KNX-Instanzen geht der Status per `RequestAction` an die KNX-Instanz. Hat deren Variable keine Aktion, steht eine Warnung in den Meldungen.
 - Statusadresse und Schaltadresse dürfen dieselbe Instanz sein; das Modul erkennt sein eigenes Echo.
 - Die Status-Gruppenadressen in der ETS mit den Status-Objekten von Taster bzw. Visu verbinden (z. B. LED-Rückmeldung, Wert-Status). Nur dann weiß der Taster, ob das Licht an ist, und schaltet bzw. dimmt beim nächsten Druck in die richtige Richtung – das gilt für alle drei Geräte.
@@ -258,7 +258,7 @@ Bildet den RGB/RGBW-Kanal eines KNX-LED-Controllers nach – mit den üblichen O
 
 **Tipp:** Hat der echte Aufbau Weiß als eigenen Dimmkanal (z. B. „RGB + W getrennt“), trage hier nur die RGB-Objekte ein und nimm für Weiß den normalen Schalt-/Dimmaktor.
 
-**Aufbau des Formulars** (wie beim Schalt-/Dimmaktor): oben im Bereich *Lampe und Anbindung* die Lampe (Ein/Aus, Farbe, Helligkeit, Weiß); dann *1 · Schalten*, *2 · Farbe* (RGB, HSV, RGBW 6 Byte), *3 · Farbton, Sättigung, Helligkeit einzeln*, *4 · Einzelkanäle Rot, Grün, Blau, Weiß*, *5 · Treppenlicht*, *6 · Hört auch auf*, *7 · Sperre*, *8 · Nachtbetrieb*, *9 · Störmeldung*, *10 · Zähler* – je Abschnitt Eingang und Status zusammen, unbenutzt zugeklappt. Sperre, Nachtbetrieb, Störmeldung und Zähler arbeiten wie beim Schalt-/Dimmaktor (siehe [dort](#sperre-nachtbetrieb-störmeldung-zähler)); „Helligkeit“ meint hier die Helligkeit V, „Zustand von vorher“ und „Zustand, der zuletzt kam“ betreffen Ein/Aus und Helligkeit, nicht die Farbe. Nachts schaltet „Ein“ mit dem Nachtwert als Helligkeit ein, die Farbe bleibt. Änderungen an der Lampe übernimmt der Aktor immer.
+**Aufbau des Formulars** (wie beim Schalt-/Dimmaktor): oben im Bereich *Lampe und Anbindung* die Lampe (EIN/AUS, Farbe, Helligkeit, Weiß); dann *1 · Schalten*, *2 · Farbe* (RGB, HSV, RGBW 6 Byte), *3 · Farbton, Sättigung, Helligkeit einzeln*, *4 · Einzelkanäle Rot, Grün, Blau, Weiß*, *5 · Treppenlicht*, *6 · Hört auch auf*, *7 · Sperre*, *8 · Nachtbetrieb*, *9 · Störmeldung*, *10 · Zähler* – je Abschnitt Eingang und Status zusammen, unbenutzt zugeklappt. Sperre, Nachtbetrieb, Störmeldung und Zähler arbeiten wie beim Schalt-/Dimmaktor (siehe [dort](#sperre-nachtbetrieb-störmeldung-zähler)); „Helligkeit“ meint hier die Helligkeit V, „Zustand von vorher“ und „Zustand, der zuletzt kam“ betreffen EIN/AUS und Helligkeit, nicht die Farbe. Nachts schaltet EIN mit dem Nachtwert als Helligkeit ein, die Farbe bleibt. Änderungen an der Lampe übernimmt der Aktor immer.
 
 ### Objekte
 
@@ -272,11 +272,11 @@ Bildet den RGB/RGBW-Kanal eines KNX-LED-Controllers nach – mit den üblichen O
 | Sättigung S absolut / relativ | 5.001 / 3.007 | Bus → Modul |
 | Helligkeit V absolut / relativ | 5.001 / 3.007 | Bus → Modul |
 | Einzelkanal R/G/B/W: Schalten, Dimmen relativ, Dimmen absolut | 1.001 / 3.007 / 5.001 | Bus → Modul |
-| Status Ein/Aus | 1.001 | Modul → Bus |
+| Status EIN/AUS | 1.001 | Modul → Bus |
 | Status RGB 3 Byte, Status HSV 3 Byte | 232.600 | Modul → Bus |
 | Status RGBW 6 Byte | 251.600 | Modul → Bus |
 | Status H / S / V | 5.003 / 5.001 / 5.001 | Modul → Bus |
-| Einzelkanal R/G/B/W: Status Ein/Aus, Status Wert | 1.001 / 5.001 | Modul → Bus |
+| Einzelkanal R/G/B/W: Status EIN/AUS, Status Wert | 1.001 / 5.001 | Modul → Bus |
 
 Dazu die Liste **Hört auch auf** (weitere Eingänge) wie beim Dimmaktor (Zentral-Aus usw., zusätzlich „RGB 3 Byte“, „HSV 3 Byte“ und „RGBW 6 Byte“).
 
@@ -284,9 +284,9 @@ Dazu die Liste **Hört auch auf** (weitere Eingänge) wie beim Dimmaktor (Zentra
 
 ### Verhalten
 
-- Farbe wird intern als Farbton H, Sättigung S, Helligkeit V (und Weiß W) geführt. Dimmen ändert nur die Helligkeit, die Farbe bleibt erhalten – auch über Aus/Ein.
+- Farbe wird intern als Farbton H, Sättigung S, Helligkeit V (und Weiß W) geführt. Dimmen ändert nur die Helligkeit, die Farbe bleibt erhalten – auch über AUS/EIN.
 - **Beim Einschalten**: letzter Wert oder feste Farbe/Helligkeit/Weiß.
-- **Ein-/Ausschaltzeit** (sanftes Ein/Aus), **Übergang absolut** (Zeit für 100 % Änderung bei absoluten Werten), **Dimmzeiten** getrennt für Farbton (0–360°), Sättigung und Helligkeit.
+- **Ein-/Ausschaltzeit** (sanftes EIN/AUS), **Übergang absolut** (Zeit für 100 % Änderung bei absoluten Werten), **Dimmzeiten** getrennt für Farbton (0–360°), Sättigung und Helligkeit.
 - Wie bei KNX-LED-Controllern einstellbar: *Ausschalten mit relativem Dimmen der Helligkeit*, *Einschalten mit relativem Dimmen von Farbton/Sättigung*, *Einschalten mit absolutem Farbton/Sättigung* (sonst wird der Wert für das nächste Einschalten gemerkt).
 - Status geht nach Abschluss eines Übergangs bzw. nach dem Loslassen an den Bus.
 
@@ -294,7 +294,7 @@ Dazu die Liste **Hört auch auf** (weitere Eingänge) wie beim Dimmaktor (Zentra
 
 | Feld | Bedeutung |
 |---|---|
-| Lampe Ein/Aus | Boolean der Lampe |
+| Lampe EIN/AUS | Boolean der Lampe |
 | Lampe Farbe | Integer-Farbe (RGB-Hex) der Lampe |
 | Farbe an die Lampe | *Volle Farbe, Helligkeit getrennt* (z. B. Hue) oder *Helligkeit in die Farbe eingerechnet* (RGB-Controller ohne eigene Helligkeit) |
 | Lampe Helligkeit / Höchstwert | Helligkeit der Lampe (z. B. 0–254) |
@@ -304,7 +304,7 @@ Dazu die Liste **Hört auch auf** (weitere Eingänge) wie beim Dimmaktor (Zentra
 
 | Name | Typ | Bedeutung |
 |---|---|---|
-| Status | Boolean | Ein/Aus |
+| Status | Boolean | EIN/AUS |
 | Helligkeit | Integer 0–100 % | Helligkeit V |
 | Farbe | Integer (Farbauswahl) | Farbe bei voller Helligkeit |
 | Weiß | Integer 0–100 % | nur wenn ein Weiß-Objekt eingetragen ist |
@@ -322,7 +322,7 @@ C2KRGB_SetWhite(int $InstanzID, int $White);            // nur mit Weiß-Objekt
 
 Bildet einen Tunable-White-Kanal eines KNX-LED-Controllers nach – mit den üblichen Objekten und ETS-Parametern. Alle Objekte sind optional.
 
-**Aufbau des Formulars** (wie beim Schalt-/Dimmaktor): oben im Bereich *Lampe und Anbindung* die Lampe (Ein/Aus, Helligkeit, Farbtemperatur oder Kaltweiß/Warmweiß); dann *1 · Schalten*, *2 · Helligkeit*, *3 · Farbtemperatur*, *4 · Einzelkanäle Kaltweiß, Warmweiß*, *5 · Treppenlicht*, *6 · Hört auch auf*, *7 · Sperre*, *8 · Nachtbetrieb*, *9 · Störmeldung*, *10 · Zähler* – je Abschnitt Eingang und Status zusammen, unbenutzt zugeklappt. Dim2Warm und die übrigen Einstellungen stehen unter *Erweitert: Verhalten und Senden*. Sperre, Nachtbetrieb, Störmeldung und Zähler arbeiten wie beim Schalt-/Dimmaktor (siehe [dort](#sperre-nachtbetrieb-störmeldung-zähler)); „Zustand von vorher“ und „Zustand, der zuletzt kam“ betreffen Ein/Aus und Helligkeit, nicht die Farbtemperatur. Nachts schaltet „Ein“ mit dem Nachtwert als Helligkeit ein. Änderungen an der Lampe übernimmt der Aktor immer.
+**Aufbau des Formulars** (wie beim Schalt-/Dimmaktor): oben im Bereich *Lampe und Anbindung* die Lampe (EIN/AUS, Helligkeit, Farbtemperatur oder Kaltweiß/Warmweiß); dann *1 · Schalten*, *2 · Helligkeit*, *3 · Farbtemperatur*, *4 · Einzelkanäle Kaltweiß, Warmweiß*, *5 · Treppenlicht*, *6 · Hört auch auf*, *7 · Sperre*, *8 · Nachtbetrieb*, *9 · Störmeldung*, *10 · Zähler* – je Abschnitt Eingang und Status zusammen, unbenutzt zugeklappt. Dim2Warm und die übrigen Einstellungen stehen unter *Erweitert: Verhalten und Senden*. Sperre, Nachtbetrieb, Störmeldung und Zähler arbeiten wie beim Schalt-/Dimmaktor (siehe [dort](#sperre-nachtbetrieb-störmeldung-zähler)); „Zustand von vorher“ und „Zustand, der zuletzt kam“ betreffen EIN/AUS und Helligkeit, nicht die Farbtemperatur. Nachts schaltet EIN mit dem Nachtwert als Helligkeit ein. Änderungen an der Lampe übernimmt der Aktor immer.
 
 ### Objekte
 
@@ -334,10 +334,10 @@ Bildet einen Tunable-White-Kanal eines KNX-LED-Controllers nach – mit den übl
 | Farbtemperatur absolut (Kelvin) | 7.600 | Bus → Modul |
 | Farbtemperatur relativ (wärmer/kälter) | 3.007 | Bus → Modul |
 | Einzelkanal Kaltweiß/Warmweiß: Schalten, Dimmen relativ, Dimmen absolut | 1.001 / 3.007 / 5.001 | Bus → Modul |
-| Status Ein/Aus | 1.001 | Modul → Bus |
+| Status EIN/AUS | 1.001 | Modul → Bus |
 | Status Helligkeit | 5.001 | Modul → Bus |
 | Status Farbtemperatur (% Kaltweiß / Kelvin) | 5.001 / 7.600 | Modul → Bus |
-| Einzelkanal Kaltweiß/Warmweiß: Status Ein/Aus, Status Wert | 1.001 / 5.001 | Modul → Bus |
+| Einzelkanal Kaltweiß/Warmweiß: Status EIN/AUS, Status Wert | 1.001 / 5.001 | Modul → Bus |
 
 Dazu die Liste **Weitere Eingänge** (Zentral-Aus usw., zusätzlich Farbtemperatur absolut).
 
@@ -352,13 +352,13 @@ Dazu die Liste **Weitere Eingänge** (Zentral-Aus usw., zusätzlich Farbtemperat
 
 ### Lampe
 
-Entweder **Helligkeit + Farbtemperatur** (Farbtemperatur der Lampe in Kelvin, Mired, % Kaltweiß oder % Warmweiß) oder die beiden **Kanäle Kaltweiß/Warmweiß** – oder beides. Dazu Ein/Aus und die Rückmeldung wie bei den anderen Geräten.
+Entweder **Helligkeit + Farbtemperatur** (Farbtemperatur der Lampe in Kelvin, Mired, % Kaltweiß oder % Warmweiß) oder die beiden **Kanäle Kaltweiß/Warmweiß** – oder beides. Dazu EIN/AUS und die Rückmeldung wie bei den anderen Geräten.
 
 ### Variablen
 
 | Name | Typ | Bedeutung |
 |---|---|---|
-| Status | Boolean | Ein/Aus |
+| Status | Boolean | EIN/AUS |
 | Helligkeit | Integer 0–100 % | Helligkeit |
 | Farbtemperatur | Integer (Kelvin) | Schieberegler zwischen Warm- und Kaltweiß, bei Dim2Warm nur Anzeige |
 
@@ -410,20 +410,20 @@ Alle drei Geräte haben ein zusätzliches Objekt **Treppenlicht (DPT 1.001)** un
 
 | Einstellung | Wirkung |
 |---|---|
-| Leuchtdauer (Sek.) | so lange bleibt das Licht nach einem Ein-Telegramm an (Standard 90 s) |
-| Ein während der Leuchtdauer | *ändert nichts*, *startet die Dauer von vorn* oder *hängt die Dauer hinten an* (jedes weitere Ein verlängert um eine volle Dauer) |
-| Aus-Telegramm auf „Treppenlicht“ beendet es sofort | sonst wird ein Aus auf diesem Objekt ignoriert |
+| Leuchtdauer (Sek.) | so lange bleibt das Licht nach einem EIN-Telegramm an (Standard 90 s) |
+| Ein während der Leuchtdauer | *ändert nichts*, *startet die Dauer von vorn* oder *hängt die Dauer hinten an* (jedes weitere EIN verlängert um eine volle Dauer) |
+| AUS-Telegramm auf „Treppenlicht“ beendet es sofort | sonst wird ein AUS auf diesem Objekt ignoriert |
 | Vor dem Ausschalten warnen | Dimmer/RGB(W)/TW: Ist die Leuchtdauer um, geht das Licht auf die **Warnhelligkeit** (sofort oder weich in 1 s) und nach der **Warnzeit** aus. Schaltaktor: blinkt einmal kurz, nach der Warnzeit aus |
 | Ein verzögern um / Aus verzögern um (Sek.) | Schalt-Telegramme vom Bus werden verzögert ausgeführt; ein gegenteiliges Telegramm bricht die wartende Aktion ab |
 
 **Zusammenspiel:**
-- Ein-Telegramm auf **Treppenlicht** startet die Zeit – auch wenn das Licht schon an ist.
-- Ein neues Ein-Telegramm während der **Vorwarnung** holt die Helligkeit zurück und startet die Zeit neu.
-- **Schalten Ein** (normales Schaltobjekt, Visu) beendet das Treppenlicht: Das Licht bleibt dauerhaft an, bei laufender Vorwarnung mit der Helligkeit von vorher.
-- **Aus** von irgendwoher (Schalten, Zentral-Aus, Visu, Lampe) beendet das Treppenlicht.
+- EIN-Telegramm auf **Treppenlicht** startet die Zeit – auch wenn das Licht schon an ist.
+- Ein neues EIN-Telegramm während der **Vorwarnung** holt die Helligkeit zurück und startet die Zeit neu.
+- **Schalten EIN** (normales Schaltobjekt, Visu) beendet das Treppenlicht: Das Licht bleibt dauerhaft an, bei laufender Vorwarnung mit der Helligkeit von vorher.
+- **AUS** von irgendwoher (Schalten, Zentral-Aus, Visu, Lampe) beendet das Treppenlicht.
 - **Dimmen** während des Treppenlichts ändert nur die Helligkeit, die Zeit läuft weiter.
 - Die Vorwarn-Helligkeit wird nicht als „letzter Wert“ gemerkt.
-- Läuft das Treppenlicht, wird Aus nicht verzögert (wie bei KNX-Aktoren üblich). Verzögerungen gelten nur für Telegramme vom Bus, nicht für Visu und Skripte.
+- Läuft das Treppenlicht, wird AUS nicht verzögert (wie bei KNX-Aktoren üblich). Verzögerungen gelten nur für Telegramme vom Bus, nicht für Visu und Skripte.
 - Die Variable **Treppenlicht** zeigt „läuft bis 08:31:20“, „Vorwarnung, aus um …“ oder „aus“. Sie wird nur angelegt, wenn ein Treppenlicht-Objekt eingetragen ist, und nur bei Start, Verlängerung und Ende geschrieben.
 - Nach einem Symcon-Neustart läuft ein Treppenlicht weiter; war die Zeit schon abgelaufen, geht das Licht aus.
 
@@ -507,7 +507,7 @@ Angeboten wird, wozu die Home-Connect-Instanz eine Variable hat, auch wenn das G
 
 | Wert | Datentyp | Bedeutung |
 |---|---|---|
-| Ein/Aus | 1.001 | 1 = eingeschaltet; Standby und Aus = 0 |
+| Ein/Aus | 1.001 | 1 = eingeschaltet; Standby und ausgeschaltet = 0 |
 | Betriebszustand | 5.010 / 16.001 | 0 Inaktiv, 1 Bereit, 2 Startet später, 3 Läuft, 4 Pause, 5 Eingriff nötig, 6 Fertig, 7 Fehler, 8 Bricht ab |
 | Läuft | 1.001 | 1 bei Läuft, Pause und Eingriff nötig – die Maschine ist belegt |
 | Fertig | 1.001 | 1, solange das Gerät „Fertig“ meldet |
@@ -563,7 +563,7 @@ Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
 | Ein/Aus | umkehren |
 | Gewähltes Programm | vom Bus gewähltes Programm sofort starten |
 | Fortschritt | nach dem Programmende 100 %, solange „Fertig“ gemeldet wird, oder 0 % |
-| Fertig | mindestens so lange auf Ein (Sekunden), 0 = aus |
+| Fertig | mindestens so lange auf EIN (Sekunden), 0 = aus |
 | alle | Leseanfragen beantworten, bei steuerbaren Werten auch die Richtung |
 | Fortschritt, Zeiten, Temperaturen | Filter „Wartezeit (Sekunden)“, 0 = aus |
 | alle übrigen | Filter „Unverändert seit (Sekunden)“, 0 = aus |
@@ -573,7 +573,7 @@ Zahl und Text haben je eine eigene Gruppenadresse, Minuten und Sekunden auch. De
 
 Das Zahnrad hat je Aufgabe einen Rahmen: oben Übergabe und Gruppenadresse, darunter *Optionen*, *Nummern und Texte*, *Filter* und die *Erklärung*, was der Wert bedeutet. Der Stand steht in der Überschrift („Filter – ab 10 %“); wo nichts eingestellt ist, bleibt der Rahmen zu.
 
-**Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. „Aus“ ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
+**Feste Nummern:** Programme und Listenwerte behalten ihre Nummer. Welche Nummer was bedeutet, steht im Zahnrad. AUS ist in jeder Liste die 0; meldet ein Gerät später etwas Neues, bekommt es die nächste freie Nummer.
 
 ### Steuern vom Bus
 
@@ -596,7 +596,7 @@ Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befe
 - **Voraussetzungen von Home Connect:** Am Gerät muss der Fernstart erlaubt sein, und es darf gerade niemand daran bedienen. Optionen lassen sich nur ändern, wenn das gewählte Programm sie hat.
 - **Geht ein Befehl nicht, wird er verworfen** und nicht später nachgeholt. Danach geht der echte Wert auf den Bus, damit eine Anzeige nicht falsch stehen bleibt. Unter der Tabelle steht, was aus dem letzten Befehl geworden ist; auf Wunsch kommen nicht ausgeführte Befehle auch ins Log von Symcon.
 - **Nur Schreib-Telegramme zählen.** Antworten auf Leseanfragen lösen nichts aus. Derselbe Befehl innerhalb von 3 Sekunden zählt einmal, bei mehreren Werten schnell hintereinander zählt der letzte, denn Home Connect erlaubt nur 1000 Anfragen am Tag.
-- **Ein/Aus:** Aus ist je nach Gerät Aus oder Standby. Manche Geräte lassen sich über Home Connect nicht schalten.
+- **Ein/Aus:** AUS heißt je nach Gerät ausgeschaltet oder Standby. Manche Geräte lassen sich über Home Connect nicht schalten.
 - **Gewähltes Programm:** gleiche Nummern wie „Aktives Programm“. Mit *sofort starten* im Zahnrad beginnt das Gerät ohne Rückfrage – beim Kaffeevollautomaten auch ohne Tasse.
 
 ### Gut zu wissen
@@ -605,9 +605,9 @@ Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befe
 - **Werte gehen so weiter, wie Home Connect sie meldet**, ohne Verzögerung – außer im Zahnrad ist ein Filter eingestellt. Gesendet wird nur, wenn sich ein Wert ändert. Gehört eine Option nicht zum gewählten Programm, wird dafür nichts gesendet.
 - **Filter:** Mit „Unverändert seit“ geht ein neuer Wert erst auf den Bus, wenn er so lange unverändert geblieben ist. Bei Werten, die laufend zählen (Fortschritt, Zeiten, Temperaturen), heißt er „Wartezeit“: Danach geht der aktuelle Wert raus, und springt er vorher zurück, gar nichts. Beispiel Fortschritt: Beim Start meldet Home Connect manchmal kurz noch die 100 % vom letzten Programm; 3 Sekunden fangen das ab. Eine Leseanfrage bekommt so lange den zuletzt gesendeten Wert. *Werte senden* und *Änderungen übernehmen* senden ohne Wartezeit.
 - **Mindeständerung:** Manche Geräte melden den Fortschritt jede Sekunde. Mit 10 % geht nur noch jeder zehnte Schritt auf den Bus. 0 % und 100 %, bei Zeiten die 0 und der Endwert der Laufzeit gehen immer raus.
-- **„Fertig“ nur kurz:** Ein Kaffeevollautomat meldet „Fertig“ oft nur für einen Augenblick. Mit *Mindestens auf Ein* bleibt es so lange stehen, dass eine Anzeige es zeigt; startet vorher ein neues Programm, geht es sofort auf Aus.
+- **„Fertig“ nur kurz:** Ein Kaffeevollautomat meldet „Fertig“ oft nur für einen Augenblick. Mit *Mindestens auf EIN* bleibt es so lange stehen, dass eine Anzeige es zeigt; startet vorher ein neues Programm, geht es sofort auf AUS.
 - **Von Home Connect noch nicht übernommen:** Meldet das Gerät Variablen, die dieses Modul nicht kennt, stehen sie im Formular in einem eigenen Bereich. Ein Bild davon im Forum hilft, sie zu ergänzen.
-- **Laufzeit** beginnt bei 0, wenn „Läuft“ auf Ein geht, und bleibt nach „Fertig“ oder einem Abbruch bis zum nächsten Start stehen. Pausen zählen mit. Ist das Gerät zwischendurch nicht verbunden, bleibt sie stehen und zählt danach vom alten Start weiter; nach mehr als einer Stunde gilt es als neues Programm. *Gesamtlaufzeit (geschätzt)* kommt dagegen vom Gerät und zählt bei manchen herunter wie die Restzeit.
+- **Laufzeit** beginnt bei 0, wenn „Läuft“ auf EIN geht, und bleibt nach „Fertig“ oder einem Abbruch bis zum nächsten Start stehen. Pausen zählen mit. Ist das Gerät zwischendurch nicht verbunden, bleibt sie stehen und zählt danach vom alten Start weiter; nach mehr als einer Stunde gilt es als neues Programm. *Gesamtlaufzeit (geschätzt)* kommt dagegen vom Gerät und zählt bei manchen herunter wie die Restzeit.
 - **„Fertig“** kann ein Gerät auch nach einem Abbruch melden.
 - **Programmende** ist eine Prognose des Geräts. Kleine Sprünge bis zwei Minuten ändern die Uhrzeit nicht. Steht eine Maschine am Schluss länger auf „1 Minute“, rückt die Uhrzeit nach.
 - **Haken „Aktiv“:** Er geht mit der ersten Gruppenadresse von selbst an und ohne Adresse aus. Von Hand setzen lässt er sich nur, wenn eine Adresse eingetragen ist.
@@ -647,10 +647,10 @@ Am Ende jedes Abschnitts im Formular steht **Hilfe zu diesem Abschnitt** mit ein
 
 | Der Melder | Nachlaufzeit startet |
 |---|---|
-| sendet bei jeder Bewegung ein Ein, mit oder ohne Aus kurz danach | *bei jedem Ein* (Vorgabe) |
-| bleibt auf Ein, solange jemand da ist (viele Funkmelder und Präsenzmelder) | *erst beim Aus*, sonst geht das Licht aus, obwohl noch jemand im Raum ist |
+| sendet bei jeder Bewegung EIN. Ob kurz danach AUS kommt, ist egal | *bei jedem EIN* (Vorgabe) |
+| bleibt auf EIN, solange jemand da ist (viele Funkmelder und Präsenzmelder) | *erst beim AUS*, sonst geht das Licht aus, obwohl noch jemand im Raum ist |
 
-**Unsicher?** Einmal durch den Raum gehen und den Wert des Melders beobachten: Geht er schnell wieder auf Aus, oder bleibt er auf Ein?
+**Unsicher?** Einmal durch den Raum gehen und den Wert des Melders beobachten: Geht er schnell wieder auf AUS, oder bleibt er auf EIN?
 
 **Einstellungen am Melder selbst:** eigene Helligkeitsschwelle aus und eigene Nachlaufzeit so kurz wie möglich. Dann kommt jede Bewegung an, und Zeit und Helligkeit werden hier eingestellt.
 
@@ -658,31 +658,31 @@ Am Ende jedes Abschnitts im Formular steht **Hilfe zu diesem Abschnitt** mit ein
 
 ### Presence 2 · Leuchten
 
-Nur, *womit* geschaltet wird: **Leuchte hinzufügen**, dann im Zahnrad ausfüllen, *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (Ein/Aus oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft.
+Nur, *womit* geschaltet wird: **Leuchte hinzufügen**, dann im Zahnrad ausfüllen, *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (EIN/AUS oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft.
 
 <a id="presence-was-passiert"></a>
 
 ### Presence 3 · Was passiert
 
-Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf „ein“ und „aus“. Wer nichts Besonderes will, muss nichts ändern. Im Zahnrad lässt sich je Leuchte wählen: *ein*, *aus*, *Dimmwert* oder *bleibt, wie sie ist*. Beispiel:
+Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf EIN bei Bewegung und AUS nach dem Nachlauf. Wer nichts Besonderes will, muss nichts ändern. Im Zahnrad lässt sich je Leuchte wählen: *EIN*, *AUS*, *Dimmwert* oder *bleibt, wie sie ist*. Beispiel:
 
 | Leuchte | Bei Bewegung | Nach dem Nachlauf |
 |---|---|---|
-| Spots | Dimmwert 40 % | aus |
-| Wandlampe | ein | Dimmwert 10 % (Orientierungslicht) |
-| Stufen-LED | bleibt, wie sie ist | aus |
+| Spots | Dimmwert 40 % | AUS |
+| Wandlampe | EIN | Dimmwert 10 % (Orientierungslicht) |
+| Stufen-LED | bleibt, wie sie ist | AUS |
 
 - **Dimmwert** gibt es bei Leuchten mit einer Dimmwert-Adresse (5.001) oder einer Helligkeits-Variable.
-- **„Ein“ bei einer dimmbaren KNX-Leuchte** schaltet nur ein, wie hell, entscheidet der Aktor. War sie vorher durch Presence gedimmt, gehen 100 % hinaus, sonst bliebe sie so dunkel.
+- **EIN bei einer dimmbaren KNX-Leuchte** schaltet nur ein, wie hell, entscheidet der Aktor. War sie vorher durch Presence gedimmt, gehen 100 % hinaus, sonst bliebe sie so dunkel.
 - **KNX-Szene statt Leuchten:** getrennt wählbar für „Bei Bewegung“ und „Nach dem Nachlauf“. Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#szenen) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
-- **Leuchten, die schon an sind:** Mit *nicht anfassen* (Vorgabe) bleibt an, was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung. Das gilt auch, wenn sie erst dazukommt, während Presence die Leuchte schon an hat, sofern das Ein auf der Schalt-Adresse der Leuchte kommt. Mit *mit übernehmen* geht nach dem Nachlauf alles aus. Dafür braucht die Leuchte ihre Status-Adresse. Wird „von Hand“ über den Status erkannt (Abschnitt 6), entfällt diese Einstellung.
+- **Leuchten, die schon an sind:** Mit *nicht anfassen* (Vorgabe) bleibt an, was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung. Das gilt auch, wenn sie erst dazukommt, während Presence die Leuchte schon an hat, sofern das EIN auf der Schalt-Adresse der Leuchte kommt. Mit *mit übernehmen* geht nach dem Nachlauf alles aus. Dafür braucht die Leuchte ihre Status-Adresse. Wird „von Hand“ über den Status erkannt (Abschnitt 6), entfällt diese Einstellung.
 - **Nachlaufzeit:** Voreinstellung in Sekunden (daneben steht, wie viele Minuten das sind) und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird.
 
 <a id="presence-helligkeit"></a>
 
 ### Presence 4 · Helligkeit
 
-In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit.
+In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als EIN/AUS. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit.
 
 **Bei genug Tageslicht ausschalten** (ab Werk aus): Ist es durchgehend lange genug heller als die zweite Schwelle, geht das Licht aus, auch wenn noch jemand da ist. Die Schwelle muss höher sein als die zum Einschalten. Von Hand eingeschaltetes Licht bleibt an.
 
@@ -692,7 +692,7 @@ In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am best
 
 ### Presence 5 · Nicht einschalten, solange …
 
-Einträge wie „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal.
+Einträge wie „Fernseher ist EIN“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal.
 
 <a id="presence-licht-von-hand-geschaltet"></a>
 
@@ -703,10 +703,10 @@ Am Status einer Leuchte ist nur zu sehen, dass sie an ist, nicht wer sie eingesc
 | Von Hand erkennen | Wirkung |
 |---|---|
 | nicht benutzt (Vorgabe) | Presence kümmert sich nur um das, was es selbst eingeschaltet hat |
-| über einen Taster-Eingang | Der Taster sendet auf eine **eigene Adresse** (1.001, nicht die der Leuchte) oder schreibt eine Variable, und Presence schaltet die Leuchten: Ein wie bei Bewegung, Aus alles aus. |
+| über einen Taster-Eingang | Der Taster sendet auf eine **eigene Adresse** (1.001, nicht die der Leuchte) oder schreibt eine Variable, und Presence schaltet die Leuchten. **Taster sendet EIN:** Die Leuchten gehen an wie bei Bewegung. **Taster sendet AUS:** Alle Leuchten gehen aus. |
 | über den Status der Leuchten | Jede Änderung zählt als von Hand, auch durch eine Zeitschaltung oder Szene |
 
-Der Schalter **Licht** in der App geht immer. Ist dieser Abschnitt nicht benutzt, wirkt Ein wie eine Bewegung, und nach Aus bleibt es aus, solange jemand im Raum ist. Sonst gelten die beiden folgenden Einstellungen auch für ihn.
+Der Schalter **Licht** in der App geht immer. Ist dieser Abschnitt nicht benutzt, gilt: **Auf EIN geschaltet** wirkt er wie eine Bewegung. **Auf AUS geschaltet** bleibt das Licht aus, solange jemand im Raum ist. Sonst gelten die beiden folgenden Einstellungen auch für ihn.
 
 - **Von Hand eingeschaltet:** *nach dem Nachlauf ausschalten* oder *bleibt an, bis jemand ausschaltet*.
 - **Von Hand ausgeschaltet:** *bleibt aus, solange jemand im Raum ist* (z. B. zum Fernsehen; als leer gilt der Raum, wenn eine ganze Nachlaufzeit lang keine Bewegung war) oder *nach kurzer Pause wieder automatisch*. Die Pause reicht, um den Raum zu verlassen, ohne dass das Licht gleich wieder angeht.
@@ -719,7 +719,7 @@ Der Schalter **Licht** in der App geht immer. Ist dieser Abschnitt nicht benutzt
 Für Leuchten, die gern vergessen werden. Beispiel Flur: Die Strahler gehen bei Bewegung an und nach 3 Minuten aus. Was sonst noch jemand eingeschaltet hat, bleibt zunächst an und geht erst aus, wenn 15 Minuten niemand da war.
 
 - **Leuchten aus Abschnitt 2:** wahlweise auch ausschalten, dann auch die, die jemand anderes eingeschaltet hat.
-- **Zusätzlich ausschalten:** je Zeile eine Gruppenadresse (1.001) oder Variable. Gesendet wird *Aus*, für Zentral-Adressen, die mit Ein ausschalten, *Ein*.
+- **Zusätzlich ausschalten:** je Zeile eine Gruppenadresse (1.001) oder Variable. Gesendet wird *AUS*, für Zentral-Adressen, die mit EIN ausschalten, *EIN*.
 - Die Zeit muss länger sein als die Nachlaufzeit. Jede Bewegung startet sie neu. Ohne vorherige Bewegung passiert nichts.
 - Einträge aus Abschnitt 5 mit „erst, wenn das vorbei ist“ halten auch das auf.
 
@@ -753,7 +753,7 @@ Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme
 ### Verhalten
 
 - **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht danach aus. Früher geht es nur mit „Bei genug Tageslicht ausschalten“.
-- Steht ein Melder mit „erst beim Aus“ noch auf Ein und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
+- Steht ein Melder mit „erst beim AUS“ noch auf EIN und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
 - Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen.
 - Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Tag/Nacht, Helligkeit, Rollläden und Einträge vom Bus ab. Melder und Taster werden nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
 - Ganz oben im Formular steht, wann die letzte Bewegung war und wann das Licht ausgeht.
@@ -796,9 +796,9 @@ Eine Quelle ohne Ziel auf dem Bus ist erlaubt – der Wert dient dann nur den Sc
 
 Jede Zeile der Liste macht aus einem Messwert eine 1-Bit-Meldung, etwa *Windalarm*, *Frost* oder *Regenmeldung*. Es gibt beliebig viele, auch mehrere zum selben Messwert.
 
-- **An ab / Aus bis:** Ab der oberen Grenze geht die Meldung an, erst bei der unteren wieder aus. Dazwischen bleibt sie, wie sie ist. Die Grenzen gelten in der Einheit der Quell-Variable (Wind in km/h, wenn die Quelle km/h liefert). Bei Regen ja/nein: oben 1, unten 0.
-- **An nach / Aus nach:** So viele Sekunden muss der Wert ununterbrochen über bzw. unter der Grenze liegen. Für eine Windböe, die keinen Alarm auslösen soll, oder damit eine Markise nach dem Wind nicht sofort wieder ausfährt.
-- **Bei „an“ senden:** 1 oder 0 – je nachdem, was der Empfänger erwartet.
+- **EIN ab / AUS bis:** Ab der oberen Grenze geht die Meldung an, erst bei der unteren wieder aus. Dazwischen bleibt sie, wie sie ist. Die Grenzen gelten in der Einheit der Quell-Variable (Wind in km/h, wenn die Quelle km/h liefert). Bei Regen ja/nein: oben 1, unten 0.
+- **EIN nach / AUS nach:** So viele Sekunden muss der Wert ununterbrochen über bzw. unter der Grenze liegen. Für eine Windböe, die keinen Alarm auslösen soll, oder damit eine Markise nach dem Wind nicht sofort wieder ausfährt.
+- **Bei EIN senden:** 1 oder 0 – je nachdem, was der Empfänger erwartet.
 - **Sperren:** optionaler 1-Bit-Eingang. Solange dort eine 1 anliegt, sendet der Schwellwert nichts; nach der Freigabe kommt der aktuelle Zustand.
 
 In den Listen wird die Gruppenadresse eingetippt; die Auswahl aus dem Adressbuch gibt es dort (noch) nicht.
@@ -900,7 +900,7 @@ Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der List
 
 - **Faktor und Versatz** (nur für Zahlen): Wert auf dem Bus = Wert der Variable × Faktor + Versatz, in der Gegenrichtung umgekehrt. Beispiel: Variable 0–255, Bus 0–100 % → Faktor 0,392.
 - **Nachkommastellen der Variable** (nur bei Datentypen, die ganze Zahlen übertragen): *automatisch* (Standard), *runden* oder *abschneiden*. Automatisch schneidet bei Zählern ab (alle 12.x und 13.x) und rundet sonst – so wird aus 99,96 % wie erwartet 100 %, ein Zählerstand aber sinkt nie. Abschneiden heißt: aus 59506,97 kWh wird 59506, und erst beim Sprung auf 59507,00 geht 59507 auf den Bus. Verglichen und gesendet wird immer die ganze Zahl; jede Zahl geht nur einmal raus.
-- **Bei Änderung senden:** an (Standard) oder aus. Aus bedeutet: nur zyklisch. Ist auch das zyklische Senden aus, geht der Wert nur noch auf Leseanfrage auf den Bus.
+- **Bei Änderung senden:** EIN (Standard) oder AUS. AUS bedeutet: nur zyklisch. Ist auch das zyklische Senden aus, geht der Wert nur noch auf Leseanfrage auf den Bus.
 - **Senden ab einer Änderung von:** Mindestabstand zum zuletzt gesendeten Wert – wahlweise als **fester Wert** in der Einheit auf dem Bus (z. B. 1 W) oder in **Prozent vom gesendeten Wert** (z. B. 5 %: bei zuletzt 20 °C ab 1 °C); 0 = jede Änderung. Bei Werten um null besser ein fester Wert (Prozent von 0 ist 0 – dann geht jede Änderung raus). Auslöser (1.017) und Szenen werden bei jeder Aktualisierung gesendet, auch mit demselben Wert.
 - **Als 0 senden unter:** Liegt der Wert der Variable näher an 0 als diese Zahl, geht 0 auf den Bus – z. B. der Standby-Verbrauch einer Wallbox (bei 5 W: alles zwischen −5 und +5 W wird 0, auch kleine Minuswerte). Gilt für jedes Senden (bei Änderung, zyklisch, nach dem Start, Leseanfragen) und für den Wert, wie er in Symcon steht – vor Faktor und Versatz. Zuerst wird auf 0 gesetzt, dann mit „Senden ab einer Änderung von“ verglichen: Schwankt der Standby, geht nach der ersten 0 nichts mehr raus. Die Variable selbst bleibt unverändert. Nur bei Zahlen, nicht bei „nur KNX → Gerät“; 0 = aus.
 - **Zyklisch senden:** Abstand in Sekunden, bis 3600; 0 = aus.
@@ -982,13 +982,13 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 
 - **Der Datentyp ist schon passend vorgeschlagen,** auch dort, wo sonst „Bitte wählen“ stünde – etwa bei einem Betriebszustand, der als Zahl gemeldet wird.
 - **Im Zahnrad steht bei Zuständen und Auswahlen, was die Zahlen bedeuten:** „0 = Offline · 1 = Kein Fahrzeug · 3 = Lädt …“. Das braucht man, um im Bedienpanel den Zahlen wieder Texte zuzuordnen. Die Liste kommt bei jedem Öffnen frisch vom Gerät. Links steht immer die Zahl, die beim gewählten Datentyp auf den Bus geht.
-- **Betriebsart einer Klimaanlage:** Zur Wahl stehen zwei Datentypen. **20.105** ist der KNX-Standard und bei jeder Klimaanlage gleich (0 Auto, 1 Heizen, 3 Kühlen, 9 Nur Lüfter, 14 Trocknen), das Device übersetzt in beide Richtungen. Mit **5.010** gehen die Zahlen des Geräts unverändert auf den Bus. Umstellen leert die Gruppenadressen der Zeile. Kommt mit 20.105 eine Betriebsart vom Bus, die das Gerät nicht hat (z. B. 6 = Aus), passiert nichts, das Debug vermerkt es. Ein- und Ausschalten hat eine eigene Variable.
+- **Betriebsart einer Klimaanlage:** Zur Wahl stehen zwei Datentypen. **20.105** ist der KNX-Standard und bei jeder Klimaanlage gleich (0 Auto, 1 Heizen, 3 Kühlen, 9 Nur Lüfter, 14 Trocknen), das Device übersetzt in beide Richtungen. Mit **5.010** gehen die Zahlen des Geräts unverändert auf den Bus. Umstellen leert die Gruppenadressen der Zeile. Kommt mit 20.105 eine Betriebsart vom Bus, die das Gerät nicht hat (z. B. 6 = AUS), passiert nichts, das Debug vermerkt es. Ein- und Ausschalten hat eine eigene Variable.
 - **Werte, die der Datentyp nicht kann:** Zählt ein Gerät mit −1, steht auf dem Bus eine freie Zahl, die das Modul nennt. Nennt es keine, wird der Wert nicht gesendet. Das Zahnrad sagt, welche Werte es betrifft.
 - **Einheiten:** Kennt connect2KNX die Einheit nicht, wird nichts geraten. Dann steht im Zahnrad „Bitte wählen“, und der Helfer hilft bei der Auswahl.
 - **Sonst bleibt alles wie gewohnt:** Gruppenadressen trägt man selbst ein, neue Zeilen sind ohne Haken, und der Vorschlag lässt sich im Zahnrad ändern. Zeilen, die schon eine Gruppenadresse haben, behalten ihren Datentyp.
 - **Fenster, Rollläden und Markisen:**
   - **Öffnung** (Gerät zählt 0 % = zu): Im Zahnrad steht das Feld **Zählweise auf dem Bus**. Vorgabe ist *0 % = offen, 100 % = zu (wie Rollladen)*, passend zum Auf/Ab-Taster. Aus 30 % Öffnung werden auf dem Bus 70 %, umgerechnet wird in beide Richtungen, auch bei Status, Leseanfragen und „Hört auch auf“. Mit *0 % = zu, 100 % = offen (wie das Gerät)* geht der Wert unverändert auf den Bus. „Wert“ der Group Address darunter zeigt immer, was auf dem Bus ist.
-  - **Fahrbefehl:** 1.008, 0 = auf / öffnen, 1 = ab / schließen.
+  - **Fahrbefehl:** 1.008, 0 = AUF / öffnen, 1 = AB / schließen.
   - **Stopp:** 1.007, jedes Telegramm hält an, egal ob 0 oder 1. Vorgabe ist *KNX → Symcon*, damit ein Halt an diesem Antrieb keine anderen auf derselben Adresse anhält. Er wird nie abgefragt und nach einem Neustart nie gesendet, auch die Test-Knöpfe lassen ihn aus.
 - **Bekommt ein Modul die Schnittstelle erst später,** übernehmen Zeilen ohne Gruppenadresse beim nächsten Öffnen den passenden Datentyp. Selbst gewählte Datentypen bleiben, gespeichert wird mit „Änderungen übernehmen“.
 - **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt und deren Datentyp dadurch nicht mehr passt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
@@ -1017,9 +1017,9 @@ Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in j
 |---|---|---|---|
 | **1 · Wert** | KNX setzt die Variable auf einen Wert, und der aktuelle Wert geht auf den Bus (Display, Visualisierung). Optional mit eigener Status-Adresse; Richtung KNX ↔ Symcon, nur Symcon → KNX oder nur KNX → Symcon | Wert-Objekt (z. B. 5.001) | jeder Variable; nur lesbare Variablen senden nur |
 | **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. „Schritt je Wiederholung“ und „Wiederholen alle“ bestimmen zusammen das Tempo, eine Zeile darunter rechnet es aus („Ergibt 5 % je Sekunde – von 5 auf 100 % in 19 s“); dazu Unter- und Obergrenze. Vorgabe: 1 alle 0,2 s – für Lautstärke gleichmäßig und gut zu treffen, für Helligkeit darf der Schritt größer sein (z. B. 2) | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
-| **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit „Ein“ setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und Ein/Aus mit Aktion. Ein Wert mit Adresse bleibt sichtbar, auch wenn das Gerät ihn gerade nicht anbietet |
+| **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit EIN setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und EIN/AUS mit Aktion. Ein Wert mit Adresse bleibt sichtbar, auch wenn das Gerät ihn gerade nicht anbietet |
 
-Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ, gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten, nur „Ein“ zählt*, *1.017 – Auslöser, jedes Telegramm*. **Energie in kWh:** KNX kennt kWh nur als ganze Zahl (13.013) – aus 0,97 kWh wird auf dem Bus 0, ab 1,0 eine 1. Wer Nachkommastellen braucht, wählt statt 13.013 eine Kommazahl (14.x) und stellt die Einheit am Anzeigegerät ein.
+Was nicht passt, steht grau da – mit einem Satz, warum. Den Datentyp in Abschnitt 1 wählt der Dialog selbst, wenn er aus der Variable eindeutig ist (Auswahl → 5.010, Prozent → 5.001, Watt → 14.056, kWh → 13.013, Text → 16.000 …). Zur Wahl steht dieselbe Liste wie in der connect2KNX Variable, Nummer vorne („5.001 – Prozent (0–100 %)“). Abschnitt 2: *3.007 – Dimmen relativ, gedrückt halten*, *1.007 – Schritt je Druck*, *1.008 – Auf/Ab je Druck*. Abschnitt 3 (gilt für alle festen Werte): *1.001 – Schalten, nur EIN zählt*, *1.017 – Auslöser, jedes Telegramm*. **Energie in kWh:** KNX kennt kWh nur als ganze Zahl (13.013) – aus 0,97 kWh wird auf dem Bus 0, ab 1,0 eine 1. Wer Nachkommastellen braucht, wählt statt 13.013 eine Kommazahl (14.x) und stellt die Einheit am Anzeigegerät ein.
 
 **Text-Variablen** (z. B. der Titel vom Player): Im Zahnrad steht in Abschnitt 1 unter *Richtung* der Block **Text länger als 14 Zeichen** – Kürzen, Seiten im Wechsel, Zusätze weglassen. Beschrieben bei der [connect2KNX Variable](#text-länger-als-14-zeichen).
 
@@ -1059,7 +1059,7 @@ Wird **nur vom connect2KNX Device angelegt** (für jede aktive Zeile in dessen L
   - **← 15/3/204** vom Gerät auf den Bus (Status bzw. bei Symcon → KNX der gesendete Wert).
   - **⇄** eine Adresse für beide Richtungen (ohne Status-Adresse).
 - **Variable „Wert“**: was zuletzt auf dieser Adresse auf dem Bus war – mit „Als 0 senden unter“ also auch die 0, die wirklich rausging.
-- **Schalten:** Bei → und ⇄ (Ein/Aus und Prozent bzw. Zahl 0–255) ist „Wert“ bedienbar – wie ein Taster: ein echtes Telegramm auf die Adresse, das Gerät schaltet, der Status geht wie immer raus. Status und Messwerte sind nur Anzeige.
+- **Schalten:** Bei → und ⇄ (EIN/AUS und Prozent bzw. Zahl 0–255) ist „Wert“ bedienbar – wie ein Taster: ein echtes Telegramm auf die Adresse, das Gerät schaltet, der Status geht wie immer raus. Status und Messwerte sind nur Anzeige.
 - **Formular:** keine eigenen Einstellungen – ein Satz, zu welchem Device und welcher Zeile sie gehört, die Erklärung der Pfeile und ein Knopf, der das Device öffnet.
 
 ## Szenen
@@ -1086,7 +1086,7 @@ Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4
 - **Variable ändern** – Boolean: umschalten, einschalten, ausschalten. Zahl: Wert setzen oder um eine Schrittweite erhöhen/verringern, mit Unter- und Obergrenze. Text: Text setzen. Hat die Variable eine Aktion (z. B. ein Licht), schaltet das Gerät wirklich.
 - **Skript starten** – das Skript bekommt in `$_IPS` den Namen der Szene (`SCENE`) und ihre ID (`INSTANCE`).
 - **Andere KNX-Szene starten** – Szenen, die diese Szene selbst wieder starten würden, stehen nicht zur Auswahl.
-- **KNX-Wert auf eine Gruppenadresse senden** – zuerst die Adresse: oben das Suchfeld fürs Adressbuch (oder die Adresse direkt, z. B. `1/1/33`) und die Auswahl *Anzeigen* (alle Datentypen oder eine Art, z. B. „Schalten, Auf/Ab … (DPT 1)“); darunter erscheinen die Treffer sofort als Tabelle wie im Fenster „Gruppenadresse wählen“ der anderen Geräte – Adresse, Typ, Verwendet, Name, Gruppe, Beschreibung. Zeile anklicken, darunter steht „Gewählt: …“; ein einzelner Treffer gilt ohne Klick. Kennt das Adressbuch den Datentyp der Adresse, steht er fest („Datentyp aus dem Adressbuch: …“) und lässt sich nicht ändern; das Feld „Datentyp“ erscheint nur, wenn die gewählte Adresse im Adressbuch fehlt oder dort keinen sendbaren Datentyp hat (Nummer vorne, z. B. „5.001 – Prozent (0–100 %)“); auf der nächsten Seite der Wert – passend zum Datentyp: Aus/Ein bzw. Auf/Ab, Prozent, Zahl, Szenennummer oder Text. Danach folgt die Seite **„Status-Adresse (optional)“**: Sie ist nur nötig, wenn die Szene mit dem aktuellen Zustand ihrer Geräte gespeichert werden soll, sonst Feld leer lassen und „Weiter“. Bei Szenennummern und Auslösern entfällt sie. Gesendet wird über den Szenen-Aktor, zu dem die Szene gehört; er muss *Direkt am KNX-Gateway* angebunden sein. Gehört die Szene zu keinem Aktor, meldet der Überblick das, und der Schritt wird beim Ablauf mit einer Warnung übersprungen. Sendbar sind 1.x, 5.x, 7.x, 8.x, 9.x, 12.x, 13.x, 14.x, 16.x und 17.x. Eine ungültige Adresse (Hauptgruppe über 31, Mittelgruppe über 7, Untergruppe über 255) wird gleich als solche gemeldet. Steht eine eingetippte Adresse nicht im Adressbuch (in der Liste: „nicht im Adressbuch“), ist kein Datentyp vorbelegt („– Datentyp wählen –“), und darunter lässt sie sich gleich **ins Adressbuch übernehmen**: Name eintragen (Pflicht, ohne Vorbelegung, rot markiert solange leer), bei einer neuen Haupt- oder Mittelgruppe auch deren Namen. Die Zeile darunter zeigt, wo die Adresse landet, z. B. „Hauptgruppe 31: „Test-Bereich“ · Mittelgruppe 31/4 ist neu“. Angelegt wird der Eintrag mit „Weiter“.
+- **KNX-Wert auf eine Gruppenadresse senden** – zuerst die Adresse: oben das Suchfeld fürs Adressbuch (oder die Adresse direkt, z. B. `1/1/33`) und die Auswahl *Anzeigen* (alle Datentypen oder eine Art, z. B. „Schalten, Auf/Ab … (DPT 1)“); darunter erscheinen die Treffer sofort als Tabelle wie im Fenster „Gruppenadresse wählen“ der anderen Geräte – Adresse, Typ, Verwendet, Name, Gruppe, Beschreibung. Zeile anklicken, darunter steht „Gewählt: …“; ein einzelner Treffer gilt ohne Klick. Kennt das Adressbuch den Datentyp der Adresse, steht er fest („Datentyp aus dem Adressbuch: …“) und lässt sich nicht ändern; das Feld „Datentyp“ erscheint nur, wenn die gewählte Adresse im Adressbuch fehlt oder dort keinen sendbaren Datentyp hat (Nummer vorne, z. B. „5.001 – Prozent (0–100 %)“); auf der nächsten Seite der Wert – passend zum Datentyp: AUS/EIN bzw. AUF/AB, Prozent, Zahl, Szenennummer oder Text. Danach folgt die Seite **„Status-Adresse (optional)“**: Sie ist nur nötig, wenn die Szene mit dem aktuellen Zustand ihrer Geräte gespeichert werden soll, sonst Feld leer lassen und „Weiter“. Bei Szenennummern und Auslösern entfällt sie. Gesendet wird über den Szenen-Aktor, zu dem die Szene gehört; er muss *Direkt am KNX-Gateway* angebunden sein. Gehört die Szene zu keinem Aktor, meldet der Überblick das, und der Schritt wird beim Ablauf mit einer Warnung übersprungen. Sendbar sind 1.x, 5.x, 7.x, 8.x, 9.x, 12.x, 13.x, 14.x, 16.x und 17.x. Eine ungültige Adresse (Hauptgruppe über 31, Mittelgruppe über 7, Untergruppe über 255) wird gleich als solche gemeldet. Steht eine eingetippte Adresse nicht im Adressbuch (in der Liste: „nicht im Adressbuch“), ist kein Datentyp vorbelegt („– Datentyp wählen –“), und darunter lässt sie sich gleich **ins Adressbuch übernehmen**: Name eintragen (Pflicht, ohne Vorbelegung, rot markiert solange leer), bei einer neuen Haupt- oder Mittelgruppe auch deren Namen. Die Zeile darunter zeigt, wo die Adresse landet, z. B. „Hauptgruppe 31: „Test-Bereich“ · Mittelgruppe 31/4 ist neu“. Angelegt wird der Eintrag mit „Weiter“.
 
 Die Überschrift jeder Seite zeigt, wo man steht („2 von 4 · Variable“ – Variable hat 4 Seiten, KNX-Wert 5 (ohne Status-Adresse 4), Skript und Szene 3); das Fenster bleibt dabei gleich breit. Die letzte Seite **„✓ Schritt hinzugefügt“** sagt ganz oben, dass die Szene erst mit *Änderungen übernehmen* gespeichert ist, und zeigt darunter alle Schritte als Tabelle mit Pause – der neue Schritt grün hinterlegt. **Weiter** fügt noch einen Schritt hinzu – er beginnt leer –, **Fertig** schließt das Fenster. Auf den Seiten davor heißt der Knopf **Abbrechen**: Bis dahin ist noch nichts angelegt. „Zurück“ ist dort ausgegraut: Der Schritt ist schon angelegt; ändern lässt er sich in der Liste mit dem Stift.
 
@@ -1259,7 +1259,7 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
   - `Bestätigt 1/4/22 … ist auf dem Bus`: Das Gateway hat den gesendeten Status bestätigt.
   - `Status … kam von einem anderen Gerät`: Ein anderes Gerät (z. B. ein Panel) schreibt auf eine Status-Adresse – das bringt Taster und Aktor auseinander.
   - `Lampe … wurde außerhalb geändert`: Die Lampe hat einen anderen Wert gemeldet, der Aktor übernimmt ihn und sendet den Status.
-- **Taster schaltet „verkehrt herum“** (Licht ist an, Taster sendet Ein): Der Taster wechselt immer zum Gegenteil des Werts, den er zuletzt gesehen hat. Sein Schaltobjekt muss deshalb auch die Adresse *Status Ein/Aus* hören (in der ETS als zweite Adresse verknüpfen). Im Debug steht dann, welcher der drei Fälle oben zuletzt vorkam.
+- **Taster schaltet „verkehrt herum“** (Licht ist an, Taster sendet EIN): Der Taster wechselt immer zum Gegenteil des Werts, den er zuletzt gesehen hat. Sein Schaltobjekt muss deshalb auch die Adresse *Status EIN/AUS* hören (in der ETS als zweite Adresse verknüpfen). Im Debug steht dann, welcher der drei Fälle oben zuletzt vorkam.
 
 ## Lizenz und Markenhinweis
 

@@ -2,6 +2,18 @@
 
 ## Version 1.5
 
+### Build 238 (29.12.2026)
+
+#### Geändert (alle Module)
+- **Zustände besser erkennbar:** In allen Texten der Formulare und in der Dokumentation stehen Zustände jetzt groß geschrieben, z. B. EIN und AUS. Bisher ging „Ein“ im Satz leicht unter. Eingestellte Werte, Gruppenadressen und Variablen bleiben, wie sie sind.
+- Namensvorschläge für neue Gruppenadressen enden entsprechend auf „Status EIN/AUS“. Vorhandene Namen ändern sich nicht.
+
+#### Geändert (connect2KNX Presence)
+- Hilfe zu „Licht von Hand geschaltet“: Was bei EIN und was bei AUS passiert, steht jetzt in eigenen Zeilen.
+
+#### Behoben (connect2KNX Device)
+- Die Liste, der Überblick und die Zeile ganz oben zählten verbundene Variablen unterschiedlich. Jetzt nennen alle dieselbe Zahl, dazu wie viele zurzeit nicht im Gerät sind.
+
 ### Build 237 (29.12.2026)
 
 #### Behoben (connect2KNX Device)

@@ -93,9 +93,9 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | Die Variable ist … | Angabe im Modul |
 |---|---|
 | Stopp eines Antriebs (Fenster, Rollladen, Markise), bei dem jeder Wert anhält | `stop` |
-| Fahrbefehl eines Antriebs: Aus = auf / öffnen / einfahren, Ein = ab / schließen / ausfahren | `up_down` |
+| Fahrbefehl eines Antriebs: AUS = AUF / öffnen / einfahren, EIN = AB / schließen / ausfahren | `up_down` |
 | Auslöser ohne eigenen Zustand, z. B. „nächster Titel“ | `trigger` |
-| Ein/Aus, das man grundsätzlich schalten kann | `switch` |
+| EIN/AUS, das man grundsätzlich schalten kann | `switch` |
 | Ja/Nein, das nur gemeldet wird | `state` |
 
 **Variable ist Text (String)**
@@ -141,8 +141,8 @@ Bei KNX zählt die Position eines Rollladens 0 % = offen und 100 % = geschlossen
 
 - **`position`:** 0 % = offen. Der Wert geht unverändert auf den Bus.
 - **`opening`** (ab Build 228): 0 % = zu. connect2KNX dreht den Wert auf dem Bus um, aus 30 % Öffnung werden 70 %, damit er zum Auf/Ab-Taster passt. Der Nutzer kann im Zahnrad auf „unverändert“ umstellen. Die Rolle passt auch für einen Rollladen, der im Modul so zählt.
-- **`up_down`** (ab Build 228): Fahrbefehl als Boolean. **Aus = auf, Ein = ab**, beim Fenster Aus = öffnen, Ein = schließen. Die Variable darf auch Fahrten melden, die woanders ausgelöst wurden. Auf den Bus geht das nur, wenn sich die Richtung ändert: Zweimal hintereinander „ab“ ergibt ein Telegramm. Das Modul darf den gleichen Wert trotzdem neu schreiben, es schadet nicht.
-- **`stop`** (ab Build 228): Stopp als Boolean. **Jeder Wert hält an**, auch Aus und auch derselbe Wert noch einmal. connect2KNX schlägt vor, dass er nur vom Bus zum Gerät geht, damit ein Halt an diesem Antrieb keine anderen anhält. Er wird nie abgefragt und beim Start nie gesendet. Schreibt das Modul die Variable selbst, z. B. wenn der Antrieb vor dem Ziel anhält, wird das übergangen. Nur wenn der Nutzer die Richtung im Zahnrad umstellt, geht es bei einer Änderung auf den Bus.
+- **`up_down`** (ab Build 228): Fahrbefehl als Boolean. **AUS = AUF, EIN = AB**, beim Fenster AUS = öffnen, EIN = schließen. Die Variable darf auch Fahrten melden, die woanders ausgelöst wurden. Auf den Bus geht das nur, wenn sich die Richtung ändert: Zweimal hintereinander „ab“ ergibt ein Telegramm. Das Modul darf den gleichen Wert trotzdem neu schreiben, es schadet nicht.
+- **`stop`** (ab Build 228): Stopp als Boolean. **Jeder Wert hält an**, auch AUS und auch derselbe Wert noch einmal. connect2KNX schlägt vor, dass er nur vom Bus zum Gerät geht, damit ein Halt an diesem Antrieb keine anderen anhält. Er wird nie abgefragt und beim Start nie gesendet. Schreibt das Modul die Variable selbst, z. B. wenn der Antrieb vor dem Ziel anhält, wird das übergangen. Nur wenn der Nutzer die Richtung im Zahnrad umstellt, geht es bei einer Änderung auf den Bus.
 - **Eine Variable für alles**, z. B. 0 = Auf, 1 = Stopp, 2 = Ab, ist ein `mode` mit `values`.
 
 ```json
@@ -168,13 +168,13 @@ connect2KNX liest beides aus der Darstellung der Variable (Suffix und Maximum). 
 
 | Rolle | Was ist das? | connect2KNX macht daraus |
 |---|---|---|
-| `switch` | Ein/Aus | Schalten (1.001) |
+| `switch` | EIN/AUS | Schalten (1.001) |
 | `trigger` | Auslöser ohne Zustand, z. B. „nächster Titel“ | Auslöser (1.017) |
 | `brightness` | Helligkeit in % | Prozent (5.001), per Taster dimmbar |
 | `volume` | Lautstärke in % | Prozent (5.001), per Taster lauter/leiser |
 | `position` | Position in %, z. B. Rollladen (100 % = geschlossen) | Prozent (5.001) |
 | `opening` | Öffnung in %, z. B. Dachfenster (100 % = ganz offen), ab Build 228 | Prozent (5.001), auf dem Bus umgedreht (0 % = offen), umstellbar |
-| `up_down` | Fahrbefehl: Aus = auf, Ein = ab, ab Build 228 | Auf/Ab (1.008) |
+| `up_down` | Fahrbefehl: AUS = AUF, EIN = AB, ab Build 228 | Auf/Ab (1.008) |
 | `stop` | Stopp, jeder Wert hält an, ab Build 228 | Schritt (1.007), nur vom Bus zum Gerät |
 | `level` | sonstiger Prozentwert | Prozent (5.001), über 100 % (5.004) |
 | `setpoint` | Solltemperatur | Temperatur (9.001) |
@@ -256,7 +256,7 @@ Jedes Modul zählt seine Betriebsarten anders, KNX hat dafür feste Zahlen. Mit 
 - Nur nennen, was das Gerät kann. Im Zahnrad steht auch nur das.
 - Eine Betriebsart ohne passendes Wort bleibt in `values` und fehlt in `modes`. Sie geht dann nur mit 5.010 auf den Bus, mit 20.105 wird sie nicht gesendet.
 - Haben zwei Zahlen dasselbe Wort, gehen beide mit derselben KNX-Zahl hinaus. Vom Bus her gilt dann die kleinere.
-- „Aus“ gehört nicht hierher: Ein- und Ausschalten ist eine eigene Variable mit der Rolle `switch`.
+- AUS gehört nicht hierher: Ein- und Ausschalten ist eine eigene Variable mit der Rolle `switch`.
 - Im Zahnrad kann man auf 5.010 umstellen, dann gehen die Zahlen des Moduls unverändert auf den Bus.
 - Fehlt `modes`, gilt 5.010. Eine ältere connect2KNX-Version kennt die Rolle nicht und nimmt den Vorschlag aus der Darstellung.
 
@@ -329,7 +329,7 @@ Damit lässt sich jedes Modul prüfen, ein neues genauso wie eines, das die Schn
 6. Liegen alle Zahlen bei `mode` und `status` zwischen 0 und 255, oder steht eine Ersatzzahl in `bus`?
 7. Haben alle Dauern und Betriebszeiten ein `unit` in der richtigen Schreibweise, und sind fortlaufende Betriebszeiten ein `counter`?
 8. Haben Prozentwerte über 100 ein `max`?
-9. Passt bei Antrieben die Zählweise: `position` nur bei 0 % = offen, `opening` nur bei 0 % = zu, `up_down` nur bei Ein = ab / schließen?
+9. Passt bei Antrieben die Zählweise: `position` nur bei 0 % = offen, `opening` nur bei 0 % = zu, `up_down` nur bei EIN = AB / schließen?
 10. Liegen die Variablen direkt unter der Instanz, und fehlen in der Ausgabe alle, die es gerade nicht gibt?
 
 ## 7. Module mit Schnittstelle

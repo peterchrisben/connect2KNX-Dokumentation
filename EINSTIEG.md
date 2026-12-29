@@ -44,7 +44,7 @@ Das Beispiel nimmt den Schalt-/Dimmaktor. Die anderen Module sind genauso aufgeb
 |---|---|---|
 | Schalten | 1.001 | Schaltobjekt der Taste |
 | Dimmen relativ | 3.007 | Dimmobjekt der Taste |
-| Status Ein/Aus | 1.001 | Status-Objekt der Taste |
+| Status EIN/AUS | 1.001 | Status-Objekt der Taste |
 | Status Dimmwert | 5.001 | Wert-Status der Taste (falls vorhanden) |
 
 Für den allerersten Versuch am besten Adressen nehmen, an denen sonst nichts hängt.
@@ -53,7 +53,7 @@ Für den allerersten Versuch am besten Adressen nehmen, an denen sonst nichts h�
 
 1. *Instanz hinzufügen* → „connect2KNX“ → **connect2KNX Switch Dim Actuator**.
 2. Ganz oben steht die *Anbindung an den KNX-Bus* schon auf **Direkt am KNX-Gateway**. So bleibt sie.
-3. Darunter die **Lampe** auswählen: bei *Lampe Helligkeit* die Variable für die Helligkeit, bei *Lampe Ein/Aus* die Variable für Ein/Aus, falls die Lampe eine eigene hat. Zum Ausprobieren reicht auch eine einfache Integer-Variable (0–100).
+3. Darunter die **Lampe** auswählen: bei *Lampe Helligkeit* die Variable für die Helligkeit, bei *Lampe EIN/AUS* die Variable für EIN/AUS, falls die Lampe eine eigene hat. Zum Ausprobieren reicht auch eine einfache Integer-Variable (0–100).
 4. In den Abschnitten *1 · Schalten* und *2 · Dimmen* die vier Gruppenadressen eintragen – mit **Auswählen** aus dem Adressbuch oder getippt (`1/1/10` oder `1 1 10`).
 5. **Änderungen übernehmen.**
 
