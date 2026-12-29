@@ -2,6 +2,24 @@
 
 ## Version 1.5
 
+### Build 232 (29.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Zahnrad mit Adressbuch** für Melder, Rollläden und „Nicht einschalten, solange …“: Gruppenadresse mit „Auswählen“, darunter die Variable. Das Feld für die KNX-Instanz entfällt, dafür wird die Variable darunter gewählt.
+- **„Nachlaufzeit startet“ je Melder:** „bei jedem Ein“ (Vorgabe) oder „erst beim Aus“. Alle Melder zusammen wirken weiter wie einer.
+- **Hinweise zu Meldern** im Formular und in der Doku.
+- **Bei genug Tageslicht ausschalten** (optional, ab Werk aus), mit eigener Schwelle und Wartezeit.
+
+#### Geändert (connect2KNX Presence)
+- **Nachlaufzeit in Sekunden** statt Minuten, daneben steht die Zeit als „3:20 min“. In der App in 10-Sekunden-Schritten.
+- Texte im Zahnrad der Leuchte und bei „Licht von Hand geschaltet“ klarer.
+
+#### Behoben (connect2KNX Presence)
+- Eine voreingestellte Nachlaufzeit außerhalb des erlaubten Bereichs wurde ohne Hinweis angepasst. Jetzt wird das rot gemeldet.
+
+#### Achtung
+- Die Nachlaufzeit einmal neu eintragen. Wer Melder über das Feld „KNX-Instanz“ eingetragen hatte, wählt dort jetzt die Variable.
+
 ### Build 231 (29.12.2026)
 
 #### Neu (connect2KNX Presence)
