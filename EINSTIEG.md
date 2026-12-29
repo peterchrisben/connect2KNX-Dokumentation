@@ -20,6 +20,7 @@ In zehn Minuten zur ersten Lampe am KNX-Taster. Alles Weitere steht im [README](
 | Szenen vom Bus in Symcon ausführen | **connect2KNX Scene** und **Scene Actuator** |
 | Uhrzeit und Datum auf den Bus senden | **connect2KNX Clock** |
 | Ein Hausgerät aus Home Connect anzeigen (läuft, fertig, Restzeit, Programm) | **connect2KNX Appliance** |
+| Licht bei Bewegung schalten, Nachlaufzeit per App einstellen | **connect2KNX Presence** |
 | Wetterdaten auf den Bus senden | **connect2KNX Weather Station** |
 
 Alle stehen unter *Instanz hinzufügen* – einfach „connect2KNX“ ins Suchfeld tippen.

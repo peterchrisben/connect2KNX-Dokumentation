@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 229 (29.12.2026)
+
+#### Neu
+- **connect2KNX Presence: virtueller Präsenz-/Bewegungsmelder.** Problem: Nachlaufzeit und Helligkeit stecken im KNX-Melder, für jede Änderung braucht man die ETS. Lösung: Der echte Melder liefert nur die Bewegung, geschaltet wird in Symcon.
+  - In der App: Automatik, Nachlaufzeit, Helligkeitsschwelle, Licht und der letzte Grund, z. B. „nicht eingeschaltet: zu hell (120 lx)“. Voreingestellt wird alles im Formular.
+  - Melder und Licht jeweils an KNX oder als Variable in Symcon, z. B. Z-Wave-Melder an einem KNX-Aktor.
+  - Helligkeit aus einer allgemeinen Quelle; sind alle Rollläden zu, gilt der Raum als dunkel.
+  - „Nicht einschalten, solange …“, je Eintrag wählbar auch für das Ausschalten.
+  - Von Hand geschaltetes Licht: wählbar, ob der Melder es wieder ausschaltet bzw. einschaltet.
+
 ### Build 228 (29.12.2026)
 
 #### Neu (connect2KNX Device, Schnittstelle für Module)

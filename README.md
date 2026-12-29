@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 228)
+Aktuelle Version: 1.5 (Build 229)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -11,6 +11,7 @@ connect2KNX macht Geräte aus Symcon zu Teilnehmern am KNX-Bus. Die Bibliothek e
 - **[connect2KNX Tunable White Actuator](#connect2knx-tunable-white-actuator)** – ein Tunable-White-Kanal eines KNX-LED-Controllers
 - **[connect2KNX Clock](#connect2knx-clock)** – Uhrzeitgeber: Uhrzeit und Datum auf den Bus
 - **[connect2KNX Appliance](#connect2knx-appliance)** – Hausgeräte aus Home Connect: Waschmaschine, Trockner, Backofen, Kaffeevollautomat …
+- **[connect2KNX Presence](#connect2knx-presence)** – virtueller Präsenz-/Bewegungsmelder: Licht bei Bewegung, Nachlaufzeit und Helligkeit per App
 - **[connect2KNX Weather Station](#connect2knx-weather-station)** – Wetterstation: Messwerte aus beliebigen Quellen, Dämmerung und Schwellwerte
 - **[connect2KNX Variable](#connect2knx-variable)** – eine beliebige Variable mit einer Gruppenadresse verbinden
 - **[connect2KNX Device](#connect2knx-device)** – ein ganzes Gerät in Symcon (Player, Wallbox, Zähler …) mit dem Bus verbinden
@@ -51,6 +52,7 @@ Damit lässt sich jede Lampe, die Symcon schalten kann, wie ein normaler KNX-Dim
 - [Wenn das Gateway nicht antwortet](#wenn-das-gateway-nicht-antwortet-alle-geräte-direkt-am-gateway)
 - [connect2KNX Clock](#connect2knx-clock)
 - [connect2KNX Appliance](#connect2knx-appliance)
+- [connect2KNX Presence](#connect2knx-presence)
 - [connect2KNX Weather Station](#connect2knx-weather-station)
 - [connect2KNX Variable](#connect2knx-variable)
 - [connect2KNX Device](#connect2knx-device)
@@ -396,6 +398,7 @@ Direkt am Gateway zeigt die Spalte „Info“ im Objektbaum die Gruppenadressen 
 | Szenen-Aktor | ⇄ Szenen-Adresse |
 | Uhr | ← Uhrzeit/Datum, → Anfordern |
 | Wetterstation | ← Messwerte |
+| connect2KNX Presence | → Melder, Status, Helligkeit … · ← Schalten |
 | connect2KNX Group Address | Pfeil und Adresse ihrer Zeile im Device |
 | connect2KNX Device | Name des Geräts (die Adressen zeigen die Group Address darunter) |
 
@@ -610,6 +613,41 @@ Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befe
 - **Haken „Aktiv“:** Er geht mit der ersten Gruppenadresse von selbst an und ohne Adresse aus. Von Hand setzen lässt er sich nur, wenn eine Adresse eingetragen ist.
 - **Haken „Aktiv“ entfernt:** Die Adresse bleibt eingetragen, gesendet wird nichts mehr, und die Group Address darunter verschwindet. Ist ihr Wert archiviert oder liegen eigene Objekte darunter, bleibt sie stehen; der Überblick weist darauf hin.
 - **Dieselbe Adresse in zwei Zeilen:** Bei verschiedenem Datentyp steht es rot im Zahnrad, und die zweite Zeile benutzt die Adresse nicht. Bei gleichem Datentyp bleibt es beim blauen Hinweis.
+
+## connect2KNX Presence
+
+Die Instanz **connect2KNX Presence** ist ein virtueller Präsenz- oder Bewegungsmelder: Der echte Melder liefert nur die Bewegung, geschaltet wird hier. **Nachlaufzeit, Helligkeitsschwelle und Automatik lassen sich in der App ändern, ohne die ETS zu öffnen.** Das passt für KNX-Melder an KNX-Aktoren genauso wie für Funkmelder (Z-Wave, Zigbee) und Funklampen, auch gemischt.
+
+**Am echten Melder** sollte die eigene Helligkeitsschwelle aus und die eigene Nachlaufzeit möglichst kurz sein, damit jede Bewegung ankommt.
+
+### Einrichten
+
+| Abschnitt | Was |
+|---|---|
+| 1 · Melder | *KNX* (1.001) oder *Variable in Symcon*. **Nachlauf beginnt** *mit dem Aus des Melders* (solange er auf Ein steht, bleibt das Licht an) oder *bei jedem Ein neu*, für Melder, die nur Ein senden. |
+| 2 · Licht | *KNX-Aktor* (Schalten und Status, 1.001) oder *Variable in Symcon* (Ein/Aus; bei einem Dimmer wird ganz eingeschaltet). Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft. |
+| 3 · Nachlaufzeit | Voreinstellung in Minuten und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird. |
+| 4 · Helligkeit (optional) | In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit. **Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. |
+| 5 · Nicht einschalten, solange … (optional) | Einträge wie „Stufen-LED ist Ein“ oder „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal. |
+| 6 · Licht von Hand geschaltet | *Eingeschaltet:* nach dem Nachlauf ausschalten oder anlassen. *Ausgeschaltet:* aus lassen, bis eine ganze Nachlaufzeit lang keine Bewegung war, oder bei der nächsten Bewegung wieder einschalten. |
+
+### Variablen für die App
+
+| Variable | Bedeutung |
+|---|---|
+| Automatik | aus = der Melder schaltet weder ein noch aus, das Licht bleibt, wie es ist |
+| Nachlaufzeit | in Minuten, gilt sofort, auch für einen laufenden Nachlauf |
+| Einschalten unter | Schwelle in Lux, nur mit einer Quelle in Lux |
+| Licht | Zustand, zugleich Schalter; wirkt wie von Hand geschaltet |
+| Letzter Grund | warum zuletzt geschaltet wurde oder nicht, z. B. „Bewegung, nicht eingeschaltet: zu hell (120 lx)“ |
+
+### Verhalten
+
+- **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht aus.
+- Steht der Melder noch auf Ein und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
+- Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen.
+- Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Helligkeit, Rollläden und Einträge vom Bus ab. Der Melder wird nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
+- Ganz oben im Formular steht, wann die letzte Bewegung war und wann das Licht ausgeht.
 
 ## connect2KNX Weather Station
 
