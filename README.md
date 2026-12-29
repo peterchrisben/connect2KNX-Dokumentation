@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 229)
+Aktuelle Version: 1.5 (Build 230)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -616,37 +616,57 @@ Gesteuert wird über die Zahl, nicht über den Text. Dazu kommen zwei reine Befe
 
 ## connect2KNX Presence
 
-Die Instanz **connect2KNX Presence** ist ein virtueller Präsenz- oder Bewegungsmelder: Der echte Melder liefert nur die Bewegung, geschaltet wird hier. **Nachlaufzeit, Helligkeitsschwelle und Automatik lassen sich in der App ändern, ohne die ETS zu öffnen.** Das passt für KNX-Melder an KNX-Aktoren genauso wie für Funkmelder (Z-Wave, Zigbee) und Funklampen, auch gemischt.
+Die Instanz **connect2KNX Presence** ist ein virtueller Präsenz- oder Bewegungsmelder: Die echten Melder liefern nur die Bewegung, geschaltet wird hier. **Nachlaufzeit, Helligkeitsschwelle und Automatik lassen sich in der App ändern, ohne die ETS zu öffnen.** Das passt für KNX-Melder an KNX-Aktoren genauso wie für Funkmelder (Z-Wave, Zigbee) und Funklampen, auch gemischt.
 
-**Am echten Melder** sollte die eigene Helligkeitsschwelle aus und die eigene Nachlaufzeit möglichst kurz sein, damit jede Bewegung ankommt.
+**An den echten Meldern** sollte die eigene Helligkeitsschwelle aus und die eigene Nachlaufzeit möglichst kurz sein, damit jede Bewegung ankommt.
 
 ### Einrichten
 
+Ein Melder und eine Leuchte reichen. Alles andere ist optional.
+
 | Abschnitt | Was |
 |---|---|
-| 1 · Melder | *KNX* (1.001) oder *Variable in Symcon*. **Nachlauf beginnt** *mit dem Aus des Melders* (solange er auf Ein steht, bleibt das Licht an) oder *bei jedem Ein neu*, für Melder, die nur Ein senden. |
-| 2 · Licht | *KNX-Aktor* (Schalten und Status, 1.001) oder *Variable in Symcon* (Ein/Aus; bei einem Dimmer wird ganz eingeschaltet). Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft. |
+| 1 · Melder | Liste, je Zeile eine Variable in Symcon oder eine Gruppenadresse (1.001). **Nachlauf beginnt** *mit dem Aus des Melders* (solange einer auf Ein steht, bleibt das Licht an) oder *bei jedem Ein neu*, für Melder, die nur Ein senden. |
+| 2 · Leuchten | **Leuchte hinzufügen**, dann im Zahnrad ausfüllen: *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (Ein/Aus oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft. |
 | 3 · Nachlaufzeit | Voreinstellung in Minuten und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird. |
-| 4 · Helligkeit (optional) | In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit. **Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. |
-| 5 · Nicht einschalten, solange … (optional) | Einträge wie „Stufen-LED ist Ein“ oder „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal. |
-| 6 · Licht von Hand geschaltet | *Eingeschaltet:* nach dem Nachlauf ausschalten oder anlassen. *Ausgeschaltet:* aus lassen, bis eine ganze Nachlaufzeit lang keine Bewegung war, oder bei der nächsten Bewegung wieder einschalten. |
+| 4 · Tageszeiten (optional) | siehe unten |
+| 5 · Helligkeit (optional) | In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit. **Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. |
+| 6 · Nicht einschalten, solange … (optional) | Einträge wie „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal. |
+| 7 · Licht von Hand geschaltet | *Eingeschaltet:* nach dem Nachlauf ausschalten oder anlassen. *Ausgeschaltet:* aus lassen, bis eine ganze Nachlaufzeit lang keine Bewegung war, oder bei der nächsten Bewegung wieder einschalten. |
+
+### Tageszeiten
+
+Ohne Tageszeiten gilt immer dasselbe: bei Bewegung alle Leuchten ein, nach dem Nachlauf alle aus. Mit Tageszeiten passiert je nach Uhrzeit etwas anderes, z. B.:
+
+| Beginnt | Bei Bewegung | Nach dem Nachlauf |
+|---|---|---|
+| 06:00 | Spots ein | alles aus |
+| 18:00 | Spots 40 % · Wandlampe ein | Spots aus · Wandlampe 10 % (Orientierungslicht) |
+| sobald Nacht gemeldet wird | Stufen-LED ein | alles aus, eigene Nachlaufzeit 1 min |
+
+- **Beginn:** eine feste Uhrzeit, *sobald Nacht gemeldet wird* oder *sobald Tag gemeldet wird*. Tag/Nacht kommt von KNX oder aus einer Variable, z. B. von der [Wetterstation](#connect2knx-weather-station), selbst erkennt Presence das nicht. Es gilt immer die Tageszeit, die zuletzt begonnen hat.
+- **Was passiert:** je Leuchte *bleibt, wie sie ist*, *aus*, *ein* oder ein *Dimmwert*. Statt der Leuchten geht auch eine **KNX-Szene**: Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#szenen) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
+- **„Ein“ bei einer dimmbaren KNX-Leuchte** schaltet nur ein, wie hell, entscheidet der Aktor. War sie vorher durch Presence gedimmt, gehen 100 % hinaus, sonst bliebe sie so dunkel.
+- **Wechselt die Tageszeit, während Licht an ist:** *bei der nächsten Bewegung umstellen*, *sofort umstellen* oder *erst, wenn niemand mehr da war*. Ist niemand da und noch ein Orientierungslicht an, wird es sofort angepasst.
+- **Neue Leuchten** stehen in vorhandenen Tageszeiten auf *bleibt, wie sie ist*.
 
 ### Variablen für die App
 
 | Variable | Bedeutung |
 |---|---|
-| Automatik | aus = der Melder schaltet weder ein noch aus, das Licht bleibt, wie es ist |
-| Nachlaufzeit | in Minuten, gilt sofort, auch für einen laufenden Nachlauf |
+| Automatik | aus = die Melder schalten weder ein noch aus, das Licht bleibt, wie es ist |
+| Nachlaufzeit | in Minuten, gilt sofort, auch für einen laufenden Nachlauf; nicht für Tageszeiten mit eigener Zeit |
 | Einschalten unter | Schwelle in Lux, nur mit einer Quelle in Lux |
-| Licht | Zustand, zugleich Schalter; wirkt wie von Hand geschaltet |
+| Licht | an, solange eine der Leuchten an ist; zugleich Schalter, wirkt wie von Hand geschaltet |
 | Letzter Grund | warum zuletzt geschaltet wurde oder nicht, z. B. „Bewegung, nicht eingeschaltet: zu hell (120 lx)“ |
 
 ### Verhalten
 
-- **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht aus.
-- Steht der Melder noch auf Ein und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
+- **Zu hell oder ein Eintrag aus Abschnitt 6 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht aus.
+- Steht ein Melder noch auf Ein und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
+- **Von Hand** gilt, sobald in Ruhe eine Leuchte angeht oder die letzte ausgeht, ohne dass Presence es war. Wird nur eine von mehreren umgeschaltet, läuft alles weiter.
 - Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen.
-- Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Helligkeit, Rollläden und Einträge vom Bus ab. Der Melder wird nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
+- Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Tag/Nacht, Helligkeit, Rollläden und Einträge vom Bus ab. Die Melder werden nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
 - Ganz oben im Formular steht, wann die letzte Bewegung war und wann das Licht ausgeht.
 
 ## connect2KNX Weather Station

@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 230 (29.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Mehrere Melder und bis zu 6 Leuchten**, KNX und Funk gemischt, Leuchten auch mit Dimmwert.
+- **Tageszeiten:** je nach Uhrzeit oder gemeldetem Tag/Nacht etwas anderes schalten, auch mit eigener Nachlaufzeit. Je Leuchte „bleibt, wie sie ist“, „aus“, „ein“ oder Dimmwert, getrennt für „bei Bewegung“ und „nach dem Nachlauf“ (Orientierungslicht).
+- Statt der Leuchten lässt sich eine **KNX-Szene** starten. Zur Auswahl stehen die Szenen unter unseren Szenen-Aktoren.
+- Wechselt die Tageszeit, während Licht an ist: bei der nächsten Bewegung, sofort oder erst, wenn niemand mehr da war.
+
+#### Achtung
+- Melder und Licht sind jetzt Listen. Wer das Modul in Build 229 schon eingerichtet hat, trägt beides einmal neu ein.
+
 ### Build 229 (29.12.2026)
 
 #### Neu
