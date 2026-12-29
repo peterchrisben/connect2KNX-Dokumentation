@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 240 (29.12.2026)
+
+#### Behoben (alle Module direkt am KNX-Gateway)
+- **Tausende Meldungen beim Modul-Update** („InstanceInterface is not available“): Wollte eine Instanz genau in dem Moment senden, in dem Symcon die Module neu lädt, wiederholte sich der Versuch jede Millisekunde, bis sie wieder da war. Jetzt wird das Senden nur noch einmal angestoßen. Kommt der Anstoß nicht durch, holt ihn ein langsamer Timer nach etwa drei Sekunden nach. An den Telegrammen selbst ändert sich nichts.
+
 ### Build 239 (29.12.2026)
 
 #### Neu (connect2KNX Device)
