@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 237 (29.12.2026)
+
+#### Behoben (connect2KNX Device)
+- War eine Variable im Gerät abgewählt, stand im Überblick ein roter Hinweis, ihre Group Address werde nicht mehr benutzt und sei archiviert, mit einem Knopf zum Löschen. Beides stimmte nicht.
+- Ein offenes Formular zeigte weiter „zurzeit nicht im Gerät“, auch wenn die Variable schon wieder da war. Jetzt aktualisiert es sich von selbst. Noch nicht übernommene Änderungen an der Liste bleiben dabei stehen.
+
 ### Build 236 (29.12.2026)
 
 #### Geändert (connect2KNX Device)
