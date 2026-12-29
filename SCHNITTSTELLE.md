@@ -29,7 +29,7 @@ Symcon macht daraus `<Präfix>_GetKNXDescription($InstanceID)`. Daran erkennt co
 - Hat die Instanz noch nichts anzubieten, gibt sie `''` zurück. Das gilt auch kurz nach einem Symcon-Neustart, wenn dem Modul noch Angaben fehlen: lieber `''` als eine unvollständige Liste. Bei `''` bleibt in connect2KNX alles, wie es war, und es erscheint kein Hinweis.
 - Die Methode gehört in **jede Instanz mit eigenen Variablen**, auch in ein Gateway, das z. B. Störung oder Verbindung anzeigt. Reine Konfiguratoren brauchen sie nicht.
 
-**Variablen behalten, nicht löschen:** Sperrt man im Modul die Steuerung, bleibt die Variable am besten stehen und verliert nur ihre Aktion. Wird sie gelöscht und später neu angelegt, hat sie eine neue ID. connect2KNX Device findet sie ab Build 218 über den Ident wieder, aber erst, wenn der Nutzer das Formular öffnet und übernimmt. Bis dahin geht nichts auf den Bus.
+**Variablen behalten, nicht löschen:** Sperrt man im Modul die Steuerung, bleibt die Variable am besten stehen und verliert nur ihre Aktion. Wird sie gelöscht und später neu angelegt, hat sie eine neue ID. connect2KNX Device findet sie ab Build 218 über den Ident wieder, aber erst, wenn der Nutzer das Formular öffnet und übernimmt. Bis dahin geht nichts auf den Bus. Das gilt fürs Sperren und Freigeben. Schaltet der Nutzer eine Funktion bewusst ganz ab, darf das Modul deren Variablen löschen.
 
 connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen des Device, bei der Wahl des Geräts und im Dialog beim Zahnrad. Nie zyklisch, nie beim Start, nie im laufenden Betrieb. Liefert sie nichts, etwas Unbrauchbares oder einen Fehler, behandelt connect2KNX das Gerät wie eines ohne Schnittstelle.
 
@@ -79,7 +79,12 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 1. **Das Modul nennt nie einen KNX-Datentyp.** Es sagt, was die Variable ist. Den Datentyp wählt connect2KNX.
 2. **Die Rolle hängt nicht davon ab, ob die Variable gerade schaltbar ist.** Gibt es im Modul einen Schalter wie „Steuerung freigeben“, bleibt die Rolle in beiden Stellungen gleich. Ob die Variable bedienbar ist, erkennt connect2KNX an ihrer Aktion.
 3. **Alles angeben, was das Modul anzeigt,** auch Diagnosewerte, Version und Meldungen. Was davon auf den Bus geht, entscheidet der Nutzer in connect2KNX.
-4. **Weglassen nur zwei Dinge:** Zeitpunkte mit Datum, die als Zahl gespeichert sind (Unix-Zeit, z. B. „Letzte Daten“), und Texte mit HTML-Inhalt. Dafür gibt es keine Rolle. Eine Uhrzeit als Einstellung, z. B. Minuten seit Mitternacht, ist eine `number` ohne `unit`. Auf den Bus geht die Zahl, wie sie im Modul steht.
+4. **Weglassen nur drei Dinge:**
+   - Zeitpunkte mit Datum, die als Zahl gespeichert sind (Unix-Zeit, z. B. „Letzte Daten“). Dafür gibt es keine Rolle.
+   - Texte mit HTML-Inhalt. Auch dafür gibt es keine Rolle.
+   - Stillgelegte Variablen, die noch da sind, aber vom Modul keine Werte mehr bekommen, z. B. nach einem Wechsel des Gerätetyps.
+
+   Eine Uhrzeit als Einstellung, z. B. Minuten seit Mitternacht, ist eine `number` ohne `unit`. Auf den Bus geht die Zahl, wie sie im Modul steht.
 
 **Erst nach dem Typ der Variable schauen, dann von oben nach unten lesen. Die erste passende Zeile gilt.**
 
@@ -112,7 +117,7 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | Zähler, der nur hochzählt: Starts, Tassen, **auch Betriebszeiten**; auch, wenn er jeden Tag wieder bei 0 beginnt | `counter`, bei Zeiten mit `unit` |
 | Dauer oder Timer, bei dem die Zahl selbst die Zeit ist, auch mit festen Auswahlwerten (30 = „30 min“, 60 = „1 h“) | `duration` mit `unit`; nimmt das Gerät nur bestimmte Werte an, auch mit `values` |
 | andere Auswahl aus einer festen Liste, die man grundsätzlich ändern kann, auch wenn im Text Zeiten stehen (2 = „3 × 3 min“) | `mode` mit `values` |
-| Zustand, der nur gemeldet wird und bei dem das Modul die Bedeutung der Zahlen kennt | `status` mit `values` |
+| Zustand, der nur gemeldet wird und bei dem das Modul die Bedeutung der Zahlen kennt, auch wenn es nur einen Teil kennt | `status` mit `values` |
 | °C, das man grundsätzlich vorgeben kann | `setpoint` |
 | °C, das gemessen wird | `temperature` |
 | W, kW | `power` |
@@ -128,7 +133,7 @@ Die Rolle sagt, was die Variable ist. Den Rest leitet connect2KNX ab:
 | % Position eines Antriebs, bei dem 0 % = offen (oben, eingefahren) und 100 % = zu (unten, ausgefahren) ist | `position` |
 | % Öffnung eines Antriebs, bei dem 0 % = zu und 100 % = ganz offen ist, z. B. ein Dachfenster | `opening` |
 | jeder andere Prozentwert, auch bis 255 % | `level`, über 100 % mit `max` |
-| jede andere Zahl oder Einheit: K, bar, Hz, Drehzahl, dBm, Fehlercode, Kosten, auch MWh oder °F, Uhrzeiten als Zahl und Zustände, deren Bedeutung das Modul nicht kennt | `number` |
+| jede andere Zahl oder Einheit: K, bar, Hz, Drehzahl, dBm, Fehlercode, Kosten, auch MWh oder °F, Uhrzeiten und Versionen als Zahl und Zustände, bei denen das Modul keine einzige Bedeutung kennt | `number` |
 
 ### Fenster, Rollläden und Markisen
 
@@ -136,8 +141,8 @@ Bei KNX zählt die Position eines Rollladens 0 % = offen und 100 % = geschlossen
 
 - **`position`:** 0 % = offen. Der Wert geht unverändert auf den Bus.
 - **`opening`** (ab Build 228): 0 % = zu. connect2KNX dreht den Wert auf dem Bus um, aus 30 % Öffnung werden 70 %, damit er zum Auf/Ab-Taster passt. Der Nutzer kann im Zahnrad auf „unverändert“ umstellen. Die Rolle passt auch für einen Rollladen, der im Modul so zählt.
-- **`up_down`** (ab Build 228): Fahrbefehl als Boolean. **Aus = auf, Ein = ab**, beim Fenster Aus = öffnen, Ein = schließen. Meldet die Variable auch Fahrten, die woanders ausgelöst wurden, geht das als Status auf den Bus.
-- **`stop`** (ab Build 228): Stopp als Boolean. **Jeder Wert hält an**, auch Aus und auch derselbe Wert noch einmal. connect2KNX schlägt vor, dass er nur vom Bus zum Gerät geht, damit ein Halt an diesem Antrieb keine anderen anhält. Er wird nie abgefragt und beim Start nie gesendet.
+- **`up_down`** (ab Build 228): Fahrbefehl als Boolean. **Aus = auf, Ein = ab**, beim Fenster Aus = öffnen, Ein = schließen. Die Variable darf auch Fahrten melden, die woanders ausgelöst wurden. Auf den Bus geht das nur, wenn sich die Richtung ändert: Zweimal hintereinander „ab“ ergibt ein Telegramm. Das Modul darf den gleichen Wert trotzdem neu schreiben, es schadet nicht.
+- **`stop`** (ab Build 228): Stopp als Boolean. **Jeder Wert hält an**, auch Aus und auch derselbe Wert noch einmal. connect2KNX schlägt vor, dass er nur vom Bus zum Gerät geht, damit ein Halt an diesem Antrieb keine anderen anhält. Er wird nie abgefragt und beim Start nie gesendet. Schreibt das Modul die Variable selbst, z. B. wenn der Antrieb vor dem Ziel anhält, wird das übergangen. Nur wenn der Nutzer die Richtung im Zahnrad umstellt, geht es bei einer Änderung auf den Bus.
 - **Eine Variable für alles**, z. B. 0 = Auf, 1 = Stopp, 2 = Ab, ist ein `mode` mit `values`.
 
 ```json
@@ -152,10 +157,10 @@ connect2KNX liest beides aus der Darstellung der Variable (Suffix und Maximum). 
 
 | Feld | Wann nötig | Beispiel |
 |---|---|---|
-| `unit` | bei `duration` und bei `counter` für Betriebszeiten immer angeben; sonst, wenn die Darstellung keine Einheit hat. Bei `number` weglassen, auch bei Uhrzeiten | `{ "ident": "OffTimer", "role": "duration", "unit": "min" }` |
+| `unit` | bei `duration` und bei `counter` für Betriebszeiten immer angeben; bei `power`, `energy`, `current`, `voltage`, `temperature` und `setpoint`, wenn die Darstellung keine Einheit hat. Bei allen anderen Rollen nicht nötig, dort steht die Einheit schon mit der Rolle fest, z. B. % bei `position`, `opening` oder `brightness`. Bei `number` weglassen, auch bei Uhrzeiten | `{ "ident": "OffTimer", "role": "duration", "unit": "min" }` |
 | `max` | ein Prozentwert geht über 100, höchstens bis 255 | `{ "ident": "PowerLimit", "role": "level", "unit": "%", "max": 254 }` |
 
-**Die Einheit muss genau so geschrieben sein:** `s`, `min`, `h`, `W`, `kW`, `Wh`, `kWh`, `A`, `mA`, `V`, `mV`, `%`. Dazu kennt connect2KNX ab Build 218 `ms`, `MWh`, `°C`, `°F` und übliche deutsche und englische Schreibweisen wie „Minuten“ oder „hours“. Andere Sprachen rechnet das Modul in `unit` um. Eine unbekannte Einheit wird nicht geraten, dann wählt der Nutzer den Datentyp.
+**Die Einheit muss genau so geschrieben sein:** `s`, `min`, `h`, `W`, `kW`, `Wh`, `kWh`, `A`, `mA`, `V`, `mV`, `%`. Dazu kennt connect2KNX ab Build 218 `ms`, `MWh`, `°C`, `°F` und übliche deutsche und englische Schreibweisen wie „Minuten“ oder „hours“. Leerzeichen im Suffix („ %“) stören nicht. Andere Sprachen rechnet das Modul in `unit` um. Eine unbekannte Einheit wird nicht geraten, dann wählt der Nutzer den Datentyp.
 
 **Zeiten:** Bei `duration` gehen höchstens 65535 auf den Bus, in Minuten sind das 45 Tage. Was immer weiter zählt, z. B. die Betriebszeit einer Heizung, ist deshalb ein `counter` mit 4 Byte. Auf den Bus geht jeweils die ganze Zahl.
 
@@ -224,6 +229,7 @@ Ein Zustand wie „Lädt“ oder „Störung“ geht als Zahl auf den Bus. Was d
   "values": { "0": "Kein Fahrzeug", "1": "Bereit", "2": "Lädt", "3": "Störung" } }
 ```
 
+- **Nicht jede Zahl muss einen Text haben.** Kennt das Modul nur einen Teil, nennt es diesen. Alle anderen Zahlen von 0 bis 255 gehen trotzdem auf den Bus, nur ohne Erklärung im Zahnrad.
 - `values` gehört zu `status`, `mode` und `climate_mode`, bei `playback` ist es freiwillig (ab Build 225), bei `duration` nur nötig, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
 - connect2KNX zeigt die Liste im Zahnrad der Zeile zum Nachlesen und Abschreiben („0 = Kein Fahrzeug · 1 = Bereit …“). Sie kommt bei jedem Einlesen frisch vom Modul und stimmt deshalb auch nach einer Erweiterung.
 - Am besten liefert das Modul dieselbe Liste, aus der es auch die Darstellung der Variable baut – dann gibt es nur eine Quelle.
@@ -315,7 +321,7 @@ public function GetKNXDescription(): string
 
 Damit lässt sich jedes Modul prüfen, ein neues genauso wie eines, das die Schnittstelle schon hat. Jede Antwort muss „ja“ sein:
 
-1. Sind alle Variablen des Moduls genannt, auch die eines Gateways, außer Zeitpunkten mit Datum und HTML-Inhalten?
+1. Sind alle Variablen des Moduls genannt, auch die eines Gateways, außer Zeitpunkten mit Datum, HTML-Inhalten und stillgelegten Variablen?
 2. Hat jede Variable die Rolle aus der ersten passenden Zeile unter [Welche Rolle nehme ich?](#welche-rolle-nehme-ich)?
 3. Ist nirgends ein KNX-Datentyp angegeben? Das frühere Feld `dpt` entfällt.
 4. Bleibt die Rolle gleich, wenn man die Steuerung im Modul freigibt oder sperrt?
@@ -365,6 +371,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 28.12.2026 | 1 | connect2KNX Build 218: `values` auch bei `duration` und als Quelle der festen Werte per Taster, mehr Schreibweisen bei `unit`, `counter` mit Zeit-Einheit wird 12.100 bis 12.102, `max` reicht bei `level` ohne `unit`. Kein vorhandenes Modul muss etwas anpassen. |
 | 28.12.2026 | 1 | connect2KNX Build 225: `values` auch bei `playback`. Kein vorhandenes Modul muss etwas anpassen. |
 | 29.12.2026 | 1 | Neue Rollen `opening`, `up_down` und `stop` für Fenster, Rollläden und Markisen, ab Build 228. Kein vorhandenes Modul muss etwas anpassen. |
+| 29.12.2026 | 1 | Klarstellungen nach der Prüfung eines Moduls für Fenster und Rollläden: wann `unit` nötig ist, `values` nur zum Teil bekannt, gleicher Wert bei `up_down`, `stop` vom Modul geschrieben, abgeschaltete Funktionen, stillgelegte Variablen. Keine Änderung an der Schnittstelle. |
 
 ## Ohne Schnittstelle
 
