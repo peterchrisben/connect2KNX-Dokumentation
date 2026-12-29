@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 239 (29.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Hilfe zu diesem Abschnitt:** Am Ende jedes Bereichs und jedes Abschnitts im Zahnrad steht ein zugeklappter Kasten mit einer kurzen Erklärung je Feld. Der Knopf „In der Doku lesen“ öffnet die passende Stelle der Dokumentation.
+
+#### Geändert (connect2KNX Device)
+- Die langen Erklärungen zwischen den Feldern entfallen. Unter dem Datentyp bleibt die kurze Warnung, dass Ändern die Gruppenadressen leert.
+- Im Zahnrad stehen nur noch die Abschnitte, die es bei der Variable gibt. Bisher standen auch unmögliche da, mit einem Satz, warum es nicht geht. Der steht jetzt in der Hilfe von Abschnitt 1.
+- Unter den Test-Knöpfen steht nur noch etwas, wenn einer ausgegraut ist.
+
+#### Dokumentation
+- Device: gleiche Überschriften wie im Formular, je Abschnitt eine eigene Stelle.
+
 ### Build 238 (29.12.2026)
 
 #### Geändert (alle Module)
