@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 226 (29.12.2026)
+
+#### Behoben (alle Module direkt am KNX-Gateway)
+- **Eigene Antworten auf Leseanfragen galten als fremde Telegramme.** Problem: Das Gateway meldet jedes eigene Telegramm zurück. Bei Antworten wurde das nicht erkannt: Oben stand „empfangen“ bei Adressen, die nur senden, und bei Adressen in beide Richtungen ging der Wert als Befehl ans Gerät. Lösung: Auch eigene Antworten und Leseanfragen werden erkannt und übergangen.
+- Eigene Telegramme werden jetzt auch dann erkannt, wenn sie in der Warteschlange lagen, das Modul gerade beschäftigt war oder das Gateway erst im zweiten Versuch geantwortet hat.
+
 ### Build 225 (28.12.2026)
 
 #### Geändert (connect2KNX Appliance)
