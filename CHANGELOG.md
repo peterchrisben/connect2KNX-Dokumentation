@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 234 (29.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Hilfe zu diesem Abschnitt:** Am Ende jedes Abschnitts steht ein zugeklappter Kasten mit einer kurzen Erklärung je Feld. Der Knopf „In der Doku lesen“ öffnet die passende Stelle der Dokumentation.
+
+#### Geändert (connect2KNX Presence)
+- Die langen Erklärungen zwischen den Feldern entfallen, das Formular ist übersichtlicher.
+
+#### Dokumentation
+- Presence: Für jeden Abschnitt des Formulars gibt es jetzt eine eigene Überschrift.
+
 ### Build 233 (29.12.2026)
 
 #### Neu (connect2KNX Presence)

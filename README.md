@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 233)
+Aktuelle Version: 1.5 (Build 234)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -624,16 +624,20 @@ Ein Melder und eine Leuchte reichen. Alles andere ist optional.
 
 | Abschnitt | Was |
 |---|---|
-| 1 · Melder | **Melder hinzufügen**, dann im Zahnrad ausfüllen: Gruppenadresse (1.001, auch aus dem Adressbuch) oder Variable in Symcon, dazu **Nachlaufzeit startet**, siehe [Hinweise zu Meldern](#hinweise-zu-meldern). |
-| 2 · Leuchten | Nur, *womit* geschaltet wird: **Leuchte hinzufügen**, dann im Zahnrad ausfüllen, *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (Ein/Aus oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft. |
-| 3 · Was passiert | Was bei Bewegung und nach dem Nachlauf geschieht, dazu die Nachlaufzeit, siehe unten |
-| 4 · Helligkeit (optional) | In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit. **Bei genug Tageslicht ausschalten** (ab Werk aus): Ist es durchgehend lange genug heller als die zweite Schwelle, geht das Licht aus, auch wenn noch jemand da ist. Die Schwelle muss höher sein als die zum Einschalten. Von Hand eingeschaltetes Licht bleibt an. **Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. |
-| 5 · Nicht einschalten, solange … (optional) | Einträge wie „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal. |
-| 6 · Licht von Hand geschaltet | Woran „von Hand“ zu erkennen ist und was dann gilt, siehe unten |
-| 7 · Später alles ausschalten (optional) | Nach längerer Zeit ohne Bewegung auch andere Leuchten ausschalten, siehe unten |
-| 8 · Zu bestimmten Zeiten anders (optional) | Ausnahmen, z. B. nachts nur die Stufen, siehe unten |
+| 1 · [Melder](#presence-melder) | Wer die Bewegung meldet |
+| 2 · [Leuchten](#presence-leuchten) | Womit geschaltet wird |
+| 3 · [Was passiert](#presence-was-passiert) | Bei Bewegung und nach dem Nachlauf, dazu die Nachlaufzeit |
+| 4 · [Helligkeit](#presence-helligkeit) (optional) | Nur einschalten, wenn es dunkel ist |
+| 5 · [Nicht einschalten, solange …](#presence-nicht-einschalten) (optional) | Zum Beispiel, wenn der Fernseher läuft |
+| 6 · [Licht von Hand geschaltet](#presence-licht-von-hand-geschaltet) | Woran das zu erkennen ist und was dann gilt |
+| 7 · [Später alles ausschalten](#presence-später-alles-ausschalten) (optional) | Nach längerer Zeit ohne Bewegung auch andere Leuchten |
+| 8 · [Zu bestimmten Zeiten anders](#presence-zu-bestimmten-zeiten-anders) (optional) | Zum Beispiel nachts nur die Stufen |
 
-### Hinweise zu Meldern
+Am Ende jedes Abschnitts im Formular steht **Hilfe zu diesem Abschnitt** mit einer kurzen Erklärung je Feld. Der Knopf **In der Doku lesen** springt an die passende Stelle hier.
+
+### Presence: Melder
+
+**Melder hinzufügen**, dann im Zahnrad ausfüllen: Gruppenadresse (1.001, auch aus dem Adressbuch) oder Variable in Symcon, dazu *Nachlaufzeit startet*.
 
 **Alle Melder zusammen wirken wie einer:** Einer genügt zum Einschalten, und jede Bewegung an einem davon startet die gemeinsame Nachlaufzeit neu. Je Melder wird nur eingestellt, wie sein Signal zu verstehen ist. Soll einer etwas anderes tun, dafür eine zweite Instanz anlegen.
 
@@ -646,7 +650,11 @@ Ein Melder und eine Leuchte reichen. Alles andere ist optional.
 
 **Einstellungen am Melder selbst:** eigene Helligkeitsschwelle aus und eigene Nachlaufzeit so kurz wie möglich. Dann kommt jede Bewegung an, und Zeit und Helligkeit werden hier eingestellt.
 
-### Was passiert
+### Presence: Leuchten
+
+Nur, *womit* geschaltet wird: **Leuchte hinzufügen**, dann im Zahnrad ausfüllen, *KNX-Aktor* (Schalten und Status 1.001, Dimmwert 5.001) oder *Variable in Symcon* (Ein/Aus oder Helligkeit). Höchstens 6. Ohne Status-Adresse erkennt das Modul nur von Hand Geschaltetes, das über dieselbe Schalt-Adresse läuft.
+
+### Presence: Was passiert
 
 Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf „ein“ und „aus“. Wer nichts Besonderes will, muss nichts ändern. Im Zahnrad lässt sich je Leuchte wählen: *ein*, *aus*, *Dimmwert* oder *bleibt, wie sie ist*. Beispiel:
 
@@ -661,7 +669,19 @@ Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf �
 - **KNX-Szene statt Leuchten:** getrennt wählbar für „Bei Bewegung“ und „Nach dem Nachlauf“. Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#szenen) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
 - **Nachlaufzeit:** Voreinstellung in Sekunden (daneben steht, wie viele Minuten das sind) und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird.
 
-### Licht von Hand geschaltet
+### Presence: Helligkeit
+
+In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als Ein/Aus. Am besten eine allgemeine Helligkeit, nicht die des Melders, denn der misst die eigene Lampe mit.
+
+**Bei genug Tageslicht ausschalten** (ab Werk aus): Ist es durchgehend lange genug heller als die zweite Schwelle, geht das Licht aus, auch wenn noch jemand da ist. Die Schwelle muss höher sein als die zum Einschalten. Von Hand eingeschaltetes Licht bleibt an.
+
+**Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel.
+
+### Presence: Nicht einschalten
+
+Einträge wie „Fernseher ist Ein“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal.
+
+### Presence: Licht von Hand geschaltet
 
 Am Status einer Leuchte ist nur zu sehen, dass sie an ist, nicht wer sie eingeschaltet hat. Eine Abendbeleuchtung sieht genauso aus wie ein Tastendruck. Deshalb ist wählbar, was als „von Hand“ zählt:
 
@@ -678,7 +698,7 @@ Der Schalter **Licht** in der App zählt immer als von Hand.
 - **Leuchten, die schon an sind:** Mit *nicht anfassen* (Vorgabe) bleibt an, was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung. Das gilt auch, wenn sie erst dazukommt, während Presence die Leuchte schon an hat, sofern das Ein auf der Schalt-Adresse der Leuchte kommt. Mit *mit übernehmen* geht nach dem Nachlauf alles aus. Dafür braucht die Leuchte ihre Status-Adresse.
 - **Wird eine Leuchte am Taster ausgeschaltet,** den Presence nicht kennt, bleibt sie aus, bis niemand mehr da ist.
 
-### Später alles ausschalten
+### Presence: Später alles ausschalten
 
 Für Leuchten, die gern vergessen werden. Beispiel Flur: Die Strahler gehen bei Bewegung an und nach 3 Minuten aus. Was sonst noch jemand eingeschaltet hat, bleibt zunächst an und geht erst aus, wenn 15 Minuten niemand da war.
 
@@ -687,7 +707,7 @@ Für Leuchten, die gern vergessen werden. Beispiel Flur: Die Strahler gehen bei 
 - Die Zeit muss länger sein als die Nachlaufzeit. Jede Bewegung startet sie neu. Ohne vorherige Bewegung passiert nichts.
 - Einträge aus Abschnitt 5 mit „erst, wenn das vorbei ist“ halten auch das auf.
 
-### Zu bestimmten Zeiten anders
+### Presence: Zu bestimmten Zeiten anders
 
 Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme gilt er von selbst wieder. Beispiel:
 
