@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 235)
+Aktuelle Version: 1.5 (Build 236)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -993,7 +993,11 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 - **Bekommt ein Modul die Schnittstelle erst später,** übernehmen Zeilen ohne Gruppenadresse beim nächsten Öffnen den passenden Datentyp. Selbst gewählte Datentypen bleiben, gespeichert wird mit „Änderungen übernehmen“.
 - **Ändert ein Gerät später seine Angaben** (etwa nach einem Update des Moduls), fällt das beim Öffnen des Formulars auf: Für jede Variable mit Gruppenadresse, zu der das Gerät inzwischen etwas anderes angibt und deren Datentyp dadurch nicht mehr passt, steht ein Hinweis im Überblick und im Zahnrad der Zeile – mit dem Datentyp, der jetzt passen würde. Geändert wird nichts von selbst; mit „OK“ im Zahnrad und „Änderungen übernehmen“ ist der Hinweis erledigt. Zeilen ohne Gruppenadresse übernehmen den neuen Vorschlag einfach.
 
-**Variable neu angelegt:** Löscht ein Gerät eine Variable und legt sie später neu an, findet das Device sie beim Öffnen des Formulars wieder, mit oder ohne Schnittstelle. Oben steht dann „Wiedergefunden …“. Erst mit „Änderungen übernehmen“ arbeitet die Zeile wieder.
+**Variable neu angelegt:** Wählt man eine Variable im Modul des Geräts ab, ist das für das Device kein Fehler. Die Zeile zeigt „zurzeit nicht im Gerät“, die Gruppenadressen bleiben gemerkt und die Group Addresses mit ihrem Verlauf bleiben stehen. Kommt die Variable wieder, erkennt das Device sie am Ident (dem festen Namen, den das Modul ihr gibt), auch wenn sie eine neue ID hat. Nach etwa drei Sekunden läuft die Zeile von selbst weiter, ohne das Formular zu öffnen.
+
+- Das gilt für Variablen direkt unter dem Gerät, nicht für Links.
+- Passt der Datentyp nicht mehr zur neuen Variable, bleibt die Zeile gesperrt und der Überblick sagt es. Ein eingetragener Datentyp wird nie von selbst geändert.
+- Wird die Variable nicht mehr gebraucht: Zeile markieren und „Zeile löschen …“.
 
 Für Geräte ohne Schnittstelle ändert sich sonst nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.
 

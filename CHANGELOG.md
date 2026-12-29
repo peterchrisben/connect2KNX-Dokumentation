@@ -2,6 +2,13 @@
 
 ## Version 1.5
 
+### Build 236 (29.12.2026)
+
+#### Geändert (connect2KNX Device)
+- **Variable im Gerät abgewählt:** Das ist kein Fehler mehr. Die Zeile zeigt „zurzeit nicht im Gerät“, Gruppenadressen und Group Addresses bleiben erhalten.
+- **Variable wieder ausgewählt:** Das Device erkennt sie am Ident, auch mit neuer ID, und arbeitet nach etwa drei Sekunden von selbst weiter. Das Formular muss dafür nicht mehr geöffnet werden.
+- Passt der Datentyp nicht mehr zur neuen Variable, bleibt die Zeile gesperrt, mit einem Hinweis im Überblick.
+
 ### Build 235 (29.12.2026)
 
 #### Neu (connect2KNX Presence)
