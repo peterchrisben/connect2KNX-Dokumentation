@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 248)
+Aktuelle Version: 1.5 (Build 249)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -555,7 +555,26 @@ In einer Anlage sollte **nur ein Gerät** die Zeit vorgeben. Gibt es schon eines
 
 Eingetragen wird nur, was gebraucht wird – manche Geräte erwarten Uhrzeit und Datum getrennt, andere beides in einem Telegramm. Anbindung wie bei den Aktoren: *Direkt am KNX-Gateway* (Gruppenadressen, mit Auswahl und Vorschlägen aus dem [KNX-Adressbuch](#connect2knx-address-book)) oder *Über KNX-Instanzen*.
 
-**Aufbau des Formulars:** *1 · Senden* (Uhrzeit, Datum, Datum und Uhrzeit, Leseanfragen beantworten), *2 · Zeit anfordern* (unbenutzt zugeklappt), *3 · Abgleich* (zugeklappt) – jede Überschrift zeigt den Stand, z. B. „3 · Abgleich – täglich um 04:00, nach dem Start, bei Zeitumstellung“.
+Jede Überschrift im Formular zeigt den Stand, z. B. „3 · Abgleich – täglich um 04:00, nach dem Start, bei Zeitumstellung“. Am Ende jedes Abschnitts steht zugeklappt **Hilfe zu diesem Abschnitt**, mit Knopf zur passenden Stelle hier.
+
+<a id="clock-senden"></a>
+
+### Clock 1 · Senden
+
+- **Uhrzeit, Datum, Datum und Uhrzeit:** Eingetragen wird nur, was die Geräte brauchen. Eine leere Adresse heißt: wird nicht benutzt.
+- **Leseanfragen beantworten** (nur direkt am Gateway, abschaltbar): So holen sich viele Geräte nach einem Neustart die Zeit.
+
+<a id="clock-anfordern"></a>
+
+### Clock 2 · Zeit anfordern
+
+Nur nötig, wenn ein Gerät die Zeit über eine eigene Adresse anfordert. Kommt dort eine 1, wird sofort gesendet.
+
+<a id="clock-abgleich"></a>
+
+### Clock 3 · Abgleich
+
+Täglich, wöchentlich oder alle X Tage zu einer festen Uhrzeit. Dazu wahlweise nach dem Start von Symcon und nach der Zeitumstellung. Einmal am Tag oder seltener genügt, die Uhren in den Geräten laufen selbst weiter.
 
 ### Wann gesendet wird
 
@@ -761,6 +780,7 @@ Jede Leuchte aus Abschnitt 2 steht hier von selbst in der Tabelle, zuerst auf EI
 - **EIN bei einer dimmbaren KNX-Leuchte** schaltet nur ein, wie hell, entscheidet der Aktor. War sie vorher durch Presence gedimmt, gehen 100 % hinaus, sonst bliebe sie so dunkel.
 - **KNX-Szene statt Leuchten:** getrennt wählbar für „Bei Bewegung“ und „Nach dem Nachlauf“. Zur Auswahl stehen alle Szenen, die unter einem [Szenen-Aktor](#connect2knx-scene-actuator) hängen. Wird die Szene später geändert, gilt das hier sofort mit.
 - **Leuchten, die schon an sind:** Mit *nicht anfassen* (Vorgabe) bleibt an, was jemand anderes eingeschaltet hat, z. B. die Abendbeleuchtung. Das gilt auch, wenn sie erst dazukommt, während Presence die Leuchte schon an hat, sofern das EIN auf der Schalt-Adresse der Leuchte kommt. Mit *mit übernehmen* geht nach dem Nachlauf alles aus. Dafür braucht die Leuchte ihre Status-Adresse. Wird „von Hand“ über den Status erkannt (Abschnitt 6), entfällt diese Einstellung.
+- Das Feld ist nur da, wo Presence selbst Leuchten schaltet. Laufen bei Bewegung und nach dem Nachlauf KNX-Szenen und schaltet auch keine Ausnahme Leuchten, ist es ausgeblendet.
 - **Nachlaufzeit:** Voreinstellung in Sekunden (daneben steht, wie viele Minuten das sind) und der Bereich, in dem sie sich in der App ändern lässt. Eine Änderung in der App bleibt bestehen, bis im Formular eine andere Voreinstellung übernommen wird.
 
 <a id="presence-helligkeit"></a>

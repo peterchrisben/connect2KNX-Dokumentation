@@ -2,6 +2,19 @@
 
 ## Version 1.5
 
+### Build 249 (30.12.2026)
+
+#### Neu (connect2KNX Clock)
+- **Hilfe zu diesem Abschnitt:** am Ende jedes Abschnitts, mit einer kurzen Erklärung je Feld und Knopf zur passenden Stelle der Doku.
+- Jedes Adressfeld hat ein ✕ zum Leeren.
+
+#### Geändert (connect2KNX Clock)
+- Die langen Erklärungen zwischen den Feldern entfallen, die Schalter sind kürzer beschriftet. Am Verhalten ändert sich nichts.
+
+#### Geändert (connect2KNX Presence)
+- „Leuchten, die schon an sind“ steht jetzt in einer Zeile mit „Bei Bewegung“ und „Nach dem Nachlauf“.
+- Das Feld ist ausgeblendet, wenn nur KNX-Szenen laufen. Dort hat es keine Wirkung.
+
 ### Build 248 (30.12.2026)
 
 #### Neu (connect2KNX Presence)
