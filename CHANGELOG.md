@@ -2,6 +2,21 @@
 
 ## Version 1.5
 
+### Build 253 (30.12.2026)
+
+#### Achtung (connect2KNX Presence)
+- Abschnitt 5: Die Auswahl „erst, wenn das vorbei ist“ gibt es nicht mehr. Wer sie benutzt hat, bekommt „nach letzter Bewegung“: Das Licht geht dann nach dem Nachlauf aus, auch wenn z. B. der Fernseher noch läuft. Auch „Später alles ausschalten“ und „Bei genug Tageslicht ausschalten“ warten nicht mehr darauf.
+
+#### Neu (connect2KNX Presence)
+- **Licht ausschalten nach fester Zeit:** In Abschnitt 5 lässt sich je Eintrag einstellen, dass Licht, das schon an ist, nach 0 bis 300 Sekunden ausgeht, bei 0 sofort. Von Hand eingeschaltetes Licht bleibt an.
+- Die Spalte „Info“ im Objektbaum zeigt alle Melder mit ihrer Gruppenadresse, dahinter die Leuchte bzw. die Anzahl der Leuchten.
+
+#### Neu (connect2KNX Presence, Weather Station, Aktoren, Variable, Scene Actuator)
+- **Name der Gruppenadresse übernehmen:** Knopf neben dem Namen. Er setzt den Namen aus dem Adressbuch ein. Zu sehen ist er nur, wenn die eingetragene Adresse dort einen Namen hat.
+
+#### Behoben (alle Module mit Auswahl einer Variable oder Instanz)
+- Leert man die Auswahl einer Variable oder Instanz mit dem Papierkorb, zählt sie jetzt als leer. Bisher kam in Presence das Feld für die Gruppenadresse nicht zurück, und andere Module meldeten „#1 ist keine Variable“. Schon gespeicherte Einträge sind damit in Ordnung.
+
 ### Build 252 (30.12.2026)
 
 #### Behoben (alle Module)

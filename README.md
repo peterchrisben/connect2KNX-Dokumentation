@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 252)
+Aktuelle Version: 1.5 (Build 253)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -479,7 +479,7 @@ Direkt am Gateway zeigt die Spalte „Info“ im Objektbaum die Gruppenadressen 
 | Szenen-Aktor | ⇄ Szenen-Adresse |
 | Uhr | ← Uhrzeit/Datum, → Anfordern |
 | Wetterstation | ← Messwerte |
-| connect2KNX Presence | → Melder, Status, Helligkeit … · ← Schalten |
+| connect2KNX Presence | alle Melder, dahinter die Leuchte: → 7/4/20, 7/4/21 · ← 1/1/5. Mehrere Leuchten werden gezählt („← 3 Leuchten“), ein Melder ohne Gruppenadresse steht mit dem Namen seiner Variable da |
 | connect2KNX Group Address | Pfeil und Adresse ihrer Zeile im Device |
 | connect2KNX Device | Name des Geräts (die Adressen zeigen die Group Address darunter) |
 
@@ -812,7 +812,20 @@ In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als EIN/AUS. Am best
 
 ### Presence 5 · Nicht einschalten, solange …
 
-Einträge wie „Fernseher ist EIN“. Je Eintrag wählbar, ob das Licht trotzdem wie immer ausgeht oder erst, wenn der Eintrag nicht mehr zutrifft. Danach läuft der Nachlauf noch einmal.
+Einträge wie „Fernseher ist EIN“. Solange einer zutrifft, schaltet Bewegung das Licht nicht ein. Ist das Licht schon an, gilt je Eintrag **Licht ausschalten**:
+
+- **nach letzter Bewegung** (Vorgabe): Das Licht geht nach dem Nachlauf aus, wie sonst auch.
+- **nach fester Zeit:** 0 bis 300 Sekunden, 0 = sofort. Dann passiert schon jetzt, was sonst nach dem Nachlauf passiert. Beispiel Flur: Geht die LED-Treppe an, gehen die Strahler gleich aus.
+
+Zur festen Zeit:
+
+- Sie läuft, sobald der Eintrag zutrifft, auch wenn noch Bewegung da ist.
+- Trifft er vorher nicht mehr zu, verfällt sie.
+- Ist der Nachlauf früher fertig, geht das Licht schon damit aus.
+- Treffen mehrere Einträge zu, gilt die kürzeste Zeit.
+- Von Hand eingeschaltetes Licht bleibt an.
+
+Trifft kein Eintrag mehr zu und ein Melder mit „erst beim AUS“ steht noch auf EIN, geht das Licht wieder an. Bei Meldern mit „bei jedem EIN“ geht es mit der nächsten Bewegung an.
 
 <a id="presence-licht-von-hand-geschaltet"></a>
 
@@ -841,7 +854,6 @@ Für Leuchten, die gern vergessen werden. Beispiel Flur: Die Strahler gehen bei 
 - **Leuchten aus Abschnitt 2:** wahlweise auch ausschalten, dann auch die, die jemand anderes eingeschaltet hat.
 - **Zusätzlich ausschalten:** je Zeile eine Gruppenadresse (1.001) oder Variable. Gesendet wird *AUS*, für Zentral-Adressen, die mit EIN ausschalten, *EIN*.
 - Die Zeit muss länger sein als die Nachlaufzeit. Jede Bewegung startet sie neu. Ohne vorherige Bewegung passiert nichts.
-- Einträge aus Abschnitt 5 mit „erst, wenn das vorbei ist“ halten auch das auf.
 
 <a id="presence-zu-bestimmten-zeiten-anders"></a>
 
@@ -872,7 +884,7 @@ Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme
 
 ### Verhalten
 
-- **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht danach aus. Früher geht es nur mit „Bei genug Tageslicht ausschalten“.
+- **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert zunächst nur das Einschalten.** Ist das Licht schon an, läuft der Nachlauf weiter und das Licht geht danach aus. Früher geht es mit „Bei genug Tageslicht ausschalten“ bzw. in Abschnitt 5 „nach fester Zeit“.
 - Steht ein Melder mit „erst beim AUS“ noch auf EIN und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
 - Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen. Bei *nur Rollläden* bleibt das Licht dann aus.
 - Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Tag/Nacht, Helligkeit, Rollläden und Einträge vom Bus ab. Melder und Taster werden nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
@@ -1485,6 +1497,8 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 **In Symcon angelegte Adressen in die ETS bringen:** Der Bereich **Für die ETS exportieren** schreibt alle Gruppenadressen mit Quelle „Symcon“ als XML-Datei im Format der ETS – mit Name, Datentyp, Beschreibung und ihrer Haupt- und Mittelgruppe. Ist die Beschreibung leer, steht darin, wo die Adresse verwendet wird („connect2KNX: Licht Flur – Schalten“). Wer das nicht möchte, nimmt den Schalter **Leere Beschreibungen ausfüllen** heraus – dann bleiben leere Beschreibungen in der ETS leer. Im Fenster einer Adresse steht unter dem Feld *Beschreibung*, was beim Export darin stehen wird. Der Dateiname ist frei, vorbelegt mit dem Datum von heute. Mit dem Haken **Auch in Symcon geänderte ETS-Adressen** kommen die Adressen dazu, deren Name, Beschreibung oder Datentyp in Symcon geändert wurde. **Vorschau …** zeigt vorher in einer Tabelle, was in die Datei kommt – Adresse, Name, Datentyp, Gruppe, Beschreibung – und in der Spalte „Ändert in der ETS“, was beim Import passiert: „neu“ oder was überschrieben wird (diese Zeilen sind rot). **Export erstellen** legt die Datei als Medienobjekt unter dem Adressbuch ab und ersetzt sie bei jedem weiteren Export; **Datei herunterladen** speichert sie unter dem gewählten Namen auf dem eigenen Rechner. In der ETS: Ansicht „Gruppenadressen“, Rechtsklick, „Gruppenadressen importieren“. Die ETS gleicht dabei nicht ab – die Datei gewinnt: Was in ihr steht, wird angelegt oder ersetzt. Die Namen der Haupt- und Mittelgruppen schreibt connect2KNX deshalb so, wie sie aus der ETS importiert wurden. Beim ersten Mal bitte an einer Kopie des Projekts ausprobieren. Adressen, die nur aus der ETS stammen und unverändert sind, werden nicht exportiert.
 
 **Vorschläge:** Rechts neben einem leeren Adressfeld erscheint, wenn das Adressbuch etwas Passendes kennt, ein Vorschlag mit Adresse, Name und Beschreibung und dem Knopf **Übernehmen**. Von selbst wird nichts eingetragen.
+
+**Name übernehmen:** Wo neben der Gruppenadresse auch ein Name steht, gibt es den Knopf **Name der Gruppenadresse übernehmen**. Er setzt den Namen aus dem Adressbuch ein, danach lässt er sich ändern. Zu sehen ist er nur, wenn die eingetragene Adresse dort einen Namen hat. Es gibt ihn in connect2KNX Presence (Melder, Leuchten, Rollläden, Einträge), in der Weather Station (Fühler, eigene Messwerte, Schwellwerte) und beim Namen der Instanz in den drei Aktoren, connect2KNX Variable und Scene Actuator. Bei einer Leuchte zählt *Schalten*, sonst der Dimmwert, sonst der Status. Ist statt der Adresse eine Variable gewählt, heißt er **Name der Variable übernehmen**.
 - Steht schon eine Adresse im Formular, zählt deren Name: Vorgeschlagen wird die Adresse mit den meisten gemeinsamen Wörtern (aus *X30 Wohnb. Ph. 2 schalten* wird für *Dimmen relativ* *X30 Wohnb. Ph. 2 Dim-Relativ*). Wie die Gruppenadressen aufgebaut sind, spielt dabei keine Rolle.
 - Steht noch nichts drin, wird nach dem **Namen der Instanz** gesucht – in Name und Beschreibung der Adressen. Es lohnt sich also, den Aktor so zu nennen wie die Lampe in der ETS.
 - Es zählt immer der Datentyp des Felds; Status-Felder bekommen nur Adressen mit „Status“, „Rückmeldung“ o. Ä. im Namen. Bei mehreren gleich guten Treffern steht dort nur die Anzahl – dann über **Auswählen** gehen; das Fenster öffnet schon passend vorgefiltert.
