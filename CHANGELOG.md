@@ -2,6 +2,21 @@
 
 ## Version 1.5
 
+### Build 244 (30.12.2026)
+
+#### Neu (connect2KNX Switch Dim Actuator)
+- **Hilfe zu diesem Abschnitt:** Am Ende jedes Abschnitts steht ein zugeklappter Kasten mit einer kurzen Erklärung je Feld, mit Knopf zur passenden Stelle der Doku.
+
+#### Geändert (connect2KNX Switch Dim Actuator)
+- Die langen Erklärungen zwischen den Feldern entfallen.
+- Eingeblendet wird nur, was wirkt: Leuchtdauer und Warnung erst mit einer Adresse beim Treppenlicht, Warnzeit und Warnhelligkeit nur mit „Vor dem Ausschalten warnen“, „Dimmwert melden“ nur mit „Status Dimmwert“, „Höchstwert Lampe“ nur mit einer Lampe. Eingestellte Werte bleiben gemerkt.
+
+#### Achtung (connect2KNX Switch Dim Actuator)
+- **Schaltaktor:** Die „Übergangszeit“ gibt es hier nicht mehr, er schaltet immer sofort. Bisher ging das Licht erst nach dieser Zeit aus. Wer das braucht, nimmt „AUS verzögern um“.
+
+#### Geändert (alle Module)
+- Adressfelder stehen enger untereinander. Ausgeblendete Hinweise darunter nahmen bisher Platz weg.
+
 ### Build 243 (30.12.2026)
 
 #### Neu (connect2KNX Device)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 243)
+Aktuelle Version: 1.5 (Build 244)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -119,6 +119,8 @@ Das Formular ist nach Funktionen gegliedert wie die Objekte eines Kanals in der 
 
 Das Modul sucht in den KNX-Instanzen selbst die passende Variable. Bei *Dimmen relativ* nimmt es die Boolean-Variable (Richtung) und die Integer-Variable (Schrittweite); gibt es nur eine Integer-Variable, wird sie als 4-Bit-Wert gelesen.
 
+<a id="aktor-hoert"></a>
+
 ## Weitere Eingänge („Hört auch auf“)
 
 Bei einem echten Aktor hängen am Objekt „Schalten“ oft mehrere Gruppenadressen (Taster, Raum-Aus, Zentral-Aus). Dafür gibt es den Abschnitt **4 · Hört auch auf** mit einer Liste. Je Zeile eine Gruppenadresse (bzw. KNX-Instanz) und ihre Funktion:
@@ -139,20 +141,46 @@ Dieselbe Zentral-Instanz darf in beliebig vielen virtuellen Aktoren stehen. Der 
 
 ## Einstellungen
 
+Im Formular steht am Ende jedes Abschnitts *Hilfe zu diesem Abschnitt* mit einem Knopf zur passenden Stelle hier. Eingeblendet wird nur, was gerade wirkt: die Einstellungen zum Treppenlicht erst mit einer Adresse dafür, „Dimmwert melden“ erst mit „Status Dimmwert“, der „Höchstwert Lampe“ erst mit einer Lampe. Eingestellte Werte bleiben gemerkt.
+
+**Lampe und Anbindung:** die Art des Aktors (Dimmaktor oder Schaltaktor), die Anbindung (direkt am KNX-Gateway oder über KNX-Instanzen) und die Lampe.
+
+<a id="aktor-schalten"></a>
+
+### Switch Dim Actuator 1 · Schalten
+
+- **Schalten** (1.001): EIN und AUS vom Taster.
+- **Status EIN/AUS** (1.001): Darauf meldet der Kanal seinen Zustand. Ohne ihn weiß der Taster nicht, ob das Licht an ist, und braucht manchmal zwei Drücke.
+
+<a id="aktor-dimmen"></a>
+
+### Switch Dim Actuator 2 · Dimmen
+
+Nur beim Dimmaktor.
+
+- **Dimmen relativ** (3.007): lang drücken macht heller oder dunkler, loslassen stoppt.
+- **Dimmen absolut** (5.001): ein fester Wert, z. B. 50 % aus einer Visualisierung.
+- **Status Dimmwert** (5.001): die aktuelle Helligkeit, z. B. für ein Display.
+
+Abschnitt 3 ist unter [Treppenlicht und Verzögerung](#treppenlicht-und-verzögerung-alle-geräte) beschrieben, Abschnitt 4 oben unter *Weitere Eingänge*, die Abschnitte 5 bis 8 im nächsten Kapitel.
+
+<a id="aktor-erweitert"></a>
+
+### Switch Dim Actuator · Erweitert: Verhalten und Senden
+
 | Einstellung | Bedeutung |
 |---|---|
-| Art des Aktors | Dimmaktor oder Schaltaktor |
-| Anbindung an den KNX-Bus | über KNX-Instanzen oder direkt am KNX-Gateway |
-| Leseanfragen auf die Status-Adressen beantworten | nur direkt am Gateway: Antwort auf Leseanfragen wie ein echter Aktor |
-| Dimmwert melden | erst nach dem Dimmen oder schon beim Dimmen alle 1 / 5 / 10 / 20 % |
-| Status regelmäßig wiederholen | nein oder alle 1 min bis stündlich: Status EIN/AUS und Dimmwert erneut senden, auch wenn sich nichts geändert hat |
+| Beim Einschalten, Einschaltwert | nur Dimmaktor: letzter Helligkeitswert oder fester Wert |
+| Mindesthelligkeit | nur Dimmaktor: tiefster Wert beim Dunklerdimmen |
+| Dimmzeit 0–100 % | nur Dimmaktor: so lange dauert ein langer Tastendruck von 0 auf 100 % |
+| Übergangszeit | nur Dimmaktor: sanftes EIN/AUS und sanfte absolute Werte, 0 = sofort. Ein Schaltaktor schaltet immer sofort |
+| Beim Dunklerdimmen am Minimum ausschalten | nur Dimmaktor: Das Licht geht am Minimum aus |
+| Dimmwert melden | erst nach dem Dimmen oder schon unterwegs alle 1 / 5 / 10 / 20 %. Status EIN/AUS kommt immer sofort, auch gleich beim Hochdimmen aus AUS |
+| Status regelmäßig wiederholen | nein oder alle 1 min bis stündlich, auch wenn sich nichts geändert hat |
+| Leseanfragen beantworten | nur direkt am Gateway: Antwort auf Leseanfragen wie ein echter Aktor |
 | Höchstwert Lampe | 100 bei Prozent, 254 bei Hue/DALI, 255 bei 0–255, 1 bei 0–1 |
-| Beim Einschalten / Einschaltwert (%) | letzter Helligkeitswert oder fester Wert |
-| Mindesthelligkeit (%) | tiefster Wert beim Dunklerdimmen |
-| Dimmzeit 0–100 % (Sek.) | Geschwindigkeit beim relativen Dimmen |
-| Beim Dunklerdimmen am Minimum ausschalten | Licht geht am Minimum aus |
-| Übergangszeit (Sek.) | sanftes EIN/AUS und sanfte absolute Werte, 0 = sofort |
-| Erweitert: Aktualisieren alle (ms) | wie oft Anzeige und Lampe beim Dimmen nachgeführt werden |
+| EIN verzögern um, AUS verzögern um | siehe [Treppenlicht und Verzögerung](#treppenlicht-und-verzögerung-alle-geräte) |
+| Aktualisieren alle (ms) | nur Dimmaktor: wie oft Anzeige und Lampe beim Dimmen nachgeführt werden. Die Helligkeit selbst wird immer zeitgenau berechnet |
 
 Änderungen an der Lampe (z. B. aus der Hue-App) übernimmt der Aktor immer und meldet sie an den Bus – dafür die Variablen verknüpfen, die den echten Zustand der Lampe zeigen (EIN/AUS und Helligkeit), keine Szenen- oder Effektvariablen. (Bis Build 80 ließ sich das abschalten; der Schalter ist weg.)
 
@@ -162,6 +190,8 @@ Jede dieser Funktionen hat oben in ihrem Abschnitt einen eigenen Schalter („�
 
 **Sperre und Tag/Nacht auch aus Symcon:** Statt einer Gruppenadresse (bzw. KNX-Instanz) kann der Eingang eine Boolean-Variable aus Symcon sein – Knopf **„Symcon-Variable …“** neben „Auswählen“. Es gilt entweder – oder: Mit der Variable wird die Adresse geleert, mit **„Gruppenadresse statt Variable“** die Variable. Die Variable wirkt wie ein Telegramm bei jeder Änderung; beim Übernehmen und nach dem Start gilt sofort ihr Stand. Beispiel: „Ist es Tag?“ aus dem Standort-Modul mit „Nacht ist: 0 (AUS)“.
 
+<a id="aktor-sperre"></a>
+
 **Sperre** (Eingang „Sperren“ 1.001, optional „Status Sperre“ 1.001)
 - *Gesperrt bei* 1 oder 0. Gesperrt werden Taster, Zentral und die weiteren Eingänge nicht ausgeführt; mit **„Sperrt auch Visu und Skripte“** (Standard) auch die Variablen in Symcon, die Knöpfe im Formular und `C2KSD_SetState`/`C2KSD_SetBrightness`. Die Lampe selbst bleibt in Symcon bedienbar – der Status folgt ihr.
 - Beim Sperren halten Treppenlicht, Verzögerungen, Dimmen und „Nachts aus nach“ an.
@@ -169,14 +199,20 @@ Jede dieser Funktionen hat oben in ihrem Abschnitt einen eigenen Schalter („�
 - *Beim Entsperren*: nichts ändern, EIN, AUS, Helligkeit, **Zustand von vorher** (wie vor dem Sperren) oder **Zustand, der zuletzt kam** (der letzte Befehl während der Sperre; kam keiner, bleibt es, wie es ist).
 - „Helligkeit“ gibt es nur beim Dimmaktor. Die Sperre bleibt über einen Neustart von Symcon erhalten.
 
+<a id="aktor-nacht"></a>
+
 **Nachtbetrieb** (Eingang „Tag/Nacht“ 1.001, z. B. von der Wetterstation)
 - *Nacht ist* 1 oder 0.
 - Nachts schaltet EIN (auch Umschalten, Treppenlicht und Visu) mit **„Nachts einschalten mit“** ein (nur Dimmaktor). Ein fester Wert oder Dimmen gilt wie gewohnt. Der Nachtwert wird nicht als „letzter Helligkeitswert“ gemerkt.
 - **„Nachts aus nach“**: Nachts geht das Licht nach so vielen Minuten von selbst aus; jedes neue EIN startet die Zeit neu. 0 = nie. Wird es Tag, endet die Zeit.
 
+<a id="aktor-stoerung"></a>
+
 **Störmeldung** (Rückmeldung „Störung“ 1.005, nur mit Lampe)
 - Störung, wenn die Instanz der Lampe nicht aktiv ist, die optionale Variable **„Lampe erreichbar“** auf AUS steht oder das Schalten der Lampe fehlschlägt. Viele Lampen-Instanzen bleiben aktiv, auch wenn die Lampe selbst nicht erreichbar ist – dann hilft „Lampe erreichbar“.
 - Gemeldet wird jede Änderung, auch als Variable *Störung*.
+
+<a id="aktor-zaehler"></a>
 
 **Zähler** (optional „Betriebsstunden“ 7.007 und „Schaltungen“ 12.001)
 - Mit „Zähler führen“ entstehen die Variablen *Betriebsstunden* (zählt, solange die Lampe an ist) und *Schaltungen* (jedes Einschalten). Die Zeit, in der Symcon aus war, zählt nicht.
@@ -404,9 +440,11 @@ Direkt am Gateway zeigt die Spalte „Info“ im Objektbaum die Gruppenadressen 
 
 Über KNX-Instanzen bleibt die Spalte leer – die KNX-Instanzen zeigen ihre Adressen selbst.
 
+<a id="aktor-treppenlicht"></a>
+
 ## Treppenlicht und Verzögerung (alle Geräte)
 
-Alle drei Geräte haben ein zusätzliches Objekt **Treppenlicht (DPT 1.001)** und die Einstellungen unter *Verhalten → Treppenlicht und Verzögerung* – wie bei KNX-Aktoren üblich. Treppenlicht gibt es außerdem als Funktion in den *Weiteren Eingängen*, z. B. für Bewegungsmelder.
+Alle drei Geräte haben ein zusätzliches Objekt **Treppenlicht (DPT 1.001)** und die Einstellungen im Abschnitt *Treppenlicht*, die Verzögerungen stehen unter *Erweitert* – wie bei KNX-Aktoren üblich. Treppenlicht gibt es außerdem als Funktion in den *Weiteren Eingängen*, z. B. für Bewegungsmelder.
 
 | Einstellung | Wirkung |
 |---|---|
