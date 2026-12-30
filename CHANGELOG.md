@@ -2,6 +2,25 @@
 
 ## Version 1.5
 
+### Build 252 (30.12.2026)
+
+#### Behoben (alle Module)
+- Traf ein Modul-Update genau in die Verarbeitung eines Werts, konnte ein „Fatal error“ (json_decode) im Log stehen. Das wird jetzt abgefangen. Einzelne Warnungen „InstanceInterface is not available“ sind beim Update weiter möglich und harmlos.
+
+### Build 251 (30.12.2026)
+
+#### Neu (connect2KNX Appliance, Address Book)
+- **Hilfe zu diesem Abschnitt:** am Ende jedes Abschnitts, mit Knopf zur passenden Stelle der Doku. Damit haben alle Module diese Hilfe.
+
+#### Geändert (connect2KNX Appliance)
+- Die langen Erklärungen über den Tabellen entfallen.
+- „Nicht ausgeführte Befehle ins Symcon-Log schreiben“ erscheint nur, wenn sich ein Wert mit Gruppenadresse vom Bus steuern lässt.
+- Im Zahnrad heißt der Rahmen „Erklärung“ jetzt „Hilfe zu diesem Wert“ und hat einen Knopf in die Doku.
+
+#### Geändert (connect2KNX Address Book)
+- Die verschiedenen Kästen mit Erklärungen und Anleitungen sind in der Hilfe des jeweiligen Abschnitts zusammengefasst.
+- Namen für neue Gruppenadressen: Die Beispiele sind gleich sichtbar.
+
 ### Build 250 (30.12.2026)
 
 #### Neu (connect2KNX Scene, Scene Actuator)

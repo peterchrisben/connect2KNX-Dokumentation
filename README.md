@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 250)
+Aktuelle Version: 1.5 (Build 252)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -596,6 +596,8 @@ Die Instanz **connect2KNX Appliance** bringt ein Hausgerät aus dem Symcon-Modul
 
 Die Instanz sendet die Werte bei jeder Änderung und beantwortet Leseanfragen; das lässt sich je Wert mit dem Haken *Leseanfragen* abschalten. Was Home Connect ändern lässt, lässt sich auch vom Bus steuern, siehe [Steuern vom Bus](#steuern-vom-bus).
 
+<a id="appliance-einrichten"></a>
+
 ### Einrichten
 
 1. Instanz *connect2KNX Appliance* anlegen und das KNX-Gateway wählen.
@@ -604,6 +606,10 @@ Die Instanz sendet die Werte bei jeder Änderung und beantwortet Leseanfragen; d
 4. *Änderungen übernehmen*. **Werte senden** schickt zum Testen alles einmal auf den Bus.
 
 Je benutzter Gruppenadresse liegt eine *connect2KNX Group Address* unter der Instanz und zeigt, was zuletzt auf dem Bus war – wie beim connect2KNX Device. Eine Status-Adresse steht als eigene Instanz „… (Status-GA)“ direkt darunter. Die Anbindung geht direkt über das KNX-Gateway, nicht über KNX-Instanzen.
+
+<a id="appliance-werte"></a>
+
+<a id="appliance-zusatz"></a>
 
 ### Werte
 
@@ -657,6 +663,8 @@ Optionen und Einstellungen je Gerät:
 | Geschirrspüler | Intensivzone, Glanztrocknen, VarioSpeed Plus, Leise auf Abruf, Halbe Beladung, Extra trocken, Hygiene Plus, Eco-Trocknen, Zeolith-Trocknen | 1.001 |
 
 Ein Waschtrockner bekommt die Werte von Waschmaschine und Trockner.
+
+<a id="appliance-zahnrad"></a>
 
 ### Zahnrad: wie ein Wert auf den Bus geht
 
@@ -1398,6 +1406,8 @@ Anbindung wie bei den anderen Geräten: *Direkt am KNX-Gateway* (Gruppenadresse,
 
 Eine eigene Instanz **connect2KNX Address Book** (KNX-Adressbuch) hält die Gruppenadressen aus der ETS mit Namen und Datentyp bereit. Eine Instanz reicht – alle Aktoren der Bibliothek finden sie von selbst. Sie steht im Objektbaum unter *Konfigurator Instanzen*. Legt man versehentlich eine zweite an, meldet diese einen Fehler; die Aktoren verwenden immer nur die erste und zeigen unter *Überblick*, welche das ist.
 
+<a id="adressbuch-import"></a>
+
 **Einlesen:**
 1. In der ETS: Rechtsklick auf *Gruppenadressen* → *Gruppenadressen exportieren* → Format **XML**. Das ist dieselbe Datei, die auch der KNX-Konfigurator von Symcon nimmt.
 2. Instanz *KNX-Adressbuch* anlegen, unter *Aus der ETS importieren* die Datei auswählen und **Importieren** klicken.
@@ -1442,6 +1452,8 @@ Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben
 - im Fenster *Wo verwendet?* über den Knopf **Ins Adressbuch übernehmen …**;
 - in den Geräten im Auswahlfenster: Adresse ins Suchfeld tippen, **Ins Adressbuch übernehmen** – Name aus Gerät und Feld, Datentyp des Felds; nach einer Rückfrage gespeichert.
 
+<a id="adressbuch-liste"></a>
+
 **Liste:** Die Spalte **Quelle** zeigt ETS, ETS, geändert oder Symcon, **Verwendet** wie oft die Adresse in den Geräten der Bibliothek eingetragen ist. Unter **Anzeigen**: alle Adressen, nur verwendete, nur in Symcon angelegte, die verwendeten, die noch nicht im Adressbuch stehen, oder die in Symcon geänderten. **Sortieren nach** (Adresse, Name, Gruppe, Datentyp, Quelle, Verwendet) ordnet **alle** Treffer, gezeigt werden dann die ersten 300. Die Pfeile in den Spaltenköpfen sortieren nur die angezeigten Zeilen. Die Knöpfe unter der Liste – **Neue Gruppenadresse erstellen …**, **Wo verwendet? …**, **Bearbeiten …** bzw. **Ins Adressbuch übernehmen …** und mit etwas Abstand **Löschen** – gelten für die markierte Zeile und sind ohne Markierung grau. Nach Speichern oder Löschen bleibt die gewählte Ansicht stehen.
 
 Bei **connect2KNX Variable** geht es noch kürzer: Der Knopf *Aus Adressbuch wählen* neben dem Namen holt Name, Gruppenadresse und Datentyp in einem Schritt (siehe [connect2KNX Variable](#connect2knx-variable)). Für alle anderen Geräte – und wenn die Instanz anders heißen soll als in der ETS – gilt der folgende Weg.
@@ -1464,7 +1476,11 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 
 **Welche Adressen werden mehrfach verwendet?** **Mehrfach verwendet? …** geht einmal durch alle Instanzen dieser Bibliothek und die KNX-Instanzen von Symcon und zeigt zwei Listen. Oben, rot: Gruppenadressen, die mit **verschiedenen Datentypen** verwendet werden – das ist ein Fehler (eine Gruppenadresse – ein Datentyp, wie in der ETS). Unten: Gruppenadressen, die mehrfach mit **gleichem Datentyp** verwendet werden – das ist erlaubt und nur zur Übersicht. Je Fundstelle eine Zeile mit Datentyp, Instanz und Zweck; Zeile markieren, dann öffnet der Knopf die Instanz. Die Prüfung läuft nur auf Klick und ändert nichts. Grenzen: Die KNX-Instanzen von Symcon melden nur den Haupttyp („KNX DPT 5“) – 5.001 und 5.010 lassen sich dort nicht unterscheiden; Stellen ohne bekannten Datentyp stehen mit „–“ in der Liste und lösen keinen Fehler aus; Skripte werden nicht durchsucht.
 
+<a id="adressbuch-namen"></a>
+
 **Wie neue Adressen heißen:** Im Bereich **Namen für neue Gruppenadressen** legst du einmal fest, wie connect2KNX Namen vorschlägt, wenn eine Adresse neu ins Adressbuch kommt – aus dem Zahnrad eines Device heraus oder über „Ins Adressbuch übernehmen …“. Ein fester Text vorn („Vorangestellt“, optional) und bis zu vier Bausteine in der Reihenfolge deiner Wahl: Gerät, Variable, Funktion, Richtung, Instanz-ID. Ab Werk: Gerät · Variable · Funktion, z. B. „Wohnzimmer Player Lautstärke dimmen“. Die Richtung steht als Kürzel (R · W · RW) oder als Wort (lesen · schreiben · beides) da, nie als Pfeil: R = das Gerät meldet auf die Adresse (Status), W = auf die Adresse wird geschrieben (Befehl ans Gerät), RW = beides auf einer Adresse. Beispiele unter den Feldern rechnen mit. Der Name bleibt ein Vorschlag und lässt sich beim Anlegen ändern; vorhandene Namen werden nicht angefasst.
+
+<a id="adressbuch-export"></a>
 
 **In Symcon angelegte Adressen in die ETS bringen:** Der Bereich **Für die ETS exportieren** schreibt alle Gruppenadressen mit Quelle „Symcon“ als XML-Datei im Format der ETS – mit Name, Datentyp, Beschreibung und ihrer Haupt- und Mittelgruppe. Ist die Beschreibung leer, steht darin, wo die Adresse verwendet wird („connect2KNX: Licht Flur – Schalten“). Wer das nicht möchte, nimmt den Schalter **Leere Beschreibungen ausfüllen** heraus – dann bleiben leere Beschreibungen in der ETS leer. Im Fenster einer Adresse steht unter dem Feld *Beschreibung*, was beim Export darin stehen wird. Der Dateiname ist frei, vorbelegt mit dem Datum von heute. Mit dem Haken **Auch in Symcon geänderte ETS-Adressen** kommen die Adressen dazu, deren Name, Beschreibung oder Datentyp in Symcon geändert wurde. **Vorschau …** zeigt vorher in einer Tabelle, was in die Datei kommt – Adresse, Name, Datentyp, Gruppe, Beschreibung – und in der Spalte „Ändert in der ETS“, was beim Import passiert: „neu“ oder was überschrieben wird (diese Zeilen sind rot). **Export erstellen** legt die Datei als Medienobjekt unter dem Adressbuch ab und ersetzt sie bei jedem weiteren Export; **Datei herunterladen** speichert sie unter dem gewählten Namen auf dem eigenen Rechner. In der ETS: Ansicht „Gruppenadressen“, Rechtsklick, „Gruppenadressen importieren“. Die ETS gleicht dabei nicht ab – die Datei gewinnt: Was in ihr steht, wird angelegt oder ersetzt. Die Namen der Haupt- und Mittelgruppen schreibt connect2KNX deshalb so, wie sie aus der ETS importiert wurden. Beim ersten Mal bitte an einer Kopie des Projekts ausprobieren. Adressen, die nur aus der ETS stammen und unverändert sind, werden nicht exportiert.
 
