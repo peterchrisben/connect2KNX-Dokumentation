@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 245 (30.12.2026)
+
+#### Neu (connect2KNX RGBW Actuator, Tunable White Actuator)
+- **Hilfe zu diesem Abschnitt:** wie beim Schalt-/Dimmaktor, am Ende jedes Abschnitts, mit Knopf zur passenden Stelle der Doku.
+
+#### Geändert (connect2KNX RGBW Actuator, Tunable White Actuator)
+- Die langen Erklärungen zwischen den Feldern entfallen.
+- Eingeblendet wird nur, was wirkt: Leuchtdauer und Warnung erst mit einer Adresse beim Treppenlicht, jede Dimmzeit nur, wenn sich dieser Wert per Taster dimmen lässt, die Einstellungen zur Lampe nur mit der passenden Lampen-Variable.
+- Tunable White: Mit Dim2Warm entfallen die Felder, die dann nichts bewirken. „Helligkeit über die Farbtemperatur“ gibt es nur, wenn Kaltweiß und Warmweiß als Kanäle benutzt werden.
+- Am Verhalten ändert sich nichts, eingestellte Werte bleiben gemerkt.
+
 ### Build 244 (30.12.2026)
 
 #### Neu (connect2KNX Switch Dim Actuator)

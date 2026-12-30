@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 244)
+Aktuelle Version: 1.5 (Build 245)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -318,7 +318,30 @@ Dazu die Liste **Hört auch auf** (weitere Eingänge) wie beim Dimmaktor (Zentra
 
 **3 Byte oder 6 Byte?** Viele KNX-LED-Controller nehmen die Farbe auch bei RGBW als 3 Byte RGB an, Weiß kommt dann über den Einzelkanal W. Viele Visus und DALI-Gateways senden dagegen RGBW als ein 6-Byte-Telegramm (DPT 251.600) – dafür gibt es die Felder „RGBW 6 Byte“. Eine 3-Byte-Gruppenadresse lässt sich in der ETS nicht mit einem 6-Byte-Objekt verbinden, deshalb gibt es beide. Symcons KNX-Instanz mit DPT 251.600 hat die Variablen *Farbe* (RGB) und *Weiß*; der Wertebereich von Weiß (0–100 oder 0–255) wird aus der Variable gelesen und unter *Überblick* angezeigt. Der Status RGBW wird über `EIB_SetRGBW` gesendet. Die „… ist gültig“-Schalter der Instanz werden beim Empfang nicht ausgewertet.
 
-### Verhalten
+<a id="rgbw-farbe"></a>
+
+### RGBW 2 · Farbe
+
+Die Farbe als Ganzes. Eingetragen wird nur, was Taster und Visualisierung auch senden: **RGB 3 Byte** (üblich), **HSV 3 Byte** (gleicher Datentyp, aber andere Bedeutung, nicht mischen) oder **RGBW 6 Byte** (siehe oben).
+
+<a id="rgbw-einzeln"></a>
+
+### RGBW 3 · Farbton, Sättigung, Helligkeit einzeln
+
+Für Taster, die einen Wert einzeln ändern: **absolut** setzt einen festen Wert, z. B. Farbton 120° = Grün. **Relativ** ändert, solange man drückt. Die Rückmeldungen zeigen den aktuellen Wert.
+
+<a id="rgbw-kanaele"></a>
+
+### RGBW 4 · Einzelkanäle Rot, Grün, Blau, Weiß
+
+Jede Farbe wie ein eigener Dimmaktor. Sobald bei Weiß etwas eingetragen ist, gibt es den Weißkanal und die Variable *Weiß*.
+
+<a id="rgbw-erweitert"></a>
+
+### RGBW · Erweitert: Verhalten und Senden
+
+Eingeblendet wird nur, was gerade wirkt: jede Dimmzeit nur, wenn sich dieser Wert per Taster dimmen lässt, das Einschalten mit Farbton/Sättigung erst mit einer Adresse dafür, die Einstellungen zur Lampe nur mit der passenden Lampen-Variable. Eingestellte Werte bleiben gemerkt.
+
 
 - Farbe wird intern als Farbton H, Sättigung S, Helligkeit V (und Weiß W) geführt. Dimmen ändert nur die Helligkeit, die Farbe bleibt erhalten – auch über AUS/EIN.
 - **Beim Einschalten**: letzter Wert oder feste Farbe/Helligkeit/Weiß.
@@ -377,7 +400,29 @@ Bildet einen Tunable-White-Kanal eines KNX-LED-Controllers nach – mit den übl
 
 Dazu die Liste **Weitere Eingänge** (Zentral-Aus usw., zusätzlich Farbtemperatur absolut).
 
-### Einstellungen
+<a id="tw-helligkeit"></a>
+
+### Tunable White 2 · Helligkeit
+
+**Absolut** (5.001) setzt einen festen Wert, **relativ** (3.007) dimmt, solange man drückt. **Status Helligkeit** (5.001) meldet den aktuellen Wert.
+
+<a id="tw-temperatur"></a>
+
+### Tunable White 3 · Farbtemperatur
+
+Als **Kelvin** (7.600), als **% Kaltweiß** (5.001, 0 % = ganz warm, 100 % = ganz kalt) oder **relativ** (3.007: wärmer/kälter, solange man drückt). Ist Dim2Warm an, bewirken Vorgaben für die Farbtemperatur nichts.
+
+<a id="tw-kanaele"></a>
+
+### Tunable White 4 · Einzelkanäle Kaltweiß, Warmweiß
+
+Beide wie zwei eigene Dimmaktoren.
+
+<a id="tw-erweitert"></a>
+
+### Tunable White · Erweitert: Verhalten und Senden
+
+Eingeblendet wird nur, was gerade wirkt: „Helligkeit über die Farbtemperatur“ nur, wenn Kaltweiß und Warmweiß als Kanäle benutzt werden, die Schwellen nur mit Dim2Warm. Dann entfallen dafür die Felder, die die Farbtemperatur vorgeben. Eingestellte Werte bleiben gemerkt.
 
 - **Warmweiß / Kaltweiß (Kelvin)**: Bereich der Farbtemperatur (Standard 2700 K / 6000 K).
 - **Helligkeit über die Farbtemperatur**: *Konstant* (KW + WW = Helligkeit) oder *Maximal* (in der Mitte beide Kanäle voll).
