@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 246 (30.12.2026)
+
+#### Geändert (Switch Dim, RGBW und Tunable White Actuator)
+- **Treppenlicht mit Schalter:** Der Abschnitt ist jetzt aufgebaut wie Sperre, Nachtbetrieb, Störmeldung und Zähler: oben „Treppenlicht benutzen“, darunter die Gruppenadresse und die Einstellungen.
+
+#### Achtung (Switch Dim, RGBW und Tunable White Actuator)
+- **Wer das Treppenlicht schon benutzt, muss den Schalter einmal einschalten.** Bis dahin bewirkt es nichts, auch nicht über „Hört auch auf“. Adresse und Einstellungen bleiben erhalten, der Überblick weist darauf hin.
+
 ### Build 245 (30.12.2026)
 
 #### Neu (connect2KNX RGBW Actuator, Tunable White Actuator)

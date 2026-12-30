@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 245)
+Aktuelle Version: 1.5 (Build 246)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -141,7 +141,7 @@ Dieselbe Zentral-Instanz darf in beliebig vielen virtuellen Aktoren stehen. Der 
 
 ## Einstellungen
 
-Im Formular steht am Ende jedes Abschnitts *Hilfe zu diesem Abschnitt* mit einem Knopf zur passenden Stelle hier. Eingeblendet wird nur, was gerade wirkt: die Einstellungen zum Treppenlicht erst mit einer Adresse dafür, „Dimmwert melden“ erst mit „Status Dimmwert“, der „Höchstwert Lampe“ erst mit einer Lampe. Eingestellte Werte bleiben gemerkt.
+Im Formular steht am Ende jedes Abschnitts *Hilfe zu diesem Abschnitt* mit einem Knopf zur passenden Stelle hier. Eingeblendet wird nur, was gerade wirkt: die Einstellungen zum Treppenlicht erst mit dem Schalter „Treppenlicht benutzen“, „Dimmwert melden“ erst mit „Status Dimmwert“, der „Höchstwert Lampe“ erst mit einer Lampe. Eingestellte Werte bleiben gemerkt.
 
 **Lampe und Anbindung:** die Art des Aktors (Dimmaktor oder Schaltaktor), die Anbindung (direkt am KNX-Gateway oder über KNX-Instanzen) und die Lampe.
 
@@ -490,6 +490,8 @@ Direkt am Gateway zeigt die Spalte „Info“ im Objektbaum die Gruppenadressen 
 ## Treppenlicht und Verzögerung (alle Geräte)
 
 Alle drei Geräte haben ein zusätzliches Objekt **Treppenlicht (DPT 1.001)** und die Einstellungen im Abschnitt *Treppenlicht*, die Verzögerungen stehen unter *Erweitert* – wie bei KNX-Aktoren üblich. Treppenlicht gibt es außerdem als Funktion in den *Weiteren Eingängen*, z. B. für Bewegungsmelder.
+
+Oben im Abschnitt steht der Schalter **„Treppenlicht benutzen“**, wie bei Sperre, Nachtbetrieb, Störmeldung und Zähler. Ist er aus, bewirkt weder die Adresse noch die Funktion *Treppenlicht* in *Hört auch auf* etwas. Der Überblick weist darauf hin, wenn noch etwas eingetragen ist.
 
 | Einstellung | Wirkung |
 |---|---|
