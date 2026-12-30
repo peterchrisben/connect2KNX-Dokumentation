@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 249)
+Aktuelle Version: 1.5 (Build 250)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1301,13 +1301,13 @@ Damit lässt sich eine Szene, die ein KNX-Taster aufruft, mit beliebigen Geräte
 
 ### connect2KNX Scene
 
-Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4 s“ (zieht beim Bearbeiten sofort mit) und „Erweitert: Verhalten – erneutes Auslösen: ignorieren“.
+Unter dem Namen steht, zu welchem Szenen-Aktor die Szene gehört. Am Ende jedes Abschnitts steht zugeklappt **Hilfe zu diesem Abschnitt**, mit Knopf zur passenden Stelle hier. Die Überschriften zeigen den Stand, z. B. „1 · Ablauf – 5 Schritte, etwa 4 s“ (zieht beim Bearbeiten sofort mit) und „Erweitert: Verhalten – erneutes Auslösen: ignorieren“.
 
 | Bereich | Inhalt |
 |---|---|
-| 1 · Ablauf | *Standard-Pause* (gilt nach jedem Schritt, der keine eigene *Pause danach* hat; ab Werk 0,5 s), die Liste der Schritte und **Schritt hinzufügen** |
-| 2 · Speichern per Taster (zugeklappt) | Schalter **Speichern vom Bus erlauben** (ab Werk aus), siehe [Szene speichern](#szene-speichern). Die Überschrift nennt, wann zuletzt gespeichert wurde. |
-| Erweitert: Verhalten (zugeklappt) | *Erneutes Auslösen während des Ablaufs*: **Ignorieren** (der Ablauf läuft zu Ende), **Von vorn beginnen** oder **Abbrechen** (nochmal auslösen hält an – auch mit derselben Szenennummer vom Taster). **„Ausführen“ ausschalten** hält eine laufende Szene immer an. Angehalten wird nach dem aktuellen Schritt; schon Ausgeführtes bleibt, *Status* zeigt „Abgebrochen nach Schritt n von m“. Darunter steht, in welchem Szenen-Aktor und unter welcher Nummer die Szene verwendet wird. |
+| <a id="szene-ablauf"></a>1 · Ablauf | *Standard-Pause* (gilt nach jedem Schritt, der keine eigene *Pause danach* hat; ab Werk 0,5 s), die Liste der Schritte und **Schritt hinzufügen** |
+| <a id="szene-speichern-taster"></a>2 · Speichern per Taster (optional, zugeklappt) | Schalter **Speichern per Taster benutzen** (ab Werk aus), siehe [Szene speichern](#szene-speichern). Die Überschrift nennt, wann zuletzt gespeichert wurde. |
+| <a id="szene-verhalten"></a>Erweitert: Verhalten (zugeklappt) | *Erneutes Auslösen während des Ablaufs*: **Ignorieren** (der Ablauf läuft zu Ende), **Von vorn beginnen** oder **Abbrechen** (nochmal auslösen hält an – auch mit derselben Szenennummer vom Taster). **„Ausführen“ ausschalten** hält eine laufende Szene immer an. Angehalten wird nach dem aktuellen Schritt; schon Ausgeführtes bleibt, *Status* zeigt „Abgebrochen nach Schritt n von m“. Darunter steht, in welchem Szenen-Aktor und unter welcher Nummer die Szene verwendet wird. |
 
 **Schritt hinzufügen** öffnet einen Assistenten. Er fragt, was passieren soll und an welcher Stelle der Schritt eingefügt wird:
 
@@ -1341,7 +1341,7 @@ Funktionen für Skripte: `C2KSZ_Run(int $SzenenID): bool` – startet die Szene 
 
 Wie bei einem echten KNX-Aktor: Licht einstellen, Szenen-Taster lange drücken, fertig. Beim nächsten kurzen Druck stellt die Szene genau diesen Zustand wieder ein.
 
-**Voraussetzungen:** Der Schalter *Speichern vom Bus erlauben* ist in der Szene an, die Szenen-Adresse hat DPT 18.001, der Taster ist in der ETS als Szenen-Taster mit Speicherfunktion eingestellt, und der Szenen-Aktor ist *Direkt am KNX-Gateway* angebunden.
+**Voraussetzungen:** Der Schalter *Speichern per Taster benutzen* ist in der Szene an, die Szenen-Adresse hat DPT 18.001, der Taster ist in der ETS als Szenen-Taster mit Speicherfunktion eingestellt, und der Szenen-Aktor ist *Direkt am KNX-Gateway* angebunden.
 
 | Schritt | Was beim Speichern passiert |
 |---|---|
@@ -1362,8 +1362,8 @@ Die Überschriften zeigen den Stand, z. B. „1 · Szenen-Adresse – 1/5/0 · W
 
 | Bereich | Inhalt |
 |---|---|
-| 1 · Szenen-Adresse | *Szenen-Adresse* (DPT 17.001 Szenennummer oder 18.001 Szenensteuerung) und der Schalter **In Symcon ausgelöste Szenen auf den Bus senden** (Standard an) |
-| 2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte und was bei *erneutem Auslösen* passiert (Ignorieren, Von vorn beginnen, Abbrechen) – beides nur zur Anzeige, frisch aus der Szene; geändert wird es in der Szene selbst. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen**, **Im Objektbaum nach Nummer ordnen** und **Tabelle aktualisieren** (holt Schritte und Verhalten frisch aus den Szenen, ohne das Formular zu schließen; Symcon zeigt danach den Balken „ungespeicherte Änderungen“, weil sich Werte in der Liste geändert haben – übernehmen oder verwerfen, beides ist in Ordnung). |
+| <a id="szenenaktor-adresse"></a>1 · Szenen-Adresse | *Szenen-Adresse* (DPT 17.001 Szenennummer oder 18.001 Szenensteuerung) und der Schalter **In Symcon ausgelöste Szenen auf den Bus senden** (Standard an) |
+| <a id="szenenaktor-szenen"></a>2 · Szenen | Liste *Szenennummer* (1–64, Lücken erlaubt) → *KNX-Szene* (z. B. „Heim (56896)“), daneben die Anzahl ihrer Schritte und was bei *erneutem Auslösen* passiert (Ignorieren, Von vorn beginnen, Abbrechen) – beides nur zur Anzeige, frisch aus der Szene; geändert wird es in der Szene selbst. Darunter **KNX-Szene öffnen** (für die markierte Zeile), **Neue KNX-Szene**, **Vorhandene KNX-Szene hinzufügen**, **Im Objektbaum nach Nummer ordnen** und **Tabelle aktualisieren** (holt Schritte und Verhalten frisch aus den Szenen, ohne das Formular zu schließen; Symcon zeigt danach den Balken „ungespeicherte Änderungen“, weil sich Werte in der Liste geändert haben – übernehmen oder verwerfen, beides ist in Ordnung). |
 
 So verhält er sich:
 

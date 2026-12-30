@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 250 (30.12.2026)
+
+#### Neu (connect2KNX Scene, Scene Actuator)
+- **Hilfe zu diesem Abschnitt:** am Ende jedes Abschnitts, mit Knopf zur passenden Stelle der Doku. Die langen Erklärungen in den Formularen entfallen.
+- Scene Actuator: Die Szenen-Adresse hat ein ✕ zum Leeren.
+
+#### Geändert (connect2KNX Scene)
+- Zu welchem Szenen-Aktor die Szene gehört, steht jetzt gleich unter dem Namen statt unten in „Erweitert“.
+- „Speichern vom Bus erlauben“ heißt jetzt „Speichern per Taster benutzen“. Die Einstellung bleibt, wie sie ist.
+- Der Hinweis, dass vom Bus nichts ankommt, erscheint in Abschnitt 2 nur, wenn der Schalter an ist.
+
 ### Build 249 (30.12.2026)
 
 #### Neu (connect2KNX Clock)
