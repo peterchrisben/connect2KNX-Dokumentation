@@ -10,6 +10,8 @@ Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte 
 
 Die Schnittstelle ist freiwillig. Auch ohne sie lässt sich jedes Gerät mit connect2KNX verbinden (siehe [Ohne Schnittstelle](#ohne-schnittstelle)).
 
+**Einbauen darf sie jeder.** Eine kurze Info im Forum (Thema 145230) wäre gut, dann tragen wir das Modul als unterstützt ein (siehe [Module mit Schnittstelle](#7-module-mit-schnittstelle)).
+
 ---
 
 ## 1. Was ein Modul tun muss
