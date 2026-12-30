@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 255 (30.12.2026)
+
+#### Neu (connect2KNX Presence)
+- Abschnitt 6, „Von Hand eingeschaltet“: dritte Auswahl **„schaltet nach einer festen Zeit aus“**, 10 Sekunden bis 4 Stunden ab dem Einschalten. Ist dann noch jemand da, geht das Licht nach dem Nachlauf aus.
+
 ### Build 254 (30.12.2026)
 
 #### Geändert (connect2KNX Presence)

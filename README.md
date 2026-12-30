@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 254)
+Aktuelle Version: 1.5 (Build 255)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -841,7 +841,14 @@ Am Status einer Leuchte ist nur zu sehen, dass sie an ist, nicht wer sie eingesc
 
 Der Schalter **Licht** in der App geht immer. Ist dieser Abschnitt nicht benutzt, gilt: **Auf EIN geschaltet** wirkt er wie eine Bewegung. **Auf AUS geschaltet** bleibt das Licht aus, solange jemand im Raum ist. Sonst gelten die beiden folgenden Einstellungen auch für ihn.
 
-- **Von Hand eingeschaltet:** *nach dem Nachlauf ausschalten* oder *bleibt an, bis jemand ausschaltet*.
+- **Von Hand eingeschaltet:** *nach dem Nachlauf ausschalten*, *bleibt an, bis jemand ausschaltet* oder *schaltet nach einer festen Zeit aus*.
+- **Feste Zeit:** 10 Sekunden bis 4 Stunden, gezählt ab dem Einschalten.
+  - Ist dann niemand mehr da, geht das Licht gleich aus.
+  - Ist noch jemand da, bleibt es an und geht nach dem Nachlauf aus. Jede weitere Bewegung verlängert das, wie sonst auch.
+  - Noch einmal EIN am Taster oder in der App startet die Zeit von vorne, AUS schaltet jederzeit aus.
+  - Die Zeit sollte länger sein als der Nachlauf. Ist sie kürzer, geht das Licht erst nach dem Nachlauf aus.
+  - *Später alles ausschalten* mit den Leuchten aus Abschnitt 2 kann das Licht vorher ausschalten, wenn so lange niemand da war.
+  - Beispiel: Zeit 15 Minuten, Nachlauf 1:10 Minuten. War die letzte Bewegung nach 14:30 Minuten, geht das Licht nach 15:40 Minuten aus.
 - **Von Hand ausgeschaltet:** *bleibt aus, solange jemand im Raum ist* (z. B. zum Fernsehen; als leer gilt der Raum, wenn eine ganze Nachlaufzeit lang keine Bewegung war) oder *nach kurzer Pause wieder automatisch*. Die Pause reicht, um den Raum zu verlassen, ohne dass das Licht gleich wieder angeht.
 - **Wird eine Leuchte am Taster ausgeschaltet,** den Presence nicht kennt, bleibt sie aus, bis niemand mehr da ist.
 
