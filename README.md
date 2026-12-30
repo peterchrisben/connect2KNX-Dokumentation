@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 246)
+Aktuelle Version: 1.5 (Build 248)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -771,7 +771,14 @@ In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als EIN/AUS. Am best
 
 **Bei genug Tageslicht ausschalten** (ab Werk aus): Ist es durchgehend lange genug heller als die zweite Schwelle, geht das Licht aus, auch wenn noch jemand da ist. Die Schwelle muss höher sein als die zum Einschalten. Von Hand eingeschaltetes Licht bleibt an.
 
-**Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel.
+**Rollläden:** Sind alle eingetragenen zu, gilt der Raum als dunkel. Ist einer offen, zählt die Helligkeit. Die Liste erscheint, sobald bei *Helligkeit kommt von* etwas gewählt ist.
+
+**Nur Rollläden**, ganz ohne Helligkeit: bei *Helligkeit kommt von* **nur Rollläden** wählen.
+
+- Alle zu: Bei Bewegung geht das Licht an.
+- Mindestens einer offen: Das Licht bleibt aus.
+- Position noch unbekannt: Das Licht bleibt aus. Direkt am Gateway fragt Presence sie beim Start ab.
+- *Bei genug Tageslicht ausschalten* heißt dann: Wird ein Rollladen geöffnet, geht das Licht nach den eingestellten Minuten aus.
 
 <a id="presence-nicht-einschalten"></a>
 
@@ -839,7 +846,7 @@ Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme
 
 - **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert nur das Einschalten.** Wird es hell, während das Licht an ist, läuft der Nachlauf trotzdem weiter und das Licht geht danach aus. Früher geht es nur mit „Bei genug Tageslicht ausschalten“.
 - Steht ein Melder mit „erst beim AUS“ noch auf EIN und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
-- Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen.
+- Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen. Bei *nur Rollläden* bleibt das Licht dann aus.
 - Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Tag/Nacht, Helligkeit, Rollläden und Einträge vom Bus ab. Melder und Taster werden nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
 - Ganz oben im Formular steht, wann die letzte Bewegung war und wann das Licht ausgeht.
 
@@ -928,11 +935,21 @@ In einer Anlage mit echter Wetterstation eigene Gruppenadressen verwenden – zw
 
 Die Instanz **connect2KNX Variable** verbindet genau eine Variable in Symcon mit dem KNX-Bus – in eine oder in beide Richtungen. Damit wird jeder Wert eines beliebigen Geräts zu einem KNX-Wert, ohne Skript und ohne Ereignisse: der Sollwert eines Thermostats, der Zustand einer Funksteckdose, ein Zählerstand, ein Titeltext. Eine Instanz koppelt einen Wert.
 
-**Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet: Datentyp und Richtung werden aus der Variable gewählt (z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX; Ganzzahl in % von 0 bis 255 wie die Hue-Helligkeit → 5.001 Prozent mit Umrechnung Faktor 0,3922, also 255 = 100 %), ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
+**Aufbau wie der Zahnrad-Dialog im connect2KNX Device:** Eine neue Instanz zeigt zuerst nur das Feld **Variable des Geräts** (und den Knopf **Experte**). Ist die Variable gewählt, ist alles vorbereitet, ein Satz unter der Variable sagt, was gewählt wurde. Darunter:
 
-- **1 · … als Wert (Datentyp)** – ganz oben **Datentyp** und **Bedeutung** (Nummer vorne wie in der ETS, z. B. „9.001 – Temperatur (°C)“) mit dem Satz zum Leeren, dann Gruppenadresse Wert, Gruppenadresse Status (optional), Richtung. Jedes Adressfeld: Feld · ✕ · Auswählen · Name.
-- **2 · Hört auch auf (Zentral, Gruppen)** – weitere Adressen mit gleichem Datentyp, nur hören (zugeklappt, Anzahl in der Überschrift) Bei *nur Gerät → KNX* ausgeblendet – dann wird nicht gehört.
-- **Erweitert: Umrechnung und Senden** (zugeklappt) – Faktor/Versatz, Senden, Neustart, Leseanfragen, Nachkommastellen; jede Einstellung mit einem kurzen Satz.
+- **1 · … als Wert (Datentyp)** – Datentyp, Gruppenadressen und Richtung
+- **2 · Hört auch auf (Zentral, Gruppen)** – weitere Adressen, nur hören. Fehlt bei *nur Gerät → KNX*.
+- **Erweitert: Umrechnung und Senden** – die Überschrift nennt nur, was es mit Datentyp und Richtung auch gibt, z. B. *Erweitert: Umrechnung* bei *nur KNX → Gerät*.
+
+Am Ende jedes Abschnitts steht zugeklappt **Hilfe zu diesem Abschnitt** mit einer kurzen Erklärung je Feld. *In der Doku lesen* öffnet die passende Stelle hier. Zu sehen sind immer nur Felder, die mit Datentyp und Richtung auch wirken.
+
+<a id="variable-anbindung"></a>
+
+### Variable · Variable und Anbindung
+
+Eine Instanz verbindet genau eine Variable mit dem Bus.
+
+Datentyp und Richtung werden aus der Variable gewählt, z. B. Kommazahl in % nur lesbar → 9.007 Luftfeuchte, Richtung nur Gerät → KNX; Ganzzahl in % von 0 bis 255 wie die Hue-Helligkeit → 5.001 Prozent mit Umrechnung Faktor 0,3922, also 255 = 100 %.
 
 **Woher der Vorschlag für den Datentyp kommt:** aus der Darstellung der Variable – oder, bei Variablen mit einem klassischen Profil, aus dem Profil (ab Build 154): Einheit, Minimum, Maximum und Auswahlliste. Eine Lautstärke in % wird so 5.001, eine Wiedergabesteuerung mit Auswahlliste 5.010. Nach dem Namen der Variable wird nie entschieden.
 
@@ -946,6 +963,15 @@ Stehen schon Adressen da, wenn die Variable gewechselt wird, ändert sich der Da
 - **Weg 2, eigener Name:** Soll die Instanz anders heißen als die Gruppenadresse, gibt man ihr beim Anlegen (oder oben im Formular) ihren Namen, wählt Datentyp und Einheit und übernimmt den Vorschlag neben der Gruppenadresse – siehe [KNX-Adressbuch](#connect2knx-address-book).
 
 Bei beiden Wegen gilt: Der Name wird sofort geändert, alles andere erst mit *Änderungen übernehmen* gespeichert.
+
+<a id="variable-wert"></a>
+
+### Variable 1 · Wert
+
+- **Datentyp:** Muss zur Gruppenadresse in der ETS passen.
+- **Gruppenadresse Wert:** Auf dieser Adresse kommt der Wert vom Bus. Ohne Status-Adresse geht er auch auf ihr hinaus.
+- **Gruppenadresse Status (optional):** Ist sie eingetragen, meldet das Gerät seinen Wert nur dort, wie ein KNX-Aktor. Das Feld gibt es bei *in beide Richtungen*. Bei *nur Gerät → KNX* reicht eine Adresse; steht dort schon eine Status-Adresse, bleibt sie sichtbar und der Wert geht auf sie.
+- **Richtung:** siehe [Richtung und Status](#richtung-und-status).
 
 ### Datentyp
 
@@ -980,7 +1006,7 @@ Ein Text-Telegramm fasst in KNX 14 Zeichen. Beim Datentyp Text steht in Abschnit
 - Der Block erscheint nur, wenn gesendet wird (nicht bei *nur KNX → Gerät*).
 - **Testen:** „Jetzt senden“ (Device) und „Wert jetzt senden“ (Variable) schicken Seite 1 und lassen die übrigen Seiten laufen, wie bei einem neuen Text.
 
-### Abgleich
+### Richtung und Status
 
 - **In beide Richtungen:** Ändert sich die Variable, geht der Wert auf den Bus; kommt ein Wert vom Bus, wird er in die Variable geschrieben. Ein Schleifenschutz verhindert, dass ein Wert vom Bus gleich wieder zurückgesendet wird.
 - **Nur Gerät → KNX:** Die Variable wird gesendet, Telegramme vom Bus bleiben ohne Wirkung.
@@ -990,7 +1016,9 @@ Geschrieben wird in die Variable über ihre Aktion (so, als würde man sie in de
 
 **Status-Adresse (optional):** Leer heißt: alles läuft über eine Gruppenadresse (einen eigenen Schalter dafür gibt es nicht mehr). Mit Status-Adresse verhält sich die Instanz wie ein Aktor: Was auf der ersten Adresse ankommt, geht an die Variable – und der Wert der Variable wird auf der Status-Adresse gemeldet. Das ist die übliche Aufteilung, wenn ein Taster schaltet und eine Anzeige den Zustand zeigt.
 
-### Hört auch auf
+<a id="variable-hoert-auch"></a>
+
+### Variable 2 · Hört auch auf
 
 Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der Liste unter **2 · Hört auch auf (Zentral, Gruppen)** stehen Adressen, die die Variable zusätzlich setzen – Zentral-Aus, Gruppenadressen. Wie in der ETS haben sie **denselben Datentyp** wie die Gruppenadresse oben, und ihr Wert landet einfach in der Variable. Auf diesen Adressen wird **nur gehört**, nie gesendet und nie auf Leseanfragen geantwortet. Für Szenen gibt es den [connect2KNX Szenenaktor](#szenen).
 
@@ -1003,7 +1031,9 @@ Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der List
 - **Einträge aus früheren Builds** mit anderem Datentyp (z. B. Szene), *Hört auf Wert* oder *Gerät bekommt* bleiben stehen, sind aber **gesperrt**: Zeile rot mit Grund, im Überblick ein Satz, was zu tun ist. Die Instanz läuft weiter, nur dieser Eintrag wird nicht benutzt. Gelöscht wird nichts von selbst.
 - **Rückmeldung:** Mit separater Status-Adresse meldet die Instanz den neuen Zustand dort, sobald das Gerät geschaltet hat. Ohne Status-Adresse wird – wie bei einem Aktor ohne Statusobjekt – nichts gesendet; auf die Hauptadresse zu senden würde andere Geräte an dieser Adresse mitschalten. Wer Zentraladressen nutzt, sollte deshalb eine Status-Adresse eintragen.
 
-### Umrechnung und Senden
+<a id="variable-erweitert"></a>
+
+### Variable · Erweitert
 
 - **Faktor und Versatz** (nur für Zahlen): Wert auf dem Bus = Wert der Variable × Faktor + Versatz, in der Gegenrichtung umgekehrt. Beispiel: Variable 0–255, Bus 0–100 % → Faktor 0,392.
 - **Nachkommastellen der Variable** (nur bei Datentypen, die ganze Zahlen übertragen): *automatisch* (Standard), *runden* oder *abschneiden*. Automatisch schneidet bei Zählern ab (alle 12.x und 13.x) und rundet sonst – so wird aus 99,96 % wie erwartet 100 %, ein Zählerstand aber sinkt nie. Abschneiden heißt: aus 59506,97 kWh wird 59506, und erst beim Sprung auf 59507,00 geht 59507 auf den Bus. Verglichen und gesendet wird immer die ganze Zahl; jede Zahl geht nur einmal raus.
@@ -1011,7 +1041,7 @@ Wie in der ETS, wo man an ein Objekt mehrere Gruppenadressen hängt: In der List
 - **Senden ab einer Änderung von:** Mindestabstand zum zuletzt gesendeten Wert – wahlweise als **fester Wert** in der Einheit auf dem Bus (z. B. 1 W) oder in **Prozent vom gesendeten Wert** (z. B. 5 %: bei zuletzt 20 °C ab 1 °C); 0 = jede Änderung. Bei Werten um null besser ein fester Wert (Prozent von 0 ist 0 – dann geht jede Änderung raus). Auslöser (1.017) und Szenen werden bei jeder Aktualisierung gesendet, auch mit demselben Wert.
 - **Als 0 senden unter:** Liegt der Wert der Variable näher an 0 als diese Zahl, geht 0 auf den Bus – z. B. der Standby-Verbrauch einer Wallbox (bei 5 W: alles zwischen −5 und +5 W wird 0, auch kleine Minuswerte). Gilt für jedes Senden (bei Änderung, zyklisch, nach dem Start, Leseanfragen) und für den Wert, wie er in Symcon steht – vor Faktor und Versatz. Zuerst wird auf 0 gesetzt, dann mit „Senden ab einer Änderung von“ verglichen: Schwankt der Standby, geht nach der ersten 0 nichts mehr raus. Die Variable selbst bleibt unverändert. Nur bei Zahlen, nicht bei „nur KNX → Gerät“; 0 = aus.
 - **Zyklisch senden:** Abstand in Sekunden, bis 3600; 0 = aus.
-- Bei **„nur KNX → Gerät“** sendet die Variable nicht – „Bei Änderung senden“, „Senden ab einer Änderung von“, „Als 0 senden unter“, „Zyklisch senden“ und „Leseanfragen beantworten“ sind dann ausgeblendet.
+- Bei **„nur KNX → Gerät“** sendet die Variable nicht – „Bei Änderung senden“, „Senden ab einer Änderung von“, „Als 0 senden unter“, „Zyklisch senden“, „Leseanfragen beantworten“ und „Nachkommastellen der Variable“ sind dann ausgeblendet, ebenso die Status-Adresse.
 - **Nach „Änderungen übernehmen“** gleicht die Instanz einmal von selbst ab, damit Bus und die Variable „Wert“ sofort stimmen – beim ersten Mal und immer dann, wenn sich Datentyp, Adresse, Variable oder Richtung geändert haben (nicht bei Änderungen am Verhalten): Geht der Wert des Geräts auf den Bus, wird er gesendet; wird nur vom Bus zum Gerät abgeglichen, wird er dort abgefragt. Auslöser und Szenen werden dabei nicht gesendet.
 - **Nach dem Start von Symcon:** nichts tun, den Wert der Variable senden (wenn das Gerät den Wert hat: „in beide Richtungen“, „nur Gerät → KNX“) oder den Wert vom Bus abfragen (nur bei „nur KNX → Gerät“ – dann gehört der Wert einem anderen KNX-Gerät). Wie bei einem echten KNX-Aktor: Wer den Wert hat, beantwortet Leseanfragen und fragt nie selbst ab.
 - **Leseanfragen** werden direkt am Gateway mit dem Wert der Variable beantwortet (abschaltbar) – mit separater Status-Adresse dort, sonst auf der einen Adresse. Bei „nur KNX → Gerät“ wird nicht geantwortet.

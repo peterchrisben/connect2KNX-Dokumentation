@@ -2,6 +2,28 @@
 
 ## Version 1.5
 
+### Build 248 (30.12.2026)
+
+#### Neu (connect2KNX Presence)
+- **Nur Rollläden:** In Abschnitt 4 lässt sich bei „Helligkeit kommt von“ jetzt „nur Rollläden“ wählen. Das Licht geht nur an, wenn alle eingetragenen zu sind. Eine Helligkeit ist dafür nicht nötig.
+
+#### Geändert (connect2KNX Presence)
+- Bei „nicht benutzt, immer einschalten“ werden eingetragene Rollläden nicht mehr abgefragt. Sie waren dort schon bisher ohne Wirkung.
+
+### Build 247 (30.12.2026)
+
+#### Neu (connect2KNX Variable)
+- **Hilfe zu diesem Abschnitt:** am Ende jedes Abschnitts, mit einer kurzen Erklärung je Feld und Knopf zur passenden Stelle der Doku.
+
+#### Geändert (connect2KNX Variable)
+- Die langen Erklärungen zwischen den Feldern entfallen. Unter dem Datentyp bleibt die kurze Warnung, dass Ändern die Gruppenadressen leert.
+- Eingeblendet wird nur, was mit Datentyp und Richtung auch wirkt. Die Status-Adresse gibt es bei „in beide Richtungen“. Steht bei „nur Gerät → KNX“ schon eine drin, bleibt sie sichtbar und wirkt weiter.
+- Der letzte Abschnitt nennt in der Überschrift nur, was es darin gibt, z. B. „Erweitert: Umrechnung“ bei „nur KNX → Gerät“.
+
+#### Behoben (connect2KNX Variable)
+- Bei „nur KNX → Gerät“ konnte eine alte Status-Adresse, die nichts bewirkt, trotzdem einen Fehler melden.
+- Leerte ein anderer Datentyp die Status-Adresse, verlangte der Überblick nach dem Übernehmen weiter eine.
+
 ### Build 246 (30.12.2026)
 
 #### Geändert (Switch Dim, RGBW und Tunable White Actuator)
