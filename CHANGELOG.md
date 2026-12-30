@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 254 (30.12.2026)
+
+#### Geändert (connect2KNX Presence)
+- **Abgleich mit dem Bus:** Presence sendet Leseanfragen nur noch nach dem Speichern, einem Start oder einem Update, je Gruppenadresse einmal. Bisher fragte es den Status der Leuchten auch dann ab, wenn eine Rückmeldung nicht zum eigenen Befehl passte. Jetzt wartet es kurz auf eine neue Meldung.
+- **Kommt keine Antwort,** bleibt der letzte bekannte Zustand. Bisher galten Rollläden, Helligkeit und die Einträge aus Abschnitt 5 nach dem Speichern als unbekannt, bis eine Antwort kam.
+- Die Doku hat dazu einen eigenen Abschnitt, die Hilfe im Formular einen kurzen Satz.
+
+#### Geändert (connect2KNX Presence, Device, Variable)
+- Fragt das Modul von selbst ab, steht oben im Formular jetzt „Abgleich (Leseanfrage)“. Per Knopf ausgelöst heißt es weiter „Leseanfrage“.
+
 ### Build 253 (30.12.2026)
 
 #### Achtung (connect2KNX Presence)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 253)
+Aktuelle Version: 1.5 (Build 254)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -462,7 +462,7 @@ Zum Ausprobieren ohne echte Lampe reicht eine eigene Integer-Variable (0–100) 
 Ganz oben in jedem Formular stehen kurz die wichtigsten Angaben zur Instanz – sie laufen mit, solange das Formular offen ist:
 
 - **Zustand:** „● Bereit“ und das Wichtigste der Instanz, kurz gehalten – was schon in der Überschrift „… und Anbindung“ darunter steht (Gerät, Pfad, Lampe), steht hier nicht noch einmal. Z. B. Variable und Wert („Luftfeuchte 50 % · 15/3/31 · nur Gerät → KNX“), Zustand der Lampe, Gerät mit Anzahl der verbundenen Variablen, zuletzt aufgerufene Szene, nächster Abgleich der Uhrzeit. Fehlt noch etwas, steht dort „○“ und der nächste Schritt. Hat der *Überblick* Hinweise, steht darüber in Rot „⚠ n Hinweise – Details unten im Überblick“.
-- **Telegramme** (Module mit Bus-Anbindung): eine Zeile, vorne fett „Telegramme“, dahinter die Werte als einzelne Felder – `↓ empfangen  04:44:36  1/1/10  Ein` und `↑ gesendet  05:09:49  1/1/11  Ein`, jeweils Uhrzeit, Gruppenadresse (bzw. »KNX-Instanz«) und Wert. Es zählen nur die eigenen Gruppenadressen, und es steht nur die Richtung da, die die Instanz benutzt: Ein reiner Sender (z. B. connect2KNX Variable „nur Gerät → KNX“, die Wetterstation) zeigt nur „↑ gesendet“ – vom Bus bekommt er höchstens Leseanfragen, dann steht `↓ Leseanfrage  05:12:03` dabei. Gezählt wird ab dem Start von Symcon bzw. dem letzten Update von connect2KNX; ist seitdem nichts passiert, steht dort „noch nichts seit 05:31:12“. Eigene Telegramme, die über das Gateway zurückkommen, zählen nicht als „empfangen“.
+- **Telegramme** (Module mit Bus-Anbindung): eine Zeile, vorne fett „Telegramme“, dahinter die Werte als einzelne Felder – `↓ empfangen  04:44:36  1/1/10  Ein` und `↑ gesendet  05:09:49  1/1/11  Ein`, jeweils Uhrzeit, Gruppenadresse (bzw. »KNX-Instanz«) und Wert. Es zählen nur die eigenen Gruppenadressen, und es steht nur die Richtung da, die die Instanz benutzt: Ein reiner Sender (z. B. connect2KNX Variable „nur Gerät → KNX“, die Wetterstation) zeigt nur „↑ gesendet“ – vom Bus bekommt er höchstens Leseanfragen, dann steht `↓ Leseanfrage  05:12:03` dabei. Gezählt wird ab dem Start von Symcon bzw. dem letzten Update von connect2KNX; ist seitdem nichts passiert, steht dort „noch nichts seit 05:31:12“. Eigene Telegramme, die über das Gateway zurückkommen, zählen nicht als „empfangen“. Fragt das Modul nach dem Speichern, einem Start oder einem Update von selbst einen Wert ab, steht dort „Abgleich (Leseanfrage)“, per Knopf ausgelöst nur „Leseanfrage“.
 
 Der Satz darunter, der erklärt, wofür das Gerät da ist, steht nur beim ersten Öffnen einer Instanz; danach beginnt das Formular gleich mit dem Zustand. Nachlesen lässt er sich hier in der Anleitung (Knopf „Dokumentation“ oben rechts im Formular).
 
@@ -805,7 +805,7 @@ In Lux (9.004 oder Variable) mit Schwelle, oder Hell/Dunkel als EIN/AUS. Am best
 
 - Alle zu: Bei Bewegung geht das Licht an.
 - Mindestens einer offen: Das Licht bleibt aus.
-- Position noch unbekannt: Das Licht bleibt aus. Direkt am Gateway fragt Presence sie beim Start ab.
+- Position noch unbekannt: Das Licht bleibt aus. Wie Presence sie erfährt, steht unter [Abgleich mit dem Bus](#presence-abgleich).
 - *Bei genug Tageslicht ausschalten* heißt dann: Wird ein Rollladen geöffnet, geht das Licht nach den eingestellten Minuten aus.
 
 <a id="presence-nicht-einschalten"></a>
@@ -882,12 +882,33 @@ Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme
 | Licht | an, solange eine der Leuchten an ist; zugleich Schalter, wirkt wie von Hand geschaltet |
 | Letzter Grund | warum zuletzt geschaltet wurde oder nicht, z. B. „Bewegung, nicht eingeschaltet: zu hell (120 lx)“ |
 
+<a id="presence-abgleich"></a>
+
+### Abgleich mit dem Bus
+
+Presence hört nur mit. Bei Gruppenadressen sendet es in genau drei Fällen von sich aus eine **Leseanfrage**, je Adresse einmal:
+
+- nach „Änderungen übernehmen“
+- nach einem Start von Symcon
+- nach einem Update des Moduls
+
+So weiß es gleich, was gerade gilt, z. B. ob eine Leuchte an ist oder ein Rollladen zu. Danach fragt es nicht mehr ab, sondern übernimmt jede Änderung vom Bus.
+
+- **Abgefragt werden:** Status der Leuchten, Helligkeit, Tag/Nacht, Rollläden und die Einträge aus Abschnitt 5.
+- **Nie abgefragt werden:** Melder und Taster.
+- **Kommt keine Antwort,** bleibt der letzte bekannte Zustand, bis das Gerät von selbst etwas meldet. In der ETS fehlt dann meist das L-Flag an dem Gerät, dem der Wert gehört.
+- **Hat Presence eine Adresse noch nie gehört,** gilt sie als unbekannt: Es wird eingeschaltet, nur bei *nur Rollläden* bleibt das Licht aus. Wird eine Adresse geändert, ist ihr alter Wert vergessen.
+- **Oben im Formular** steht dazu „gesendet … Abgleich (Leseanfrage)“.
+- **Leseanfragen beantwortet Presence nicht,** denn die Werte gehören den anderen Geräten.
+
+Über KNX-Instanzen gibt es keinen Abgleich, dort kennt Symcon die Werte schon.
+
 ### Verhalten
 
 - **Zu hell oder ein Eintrag aus Abschnitt 5 verhindert zunächst nur das Einschalten.** Ist das Licht schon an, läuft der Nachlauf weiter und das Licht geht danach aus. Früher geht es mit „Bei genug Tageslicht ausschalten“ bzw. in Abschnitt 5 „nach fester Zeit“.
 - Steht ein Melder mit „erst beim AUS“ noch auf EIN und wird es dunkel oder fällt ein Eintrag weg, geht das Licht dann an.
 - Ist die Helligkeit noch unbekannt, wird eingeschaltet. Ein Rollladen ohne Wert zählt als offen. Bei *nur Rollläden* bleibt das Licht dann aus.
-- Nach dem Start von Symcon und nach „Änderungen übernehmen“ fragt das Modul Status, Tag/Nacht, Helligkeit, Rollläden und Einträge vom Bus ab. Melder und Taster werden nie abgefragt. Leseanfragen beantwortet das Modul nicht, denn die Werte gehören den anderen Geräten.
+- Meldet eine Leuchte gleich nach dem Schalten etwas anderes, wartet Presence kurz ab. Kommt keine neue Meldung, gilt diese.
 - Ganz oben im Formular steht, wann die letzte Bewegung war und wann das Licht ausgeht.
 
 ## connect2KNX Weather Station
