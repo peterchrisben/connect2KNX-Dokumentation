@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 243 (30.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Schnell einrichten:** Bei Geräten mit connect2KNX-Schnittstelle stehen über der Liste jetzt Funktionen statt Variablen, z. B. „AUF/AB, lang drücken“, „Stopp, kurz drücken“ oder „Titel“, je mit Feld und Auswahl aus dem Adressbuch. Die Gruppenadresse landet von selbst in der richtigen Zeile, und die Zeile wird aktiv. Gibt es für Antriebe (Markise, Rollladen, Fenster) und Musik-Player.
+- **Spalte „wofür“:** zeigt bei Geräten mit Schnittstelle, was man am Bus mit einer Variable macht.
+- Geräte ohne Schnittstelle sehen aus wie bisher.
+
+#### Geändert (alle Module)
+- Beim Hinweis „wird bereits verwendet“ entfällt der Satz „Empfohlen ist eine eigene Gruppenadresse je Funktion“. Die Stellen stehen weiter da.
+
 ### Build 242 (29.12.2026)
 
 #### Neu (connect2KNX Weather Station)

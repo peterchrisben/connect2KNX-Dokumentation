@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 242)
+Aktuelle Version: 1.5 (Build 243)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -996,12 +996,35 @@ Manche Module sagen von sich aus, was ihre Variablen sind – über die connect2
 
 Für Geräte ohne Schnittstelle ändert sich sonst nichts. Wer selbst Module schreibt: Die Schnittstelle ist in [SCHNITTSTELLE.md](SCHNITTSTELLE.md) beschrieben – eine Methode, die nur beschreibt, ohne Abhängigkeit zu connect2KNX.
 
+<a id="device-schnell"></a>
+
+### Device · Schnell einrichten
+
+Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittstelle](SCHNITTSTELLE.md) hat. Dort stehen **Funktionen statt Variablen**: Man trägt nur die Gruppenadressen ein, connect2KNX setzt sie bei der richtigen Variable ein und macht die Zeile aktiv. Zurzeit gibt es ihn für Antriebe und Musik-Player:
+
+| Gerät | Funktion | Datentyp |
+|---|---|---|
+| Markise, Rollladen, Fenster | AUF/AB (lang drücken) | 1.008 |
+| | Stopp (kurz drücken) | 1.007 |
+| | Position anfahren, Rückmeldung Position | 5.001 |
+| Musik-Player | lauter/leiser (lang drücken) | 3.007 |
+| | Play/Pause/Stopp | 5.010 |
+| | Titel, Interpret | 16.001 |
+| | Lautstärke setzen, Rückmeldung Lautstärke | 5.001 |
+
+- Gezeigt wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
+- Es sind dieselben Adressen wie in der Liste darunter. Ändern lassen sie sich oben oder im Zahnrad. Gespeichert wird mit *Änderungen übernehmen*.
+- Solange nichts eingetragen ist, ist der Bereich aufgeklappt, danach zugeklappt. Die Überschrift zählt mit, z. B. „2 von 4 Adressen eingetragen“.
+- Hat ein Gerät eine Funktion doppelt, z. B. zwei Positionen, steht sie hier nicht. Dann geht es über die Liste.
+- Tempo beim Dimmen, feste Werte je Taste oder „Hört auch auf“ stehen im Zahnrad der Zeile.
+
 <a id="device-variablen"></a>
 
 ### Device · Variablen
 
 **Spalten der Liste:**
 - **Aktiv:** schaltet eine Variable ab, ohne ihre Adressen zu verlieren. Das geht nur hier, nicht im Zahnrad.
+- **wofür:** was man am Bus mit der Variable macht, z. B. „Taster AUF/AB“ oder „Anzeige“. Nur bei Geräten mit connect2KNX-Schnittstelle.
 - **steuerbar:** „ja“ = lässt sich vom Bus aus ändern, „–“ = nur lesbar.
 - **jetzt:** der Wert beim Öffnen des Formulars. Bei Auswahl und Zustand steht die Zahl davor, z. B. „3 · Lädt“.
 - **Gruppenadresse:** was eingetragen ist, mit Pfeil wie in der Spalte „Info“ (→ vom Bus zum Gerät, ← vom Gerät auf den Bus, ⇄ beides), z. B. „→ 15/3/104 · Status ← 15/3/204“ oder „⇄ 31/4/1 · Dimmen → 31/4/3 · Pause → 31/4/11“. Die Adresse ohne Namen ist die für den Wert. Passt nicht alles in die Spalte, steht es vollständig im Zahnrad. Bei Anbindung über KNX-Instanzen heißt die Spalte „KNX-Instanz“.

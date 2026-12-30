@@ -1,8 +1,10 @@
 # connect2KNX – Schnittstelle für Module
 
-*Stand 29.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+*Stand 30.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
 
 Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
+
+**Das Besondere (ab Build 243): „Schnell einrichten“.** Bei Antrieben und Musik-Playern zeigt das Device statt der Variablen gleich die Funktionen, z. B. „AUF/AB, lang drücken“ oder „Titel“, je mit einem Feld für die Gruppenadresse. Das Modul muss dafür nichts Zusätzliches angeben, die Rollen genügen.
 
 **KNX-Kenntnisse braucht man dafür nicht.** Das Modul sagt nur, *was* eine Variable ist, zum Beispiel „Lautstärke“ oder „Titel“. Welcher KNX-Datentyp dazu passt, ob man per Taster dimmen kann und wie Texte aufs Display kommen, weiß connect2KNX.
 
@@ -295,6 +297,8 @@ Umgesetzt in connect2KNX Device (ab Build 149):
 - **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
 - **Werteliste im Zahnrad:** Bei `status`, `mode`, `playback` und `climate_mode` mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
 - **Übersetzen (ab Build 214):** `modes` und `bus` merkt sich das Device je Zeile, sobald das Formular geöffnet und übernommen wird. Im laufenden Betrieb wird das Modul nicht gefragt.
+- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür `up_down`, `stop`, `position` und `opening` bei Antrieben, `volume`, `playback`, `title` und `artist` bei Musik-Playern. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten.
+- **Spalte „wofür“ (ab Build 243):** sagt bei jeder Variable mit Rolle, was man am Bus damit macht, z. B. „Taster Stopp“ oder „Anzeige“.
 - **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ – dazu das Symbol klein ganz vorn in der ersten Zeile des Formulars.
 - **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
 - **Gruppenadressen bleiben leer,** Zeilen werden nicht von selbst aktiviert. Alles ist nur ein Vorschlag und im Zahnrad änderbar.
@@ -374,6 +378,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 28.12.2026 | 1 | connect2KNX Build 225: `values` auch bei `playback`. Kein vorhandenes Modul muss etwas anpassen. |
 | 29.12.2026 | 1 | Neue Rollen `opening`, `up_down` und `stop` für Fenster, Rollläden und Markisen, ab Build 228. Kein vorhandenes Modul muss etwas anpassen. |
 | 29.12.2026 | 1 | Klarstellungen nach der Prüfung eines Moduls für Fenster und Rollläden: wann `unit` nötig ist, `values` nur zum Teil bekannt, gleicher Wert bei `up_down`, `stop` vom Modul geschrieben, abgeschaltete Funktionen, stillgelegte Variablen. Keine Änderung an der Schnittstelle. |
+| 30.12.2026 | 1 | connect2KNX Build 243: „Schnell einrichten“ für Antriebe und Musik-Player und die Spalte „wofür“, beides aus den vorhandenen Rollen. Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
 
