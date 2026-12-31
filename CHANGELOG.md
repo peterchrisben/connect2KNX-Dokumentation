@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 259 (31.12.2026)
+
+#### Behoben (connect2KNX Device)
+- **Hilfe in „Schnell einrichten“:** Bei einer Wallbox stand die Erklärung zu Jalousie-Tastern, solange noch keine Adresse gespeichert war. Jetzt richtet sich die Hilfe immer nach dem gewählten Gerät, auch wenn man im offenen Formular ein anderes wählt.
+
+#### Neu (connect2KNX Device)
+- Die Hilfe erklärt „Wählen“ (welche Zahl was bedeutet) und beim Musik-Player „lauter/leiser“.
+
 ### Build 258 (31.12.2026)
 
 #### Neu (connect2KNX Device)
