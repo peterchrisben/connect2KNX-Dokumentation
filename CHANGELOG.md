@@ -2,6 +2,21 @@
 
 ## Version 1.5
 
+### Build 260 (31.12.2026)
+
+#### Neu (connect2KNX Device)
+- **„Schnell einrichten“ beim Musik-Player:** Ganz oben steht jetzt die Lautstärke, zuerst „wie Licht dimmen, lang drücken“.
+- **Je Taste eine Gruppenadresse:** Play, Pause, Stopp, nächster und voriger Titel. Bisher ging das nur im Zahnrad unter „Feste Werte“. Bereits dort eingetragene Tasten stehen jetzt auch oben.
+- **Stumm, Favorit und Quelle** mit Rückmeldung.
+- Einzelne Tasten, Stumm, Favorit und Quelle erscheinen, sobald das Modul des Players sie nennt.
+
+#### Geändert (connect2KNX Device)
+- „Play/Pause/Stopp“ heißt jetzt „alle Befehle auf einer Adresse“ und steht zusammen mit den Tasten unter „Wiedergabe“.
+- „Vorgeben“ heißt jetzt „in % setzen“, „in kW setzen“, „in °C setzen“, je nach Gerät.
+
+#### Dokumentation
+- SCHNITTSTELLE.md: Kapitel „Musik-Player“, Klarstellungen zu `values` und `active_phases` nach den ersten Rückmeldungen.
+
 ### Build 259 (31.12.2026)
 
 #### Behoben (connect2KNX Device)

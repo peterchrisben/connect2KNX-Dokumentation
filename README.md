@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 259)
+Aktuelle Version: 1.5 (Build 260)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1190,10 +1190,13 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 | Markise, Rollladen, Fenster | AUF/AB (lang drücken) | 1.008 |
 | | Stopp (kurz drücken) | 1.007 |
 | | Position anfahren, Rückmeldung Position | 5.001 |
-| Musik-Player | lauter/leiser (lang drücken) | 3.007 |
-| | Play/Pause/Stopp | 5.010 |
+| Musik-Player | Lautstärke: wie Licht dimmen (lang drücken) | 3.007 |
+| | Lautstärke: in % setzen | 5.001 |
+| | Wiedergabe je Taste: Play, Pause, Stopp, nächster und voriger Titel | 1.001 |
+| | Wiedergabe: alle Befehle auf einer Adresse | 5.010 |
+| | Stumm | 1.001 |
+| | Favorit, Quelle | 5.010 |
 | | Zur Anzeige: Titel, Interpret | 16.001 |
-| | Lautstärke setzen, Rückmeldung Lautstärke | 5.001 |
 | Wallbox | Laden erlaubt | 1.001 |
 | | Soll-Ladeleistung, Soll-Ladestrom | 9.024 (kW), 14.056 (W), 14.019 (A) |
 | | Lademodus, Phasenwahl | 5.010 |
@@ -1213,8 +1216,10 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 | | Zur Anzeige: Fenster offen | 1.002 |
 | | Zur Anzeige: Störung | 1.005 |
 
-- Was sich steuern lässt, hat bei Wallbox und Klimaanlage immer zwei Adressen: eine zum Steuern und eine für die Rückmeldung.
-- Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt. Bis dahin geht alles wie bisher über die Liste.
+- Was sich steuern lässt, hat bei Player, Wallbox und Klimaanlage immer auch eine Adresse für die Rückmeldung.
+- **Lautstärke wie Licht dimmen:** Ein normaler Dimm-Taster reicht. Lang drücken macht lauter oder leiser, loslassen stoppt.
+- **Wiedergabe:** entweder je Taste eine Adresse oder alle Befehle auf einer. Bei der einen Adresse entscheidet die Zahl, was passiert, z. B. für ein Display. Welche Zahl was bedeutet, steht im Zahnrad. Die einzelnen Tasten sind dieselben wie unter [Feste Werte per Taster](#device-feste-werte) und erscheinen hier, sobald das Modul nennt, welche Zahl „Play“ ist.
+- Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt, ebenso Stumm, Favorit und Quelle beim Player. Bis dahin geht alles wie bisher über die Liste.
 - Gezeigt wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
 - Es sind dieselben Adressen wie in der Liste darunter. Ändern lassen sie sich oben oder im Zahnrad. Gespeichert wird mit *Änderungen übernehmen*.
 - Solange nichts eingetragen ist, ist der Bereich aufgeklappt, danach zugeklappt. Die Überschrift zählt mit, z. B. „2 von 4 Adressen eingetragen“.

@@ -64,8 +64,8 @@ connect2KNX ruft sie **nur auf, wenn ein Formular gebaut wird**: beim Öffnen de
 | `name` | Bezeichnung, wenn sie vom Variablennamen abweichen soll (wird noch nicht ausgewertet) |
 | `channel` | Kanal bei Geräten mit mehreren Kanälen, z. B. „Kanal 1“ (wird noch nicht ausgewertet) |
 | `unit`, `max` | Einheit und Obergrenze, falls sie nicht in der Darstellung der Variable stehen, siehe [Welche Rolle nehme ich?](#welche-rolle-nehme-ich) (ab Build 217) |
-| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status`, `mode`, `playback`, `climate_mode` und `duration`, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
-| `modes` | nur bei `climate_mode`: was die Zahlen für eine Klimaanlage heißen, siehe [Betriebsart einer Klimaanlage](#betriebsart-einer-klimaanlage) |
+| `values` | Bedeutung der Zahlenwerte, z. B. `{"0": "Offline", "3": "Lädt"}` – bei `status`, `mode`, `playback`, `climate_mode` und `duration` und bei allen Rollen einer Geräteart, in deren Tabelle `values` steht, siehe [Werte mit Bedeutung](#werte-mit-bedeutung) |
+| `modes` | was die Zahlen heißen, mit festen Wörtern: bei `climate_mode`, siehe [Betriebsart einer Klimaanlage](#betriebsart-einer-klimaanlage), und ab Build 260 bei `playback`, siehe [Musik-Player](#musik-player) |
 | `bus` | Ersatzzahl für Werte, die nicht auf den Bus passen, z. B. `{"-1": 6}`, siehe [Werte, die nicht auf den Bus passen](#werte-die-nicht-auf-den-bus-passen) |
 
 ## 3. Rollen
@@ -85,13 +85,13 @@ Für einige Gerätearten gibt es eigene Rollen. Sie sagen genauer, was eine Vari
 | Wallbox | [Wallbox](#wallbox) |
 | Klimaanlage | [Klimaanlage](#klimaanlage) |
 | Fenster, Rollladen, Markise | [Fenster, Rollläden und Markisen](#fenster-rollläden-und-markisen) |
-| Musik-Player | `volume`, `playback`, `title`, `artist` |
+| Musik-Player | [Musik-Player](#musik-player) |
 | alle anderen | nur die allgemeinen Rollen, siehe [Welche Rolle nehme ich?](#welche-rolle-nehme-ich) |
 
 **So geht es:**
 
 1. Die Tabelle der Geräteart durchgehen. Passt eine Variable, bekommt sie diese Rolle.
-2. Alle übrigen Variablen bekommen eine allgemeine Rolle aus [Welche Rolle nehme ich?](#welche-rolle-nehme-ich).
+2. Alle übrigen Variablen bekommen eine allgemeine Rolle aus [Welche Rolle nehme ich?](#welche-rolle-nehme-ich). Passt eine bisherige Rolle nach der Prüfliste nicht, wird sie dabei berichtigt.
 3. **Jede Rolle der Geräteart je Instanz nur einmal.** Gibt es einen Wert doppelt, z. B. die Ladeleistung in kW und in W, bekommt die Hauptvariable die genaue Rolle und die andere die allgemeine (`power`). Steht eine Rolle zweimal da, lässt „Schnell einrichten“ sie weg, statt zu raten.
 4. Kein Gerät muss alles haben. Was es nicht gibt, fehlt einfach, auch im Formular.
 
@@ -122,7 +122,7 @@ Was im Formular steht, in welcher Reihenfolge und mit welchem Namen, legt connec
 | `session_energy` | Energie des laufenden bzw. letzten Ladevorgangs | Zahl | Einheit Wh oder kWh |
 | `total_energy` | Zählerstand, läuft immer weiter | Zahl | Einheit Wh oder kWh |
 | `charge_status` | Zustand als Zahl, z. B. „Kein Fahrzeug“, „Lädt“, „Fehler“ | Integer | `values` |
-| `active_phases` | mit wie vielen Phasen gerade geladen wird | Integer | |
+| `active_phases` | mit wie vielen Phasen die Wallbox lädt; lädt sie gerade nicht, darf die eingestellte Phasenzahl stehen bleiben | Integer | `values`, wenn eine Zahl mehr sagt als die Anzahl, z. B. 0 = „unbekannt“ |
 | `cable_locked` | Kabel verriegelt: EIN = verriegelt | Boolean | |
 | `vehicle_soc` | Ladestand des Fahrzeugs in % | Zahl | |
 | `fault` | Störung: EIN = Störung; nur ein Fehlercode als Zahl geht auch | Boolean oder Integer | |
@@ -180,6 +180,53 @@ Ströme und Spannungen je Phase, Temperaturen, Seriennummer, Firmware und alles 
 
 Weitere Temperaturen, Luftfeuchte, Leistung, Energie, Betriebsstunden, Filter und Timer bekommen die allgemeinen Rollen.
 
+### Musik-Player
+
+*`mute`, `favorite`, `source` und `modes` ab Build 260.* `device` ist „Musik-Player“. Jede Zone ist eine eigene Instanz.
+
+**Steuern**
+
+| Rolle | Was ist das? | Typ | dazu angeben |
+|---|---|---|---|
+| `volume` | Lautstärke in %, 0 bis 100. Das Dimmen per Taster macht connect2KNX daraus von selbst | Zahl | |
+| `playback` | Wiedergabe: Play, Pause, Stopp, nächster und voriger Titel in einer Variable | Integer | `values` und `modes`, siehe unten |
+| `mute` | Stumm: EIN = stumm | Boolean | |
+| `favorite` | Favorit, Preset, Sender oder Wiedergabeliste aus einer festen Liste | Integer | `values` |
+| `source` | Quelle oder Eingang, z. B. TV, Line-In, Bluetooth | Integer | `values` |
+
+**Zur Anzeige**
+
+| Rolle | Was ist das? | Typ | dazu angeben |
+|---|---|---|---|
+| `title` | Titel, der gerade läuft | String | |
+| `artist` | Interpret | String | |
+
+**Das sollte jeder Player nennen, wenn er es hat:** `volume`, `playback` mit `modes`, `mute`, `title` und `artist`.
+
+Album, Sender (als Text), Zufall, Wiederholen, Klang, Gruppenlautstärke, Position, Dauer und Sleeptimer bekommen die allgemeinen Rollen.
+
+**Welche Zahl ist Play?** Jedes Modul zählt anders. In `modes` sagt es mit festen Wörtern, was seine Zahlen heißen. Damit bietet connect2KNX für jede Taste eine eigene Gruppenadresse an:
+
+```json
+{ "ident": "Playback", "role": "playback",
+  "values": { "0": "Zurück",   "1": "Play", "2": "Pause", "3": "Stopp", "4": "Weiter" },
+  "modes":  { "0": "previous", "1": "play", "2": "pause", "3": "stop",  "4": "next" } }
+```
+
+| Wort in `modes` | Bedeutung |
+|---|---|
+| `play` | Play |
+| `pause` | Pause |
+| `stop` | Stopp |
+| `next` | nächster Titel |
+| `previous` | voriger Titel |
+
+- Nur nennen, was die Variable kann. Zahlen ohne passendes Wort bleiben in `values` und fehlen in `modes`.
+- Jedes Wort nur einmal.
+- Anders als bei der Klimaanlage wird hier nichts umgerechnet. Auf den Bus geht immer die Zahl des Moduls.
+- Fehlt `modes`, fehlen nur die einzelnen Tasten.
+- Gibt es für „nächster Titel“ eine eigene Variable ohne Zustand, ist sie ein `trigger`.
+
 ### Welche Rolle nehme ich?
 
 *Allgemeine Rollen, für alles, was in keiner Tabelle der Geräteart steht.*
@@ -220,7 +267,7 @@ Weitere Temperaturen, Luftfeuchte, Leistung, Energie, Betriebsstunden, Filter un
 | Die Variable ist … | Angabe im Modul |
 |---|---|
 | Betriebsart einer Klimaanlage (Integer) | `climate_mode` mit `values` und `modes` |
-| Play/Pause/Stopp | `playback`, möglichst mit `values` |
+| Play/Pause/Stopp | `playback` mit `values` und `modes`, siehe [Musik-Player](#musik-player) |
 | Szenennummer (Integer) | `scene` |
 | Farbe (Integer, 0xRRGGBB) | `color` |
 | Farbtemperatur von Licht | `color_temperature` |
@@ -340,7 +387,7 @@ Ein Zustand wie „Lädt“ oder „Störung“ geht als Zahl auf den Bus. Was d
 ```
 
 - **Nicht jede Zahl muss einen Text haben.** Kennt das Modul nur einen Teil, nennt es diesen. Alle anderen Zahlen von 0 bis 255 gehen trotzdem auf den Bus, nur ohne Erklärung im Zahnrad.
-- `values` gehört zu `status`, `mode` und `climate_mode`, bei `playback` ist es freiwillig (ab Build 225), bei `duration` nur nötig, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
+- `values` gehört zu `status`, `mode` und `climate_mode` und zu den Rollen einer Geräteart, in deren Tabelle es steht, z. B. `charge_status` oder `fan_speed`. Bei `playback` ist es freiwillig (ab Build 225), bei `duration` nur nötig, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
 - connect2KNX zeigt die Liste im Zahnrad der Zeile zum Nachlesen und Abschreiben („0 = Kein Fahrzeug · 1 = Bereit …“). Sie kommt bei jedem Einlesen frisch vom Modul und stimmt deshalb auch nach einer Erweiterung.
 - Am besten liefert das Modul dieselbe Liste, aus der es auch die Darstellung der Variable baut – dann gibt es nur eine Quelle.
 - Unterschied `mode` / `status`: `mode` kann man am Gerät grundsätzlich ändern, auch wenn die Steuerung im Modul gerade nicht freigegeben ist. `status` meldet immer nur.
@@ -403,9 +450,9 @@ Umgesetzt in connect2KNX Device (ab Build 149):
 
 - **Datentyp-Vorschlag aus der Rolle** – für neue Zeilen und für Zeilen, die noch keinen Datentyp und keine Gruppenadresse haben. Ohne Rolle, bei unbekannter Rolle oder wenn der Datentyp der Rolle nicht zum Typ der Variable passt, gilt wie bisher der Vorschlag aus der Darstellung.
 - **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
-- **Werteliste im Zahnrad:** Bei `status`, `mode`, `playback` und `climate_mode` mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
+- **Werteliste im Zahnrad:** Bei jeder Rolle mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
 - **Übersetzen (ab Build 214):** `modes` und `bus` merkt sich das Device je Zeile, sobald das Formular geöffnet und übernommen wird. Im laufenden Betrieb wird das Modul nicht gefragt.
-- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür die Rollen aus [Zuerst die Geräteart](#zuerst-die-geräteart), bei Wallboxen und Klimaanlagen ab Build 258. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten.
+- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür die Rollen aus [Zuerst die Geräteart](#zuerst-die-geräteart), bei Wallboxen und Klimaanlagen ab Build 258, beim Musik-Player erweitert ab Build 260. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten.
 - **Spalte „wofür“ (ab Build 243):** sagt bei jeder Variable mit Rolle, was man am Bus damit macht, z. B. „Taster Stopp“ oder „Anzeige“.
 - **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ – dazu das Symbol klein ganz vorn in der ersten Zeile des Formulars.
 - **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
@@ -437,8 +484,8 @@ Damit lässt sich jedes Modul prüfen, ein neues genauso wie eines, das die Schn
 2. Hat jede Variable die Rolle aus der ersten passenden Zeile unter [Welche Rolle nehme ich?](#welche-rolle-nehme-ich)?
 3. Ist nirgends ein KNX-Datentyp angegeben? Das frühere Feld `dpt` entfällt.
 4. Bleibt die Rolle gleich, wenn man die Steuerung im Modul freigibt oder sperrt?
-5. Haben `mode`, `status` und `climate_mode` ihre `values`, und `climate_mode` auch `modes`?
-6. Liegen alle Zahlen bei `mode` und `status` zwischen 0 und 255, oder steht eine Ersatzzahl in `bus`?
+5. Haben `mode`, `status` und `climate_mode` ihre `values`, ebenso die Rollen der Geräteart, in deren Tabelle `values` steht, und `climate_mode` und `playback` auch `modes`?
+6. Liegen alle Zahlen bei Auswahlen und Zuständen mit `values` zwischen 0 und 255, oder steht eine Ersatzzahl in `bus`?
 7. Haben alle Dauern und Betriebszeiten ein `unit` in der richtigen Schreibweise, und sind fortlaufende Betriebszeiten ein `counter`?
 8. Haben Prozentwerte über 100 ein `max`?
 9. Passt bei Antrieben die Zählweise: `position` nur bei 0 % = offen, `opening` nur bei 0 % = zu, `up_down` nur bei EIN = AB / schließen?
@@ -453,7 +500,7 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 |---|---|---|---|
 | Easee Wallbox | Wallbox | Version 1, Wallbox-Rollen ab Build 36 | `charging_allowed`, `charge_power_set`, `phase_select`, `vehicle_connected`, `charging`, `charge_power`, `session_energy`, `total_energy`, `charge_status`, `active_phases`, `cable_locked`, dazu `switch`, `power`, `current`, `voltage`, `status`, `state`, `number` – Wertelisten bei Status, Phasenwahl, Strombegrenzung und Phasenmodus |
 | Easee Equalizer | Stromzähler | Version 1 | `power`, `energy` |
-| Alfen Wallbox | Wallbox | Version 1 | `switch`, `power`, `current`, `voltage`, `energy`, `temperature`, `mode`, `status`, `state`, `number`, `text` – Wertelisten bei Status, Phasenwahl und Phasen |
+| Alfen Wallbox | Wallbox | Version 1, Wallbox-Rollen ab Build 8 | `charging_allowed`, `charge_power_set`, `charge_current_set`, `phase_select`, `vehicle_connected`, `charging`, `charge_power`, `session_energy`, `total_energy`, `charge_status`, `active_phases`, dazu `current`, `voltage`, `energy`, `temperature`, `duration`, `state`, `text` – Wertelisten bei Status, Phasenwahl und Phasen |
 | EMS-ESP Gateway | Heizungs-Gateway | Version 1, ab Build 27 | `state`, `text`, `counter` |
 | EMS-ESP (Bereiche) | Wärmepumpe, Heizkessel, Heizkreis, Warmwasser, Solaranlage … | Version 1, ab Build 26, `duration` ab Build 27 | `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `level`, `counter`, `duration`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsarten und Zuständen |
 | Samsung Klima | Klimaanlage | Version 1, ab Build 4, `duration` ab Build 6 | `climate_mode`, `switch`, `mode`, `duration`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsart, Auswahlen und Zuständen |
@@ -489,6 +536,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 29.12.2026 | 1 | Klarstellungen nach der Prüfung eines Moduls für Fenster und Rollläden: wann `unit` nötig ist, `values` nur zum Teil bekannt, gleicher Wert bei `up_down`, `stop` vom Modul geschrieben, abgeschaltete Funktionen, stillgelegte Variablen. Keine Änderung an der Schnittstelle. |
 | 30.12.2026 | 1 | connect2KNX Build 243: „Schnell einrichten“ für Antriebe und Musik-Player und die Spalte „wofür“, beides aus den vorhandenen Rollen. Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 | 31.12.2026 | 1 | Eigene Rollen für Wallboxen und Klimaanlagen und die gemeinsame Rolle `fault`, ab Build 258. Neuer Abschnitt „Zuerst die Geräteart“ mit einer Tabelle je Geräteart. Kein vorhandenes Modul muss etwas anpassen. Wallboxen und Klimaanlagen erscheinen unter „Schnell einrichten“ aber erst mit den neuen Rollen. Datentypen und Gruppenadressen beim Nutzer bleiben dabei, wie sie sind. |
+| 31.12.2026 | 1 | Musik-Player: neue Rollen `mute`, `favorite` und `source`, Feld `modes` auch bei `playback` (welche Zahl ist Play), ab Build 260. Klargestellt: `values` bei den Rollen einer Geräteart, Bedeutung von `active_phases`. Kein vorhandenes Modul muss etwas anpassen. Musik-Player zeigen die einzelnen Tasten, Stumm, Favorit und Quelle erst mit den neuen Angaben. |
 
 ## Ohne Schnittstelle
 
