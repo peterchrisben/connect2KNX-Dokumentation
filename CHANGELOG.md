@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 258 (31.12.2026)
+
+#### Neu (connect2KNX Device)
+- **„Schnell einrichten“ für Wallboxen und Klimaanlagen.** Wallbox: Laden erlaubt, Soll-Ladeleistung, Soll-Ladestrom, Lademodus, Phasenwahl, Ladelimit. Klimaanlage: Ein/Aus, Betriebsart, Solltemperatur, Lüfterstufe, Lamellen, Sonderbetrieb. Jeweils zum Steuern und als Rückmeldung.
+- **„Zur Anzeige“:** darunter stehen die Werte, die das Gerät nur meldet, z. B. Fahrzeug verbunden, Aktuelle Ladeleistung, Zählerstand oder Raumtemperatur.
+- Gezeigt wird nur, was das Gerät hat. Dafür muss sein Modul die neuen Rollen nennen. Bis dahin ändert sich nichts.
+
+#### Geändert (connect2KNX Device)
+- Beim Musik-Player heißt „Fürs Display“ jetzt „Zur Anzeige“.
+- Die Hilfe in „Schnell einrichten“ erklärt nur noch, was es bei diesem Gerät gibt.
+
 ### Build 257 (31.12.2026)
 
 #### Entfernt (connect2KNX Device)

@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 257)
+Aktuelle Version: 1.5 (Build 258)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1183,7 +1183,7 @@ Für Geräte ohne Schnittstelle ändert sich sonst nichts. Wer selbst Module sch
 
 ### Device · Schnell einrichten
 
-Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittstelle](SCHNITTSTELLE.md) hat. Dort stehen **Funktionen statt Variablen**: Man trägt nur die Gruppenadressen ein, connect2KNX setzt sie bei der richtigen Variable ein und macht die Zeile aktiv. Zurzeit gibt es ihn für Antriebe und Musik-Player:
+Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittstelle](SCHNITTSTELLE.md) hat. Dort stehen **Funktionen statt Variablen**: Man trägt nur die Gruppenadressen ein, connect2KNX setzt sie bei der richtigen Variable ein und macht die Zeile aktiv. Zurzeit gibt es ihn für Antriebe, Musik-Player, Wallboxen und Klimaanlagen:
 
 | Gerät | Funktion | Datentyp |
 |---|---|---|
@@ -1192,9 +1192,29 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 | | Position anfahren, Rückmeldung Position | 5.001 |
 | Musik-Player | lauter/leiser (lang drücken) | 3.007 |
 | | Play/Pause/Stopp | 5.010 |
-| | Titel, Interpret | 16.001 |
+| | Zur Anzeige: Titel, Interpret | 16.001 |
 | | Lautstärke setzen, Rückmeldung Lautstärke | 5.001 |
+| Wallbox | Laden erlaubt | 1.001 |
+| | Soll-Ladeleistung, Soll-Ladestrom | 9.024 (kW), 14.056 (W), 14.019 (A) |
+| | Lademodus, Phasenwahl | 5.010 |
+| | Ladelimit | 5.001 |
+| | Zur Anzeige: Fahrzeug verbunden, Lädt gerade, Kabel verriegelt | 1.002 |
+| | Zur Anzeige: Aktuelle Ladeleistung | 9.024 (kW), 14.056 (W) |
+| | Zur Anzeige: Energie Ladevorgang, Zählerstand | 13.013 (kWh) |
+| | Zur Anzeige: Zustand, Aktive Phasen | 5.010 |
+| | Zur Anzeige: Ladestand Fahrzeug | 5.001 |
+| | Zur Anzeige: Störung | 1.005 |
+| Klimaanlage | Ein/Aus, Eco, Turbo, Leise | 1.001 |
+| | Betriebsart | 20.105 |
+| | Solltemperatur | 9.001 |
+| | Lüfterstufe, Lamellen, Sonderbetrieb | 5.010 |
+| | Zur Anzeige: Raumtemperatur, Außentemperatur | 9.001 |
+| | Zur Anzeige: Betriebszustand | 5.010 |
+| | Zur Anzeige: Fenster offen | 1.002 |
+| | Zur Anzeige: Störung | 1.005 |
 
+- Was sich steuern lässt, hat bei Wallbox und Klimaanlage immer zwei Adressen: eine zum Steuern und eine für die Rückmeldung.
+- Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt. Bis dahin geht alles wie bisher über die Liste.
 - Gezeigt wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
 - Es sind dieselben Adressen wie in der Liste darunter. Ändern lassen sie sich oben oder im Zahnrad. Gespeichert wird mit *Änderungen übernehmen*.
 - Solange nichts eingetragen ist, ist der Bereich aufgeklappt, danach zugeklappt. Die Überschrift zählt mit, z. B. „2 von 4 Adressen eingetragen“.
