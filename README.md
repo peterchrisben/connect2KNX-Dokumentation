@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 256)
+Aktuelle Version: 1.5 (Build 257)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1214,11 +1214,11 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 - **Leseanfragen:** Haken an = das Device beantwortet Leseanfragen zu dieser Zeile. Dieselbe Einstellung steht im Zahnrad. Bei „KNX → Symcon“ hat sie keine Wirkung, dort besitzt das KNX-Gerät den Wert. Nur direkt am Gateway.
 - **Archiv:** siehe unten bei den archivierten Variablen. Nur direkt am Gateway.
 
-Die Spalte **„Archiv“** (direkt am Gateway) zeigt, ob bei einer Group Address dieser Zeile die Variable „Wert“ archiviert wird: „Wert“, „Status“ oder „beide“, bei Meldungen aus Abschnitt 4 „EIN/AUS“; leer heißt kein Archiv. Sie ist nur eine Anzeige – ein- und ausgeschaltet wird die Archivierung wie immer in Symcon an der Variable, connect2KNX tut das nie selbst. Sie zeigt vorab, bei welchen Zeilen sich der Haken „Aktiv“ nicht einfach entfernen lässt (siehe unten).
+Die Spalte **„Archiv“** (direkt am Gateway) zeigt, ob bei einer Group Address dieser Zeile die Variable „Wert“ archiviert wird: „Wert“, „Status“ oder „beide“; leer heißt kein Archiv. Sie ist nur eine Anzeige – ein- und ausgeschaltet wird die Archivierung wie immer in Symcon an der Variable, connect2KNX tut das nie selbst. Sie zeigt vorab, bei welchen Zeilen sich der Haken „Aktiv“ nicht einfach entfernen lässt (siehe unten).
 
 **Reihenfolge der Liste:** wie beim Gerät – nach der Position, die das Gerät seinen Variablen gegeben hat (bei einem Gerät aus Links: die der Links), bei gleicher Position nach Namen. Hat das Gerät keine Positionen vergeben, alphabetisch.
 
-**Group Addresses unter dem Device** (direkt am Gateway): Zu jeder Zeile mit Haken **„Aktiv“** legt das Device beim Übernehmen je Adresse aus Abschnitt 1 und 4 eine kleine Instanz **connect2KNX Group Address** unter sich an – mit der Variable „Wert“, die zeigt, was auf dieser Adresse auf dem Bus ist, und mit Richtung und Adresse in der Spalte „Info“ des Objektbaums (siehe [connect2KNX Group Address](#connect2knx-group-address)). Die Regel ist einfach: **„Aktiv“ an = die Zeile wird benutzt, und ihre Group Address ist da. „Aktiv“ aus = die Group Address ist weg** (wirksam mit „Änderungen übernehmen“); die Zeile bleibt mit ihren Einstellungen in der Liste, und beim erneuten Setzen wird die Group Address neu angelegt. (Bis Build 166 gab es dafür einen eigenen Haken „Anzeigen“. Wer ihn abgehakt hatte, bekommt die Group Addresses seiner aktiven Zeilen mit dem Update.)
+**Group Addresses unter dem Device** (direkt am Gateway): Zu jeder Zeile mit Haken **„Aktiv“** legt das Device beim Übernehmen je Adresse aus Abschnitt 1 eine kleine Instanz **connect2KNX Group Address** unter sich an – mit der Variable „Wert“, die zeigt, was auf dieser Adresse auf dem Bus ist, und mit Richtung und Adresse in der Spalte „Info“ des Objektbaums (siehe [connect2KNX Group Address](#connect2knx-group-address)). Die Regel ist einfach: **„Aktiv“ an = die Zeile wird benutzt, und ihre Group Address ist da. „Aktiv“ aus = die Group Address ist weg** (wirksam mit „Änderungen übernehmen“); die Zeile bleibt mit ihren Einstellungen in der Liste, und beim erneuten Setzen wird die Group Address neu angelegt. (Bis Build 166 gab es dafür einen eigenen Haken „Anzeigen“. Wer ihn abgehakt hatte, bekommt die Group Addresses seiner aktiven Zeilen mit dem Update.)
 
 **Reihenfolge im Objektbaum:** Beim Anlegen bekommt die Instanz die Position ihrer Gerätevariable (bei einem Gerät aus Links: die des Links) – die Group Addresses stehen dann wie die Variablen beim Gerät. Hat das Gerät keine Positionen vergeben, gilt die Reihenfolge der Liste. Danach gehört die Position dir; schon angelegte Instanzen werden nicht umsortiert (Haken „Aktiv“ raus, übernehmen, wieder rein legt sie neu an).
 
@@ -1242,24 +1242,23 @@ Die Spalte **„Archiv“** (direkt am Gateway) zeigt, ob bei einer Group Addres
 
 Im Bereich **„Gerät: übernehmen, testen“** (direkt am Gateway) – es gilt der übernommene Stand. Gibt es für einen Knopf nichts zu tun, ist er ausgegraut, und der Satz darunter sagt warum:
 
-- **„Werte senden“** schickt den aktuellen Wert jeder aktiven Zeile auf jede Adresse, auf die das Gerät sendet: Status-Adresse, Symcon → KNX, ⇄ und die Meldungen aus Abschnitt 4. „Als 0 senden unter“ gilt, die Mindeständerung nicht. Ein Fenster zeigt je Adresse den gesendeten Wert und „auf dem Bus“, sobald das Gateway das Telegramm zurückgemeldet hat (grün); fehlt die Rückmeldung nach 2 Sekunden: „vom Gateway nicht bestätigt“ (rot).
+- **„Werte senden“** schickt den aktuellen Wert jeder aktiven Zeile auf jede Adresse, auf die das Gerät sendet: Status-Adresse, Symcon → KNX und ⇄. „Als 0 senden unter“ gilt, die Mindeständerung nicht. Ein Fenster zeigt je Adresse den gesendeten Wert und „auf dem Bus“, sobald das Gateway das Telegramm zurückgemeldet hat (grün); fehlt die Rückmeldung nach 2 Sekunden: „vom Gateway nicht bestätigt“ (rot).
 - **„Werte vom Bus lesen“** braucht eine Zeile, deren Wert ein KNX-Gerät hat: Richtung **„KNX → Symcon“** (Zahnrad, Abschnitt 1), eine Variable mit Aktion und als Wert-Adresse eine Gruppenadresse, auf der ein KNX-Gerät antwortet – z. B. die Status-Adresse eines KNX-Aktors oder ein KNX-Fühler. Achtung: Die Antwort setzt die Variable wirklich (eine Steckdose schaltet). Der Knopf stellt eine Leseanfrage auf jede Adresse, die nur vom Bus kommt (KNX → Symcon). Die Antwort setzt das Gerät. Das Fenster trägt die Antworten ein, sobald sie kommen („an – nach 0,2 s“), und wartet 3 Sekunden (Fortschrittsbalken). Keine Antwort: „keine Antwort – L-Flag in der ETS prüfen“; antworten mehrere: „mehrere Antworten – nur ein L-Flag je Gruppenadresse“.
 - **Nicht getestet** werden – nach den KNX-Regeln – die Befehlsadresse neben einer Status-Adresse (das ist der Eingang des Geräts: mit dem Taster oder der schaltbaren Group Address testen; im Fenster grau mit diesem Hinweis) sowie Dimmen relativ (3.007) und feste Werte – das sind Befehle, sie würden echte Aktionen auslösen.
 
 #### Von anderem connect2KNX Device übernehmen
 
-Für ein zweites gleichartiges Gerät (zweiter Player, zweite Wallbox): **„Von anderem connect2KNX Device übernehmen“** übernimmt je Variable Richtung, Datentypen, Dimm- und Senden-Einstellungen und was in Abschnitt 4 EIN bedeutet. Zugeordnet wird über den Ident der Variablen; Gruppenadressen werden **nicht** übernommen.
+Für ein zweites gleichartiges Gerät (zweiter Player, zweite Wallbox): **„Von anderem connect2KNX Device übernehmen“** übernimmt je Variable Richtung, Datentypen, Dimm- und Senden-Einstellungen. Zugeordnet wird über den Ident der Variablen; Gruppenadressen werden **nicht** übernommen.
 
 ### Das Zahnrad einer Zeile
 
-Er zeigt alles, was zur Variable passt – in bis zu vier Abschnitten. **Ganz oben in jedem Abschnitt steht sein Datentyp**, direkt darunter der Satz, was eine Änderung bewirkt; danach die Adressen:
+Er zeigt alles, was zur Variable passt – in drei Abschnitten. **Ganz oben in jedem Abschnitt steht sein Datentyp**, direkt darunter der Satz, was eine Änderung bewirkt; danach die Adressen:
 
 | Abschnitt | Was passiert | Am Taster | Gibt es bei |
 |---|---|---|---|
 | **1 · Wert** | KNX setzt die Variable auf einen Wert, und der aktuelle Wert geht auf den Bus (Display, Visualisierung). Optional mit eigener Status-Adresse; Richtung KNX ↔ Symcon, nur Symcon → KNX oder nur KNX → Symcon | Wert-Objekt (z. B. 5.001) | jeder Variable; nur lesbare Variablen senden nur |
 | **2 · Dimmen per Taster** | Wie Licht dimmen: lang drücken = mehr bzw. weniger, loslassen = Stopp. „Schritt je Wiederholung“ und „Wiederholen alle“ bestimmen zusammen das Tempo, eine Zeile darunter rechnet es aus („Ergibt 5 % je Sekunde – von 5 auf 100 % in 19 s“); dazu Unter- und Obergrenze. Vorgabe: 1 alle 0,2 s – für Lautstärke gleichmäßig und gut zu treffen, für Helligkeit darf der Schritt größer sein (z. B. 2) | „Dimmen relativ“ (3.007) | Zahlen mit Aktion, z. B. Lautstärke |
 | **3 · Feste Werte per Taster** | Je Wert eine Gruppenadresse, ein Tastendruck mit EIN setzt diesen Wert (z. B. Wiedergabe, Pause, Weiter) | „Schalten“ (1.001) | Auswahl-Variablen und EIN/AUS mit Aktion. Ein Wert mit Adresse bleibt sichtbar, auch wenn das Gerät ihn gerade nicht anbietet |
-| **4 · Als EIN/AUS melden** | Aus einer Zahl werden eine oder mehrere EIN/AUS-Meldungen, je Gruppenadresse eine: EIN bei bestimmten Zuständen (Fenstergriff offen) oder ab einer Schwelle (Trockner über 10 W). Nur vom Gerät auf den Bus | – (für Aktoren, Anzeigen, Logik) | allen Zahlen, auch nur lesbaren |
 
 Abschnitte, die es bei der Variable nicht gibt, sind weggelassen, die Nummern bleiben gleich. Warum einer fehlt, steht in der Hilfe von Abschnitt 1. Am Ende jedes Abschnitts steht zugeklappt **Hilfe zu diesem Abschnitt**, der Knopf darin öffnet die passende Stelle hier.
 
@@ -1312,34 +1311,6 @@ Gibt es bei einer Auswahl (z. B. Wiedergabe, Pause) und bei EIN/AUS, wenn sich d
 - **1.001 – Schalten, nur EIN zählt:** üblicher Taster. Am Taster das Objekt „Schalten“ mit der Adresse verbinden.
 - **1.017 – Auslöser, jedes Telegramm:** für Auslöser-Objekte.
 
-<a id="device-melden"></a>
-
-### Device 4 · Als EIN/AUS melden
-
-Gibt es bei allen Zahlen, auch wenn sie nur lesbar sind. Aus einer Variable werden bis zu 8 Meldungen mit 1 Bit (DPT 1.001), jede auf ihrer eigenen Gruppenadresse. Es geht nur vom Gerät auf den Bus. Abschnitt 1 ist davon unabhängig: Der Wert selbst kann zusätzlich als Zahl auf den Bus gehen.
-
-**Zustände:** Je Gruppenadresse wird bei **EIN bei** angeschaltet, bei welchen Zuständen EIN (1) rausgeht. Bei allen anderen geht AUS (0) raus. Beispiel: Ein Fenstergriff meldet eine Zahl, ein Jalousieaktor erwartet dafür zwei Kontakte.
-
-| Fenstergriff | Adresse 1, EIN bei „offen“ | Adresse 2, EIN bei „gekippt“ und „offen“ |
-|---|---|---|
-| 0 · geschlossen | 0 | 0 |
-| 1 · gekippt | 0 | 1 |
-| 2 · offen | 1 | 1 |
-
-Dieselbe Tabelle steht im Zahnrad unter **Das geht auf den Bus**, sobald eine Adresse eingetragen ist, und folgt den Schaltern sofort. Wechselt der Zustand, wird nur auf den Adressen gesendet, bei denen sich etwas ändert, in der Reihenfolge der Adressen.
-
-**Messwerte** (Zahlen mit Einheit) haben dieselben Felder wie die Schwellwerte der [Weather Station](#connect2knx-weather-station):
-
-- **EIN ab** und **AUS bis:** Dazwischen bleibt es, wie es ist. So schaltet ein schwankender Wert nicht hin und her.
-- **EIN nach** und **AUS nach:** So lange muss der Wert durchgehend erreicht sein, 0 heißt sofort. Beispiel Trockner: EIN ab 10 W, AUS bis 5 W, AUS nach 120 s. Kurze Pausen zählen dann nicht als fertig. Der erste Wert nach einem Neustart von Symcon gilt sofort.
-- **Bei EIN senden:** Mit *0* ist die Meldung umgedreht.
-
-**Zahlen ohne Namen und ohne Einheit:** connect2KNX kann nicht erkennen, was sie bedeuten. Dann steht oben **Diese Zahl ist** mit *ein Zustand* oder *ein Messwert*. Zustände werden als Zahlen eingetragen, mehrere mit Komma („1, 2“). Namen kommen aus der Darstellung oder dem Profil der Variable oder über die connect2KNX-Schnittstelle.
-
-**Name der Group Address:** Zu jeder Adresse legt das Device eine [Group Address](#connect2knx-group-address) an, nur zur Anzeige. Der Name im Feld ist ihr Name im Objektbaum, egal wo er geändert wird. Gibt es sie schon, gilt ein neuer Name sofort mit „OK“. Leer heißt sie wie die Variable, mit Nummer („Zustand 1“). *Name der Gruppenadresse übernehmen* holt den Namen aus dem Adressbuch.
-
-**Wann gesendet wird:** sobald sich EIN oder AUS auf einer Adresse ändert, auch wenn „Bei Änderung senden“ aus ist, denn das gilt für Abschnitt 1. „Zyklisch senden“, „Nach einem Neustart von Symcon“ und „Leseanfragen beantworten“ aus *Erweitert: Senden* gelten auch hier. Bei der Richtung „KNX → Symcon“ gibt es diese Felder nicht: Dann werden Leseanfragen beantwortet, zyklisch und nach einem Neustart geht nichts raus. Neue Adressen werden beim Übernehmen nicht von selbst gesendet, das macht **Werte senden**. Bedeutet eine Meldung durch eine Änderung im Zahnrad etwas anderes, geht der richtige Stand gleich beim Übernehmen raus.
-
 <a id="device-senden"></a>
 
 ### Device · Erweitert: Senden
@@ -1356,9 +1327,9 @@ Keine – connect2KNX Device arbeitet nur über seine Liste.
 
 ## connect2KNX Group Address
 
-Wird **nur vom connect2KNX Device angelegt** (für jede aktive Zeile in dessen Liste) – je Gruppenadresse aus Abschnitt 1 und 4 eine, unter dem Device. Unter „Instanz hinzufügen“ steht sie zwar mit in der Liste, von Hand angelegt hat sie aber keine Funktion und sagt das („Noch nicht fertig eingerichtet“). (Bis Build 108 hieß sie „connect2KNX Device Address“ – vorhandene Instanzen laufen unverändert weiter.)
+Wird **nur vom connect2KNX Device angelegt** (für jede aktive Zeile in dessen Liste) – je Gruppenadresse aus Abschnitt 1 eine, unter dem Device. Unter „Instanz hinzufügen“ steht sie zwar mit in der Liste, von Hand angelegt hat sie aber keine Funktion und sagt das („Noch nicht fertig eingerichtet“). (Bis Build 108 hieß sie „connect2KNX Device Address“ – vorhandene Instanzen laufen unverändert weiter.)
 
-- **Name** beim Anlegen: wie die Variable am Gerät, ohne Pfeil und ohne Adresse – z. B. „XBOX Series X - Status“; die Status-Adresse heißt „XBOX Series X - Status (Status-GA)“, eine Meldung aus Abschnitt 4 wie dort eingetragen. Die Adresse steht in der Spalte „Info“ und bleibt dort aktuell. (Bis Build 135 stand die Adresse mit im Namen, bis Build 110 hieß es „(Rückmeldung)“ – bestehende Namen bleiben, umbenennen von Hand.) Danach gehören Name und Position dir; umbenennen ist kein Problem.
+- **Name** beim Anlegen: wie die Variable am Gerät, ohne Pfeil und ohne Adresse – z. B. „XBOX Series X - Status“; die Status-Adresse heißt „XBOX Series X - Status (Status-GA)“. Die Adresse steht in der Spalte „Info“ und bleibt dort aktuell. (Bis Build 135 stand die Adresse mit im Namen, bis Build 110 hieß es „(Rückmeldung)“ – bestehende Namen bleiben, umbenennen von Hand.) Danach gehören Name und Position dir; umbenennen ist kein Problem.
 - **Info** im Objektbaum: Pfeil und Adresse, immer aktuell – ändert sich die Adresse im Device, zieht die Info mit, der Name nicht. Die Adresse steht fürs Gerät:
   - **→ 15/3/104** vom Bus zum Gerät (Befehle, bzw. bei KNX → Symcon der Wert vom Bus).
   - **← 15/3/204** vom Gerät auf den Bus (Status bzw. bei Symcon → KNX der gesendete Wert).

@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 257 (31.12.2026)
+
+#### Entfernt (connect2KNX Device)
+- Abschnitt 4 „Als EIN/AUS melden“ aus Build 256 gibt es im Device nicht mehr. Ein Device verbindet Werte mit dem Bus, wie sie sind. Aus einer Zahl mehrere Meldungen zu machen, gehört in ein eigenes Modul. Wer den Abschnitt schon ausprobiert hat: Die Adressen daraus und ihre Group Addresses verschwinden beim nächsten Übernehmen, archivierte bleiben stehen.
+
 ### Build 256 (31.12.2026)
 
 #### Neu (connect2KNX Device)
