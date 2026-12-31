@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 256 (31.12.2026)
+
+#### Neu (connect2KNX Device)
+- **Als EIN/AUS melden:** neuer Abschnitt 4 im Zahnrad, bei allen Zahlen, auch nur lesbaren. Eine Variable meldet auf bis zu 8 Gruppenadressen EIN oder AUS. Beispiel: Ein Fenstergriff mit drei Zuständen wird zu zwei Kontakten für einen Jalousieaktor (geschlossen 0/0, gekippt 0/1, offen 1/1).
+- **Zustände** werden je Adresse mit Schaltern gewählt. Die Tabelle „Das geht auf den Bus“ zeigt sofort, was bei welchem Zustand rausgeht.
+- **Messwerte** haben „EIN ab“, „AUS bis“, „EIN nach“, „AUS nach“ und „Bei EIN senden“ wie die Schwellwerte der Weather Station. Beispiel: Trockner läuft, solange er mehr als 10 W braucht.
+- **Name der Group Address:** für jede dieser Adressen im Zahnrad einstellbar, mit „Name der Gruppenadresse übernehmen“.
+
+#### Geändert (connect2KNX Group Address, Variable)
+- Bei EIN/AUS steht in der Visualisierung jetzt „Ein“ und „Aus“ statt „An“ und „Aus“, wie überall sonst.
+
 ### Build 255 (30.12.2026)
 
 #### Neu (connect2KNX Presence)
