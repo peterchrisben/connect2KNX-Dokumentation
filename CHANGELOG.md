@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 264 (01.01.2027)
+
+#### Geändert (connect2KNX Address Book, Device)
+- Standards für „Schnell einrichten“: Überall steht jetzt auch die Uhrzeit, zu der gespeichert wurde.
+
 ### Build 263 (01.01.2027)
 
 #### Neu (connect2KNX Device)

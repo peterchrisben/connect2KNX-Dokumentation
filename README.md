@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 263)
+Aktuelle Version: 1.5 (Build 264)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1591,7 +1591,7 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 
 <a id="adressbuch-standards"></a>
 
-**Standards für „Schnell einrichten“ (ab Build 262):** Hier liegen die Vorlagen, die im connect2KNX Device mit *Als Standard speichern* entstehen, siehe [Auswahl und Standard](#device-auswahl). Die Liste nennt Modul, Geräteart, die ausgewählten Variablen und wann gespeichert wurde. *Standard löschen* entfernt die markierte Zeile, an vorhandenen Devices ändert das nichts.
+**Standards für „Schnell einrichten“ (ab Build 262):** Hier liegen die Vorlagen, die im connect2KNX Device mit *Als Standard speichern* entstehen, siehe [Auswahl und Standard](#device-auswahl). Die Liste nennt Modul, Geräteart, die ausgewählten Variablen und wann gespeichert wurde, mit Uhrzeit. *Standard löschen* entfernt die markierte Zeile, an vorhandenen Devices ändert das nichts.
 
 <a id="adressbuch-export"></a>
 
