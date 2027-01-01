@@ -2,6 +2,21 @@
 
 ## Version 1.5
 
+### Build 267 (01.01.2027)
+
+#### Neu (connect2KNX Address Book)
+- **Instanzen finden:** Ein eigener Bereich listet alle Instanzen von connect2KNX auf, mit Art, Ort im Objektbaum, Gruppenadressen und ID. Per Schalter kommen die KNX-Instanzen von Symcon dazu. Suche nach Name, Ort, Adresse oder ID, Öffnen per Knopf.
+
+#### Neu (alle Module mit Adressfeldern)
+- **„Ins Adressbuch …“ direkt am Feld:** Fehlt eine eingetragene Adresse im Adressbuch, lässt sie sich dort mit einem Klick anlegen. Name und Datentyp sind schon ausgefüllt, eine Beschreibung ist optional.
+- „Auswählen“ beginnt mit der Adresse aus dem Feld, wenn sie im Adressbuch fehlt.
+
+#### Geändert (alle Module mit Adressfeldern)
+- Der Namensvorschlag für neue Adressen ist überall derselbe, am Feld wie unter „Fehlende Adressen“, und folgt der Vorgabe im Adressbuch.
+
+#### Geändert (connect2KNX Clock)
+- „Zeit anfordern“ steht jetzt auch im Adressbuch mit 1.017, wie am Feld. Bisher stand dort 1.001.
+
 ### Build 266 (01.01.2027)
 
 #### Behoben (connect2KNX Group Address)
