@@ -2,6 +2,15 @@
 
 ## Version 1.5
 
+### Build 271 (01.01.2027)
+
+#### Behoben (connect2KNX Device)
+- **Formular öffnet wieder schneller:** Seit „Auswahl und Standard“ (Build 262) las es die Variablen des Geräts für jede Zeile mehrfach neu ein und hielt viele unsichtbare Felder bereit. Jetzt einmal je Formular, und nur so viele Felder wie nötig. Auf dem Bus ändert sich nichts.
+- **Weniger Arbeit im Betrieb:** Auch bei jeder Wertänderung wurden die Variablen des Geräts für jede verbundene Zeile neu gelesen. Jetzt nur einmal.
+
+#### Behoben (connect2KNX Address Book, Fenster „Gruppenadresse wählen“)
+- Nach einer neuen Suche ist keine Zeile mehr markiert. Bisher blieb eine Zeile grau, und ein Klick auf sie bewirkte nichts.
+
 ### Build 270 (01.01.2027)
 
 #### Behoben (alle Module mit „Name dieser Instanz“)
