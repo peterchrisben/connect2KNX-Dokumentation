@@ -2,6 +2,16 @@
 
 ## Version 1.5
 
+### Build 261 (01.01.2027)
+
+#### Neu (connect2KNX Device)
+- **„Schnell einrichten“ bei Antrieben:** dazu kommen Lamellen, Beschattung und Automatik mit Rückmeldung und unter „Zur Anzeige“ „Fährt gerade“, „Geschlossen“ und „Störung“.
+- Lamellen gibt es in beiden Zählweisen. Zählt das Modul 0 % = zu, dreht connect2KNX den Wert auf dem Bus um, wie bei der Position.
+- Gezeigt wird nur, was der Antrieb hat und sein Modul nennt. AUF/AB, Stopp und Position bleiben, wie sie sind.
+
+#### Dokumentation
+- SCHNITTSTELLE.md: Tabelle für Antriebe, Klarstellungen zu „nichts gewählt“ und zur Wiedergabe.
+
 ### Build 260 (31.12.2026)
 
 #### Neu (connect2KNX Device)

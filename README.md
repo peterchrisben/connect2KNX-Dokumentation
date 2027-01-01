@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 260)
+Aktuelle Version: 1.5 (Build 261)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1190,6 +1190,10 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 | Markise, Rollladen, Fenster | AUF/AB (lang drücken) | 1.008 |
 | | Stopp (kurz drücken) | 1.007 |
 | | Position anfahren, Rückmeldung Position | 5.001 |
+| | Lamellen stellen, Rückmeldung Lamellen | 5.001 |
+| | Beschattung, Automatik | 1.001 |
+| | Zur Anzeige: Fährt gerade, Geschlossen | 1.002 |
+| | Zur Anzeige: Störung | 1.005 |
 | Musik-Player | Lautstärke: wie Licht dimmen (lang drücken) | 3.007 |
 | | Lautstärke: in % setzen | 5.001 |
 | | Wiedergabe je Taste: Play, Pause, Stopp, nächster und voriger Titel | 1.001 |
@@ -1219,7 +1223,7 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 - Was sich steuern lässt, hat bei Player, Wallbox und Klimaanlage immer auch eine Adresse für die Rückmeldung.
 - **Lautstärke wie Licht dimmen:** Ein normaler Dimm-Taster reicht. Lang drücken macht lauter oder leiser, loslassen stoppt.
 - **Wiedergabe:** entweder je Taste eine Adresse oder alle Befehle auf einer. Bei der einen Adresse entscheidet die Zahl, was passiert, z. B. für ein Display. Welche Zahl was bedeutet, steht im Zahnrad. Die einzelnen Tasten sind dieselben wie unter [Feste Werte per Taster](#device-feste-werte) und erscheinen hier, sobald das Modul nennt, welche Zahl „Play“ ist.
-- Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt, ebenso Stumm, Favorit und Quelle beim Player. Bis dahin geht alles wie bisher über die Liste.
+- Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt, ebenso Stumm, Favorit und Quelle beim Player und Lamellen, Beschattung, Automatik, „Fährt gerade“ und „Geschlossen“ beim Antrieb. Bis dahin geht alles wie bisher über die Liste.
 - Gezeigt wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
 - Es sind dieselben Adressen wie in der Liste darunter. Ändern lassen sie sich oben oder im Zahnrad. Gespeichert wird mit *Änderungen übernehmen*.
 - Solange nichts eingetragen ist, ist der Bereich aufgeklappt, danach zugeklappt. Die Überschrift zählt mit, z. B. „2 von 4 Adressen eingetragen“.

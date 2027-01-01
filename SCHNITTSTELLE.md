@@ -1,6 +1,6 @@
 # connect2KNX – Schnittstelle für Module
 
-*Stand 31.12.2026 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+*Stand 01.01.2027 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
 
 Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
 
@@ -225,6 +225,7 @@ Album, Sender (als Text), Zufall, Wiederholen, Klang, Gruppenlautstärke, Positi
 - Jedes Wort nur einmal.
 - Anders als bei der Klimaanlage wird hier nichts umgerechnet. Auf den Bus geht immer die Zahl des Moduls.
 - Fehlt `modes`, fehlen nur die einzelnen Tasten.
+- Bedeutet eine Zahl als Befehl etwas anderes als gemeldet, stehen in `values` beide Texte, z. B. „Zurück (Zustand: –)“. Das Wort in `modes` gilt für den Befehl.
 - Gibt es für „nächster Titel“ eine eigene Variable ohne Zustand, ist sie ein `trigger`.
 
 ### Welche Rolle nehme ich?
@@ -294,10 +295,35 @@ Album, Sender (als Text), Zufall, Wiederholen, Klang, Gruppenlautstärke, Positi
 
 ### Fenster, Rollläden und Markisen
 
+*`slat_position`, `slat_opening`, `shading`, `automatic`, `moving` und `closed` ab Build 261.* `device` ist die Art des Antriebs, z. B. „Rollladen“, „Jalousie“, „Markise“, „Dachfenster“ oder „Garagentor“. Jeder Antrieb ist eine eigene Instanz.
+
+**Steuern**
+
+| Rolle | Was ist das? | Typ | dazu angeben |
+|---|---|---|---|
+| `up_down` | Fahrbefehl: AUS = AUF, EIN = AB | Boolean | |
+| `stop` | Stopp, jeder Wert hält an | Boolean | |
+| `position` oder `opening` | Position in %, die Rolle richtet sich nach der Zählweise: `position` bei 0 % = offen, `opening` bei 0 % = zu | Zahl | |
+| `slat_position` oder `slat_opening` | Neigung der Lamellen in %: `slat_position` bei 0 % = offen, `slat_opening` bei 0 % = zu | Zahl | |
+| `shading` | Beschattung ein- und ausschalten | Boolean | |
+| `automatic` | Automatik ein- und ausschalten, wenn ein Schalter für alles gilt | Boolean | |
+
+**Zur Anzeige**
+
+| Rolle | Was ist das? | Typ | dazu angeben |
+|---|---|---|---|
+| `moving` | Fährt gerade: EIN = fährt. Oder als Zahl mit Richtung, z. B. steht, hoch, runter | Boolean oder Integer | bei Integer `values` |
+| `closed` | Geschlossen: EIN = ganz zu, z. B. beim Garagentor | Boolean | |
+| `fault` | Störung: EIN = Störung; nur ein Fehlercode als Zahl geht auch | Boolean oder Integer | |
+
+**Das sollte jeder Antrieb nennen, wenn er es hat:** `up_down`, `stop` und `position` oder `opening`.
+
+Gibt es die Automatik getrennt für hoch und runter, sind das zwei `switch`. Verzögerungen, Grund der letzten Fahrt, Wind und Regen bekommen die allgemeinen Rollen.
+
 Bei KNX zählt die Position eines Rollladens 0 % = offen und 100 % = geschlossen. Module zählen mal so, mal umgekehrt. Das Modul rechnet nichts um, es nennt nur die Rolle, die zu seiner Zählweise passt:
 
 - **`position`:** 0 % = offen. Der Wert geht unverändert auf den Bus.
-- **`opening`** (ab Build 228): 0 % = zu. connect2KNX dreht den Wert auf dem Bus um, aus 30 % Öffnung werden 70 %, damit er zum Auf/Ab-Taster passt. Der Nutzer kann im Zahnrad auf „unverändert“ umstellen. Die Rolle passt auch für einen Rollladen, der im Modul so zählt.
+- **`opening`** (ab Build 228): 0 % = zu. connect2KNX dreht den Wert auf dem Bus um, aus 30 % Öffnung werden 70 %, damit er zum Auf/Ab-Taster passt. Dasselbe gilt für `slat_position` und `slat_opening`. Der Nutzer kann im Zahnrad auf „unverändert“ umstellen. Die Rolle passt auch für einen Rollladen, der im Modul so zählt.
 - **`up_down`** (ab Build 228): Fahrbefehl als Boolean. **AUS = AUF, EIN = AB**, beim Fenster AUS = öffnen, EIN = schließen. Die Variable darf auch Fahrten melden, die woanders ausgelöst wurden. Auf den Bus geht das nur, wenn sich die Richtung ändert: Zweimal hintereinander „ab“ ergibt ein Telegramm. Das Modul darf den gleichen Wert trotzdem neu schreiben, es schadet nicht.
 - **`stop`** (ab Build 228): Stopp als Boolean. **Jeder Wert hält an**, auch AUS und auch derselbe Wert noch einmal. connect2KNX schlägt vor, dass er nur vom Bus zum Gerät geht, damit ein Halt an diesem Antrieb keine anderen anhält. Er wird nie abgefragt und beim Start nie gesendet. Schreibt das Modul die Variable selbst, z. B. wenn der Antrieb vor dem Ziel anhält, wird das übergangen. Nur wenn der Nutzer die Richtung im Zahnrad umstellt, geht es bei einer Änderung auf den Bus.
 - **Eine Variable für alles**, z. B. 0 = Auf, 1 = Stopp, 2 = Ab, ist ein `mode` mit `values`.
@@ -386,6 +412,7 @@ Ein Zustand wie „Lädt“ oder „Störung“ geht als Zahl auf den Bus. Was d
   "values": { "0": "Kein Fahrzeug", "1": "Bereit", "2": "Lädt", "3": "Störung" } }
 ```
 
+- **Ein Wert für „nichts gewählt“ gehört dazu,** z. B. 0 = „–“, wenn das Modul ihn meldet. Als Befehl darf das Modul ihn übergehen.
 - **Nicht jede Zahl muss einen Text haben.** Kennt das Modul nur einen Teil, nennt es diesen. Alle anderen Zahlen von 0 bis 255 gehen trotzdem auf den Bus, nur ohne Erklärung im Zahnrad.
 - `values` gehört zu `status`, `mode` und `climate_mode` und zu den Rollen einer Geräteart, in deren Tabelle es steht, z. B. `charge_status` oder `fan_speed`. Bei `playback` ist es freiwillig (ab Build 225), bei `duration` nur nötig, wenn das Gerät bestimmte Werte verlangt. Fehlt es, funktioniert alles, aber niemand sieht, was die Zahlen heißen.
 - connect2KNX zeigt die Liste im Zahnrad der Zeile zum Nachlesen und Abschreiben („0 = Kein Fahrzeug · 1 = Bereit …“). Sie kommt bei jedem Einlesen frisch vom Modul und stimmt deshalb auch nach einer Erweiterung.
@@ -452,7 +479,7 @@ Umgesetzt in connect2KNX Device (ab Build 149):
 - **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
 - **Werteliste im Zahnrad:** Bei jeder Rolle mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
 - **Übersetzen (ab Build 214):** `modes` und `bus` merkt sich das Device je Zeile, sobald das Formular geöffnet und übernommen wird. Im laufenden Betrieb wird das Modul nicht gefragt.
-- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür die Rollen aus [Zuerst die Geräteart](#zuerst-die-geräteart), bei Wallboxen und Klimaanlagen ab Build 258, beim Musik-Player erweitert ab Build 260. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten.
+- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür die Rollen aus [Zuerst die Geräteart](#zuerst-die-geräteart), bei Wallboxen und Klimaanlagen ab Build 258, beim Musik-Player erweitert ab Build 260, bei Antrieben ab Build 261. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten.
 - **Spalte „wofür“ (ab Build 243):** sagt bei jeder Variable mit Rolle, was man am Bus damit macht, z. B. „Taster Stopp“ oder „Anzeige“.
 - **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ – dazu das Symbol klein ganz vorn in der ersten Zeile des Formulars.
 - **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
@@ -465,7 +492,7 @@ Noch nicht ausgewertet werden `name` und `channel`, das Dimmen per Taster nach R
 ```php
 public function GetKNXDescription(): string
 {
-    $roles = ['Volume' => 'volume', 'Control' => 'playback', 'Title' => 'title', 'Artist' => 'artist', 'Mute' => 'switch'];
+    $roles = ['Volume' => 'volume', 'Control' => 'playback', 'Title' => 'title', 'Artist' => 'artist', 'Mute' => 'mute'];
     $variables = [];
     foreach ($roles as $ident => $role) {
         if (@IPS_GetObjectIDByIdent($ident, $this->InstanceID) !== false) {   // nur vorhandene Variablen
@@ -504,7 +531,7 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 | EMS-ESP Gateway | Heizungs-Gateway | Version 1, ab Build 27 | `state`, `text`, `counter` |
 | EMS-ESP (Bereiche) | Wärmepumpe, Heizkessel, Heizkreis, Warmwasser, Solaranlage … | Version 1, ab Build 26, `duration` ab Build 27 | `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `level`, `counter`, `duration`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsarten und Zuständen |
 | Samsung Klima | Klimaanlage | Version 1, ab Build 4, `duration` ab Build 6 | `climate_mode`, `switch`, `mode`, `duration`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsart, Auswahlen und Zuständen |
-| BluConnector Zone | Musik-Player | Version 1, ab Build 1, `duration` ab Build 2 | `playback`, `volume`, `switch`, `mode`, `title`, `artist`, `album`, `text`, `duration`, `state` – Wertelisten bei Wiedergabe, Preset, Eingang und Wiederholen |
+| BluConnector Zone | Musik-Player | Version 1, ab Build 1, `duration` ab Build 2, Player-Rollen ab Build 3 | `playback` mit `modes`, `volume`, `mute`, `favorite`, `source`, `switch`, `mode`, `title`, `artist`, `album`, `text`, `duration`, `state` – Wertelisten bei Wiedergabe, Preset, Eingang und Wiederholen |
 | SYMVelux Gerät | Dachfenster, Markise, Rollladen, Rollo, Raffstore, Garagentor … (Typ aus dem KLF 200) | Version 1, ab Build 13 | `opening`, `position`, `mode`, `up_down`, `stop`, `status`, `state`, `text` – Wertelisten bei Steuerung und letzter Auslösung |
 | SYMVelux Gateway | KLF 200 | Version 1, ab Build 13 | `state`, `text`, `number` |
 
@@ -537,6 +564,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 30.12.2026 | 1 | connect2KNX Build 243: „Schnell einrichten“ für Antriebe und Musik-Player und die Spalte „wofür“, beides aus den vorhandenen Rollen. Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 | 31.12.2026 | 1 | Eigene Rollen für Wallboxen und Klimaanlagen und die gemeinsame Rolle `fault`, ab Build 258. Neuer Abschnitt „Zuerst die Geräteart“ mit einer Tabelle je Geräteart. Kein vorhandenes Modul muss etwas anpassen. Wallboxen und Klimaanlagen erscheinen unter „Schnell einrichten“ aber erst mit den neuen Rollen. Datentypen und Gruppenadressen beim Nutzer bleiben dabei, wie sie sind. |
 | 31.12.2026 | 1 | Musik-Player: neue Rollen `mute`, `favorite` und `source`, Feld `modes` auch bei `playback` (welche Zahl ist Play), ab Build 260. Klargestellt: `values` bei den Rollen einer Geräteart, Bedeutung von `active_phases`. Kein vorhandenes Modul muss etwas anpassen. Musik-Player zeigen die einzelnen Tasten, Stumm, Favorit und Quelle erst mit den neuen Angaben. |
+| 01.01.2027 | 1 | Antriebe: neue Rollen `slat_position`, `slat_opening`, `shading`, `automatic`, `moving` und `closed`, ab Build 261. Klargestellt: Wert für „nichts gewählt“, Zahlen mit zwei Bedeutungen bei `playback`. Kein vorhandenes Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
 
