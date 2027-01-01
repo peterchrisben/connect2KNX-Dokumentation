@@ -2,6 +2,23 @@
 
 ## Version 1.5
 
+### Build 263 (01.01.2027)
+
+#### Neu (connect2KNX Device)
+- **Nummern:** Jede Variable hat eine feste Nummer, überall dieselbe: in der Auswahl, an der Überschrift unter „Schnell einrichten“ und in der Liste. Die Auswahl ist in derselben Reihenfolge und nennt Überschrift und Adressfelder mit denselben Worten. Lücken zeigen, dass es noch mehr gibt.
+- **Standard woanders geändert:** Vorhandene Devices zeigen es oben unter „Schnell einrichten“ an, mit den Variablen, um die es geht. „Dieses Device an den Standard anpassen“ oder „So lassen“. Von selbst ändert sich nichts.
+
+#### Geändert (connect2KNX Device)
+- Unter „Auswahl und Standard“ steht, ob das Device dem Standard entspricht oder davon abweicht. Knöpfe gibt es nur, wenn sie etwas tun: „Standard durch dieses Device ersetzen“ und „Dieses Device an den Standard anpassen“.
+- Beim Anpassen bleibt alles mit Gruppenadresse oben stehen.
+- Die Spalte „oben“ heißt jetzt „Schnell einrichten“ und nennt die Nummer.
+
+#### Geändert (alle Module)
+- Das Adressbuch steht mit seinem eigenen Namen und der Nummer da, z. B. »KNX-Adressbuch« (12345).
+
+#### Behoben (connect2KNX Device)
+- Dieselbe Gruppenadresse zweimal bei einer Variable, z. B. bei „Schalten“ und „Rückmeldung“: Jetzt gibt es einen Hinweis an beiden Feldern. Bei verschiedenen Datentypen wird sie nicht übernommen, bisher meldete das erst der Überblick.
+
 ### Build 262 (01.01.2027)
 
 #### Neu (connect2KNX Device)

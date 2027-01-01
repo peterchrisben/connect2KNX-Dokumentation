@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 262)
+Aktuelle Version: 1.5 (Build 263)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1231,6 +1231,7 @@ Das schlägt connect2KNX von selbst vor:
 - **Wiedergabe:** entweder je Taste eine Adresse oder alle Befehle auf einer. Bei der einen Adresse entscheidet die Zahl, was passiert, z. B. für ein Display. Welche Zahl was bedeutet, steht im Zahnrad. Die einzelnen Tasten sind dieselben wie unter [Feste Werte per Taster](#device-feste-werte) und erscheinen hier, sobald das Modul nennt, welche Zahl „Play“ ist.
 - Die Funktionen von Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt, ebenso Stumm, Favorit und Quelle beim Player und Lamellen, Beschattung, Automatik, „Fährt gerade“ und „Geschlossen“ beim Antrieb. Bis dahin lassen sich die Variablen selbst auswählen.
 - Vorgeschlagen wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
+- **Eine Adresse für beides:** Soll dieselbe Gruppenadresse schalten und melden, bleibt „Rückmeldung“ leer. Steht sie in beiden Feldern, geht jeder Wert vom Taster noch einmal auf den Bus. Ein blauer Hinweis am Feld sagt es.
 - Es sind dieselben Adressen wie in der Liste darunter. Ändern lassen sie sich oben oder im Zahnrad. Gespeichert wird mit *Änderungen übernehmen*.
 - Solange nichts eingetragen ist, ist der Bereich aufgeklappt, danach zugeklappt. Die Überschrift zählt mit, z. B. „2 von 4 Adressen eingetragen“.
 - Hat ein Gerät eine Funktion doppelt, z. B. zwei Positionen, wird sie nicht vorgeschlagen. Beide lassen sich aber selbst auswählen.
@@ -1248,6 +1249,9 @@ Das schlägt connect2KNX von selbst vor:
 | andere Zahl, steuerbar | setzen, Rückmeldung |
 | nur lesbar | Anzeige |
 
+- **Nummern:** Jede Variable hat eine feste Nummer. Sie steht in der Auswahl, oben an der Überschrift und in der Liste [Alle Variablen und Feintuning](#device-variablen). Lücken heißen: Es gibt noch mehr, das nicht ausgewählt ist. Gilt eine Überschrift für mehrere Variablen, stehen dort alle, z. B. „4–6 · Zur Anzeige“.
+- Die Spalten *Überschrift* und *Adressfelder* zeigen, was man bekommt, mit denselben Worten wie oben.
+
 - Schlägt das Gerät etwas vor, sind diese Haken schon gesetzt. Sie lassen sich auch wegnehmen.
 - Bekommt eine Variable im Zahnrad eine Gruppenadresse, kommt ihr Haken von selbst.
 - Ein Haken weniger löscht nichts: Eingetragene Adressen bleiben in der Liste und gelten weiter.
@@ -1257,8 +1261,10 @@ Das schlägt connect2KNX von selbst vor:
 - Gespeichert werden die Auswahl, die Datentypen und die Einstellungen aus dem Zahnrad, z. B. das Dimmtempo. Gruppenadressen sind nie dabei, auch nicht die aus „Hört auch auf“.
 - Ein Standard gilt für **dasselbe Modul und dieselbe Geräteart**. Markise und Rollladen haben je einen eigenen, auch wenn sie aus demselben Modul kommen.
 - Was ein Gerät nicht hat, wird übersprungen, z. B. die Farbe bei einer weißen Leuchte.
-- Erneut speichern ersetzt den alten Standard. Vorhandene Devices ändern sich dadurch nicht.
-- **Standard übernehmen** holt ihn in ein vorhandenes Device. Gruppenadressen bleiben dabei, ebenso Datentyp und Richtung der Zeilen mit Adresse.
+- Ist ein Standard gespeichert, steht darunter, ob das Device ihm **entspricht** oder davon **abweicht**. Nur bei einer Abweichung gibt es Knöpfe:
+  - **Standard durch dieses Device ersetzen:** So wie hier sollen ab jetzt alle neuen Devices aussehen. Vorhandene ändern sich dadurch nicht.
+  - **Dieses Device an den Standard anpassen:** holt den Standard in dieses Device. Gruppenadressen werden dabei nie gelöscht, auch Datentyp und Richtung der Zeilen mit Adresse bleiben. Was eine Adresse hat, bleibt oben stehen, auch wenn es im Standard nicht mehr vorkommt.
+- **Standard woanders geändert:** Vorhandene Devices ändern sich nie von selbst. Würde der neue Standard dort etwas ändern, steht es in der Überschrift von „Schnell einrichten“ und darin in Blau, mit Namen der Variablen. *Dieses Device an den Standard anpassen* holt ihn, *So lassen* blendet den Hinweis aus, bis der Standard noch einmal geändert wird.
 - Abgelegt wird er im [connect2KNX Address Book](#adressbuch-standards). Ohne Address Book gibt es keinen Standard, die Auswahl im Device geht trotzdem.
 
 <a id="device-variablen"></a>
@@ -1269,7 +1275,7 @@ Die Liste zeigt jede Variable des Geräts und im Zahnrad jede Einstellung dazu: 
 
 **Spalten der Liste:**
 - **Aktiv:** schaltet eine Variable ab, ohne ihre Adressen zu verlieren. Das geht nur hier, nicht im Zahnrad.
-- **oben:** ✓ = steht auch unter „Schnell einrichten“. Ausgewählt wird das dort, siehe [Auswahl und Standard](#device-auswahl).
+- **Schnell einrichten:** die Nummer, unter der die Variable dort steht, z. B. „Nr. 4“. Leer heißt: dort nicht ausgewählt, siehe [Auswahl und Standard](#device-auswahl).
 - **wofür:** was man am Bus mit der Variable macht, z. B. „Taster AUF/AB“ oder „Anzeige“. Nur bei Geräten mit connect2KNX-Schnittstelle.
 - **steuerbar:** „ja“ = lässt sich vom Bus aus ändern, „–“ = nur lesbar.
 - **jetzt:** der Wert beim Öffnen des Formulars. Bei Auswahl und Zustand steht die Zahl davor, z. B. „3 · Lädt“.
@@ -1585,7 +1591,7 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 
 <a id="adressbuch-standards"></a>
 
-**Standards für „Schnell einrichten“ (ab Build 262):** Hier liegen die Vorlagen, die im connect2KNX Device mit *Als Standard speichern* entstehen, siehe [Auswahl und Standard](#device-auswahl). Die Liste nennt Modul, Geräteart, was oben steht und wann gespeichert wurde. *Standard löschen* entfernt die markierte Zeile, an vorhandenen Devices ändert das nichts.
+**Standards für „Schnell einrichten“ (ab Build 262):** Hier liegen die Vorlagen, die im connect2KNX Device mit *Als Standard speichern* entstehen, siehe [Auswahl und Standard](#device-auswahl). Die Liste nennt Modul, Geräteart, die ausgewählten Variablen und wann gespeichert wurde. *Standard löschen* entfernt die markierte Zeile, an vorhandenen Devices ändert das nichts.
 
 <a id="adressbuch-export"></a>
 
