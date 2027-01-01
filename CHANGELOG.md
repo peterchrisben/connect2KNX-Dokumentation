@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 268 (01.01.2027)
+
+#### Neu (connect2KNX Presence)
+- **Was dieser Melder macht:** Der Überblick zeigt in einer Tabelle, was der eingestellte Melder tut, z. B. „Keine Bewegung innerhalb 5:00 min (Nachlauf) → Spots AUS“. Mit den eigenen Namen und Zeiten, und nur was benutzt wird.
+
+#### Geändert (connect2KNX Address Book)
+- „Instanzen finden“: Die Spalte „Name“ ist breiter.
+
+#### Dokumentation (connect2KNX Presence)
+- Licht von Hand geschaltet: genauer beschrieben, was ohne Taster-Eingang gilt.
+
 ### Build 267 (01.01.2027)
 
 #### Neu (connect2KNX Address Book)

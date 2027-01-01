@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 267)
+Aktuelle Version: 1.5 (Build 268)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -850,7 +850,7 @@ Der Schalter **Licht** in der App geht immer. Ist dieser Abschnitt nicht benutzt
   - *Später alles ausschalten* mit den Leuchten aus Abschnitt 2 kann das Licht vorher ausschalten, wenn so lange niemand da war.
   - Beispiel: Zeit 15 Minuten, Nachlauf 1:10 Minuten. War die letzte Bewegung nach 14:30 Minuten, geht das Licht nach 15:40 Minuten aus.
 - **Von Hand ausgeschaltet:** *bleibt aus, solange jemand im Raum ist* (z. B. zum Fernsehen; als leer gilt der Raum, wenn eine ganze Nachlaufzeit lang keine Bewegung war) oder *nach kurzer Pause wieder automatisch*. Die Pause reicht, um den Raum zu verlassen, ohne dass das Licht gleich wieder angeht.
-- **Wird eine Leuchte am Taster ausgeschaltet,** den Presence nicht kennt, bleibt sie aus, bis niemand mehr da ist.
+- **Wird eine Leuchte am Taster ausgeschaltet,** den Presence nicht kennt, bleibt sie aus, bis niemand mehr da ist. Ist dieser Abschnitt nicht benutzt, gilt das nur für Licht, das Presence eingeschaltet hat. Hatte es jemand selbst eingeschaltet, schaltet die nächste Bewegung wieder ein. Mit *über den Status der Leuchten* gilt „Von Hand ausgeschaltet“ für beides, auch ohne Taster-Eingang. Bei mehreren Leuchten zählt es, sobald die letzte aus ist.
 
 <a id="presence-später-alles-ausschalten"></a>
 
@@ -878,6 +878,28 @@ Nur für Ausnahmen. Ohne Eintrag gilt immer Abschnitt 3, und nach einer Ausnahme
 - **Nur eintragen, was anders ist:** Alles andere bleibt auf „wie immer“ und folgt Abschnitt 3.
 - **Eine Leuchte, die nur in der Ausnahme angeht** (hier die Stufen-LED), steht in Abschnitt 3 am besten auf *bleibt, wie sie ist* und nach dem Nachlauf auf *aus*. Sonst bliebe sie an, wenn die Ausnahme endet, während sie noch leuchtet.
 - **Wechsel, während Licht an ist:** *bei der nächsten Bewegung umstellen*, *sofort umstellen* oder *erst, wenn niemand mehr da war*. Ist niemand da und noch ein Orientierungslicht an, wird es sofort angepasst.
+
+<a id="presence-ueberblick"></a>
+
+### Was dieser Melder macht
+
+Der *Überblick* unten im Formular fasst alle Abschnitte in einer Tabelle zusammen (ab Build 268), mit den eigenen Namen und Zeiten. So ist schnell zu sehen, ob der Melder tut, was er soll. Beispiel:
+
+| | Erkannt | Aktion |
+|---|---|---|
+| | Bewegung eines Melders erkannt | Spots EIN · Spiegel EIN |
+| aber | Helligkeit über eingestelltem Wert (50 lx) | Licht bleibt AUS |
+| oder | „Badewanne“ steht auf EIN | Licht bleibt AUS |
+| | Keine Bewegung innerhalb 5:00 min (Nachlauf) | Spots AUS · Spiegel AUS |
+| | Nacht (22:00 – 06:00): Bewegung eines Melders erkannt | Spots 10 % |
+| | Alle Leuchten von Hand ausgeschaltet | bleibt AUS bis zum Ende des Nachlaufs (5:00 min) |
+| | Licht von Hand eingeschaltet | bleibt EIN, bis es von Hand ausgeschaltet wird |
+| | Keine Bewegung innerhalb 15:00 min | Lüfter AUS |
+
+- **aber / oder:** Jede dieser Bedingungen genügt, damit Bewegung das Licht nicht einschaltet.
+- Was nicht benutzt wird, hat keine Zeile. Bei einer Ausnahme steht nur, was anders ist.
+- Nachlaufzeit und Helligkeit sind die Werte, die gerade gelten, auch wenn sie in der App geändert wurden.
+- Die Tabelle zeigt den gespeicherten Stand. Nach „Änderungen übernehmen“ das Formular neu öffnen.
 
 ### Variablen für die App
 
