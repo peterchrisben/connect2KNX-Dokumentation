@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 271)
+Aktuelle Version: 1.5 (Build 272)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1407,6 +1407,14 @@ Gibt es bei einer Auswahl (z. B. Wiedergabe, Pause) und bei EIN/AUS, wenn sich d
 ### Device · Erweitert: Senden
 
 Hier steht, wann der Wert auf den Bus geht: „Bei Änderung senden“ mit „Senden ab einer Änderung von“ (fester Wert oder Prozent vom zuletzt gesendeten Wert, nur bei Zahlen – gegen ein volles Busprotokoll bei Messwerten, die ständig schwanken, z. B. eine Leistung im Standby; zyklisch, Neustart und Leseanfragen senden immer), „Als 0 senden unter“ (nur bei Zahlen: Werte näher an 0 als die Zahl gehen als 0 auf den Bus, z. B. Standby-Verbrauch – bei 5 W alles zwischen −5 und +5 W; gilt für jedes Senden, das Gerät behält seinen Wert; 0 = aus), „Zyklisch senden“, „Nach einem Neustart von Symcon“ und „Leseanfragen beantworten“ – je nach **Richtung** wie bei einem echten KNX-Gerät: Hat das Gerät den Wert (KNX ↔ Symcon, Symcon → KNX), gibt es „nichts tun / aktuellen Wert auf den Bus senden“ und „Leseanfragen beantworten“; bei KNX → Symcon (der Wert gehört einem anderen KNX-Gerät, z. B. Uhrzeit, Temperatur) gibt es nur „nichts tun / Wert vom Bus abfragen, Gerät darauf setzen“ – die Antwort setzt das Gerät, Senden und Leseanfragen sind ausgeblendet. Ältere Zeilen mit „abfragen“ bei einer anderen Richtung gelten als „nichts tun“.
+
+**Nach „Änderungen übernehmen“** vergleicht das Device jede Zeile mit dem, was zuletzt auf ihrer Adresse auf dem Bus war (Variable „Wert“ der Group Address). Auf den Bus geht nur, was sich unterscheidet:
+- **Gerät steht anders, oder „Wert“ steht noch auf „Nie“:** Der Wert des Geräts wird einmal gesendet. Das gilt auch nach einer neuen Gruppenadresse oder einem anderen Datentyp.
+- **Gleich:** kein Telegramm. Rundungen des Datentyps und Änderungen unter „Senden ab einer Änderung von“ zählen als gleich.
+- **KNX → Symcon:** Der Wert gehört einem KNX-Gerät, er wird bei einem Unterschied abgefragt statt gesendet.
+- **Auslöser, Szenen (1.017, 17.001, 18.001) und Stopp** werden nie von selbst gesendet.
+
+Derselbe Vergleich läuft nach einem Modul-Update. Nach einem Neustart von Symcon gilt dagegen die Einstellung „Nach einem Neustart von Symcon“.
 
 ### Über KNX-Instanzen
 

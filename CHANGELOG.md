@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 272 (02.01.2027)
+
+#### Geändert (connect2KNX Device)
+- **Werte gleich nach „Änderungen übernehmen“:** Das Device vergleicht jetzt jede Zeile mit dem, was zuletzt auf dem Bus war. Was im Gerät anders steht oder noch nie auf dem Bus war, wird einmal gesendet; stimmt alles überein, geht kein Telegramm raus. Bisher blieb „Wert“ bei einem neuen Device auf „Nie“, bis sich am Gerät etwas änderte.
+- Werte, die einem KNX-Gerät gehören (KNX → Symcon), werden bei einem Unterschied abgefragt. Auslöser, Szenen und Stopp werden nie von selbst gesendet.
+- „Nach einem Neustart von Symcon“ gilt nur noch für den Neustart. Bisher galt die Einstellung auch nach geänderten Einstellungen.
+- Derselbe Vergleich läuft nach einem Modul-Update, auch nach diesem: Werte, die noch nie auf dem Bus waren, gehen dabei einmal raus.
+
+#### Behoben (connect2KNX Group Address)
+- Nach einer neuen Adresse oder einem anderen Datentyp zählt der alte „Wert“ nicht mehr als Wert der neuen Adresse, auch nicht beim Speichern einer Szene.
+
 ### Build 271 (01.01.2027)
 
 #### Behoben (connect2KNX Device)
