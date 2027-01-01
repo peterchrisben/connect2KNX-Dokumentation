@@ -2,6 +2,12 @@
 
 ## Version 1.5
 
+### Build 270 (01.01.2027)
+
+#### Behoben (alle Module mit „Name dieser Instanz“)
+- **Ein neuer Name zählt als Änderung:** Beim Eintippen erscheint jetzt der Balken „Änderungen übernehmen“, wie bei jeder anderen Einstellung. Der Name gilt zusammen mit allem anderen, beim Verwerfen bleibt der alte.
+- Das Feld ändert sich beim Tippen nicht mehr von selbst: Ein Leerzeichen am Ende verschwindet nicht, und ein geleertes Feld bleibt leer. Wird es leer übernommen, bleibt der bisherige Name.
+
 ### Build 269 (01.01.2027)
 
 #### Geändert (connect2KNX Address Book)
