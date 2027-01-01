@@ -2,6 +2,11 @@
 
 ## Version 1.5
 
+### Build 266 (01.01.2027)
+
+#### Behoben (connect2KNX Group Address)
+- In Build 265 wurde das Modul nicht geladen. Im Device und in Appliance kam dadurch beim Übernehmen und bei Telegrammen der Fehler „Call to undefined function C2KGA_Setup()“ oder „C2KGA_Show()“.
+
 ### Build 265 (01.01.2027)
 
 #### Geändert (alle Module)
