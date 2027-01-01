@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 261)
+Aktuelle Version: 1.5 (Build 262)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1183,7 +1183,13 @@ Für Geräte ohne Schnittstelle ändert sich sonst nichts. Wer selbst Module sch
 
 ### Device · Schnell einrichten
 
-Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittstelle](SCHNITTSTELLE.md) hat. Dort stehen **Funktionen statt Variablen**: Man trägt nur die Gruppenadressen ein, connect2KNX setzt sie bei der richtigen Variable ein und macht die Zeile aktiv. Zurzeit gibt es ihn für Antriebe, Musik-Player, Wallboxen und Klimaanlagen:
+Hier stehen nur die Gruppenadressen, die man wirklich braucht. Eintragen, *Änderungen übernehmen*, fertig. Alles andere steht darunter in der Liste [Alle Variablen und Feintuning](#device-variablen).
+
+Was hier steht, kommt auf zwei Wegen zustande:
+- **Vom Gerät vorgeschlagen:** Hat das Modul die [connect2KNX-Schnittstelle](SCHNITTSTELLE.md), stehen gleich die passenden **Funktionen** da, siehe die Tabelle unten.
+- **Selbst ausgewählt (ab Build 262):** Mit jedem Gerät, auch ohne Schnittstelle. Siehe [Auswahl und Standard](#device-auswahl).
+
+Das schlägt connect2KNX von selbst vor:
 
 | Gerät | Funktion | Datentyp |
 |---|---|---|
@@ -1223,19 +1229,47 @@ Diesen Bereich gibt es nur bei Geräten, deren Modul die [connect2KNX-Schnittste
 - Was sich steuern lässt, hat bei Player, Wallbox und Klimaanlage immer auch eine Adresse für die Rückmeldung.
 - **Lautstärke wie Licht dimmen:** Ein normaler Dimm-Taster reicht. Lang drücken macht lauter oder leiser, loslassen stoppt.
 - **Wiedergabe:** entweder je Taste eine Adresse oder alle Befehle auf einer. Bei der einen Adresse entscheidet die Zahl, was passiert, z. B. für ein Display. Welche Zahl was bedeutet, steht im Zahnrad. Die einzelnen Tasten sind dieselben wie unter [Feste Werte per Taster](#device-feste-werte) und erscheinen hier, sobald das Modul nennt, welche Zahl „Play“ ist.
-- Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt, ebenso Stumm, Favorit und Quelle beim Player und Lamellen, Beschattung, Automatik, „Fährt gerade“ und „Geschlossen“ beim Antrieb. Bis dahin geht alles wie bisher über die Liste.
-- Gezeigt wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
+- Die Funktionen von Wallbox und Klimaanlage erscheinen hier, sobald ihr Modul die Rollen dafür nennt, ebenso Stumm, Favorit und Quelle beim Player und Lamellen, Beschattung, Automatik, „Fährt gerade“ und „Geschlossen“ beim Antrieb. Bis dahin lassen sich die Variablen selbst auswählen.
+- Vorgeschlagen wird nur, was das Gerät hat und was sich gerade steuern lässt. Eine leere Adresse heißt: wird nicht benutzt.
 - Es sind dieselben Adressen wie in der Liste darunter. Ändern lassen sie sich oben oder im Zahnrad. Gespeichert wird mit *Änderungen übernehmen*.
 - Solange nichts eingetragen ist, ist der Bereich aufgeklappt, danach zugeklappt. Die Überschrift zählt mit, z. B. „2 von 4 Adressen eingetragen“.
-- Hat ein Gerät eine Funktion doppelt, z. B. zwei Positionen, steht sie hier nicht. Dann geht es über die Liste.
+- Hat ein Gerät eine Funktion doppelt, z. B. zwei Positionen, wird sie nicht vorgeschlagen. Beide lassen sich aber selbst auswählen.
 - Tempo beim Dimmen, feste Werte je Taste oder „Hört auch auf“ stehen im Zahnrad der Zeile.
+
+<a id="device-auswahl"></a>
+
+**Auswahl und Standard (ab Build 262):** Der Bereich darunter zeigt alle Variablen des Geräts mit einem Haken. Wer eine anhakt, bekommt oben sofort ihre Adressfelder. Welche das sind, folgt aus der Variable:
+
+| Variable | Felder |
+|---|---|
+| Ein/Aus, steuerbar | Schalten, Rückmeldung |
+| Auswahl, steuerbar | Wählen, Rückmeldung |
+| Prozent, steuerbar | wie Licht dimmen, in % setzen, Rückmeldung |
+| andere Zahl, steuerbar | setzen, Rückmeldung |
+| nur lesbar | Anzeige |
+
+- Schlägt das Gerät etwas vor, sind diese Haken schon gesetzt. Sie lassen sich auch wegnehmen.
+- Bekommt eine Variable im Zahnrad eine Gruppenadresse, kommt ihr Haken von selbst.
+- Ein Haken weniger löscht nichts: Eingetragene Adressen bleiben in der Liste und gelten weiter.
+- Steht dort „erst im Zahnrad den Datentyp wählen“, kann connect2KNX ihn nicht sicher erkennen. Nach der Wahl erscheinen die Felder.
+
+**Als Standard speichern:** Für mehrere gleiche Geräte, z. B. zehn Leuchten. Das erste Device einmal fertig einrichten und speichern. Jedes neue Device mit dem gleichen Gerät zeigt danach dieselben Felder, es fehlen nur noch die Gruppenadressen.
+- Gespeichert werden die Auswahl, die Datentypen und die Einstellungen aus dem Zahnrad, z. B. das Dimmtempo. Gruppenadressen sind nie dabei, auch nicht die aus „Hört auch auf“.
+- Ein Standard gilt für **dasselbe Modul und dieselbe Geräteart**. Markise und Rollladen haben je einen eigenen, auch wenn sie aus demselben Modul kommen.
+- Was ein Gerät nicht hat, wird übersprungen, z. B. die Farbe bei einer weißen Leuchte.
+- Erneut speichern ersetzt den alten Standard. Vorhandene Devices ändern sich dadurch nicht.
+- **Standard übernehmen** holt ihn in ein vorhandenes Device. Gruppenadressen bleiben dabei, ebenso Datentyp und Richtung der Zeilen mit Adresse.
+- Abgelegt wird er im [connect2KNX Address Book](#adressbuch-standards). Ohne Address Book gibt es keinen Standard, die Auswahl im Device geht trotzdem.
 
 <a id="device-variablen"></a>
 
-### Device · Variablen
+### Device · Alle Variablen und Feintuning
+
+Die Liste zeigt jede Variable des Geräts und im Zahnrad jede Einstellung dazu: Dimmtempo, feste Werte per Taster, „Hört auch auf“, wann gesendet wird. Sie ist zugeklappt, sobald unter [Schnell einrichten](#device-schnell) etwas steht.
 
 **Spalten der Liste:**
 - **Aktiv:** schaltet eine Variable ab, ohne ihre Adressen zu verlieren. Das geht nur hier, nicht im Zahnrad.
+- **oben:** ✓ = steht auch unter „Schnell einrichten“. Ausgewählt wird das dort, siehe [Auswahl und Standard](#device-auswahl).
 - **wofür:** was man am Bus mit der Variable macht, z. B. „Taster AUF/AB“ oder „Anzeige“. Nur bei Geräten mit connect2KNX-Schnittstelle.
 - **steuerbar:** „ja“ = lässt sich vom Bus aus ändern, „–“ = nur lesbar.
 - **jetzt:** der Wert beim Öffnen des Formulars. Bei Auswahl und Zustand steht die Zahl davor, z. B. „3 · Lädt“.
@@ -1548,6 +1582,10 @@ Wer die Instanz nicht benennt, bekommt für das erste Feld keinen Vorschlag: Sol
 <a id="adressbuch-namen"></a>
 
 **Wie neue Adressen heißen:** Im Bereich **Namen für neue Gruppenadressen** legst du einmal fest, wie connect2KNX Namen vorschlägt, wenn eine Adresse neu ins Adressbuch kommt – aus dem Zahnrad eines Device heraus oder über „Ins Adressbuch übernehmen …“. Ein fester Text vorn („Vorangestellt“, optional) und bis zu vier Bausteine in der Reihenfolge deiner Wahl: Gerät, Variable, Funktion, Richtung, Instanz-ID. Ab Werk: Gerät · Variable · Funktion, z. B. „Wohnzimmer Player Lautstärke dimmen“. Die Richtung steht als Kürzel (R · W · RW) oder als Wort (lesen · schreiben · beides) da, nie als Pfeil: R = das Gerät meldet auf die Adresse (Status), W = auf die Adresse wird geschrieben (Befehl ans Gerät), RW = beides auf einer Adresse. Beispiele unter den Feldern rechnen mit. Der Name bleibt ein Vorschlag und lässt sich beim Anlegen ändern; vorhandene Namen werden nicht angefasst.
+
+<a id="adressbuch-standards"></a>
+
+**Standards für „Schnell einrichten“ (ab Build 262):** Hier liegen die Vorlagen, die im connect2KNX Device mit *Als Standard speichern* entstehen, siehe [Auswahl und Standard](#device-auswahl). Die Liste nennt Modul, Geräteart, was oben steht und wann gespeichert wurde. *Standard löschen* entfernt die markierte Zeile, an vorhandenen Devices ändert das nichts.
 
 <a id="adressbuch-export"></a>
 

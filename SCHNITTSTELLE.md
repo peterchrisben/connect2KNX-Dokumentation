@@ -479,7 +479,7 @@ Umgesetzt in connect2KNX Device (ab Build 149):
 - **Ein Datentyp an einer benutzten Gruppenadresse wird nie geändert** – auch dann nicht, wenn die Rolle etwas anderes sagt.
 - **Werteliste im Zahnrad:** Bei jeder Rolle mit `values` steht unter dem Datentyp, was die Zahlen bedeuten – immer mit den Zahlen, die beim gewählten Datentyp auf den Bus gehen.
 - **Übersetzen (ab Build 214):** `modes` und `bus` merkt sich das Device je Zeile, sobald das Formular geöffnet und übernommen wird. Im laufenden Betrieb wird das Modul nicht gefragt.
-- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür die Rollen aus [Zuerst die Geräteart](#zuerst-die-geräteart), bei Wallboxen und Klimaanlagen ab Build 258, beim Musik-Player erweitert ab Build 260, bei Antrieben ab Build 261. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten.
+- **„Schnell einrichten“ (ab Build 243):** Funktionen mit Adressfeld über der Liste. Benutzt werden dafür die Rollen aus [Zuerst die Geräteart](#zuerst-die-geräteart), bei Wallboxen und Klimaanlagen ab Build 258, beim Musik-Player erweitert ab Build 260, bei Antrieben ab Build 261. Jede dieser Rollen darf im Gerät nur einmal vorkommen, sonst lässt connect2KNX die Funktion weg, statt zu raten. Ab Build 262 kann man jede weitere Variable selbst dazunehmen und die Auswahl als Standard speichern. Die Rollen bestimmen, was von selbst da steht.
 - **Spalte „wofür“ (ab Build 243):** sagt bei jeder Variable mit Rolle, was man am Bus damit macht, z. B. „Taster Stopp“ oder „Anzeige“.
 - **Hinweis oben im Formular:** ein Block mit dem Symbol der Schnittstelle, dem Namen des Geräts und dem Satz „connect2KNX-Schnittstelle erkannt und genutzt.“ – dazu das Symbol klein ganz vorn in der ersten Zeile des Formulars.
 - **Richtung** wie bisher: mit Aktion bedienbar, ohne Aktion nur gemeldet.
@@ -571,4 +571,4 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 
 ## Ohne Schnittstelle
 
-Auch ohne `GetKNXDescription` macht connect2KNX einen Vorschlag, und zwar anhand der **Darstellung** der Variable. Wer seinen Variablen eine passende Darstellung gibt (Schalter, Prozent, Suffix wie °C oder W, Auswahl mit Optionen), hilft also schon viel. Die Schnittstelle macht es eindeutig, etwa bei „Prozent“: Ist das Helligkeit, Lautstärke oder Akku?
+Auch ohne `GetKNXDescription` macht connect2KNX einen Vorschlag, und zwar anhand der **Darstellung** der Variable. Wer seinen Variablen eine passende Darstellung gibt (Schalter, Prozent, Suffix wie °C oder W, Auswahl mit Optionen), hilft also schon viel. Ab Build 262 lässt sich „Schnell einrichten“ auch ohne Schnittstelle nutzen, der Nutzer hakt die Variablen dann selbst an. Die Schnittstelle macht es eindeutig, etwa bei „Prozent“: Ist das Helligkeit, Lautstärke oder Akku?

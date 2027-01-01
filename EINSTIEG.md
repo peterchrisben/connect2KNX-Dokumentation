@@ -81,7 +81,7 @@ Mehr dazu im README unter [Fehlersuche](README.md#fehlersuche). Der Knopf **Doku
 
 ## Wie geht es weiter?
 
-- **Ein ganzes Gerät:** [connect2KNX Device](README.md#connect2knx-device) – Instanz wählen, im Zahnrad je Variable die Gruppenadressen eintragen.
+- **Ein ganzes Gerät:** [connect2KNX Device](README.md#connect2knx-device) – Instanz wählen, unter „Schnell einrichten“ anhaken, was auf den Bus soll, und die Gruppenadressen eintragen.
 - **Ein einzelner Wert:** [connect2KNX Variable](README.md#connect2knx-variable).
 - **Szenen:** [Szenen](README.md#szenen).
 - **Zentral-Aus und Gruppen:** Die drei Aktoren, das Device und die Variable haben „Hört auch auf“ – weitere Adressen am selben Objekt, wie in der ETS.

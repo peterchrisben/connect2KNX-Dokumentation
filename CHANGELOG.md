@@ -2,6 +2,21 @@
 
 ## Version 1.5
 
+### Build 262 (01.01.2027)
+
+#### Neu (connect2KNX Device)
+- **„Schnell einrichten“ selbst zusammenstellen, mit jedem Gerät:** Unter „Auswahl und Standard“ hat jede Variable einen Haken. Anhaken, und ihre Adressfelder erscheinen sofort oben. Was das Modul des Geräts vorschlägt, ist schon angehakt.
+- **Als Standard speichern:** Ein Device einmal fertig einrichten, und jedes neue Device mit dem gleichen Gerät zeigt dieselben Felder, mit Datentypen und Einstellungen aus dem Zahnrad. Nur die Gruppenadressen fehlen noch. Der Standard gilt je Modul und Geräteart.
+- „Standard übernehmen“ holt ihn in ein vorhandenes Device. Gruppenadressen, ihre Datentypen und ihre Richtung bleiben.
+- Spalte „oben“ in der Liste: ✓ = steht auch unter „Schnell einrichten“.
+
+#### Neu (connect2KNX Address Book)
+- Bereich „Standards für „Schnell einrichten““: zeigt alle gespeicherten Standards, einzeln löschbar.
+
+#### Geändert (connect2KNX Device)
+- Die Liste heißt jetzt „Alle Variablen und Feintuning“ und ist zugeklappt, sobald oben etwas steht.
+- In vorhandenen Devices stehen Variablen mit Gruppenadresse jetzt von selbst auch oben. Auf dem Bus ändert sich nichts.
+
 ### Build 261 (01.01.2027)
 
 #### Neu (connect2KNX Device)
