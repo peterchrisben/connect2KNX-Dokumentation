@@ -1,6 +1,6 @@
 # connect2KNX – Symcon-Geräte als KNX-Teilnehmer
 
-Aktuelle Version: 1.5 (Build 264)
+Aktuelle Version: 1.5 (Build 265)
 
 Diese Anleitung steht öffentlich unter [github.com/peterchrisben/connect2KNX-Dokumentation](https://github.com/peterchrisben/connect2KNX-Dokumentation) – dorthin führen auch der Doku-Link im Module Store und der Knopf „Dokumentation“ in den Formularen.
 
@@ -1030,7 +1030,7 @@ Stehen schon Adressen da, wenn die Variable gewechselt wird, ändert sich der Da
 - **Weg 1, alles aus dem Adressbuch:** Instanz anlegen (Variable wählen oder *Experte*), neben *Name dieser Instanz* auf **Aus Adressbuch wählen** klicken, die Gruppenadresse suchen und übernehmen. Damit sind in einem Schritt der Name der Instanz (er heißt dann wie die Gruppenadresse in der ETS), die Gruppenadresse sowie Datentyp und Einheit gesetzt. **Was dort schon eingetragen war, wird überschrieben.** Kennt die ETS zu der Adresse keinen Datentyp (oder einen, den der Connector nicht anbietet), bleibt der Datentyp stehen und ein Hinweis bittet darum, ihn zu wählen.
 - **Weg 2, eigener Name:** Soll die Instanz anders heißen als die Gruppenadresse, gibt man ihr beim Anlegen (oder oben im Formular) ihren Namen, wählt Datentyp und Einheit und übernimmt den Vorschlag neben der Gruppenadresse – siehe [KNX-Adressbuch](#connect2knx-address-book).
 
-Bei beiden Wegen gilt: Der Name wird sofort geändert, alles andere erst mit *Änderungen übernehmen* gespeichert.
+Bei beiden Wegen gilt: Auch der Name gilt erst mit *Änderungen übernehmen*. Mit *Änderungen verwerfen* bleibt der alte.
 
 <a id="variable-wert"></a>
 
@@ -1250,7 +1250,7 @@ Das schlägt connect2KNX von selbst vor:
 | nur lesbar | Anzeige |
 
 - **Nummern:** Jede Variable hat eine feste Nummer. Sie steht in der Auswahl, oben an der Überschrift und in der Liste [Alle Variablen und Feintuning](#device-variablen). Lücken heißen: Es gibt noch mehr, das nicht ausgewählt ist. Gilt eine Überschrift für mehrere Variablen, stehen dort alle, z. B. „4–6 · Zur Anzeige“.
-- Die Spalten *Überschrift* und *Adressfelder* zeigen, was man bekommt, mit denselben Worten wie oben.
+- **Funktion** nennt die Überschrift und in wenigen Worten, was sie tut, z. B. „Per Taster fahren – hoch und runter mit dem Jalousie-Taster“. **Adressfelder** zeigt die Felder, mit denselben Worten wie oben. **Variable** nennt die Variable des Geräts mit ihrer ID.
 
 - Schlägt das Gerät etwas vor, sind diese Haken schon gesetzt. Sie lassen sich auch wegnehmen.
 - Bekommt eine Variable im Zahnrad eine Gruppenadresse, kommt ihr Haken von selbst.
@@ -1263,7 +1263,7 @@ Das schlägt connect2KNX von selbst vor:
 - Was ein Gerät nicht hat, wird übersprungen, z. B. die Farbe bei einer weißen Leuchte.
 - Ist ein Standard gespeichert, steht darunter, ob das Device ihm **entspricht** oder davon **abweicht**. Nur bei einer Abweichung gibt es Knöpfe:
   - **Standard durch dieses Device ersetzen:** So wie hier sollen ab jetzt alle neuen Devices aussehen. Vorhandene ändern sich dadurch nicht.
-  - **Dieses Device an den Standard anpassen:** holt den Standard in dieses Device. Gruppenadressen werden dabei nie gelöscht, auch Datentyp und Richtung der Zeilen mit Adresse bleiben. Was eine Adresse hat, bleibt oben stehen, auch wenn es im Standard nicht mehr vorkommt.
+  - **Dieses Device an den Standard anpassen:** holt den Standard in dieses Device. Gespeichert ist das erst mit *Änderungen übernehmen*, so steht es auch darunter. Gruppenadressen werden dabei nie gelöscht, auch Datentyp und Richtung der Zeilen mit Adresse bleiben. Was eine Adresse hat, bleibt oben stehen, auch wenn es im Standard nicht mehr vorkommt.
 - **Standard woanders geändert:** Vorhandene Devices ändern sich nie von selbst. Würde der neue Standard dort etwas ändern, steht es in der Überschrift von „Schnell einrichten“ und darin in Blau, mit Namen der Variablen. *Dieses Device an den Standard anpassen* holt ihn, *So lassen* blendet den Hinweis aus, bis der Standard noch einmal geändert wird.
 - Abgelegt wird er im [connect2KNX Address Book](#adressbuch-standards). Ohne Address Book gibt es keinen Standard, die Auswahl im Device geht trotzdem.
 
@@ -1275,7 +1275,7 @@ Die Liste zeigt jede Variable des Geräts und im Zahnrad jede Einstellung dazu: 
 
 **Spalten der Liste:**
 - **Aktiv:** schaltet eine Variable ab, ohne ihre Adressen zu verlieren. Das geht nur hier, nicht im Zahnrad.
-- **Schnell einrichten:** die Nummer, unter der die Variable dort steht, z. B. „Nr. 4“. Leer heißt: dort nicht ausgewählt, siehe [Auswahl und Standard](#device-auswahl).
+- **Schnell einr. #:** die Nummer der Variable unter „Schnell einrichten“. Jede hat eine, auch wenn sie dort nicht ausgewählt ist, siehe [Auswahl und Standard](#device-auswahl).
 - **wofür:** was man am Bus mit der Variable macht, z. B. „Taster AUF/AB“ oder „Anzeige“. Nur bei Geräten mit connect2KNX-Schnittstelle.
 - **steuerbar:** „ja“ = lässt sich vom Bus aus ändern, „–“ = nur lesbar.
 - **jetzt:** der Wert beim Öffnen des Formulars. Bei Auswahl und Zustand steht die Zahl davor, z. B. „3 · Lädt“.
@@ -1285,7 +1285,7 @@ Die Liste zeigt jede Variable des Geräts und im Zahnrad jede Einstellung dazu: 
 
 Die Spalte **„Archiv“** (direkt am Gateway) zeigt, ob bei einer Group Address dieser Zeile die Variable „Wert“ archiviert wird: „Wert“, „Status“ oder „beide“; leer heißt kein Archiv. Sie ist nur eine Anzeige – ein- und ausgeschaltet wird die Archivierung wie immer in Symcon an der Variable, connect2KNX tut das nie selbst. Sie zeigt vorab, bei welchen Zeilen sich der Haken „Aktiv“ nicht einfach entfernen lässt (siehe unten).
 
-**Reihenfolge der Liste:** wie beim Gerät – nach der Position, die das Gerät seinen Variablen gegeben hat (bei einem Gerät aus Links: die der Links), bei gleicher Position nach Namen. Hat das Gerät keine Positionen vergeben, alphabetisch.
+**Reihenfolge der Liste:** nach der Nummer, also wie unter „Schnell einrichten“: zuerst die bekannten Funktionen, dann die übrigen Variablen wie beim Gerät – nach der Position, die das Gerät seinen Variablen gegeben hat (bei einem Gerät aus Links: die der Links), bei gleicher Position nach Namen. Hat das Gerät keine Positionen vergeben, alphabetisch.
 
 **Group Addresses unter dem Device** (direkt am Gateway): Zu jeder Zeile mit Haken **„Aktiv“** legt das Device beim Übernehmen je Adresse aus Abschnitt 1 eine kleine Instanz **connect2KNX Group Address** unter sich an – mit der Variable „Wert“, die zeigt, was auf dieser Adresse auf dem Bus ist, und mit Richtung und Adresse in der Spalte „Info“ des Objektbaums (siehe [connect2KNX Group Address](#connect2knx-group-address)). Die Regel ist einfach: **„Aktiv“ an = die Zeile wird benutzt, und ihre Group Address ist da. „Aktiv“ aus = die Group Address ist weg** (wirksam mit „Änderungen übernehmen“); die Zeile bleibt mit ihren Einstellungen in der Liste, und beim erneuten Setzen wird die Group Address neu angelegt. (Bis Build 166 gab es dafür einen eigenen Haken „Anzeigen“. Wer ihn abgehakt hatte, bekommt die Group Addresses seiner aktiven Zeilen mit dem Update.)
 
@@ -1503,7 +1503,7 @@ So verhält er sich:
 
 Unter *Überblick* steht die Szenen-Adresse; geöffnet werden die Szenen über die Tabelle. Zum Ausprobieren: **Ausführen und auf den Bus senden** (wie die Variable *Ausführen* der Szene – sie läuft, und ihre Nummer geht auf den Bus) und **Nur in Symcon ausführen** (wie vom Taster – die Szene läuft, gesendet wird nichts).
 
-**Aus Adressbuch wählen** neben dem Namen (wie bei connect2KNX Variable): holt Name und Szenen-Adresse in einem Schritt – der Name gilt sofort, die Adresse mit *Änderungen übernehmen*.
+**Aus Adressbuch wählen** neben dem Namen (wie bei connect2KNX Variable): holt Name und Szenen-Adresse in einem Schritt – beides gilt mit *Änderungen übernehmen*.
 
 Variable *Letzte Szene* (ganz oben unter dem Aktor): die Nummer, die zuletzt vom Bus kam oder gesendet wurde.
 
@@ -1568,7 +1568,7 @@ Ein neuer Import ersetzt die Adressen aus der ETS; **in Symcon angelegte bleiben
 Bei **connect2KNX Variable** geht es noch kürzer: Der Knopf *Aus Adressbuch wählen* neben dem Namen holt Name, Gruppenadresse und Datentyp in einem Schritt (siehe [connect2KNX Variable](#connect2knx-variable)). Für alle anderen Geräte – und wenn die Instanz anders heißen soll als in der ETS – gilt der folgende Weg.
 
 **So nutzt man das Adressbuch am besten – die Reihenfolge macht den Unterschied:**
-1. **Instanz gleich beim Anlegen richtig benennen** – so, wie die Lampe, der Zähler oder der Messwert in der ETS heißt. Wer das vergessen hat oder den Namen ändern will, trägt ihn oben im Formular im Feld **Name dieser Instanz** ein: Die Instanz wird sofort umbenannt (ohne *Änderungen übernehmen*), und die Vorschläge suchen gleich nach dem neuen Namen.
+1. **Instanz gleich beim Anlegen richtig benennen** – so, wie die Lampe, der Zähler oder der Messwert in der ETS heißt. Wer das vergessen hat oder den Namen ändern will, trägt ihn oben im Formular im Feld **Name dieser Instanz** ein: Die Vorschläge suchen gleich nach dem neuen Namen, umbenannt wird die Instanz mit *Änderungen übernehmen*.
 2. **Anbindung *Direkt am KNX-Gateway*** – das ist bei neuen Instanzen schon eingestellt.
 3. **connect2KNX Variable: Datentyp und Einheit wählen.** Übernehmen muss man dafür nicht – Vorschlag, *Auswählen* und die Beschriftung der Adressfelder richten sich sofort nach dem gewählten Datentyp.
 4. **Vorschlag neben dem ersten Adressfeld übernehmen** (oder über *Auswählen* gehen, wenn mehrere passen).

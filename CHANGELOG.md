@@ -2,6 +2,17 @@
 
 ## Version 1.5
 
+### Build 265 (01.01.2027)
+
+#### Geändert (alle Module)
+- **Name dieser Instanz:** Ein neuer Name gilt jetzt erst mit „Änderungen übernehmen“, wie alles andere im Formular. Mit „Änderungen verwerfen“ bleibt der alte. Das gilt auch für Namen aus dem Adressbuch. Vorschläge suchen trotzdem gleich nach dem neuen Namen.
+
+#### Geändert (connect2KNX Device)
+- **Auswahl:** Die neue Spalte „Funktion“ sagt in wenigen Worten, wofür eine Variable da ist, z. B. „Per Taster fahren – hoch und runter mit dem Jalousie-Taster“. Die Variable steht am Ende, mit ihrer ID.
+- **Alle Variablen und Feintuning:** Jede Zeile hat ihre Nummer, auch wenn sie nicht ausgewählt ist, und die Liste ist danach sortiert. Die Spalte heißt jetzt „Schnell einr. #“.
+- **Standard:** Es steht dabei, ob schon gespeichert ist oder ob noch „Änderungen übernehmen“ fehlt.
+- Ändert sich nur die Reihenfolge der Liste, geht dafür nichts auf den Bus.
+
 ### Build 264 (01.01.2027)
 
 #### Geändert (connect2KNX Address Book, Device)
