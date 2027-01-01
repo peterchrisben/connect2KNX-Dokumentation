@@ -2,6 +2,14 @@
 
 ## Version 1.5
 
+### Build 269 (01.01.2027)
+
+#### Geändert (connect2KNX Address Book)
+- Die Bereiche sind durchnummeriert, „Für die ETS exportieren“ steht am Ende.
+
+#### Geändert (connect2KNX Presence)
+- Zeiten unter einer Minute stehen überall in Sekunden, z. B. „15 s“ statt „0:15 min“.
+
 ### Build 268 (01.01.2027)
 
 #### Neu (connect2KNX Presence)
