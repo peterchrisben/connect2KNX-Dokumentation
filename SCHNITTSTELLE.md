@@ -1,6 +1,6 @@
 # connect2KNX – Schnittstelle für Module
 
-*Stand 01.01.2027 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
+*Stand 02.01.2027 – Version 1. In **connect2KNX Device** umgesetzt ab Build 149 (Datentyp-Vorschlag aus der Rolle, Werteliste im Zahnrad). Noch nicht umgesetzt: die Übersicht „Geräte finden“ und der Vorschlag eines passenden Aktors (Abschnitt 4).*
 
 Diese Beschreibung richtet sich an Entwickler von Symcon-Modulen, deren Geräte sich mit **connect2KNX Device** besonders einfach an KNX bringen lassen sollen. Wählt man im Device ein Gerät, dessen Modul die Schnittstelle anbietet, ist bei jeder Variable gleich der passende Datentyp vorgeschlagen, und bei Zuständen steht dabei, was die Zahlen bedeuten. Nur die Gruppenadressen trägt man noch selbst ein.
 
@@ -204,6 +204,12 @@ Weitere Temperaturen, Luftfeuchte, Leistung, Energie, Betriebsstunden, Filter un
 **Das sollte jeder Player nennen, wenn er es hat:** `volume`, `playback` mit `modes`, `mute`, `title` und `artist`.
 
 Album, Sender (als Text), Zufall, Wiederholen, Klang, Gruppenlautstärke, Position, Dauer und Sleeptimer bekommen die allgemeinen Rollen.
+
+**Player in Gruppen:**
+
+- **Gruppenlautstärke** ist `level`. Sie lässt sich genauso per Taster dimmen wie `volume`. Unter „Schnell einrichten“ steht sie nicht von selbst, man nimmt sie dort dazu (ab Build 262).
+- **Auswahl eines Raums,** z. B. „Spielen mit“, ist `mode` mit `values`. Jeder Raum behält seine Nummer. Fällt einer weg, wird die Nummer nicht neu vergeben. Am besten hat ein Raum in allen Playern dieselbe Nummer.
+- Eigene Taster gibt es für die ersten 12 Einträge einer Werteliste, nach Nummer sortiert. Alle anderen gehen als Zahl auf den Bus.
 
 **Welche Zahl ist Play?** Jedes Modul zählt anders. In `modes` sagt es mit festen Wörtern, was seine Zahlen heißen. Damit bietet connect2KNX für jede Taste eine eigene Gruppenadresse an:
 
@@ -532,6 +538,7 @@ Diese Module bieten `GetKNXDescription` an. Die Liste wird mit jedem Modul ergä
 | EMS-ESP (Bereiche) | Wärmepumpe, Heizkessel, Heizkreis, Warmwasser, Solaranlage … | Version 1, ab Build 26, `duration` ab Build 27 | `switch`, `mode`, `setpoint`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `level`, `counter`, `duration`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsarten und Zuständen |
 | Samsung Klima | Klimaanlage | Version 1, ab Build 4, `duration` ab Build 6, Klima-Rollen ab Build 12 | `climate_on`, `climate_mode`, `setpoint`, `fan_speed`, `vane`, `climate_preset`, `room_temperature`, `climate_state`, `outdoor_temperature`, `window_open`, `fault`, dazu `switch`, `duration`, `temperature`, `humidity`, `power`, `energy`, `current`, `voltage`, `status`, `state`, `number`, `text` – Wertelisten bei Betriebsart, Lüfterstufe, Lamellen, Voreinstellung und Zuständen |
 | BluConnector Zone | Musik-Player | Version 1, ab Build 1, `duration` ab Build 2, Player-Rollen ab Build 3 | `playback` mit `modes`, `volume`, `mute`, `favorite`, `source`, `switch`, `mode`, `title`, `artist`, `album`, `text`, `duration`, `state` – Wertelisten bei Wiedergabe, Preset, Eingang und Wiederholen |
+| Push 4 Sonos Player | Musik-Player | Version 1, ab Build 8 | `playback` mit `modes`, `volume`, `mute`, `title`, `artist`, `album`, `station`, `switch`, `mode`, `level`, `status`, `text`, `battery`, `state` – Wertelisten bei Wiedergabe, Wiederholen, Raum dazuholen, Spielen mit und Gruppenrolle |
 | SYMVelux Gerät | Dachfenster, Markise, Rollladen, Rollo, Raffstore, Garagentor … (Typ aus dem KLF 200) | Version 1, ab Build 13 | `opening`, `position`, `mode`, `up_down`, `stop`, `status`, `state`, `text` – Wertelisten bei Steuerung und letzter Auslösung |
 | SYMVelux Gateway | KLF 200 | Version 1, ab Build 13 | `state`, `text`, `number` |
 | SYMROLL Rollladen | Rollladen | Version 1, ab Build 8, Antriebsrollen ab Build 11 | `up_down`, `stop`, `position`, `moving`, `shading`, dazu `mode`, `switch`, `duration`, `status`, `text` – Wertelisten bei Steuerung, Bewegung und Fenster/Tür |
@@ -568,6 +575,7 @@ Wer die Schnittstelle in sein Modul einbaut, meldet sich gern im Forum (Thema 14
 | 31.12.2026 | 1 | Eigene Rollen für Wallboxen und Klimaanlagen und die gemeinsame Rolle `fault`, ab Build 258. Neuer Abschnitt „Zuerst die Geräteart“ mit einer Tabelle je Geräteart. Kein vorhandenes Modul muss etwas anpassen. Wallboxen und Klimaanlagen erscheinen unter „Schnell einrichten“ aber erst mit den neuen Rollen. Datentypen und Gruppenadressen beim Nutzer bleiben dabei, wie sie sind. |
 | 31.12.2026 | 1 | Musik-Player: neue Rollen `mute`, `favorite` und `source`, Feld `modes` auch bei `playback` (welche Zahl ist Play), ab Build 260. Klargestellt: `values` bei den Rollen einer Geräteart, Bedeutung von `active_phases`. Kein vorhandenes Modul muss etwas anpassen. Musik-Player zeigen die einzelnen Tasten, Stumm, Favorit und Quelle erst mit den neuen Angaben. |
 | 01.01.2027 | 1 | Antriebe: neue Rollen `slat_position`, `slat_opening`, `shading`, `automatic`, `moving` und `closed`, ab Build 261. Klargestellt: Wert für „nichts gewählt“, Zahlen mit zwei Bedeutungen bei `playback`. Kein vorhandenes Modul muss etwas anpassen. |
+| 02.01.2027 | 1 | Push 4 Sonos in die Liste aufgenommen. Klargestellt: Gruppenlautstärke und Auswahl eines Raums bei Playern, eigene Taster für die ersten 12 Einträge einer Werteliste. Keine Änderung an der Schnittstelle, kein Modul muss etwas anpassen. |
 
 ## Ohne Schnittstelle
 
